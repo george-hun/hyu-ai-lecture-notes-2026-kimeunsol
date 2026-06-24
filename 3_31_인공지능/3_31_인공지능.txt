@@ -1,0 +1,204 @@
+00:01 Speaker 1
+Regression problem and feature different demand analysis three different in your method will be discussed. Today we will talk about the logistic regression problem so as I already mentioned in the previous lecture, last lecture, even though logistic regression The main contents the regression worse this is a method to solve the classification problem so this is one of the classifiers. 
+
+00:47 Speaker 1
+So in the previous lecture notes we draw some figure something like this we assume there are two different classes that we want to find basically aligned so even though this is one of the classification problem We introduced a regression approach to solve the classification problem, right, so we can solve this classification problem with the regression algorithm and The later part of today's lecture, we will discuss about the disadvantage of using the regression algorithm to solve this classification problem, right? 
+
+01:29 Speaker 1
+Anyway, we can solve this problem classification problem with the regression algorithm, but I want to solve more robustly this binary classification with The logistic regression algorithm because as this is the classification algorithm, but the output of this boundary, the output value. 
+
+01:55 Speaker 1
+The range of the output value will be infinite range so the output value of this function might be the my negative infinite to the positive infinite but the class label is just Plus one or the minus one value right so the range of this problem is very small rather than the range of this output of this function so we want to change the scope of my output function f. That's why we introduced the sigmoid function or logistic function so the function f again the x. Is our output d dimensional input vector and w is my hydrochemeter. Function is changed. 
+
+03:04 Speaker 1
+Robustly one over one plus exponential minus t. This is the logist function. Or sigmaic function. The shape of this function is. For the positive infinite input t, the output value will go to the zero one and for the minus negative infinite input, the output will go to the zero so the range of this sigmoid function is reduced to zero to one. 
+
+04:02 Speaker 1
+All right, so that's we can expect that this kind of the outer range should match to our classification problem. That's the motivation of introducing the logistic functions to the binary classification problem. So I will give you more robust definition about the logistic regression problem because we have to change the class label. 
+
+04:45 Speaker 2
+자 
+
+04:51 Speaker 1
+So the axis. The dimensional real value to back top. And why? As class label belongs to this binary label set zero or one because the sigmoid function, the range of the output is zero to one so we want to change the name of the class label. That's not a big theorem if you want to use the minus one or plus one, then after calculating this function and you can change the label for this one to the minus one first, that is not a big theorem. And I have n number of data points. And my function is changed, right? 
+
+06:00 Speaker 1
+So let's think about the meaning of this function. Can you describe about some characteristics of this function actually this is different from the mean security error function because this is not an error function. 
+
+06:32 Speaker 1
+Because Let's think about the previous one for the linear regression problem, our model is just at linear function at what w transpose x after that we define the performance measure which is a Error function and the error function is optimized similar procedure will be applied to solve this problem this is our function and we have to define some performance measure. We call that target function, we have to define some target function and what kind of the target function can be used. You can introduce the MSA function for this setting. 
+
+07:24 Speaker 1
+And from today's lecture, I will give you another target function performance measure, which is the low likelihood function, I will give you another approach. To define the performance measure so let's think about the meaning of this f function. So if a data point belongs to class 1. We would like it to lie on the right side of the x-axis. 
+
+08:22 Speaker 1
+So Data configuration and soccer represents the plus one and cross represents the zero class label. And with this f function, what I want to do is. I want to move these zero circles line on this right side of the x-axis. 
+
+09:13 Speaker 1
+Because For this kind of input, the f value will be close to the one and this messes to the real class label, the zero represents the plus one class label, right? So for that data points, the f value will close to the one and I want to move this, transform this x factors to the left side of this x succeed. Then for that part, the f value will be. Very close to the zero and this message to the class label, real class label, right? Does it make sense? Do you agree with this, I think. 
+
+10:15 Speaker 1
+So in other words, the value of f does not represent an error, a larger value of f is actually what you want. You agree so in terms of the MSC function, that is the error, right, so that is the difference between the real value and the output of my function. We have to minimize this error function in terms of the MSE function, but in terms of this f function, the large f value is very good signal, right, so we want to maximize this f value directly. You agree so I want to introduce other kinds, different kinds of the performance measure and this is very popular one which is the probability likelihood function. 
+
+11:13 Speaker 1
+Even though this is not the error, usually we will use the loss l notation to represent the function, but the region will be. Introducing a meaning so this is just the name so this is my new target function or performance measure now we do not want to solve the minimization problem now we want to solve maximization problem in terms of What I want to maximize is just we want to maximize the f function directly so For data points xi belongs to the class label one I want to maximize this f value right, so the yi will be introduced for the power. 
+
+12:14 Speaker 1
+And for the data points below to the class label zero, I want to maximize one minus f value, all right, because for the data points The zero class label, the f value will close to the zero, right, so one minus that value can be maximized then send to minimize this value, right? So this value, the one minus f. Nice for the class that we zero, we should introduce one minus yi to the top. So those two countries will be multiplied. 
+
+13:07 Speaker 1
+And again we have n number of data points, there is our new performance measure or target function. Do you understand the meaning of this function? So actually this is a combination of different two functions. So for the class label one. For the one class or so called class, we want to maximize the f value. 
+
+13:59 Speaker 1
+And for the zero class we want to minimize the f value, right, we want to combine those two objective functions so we introduce some trick, very simple trick which is one minus f if we want to minimize this value. And by maximizing the one minus f value this will be minimized so this is very simple trade so definitely we want to optimize those two different values but we want to combine those two equations that is the result is this one. For the one class, circle class. 
+
+14:44 Speaker 1
+So 1 minus y will be 0 so the second term will be ignored so for the class number one, those first one will be considered and for the 0 class which means the first term will be ignored right so for the 0 class the second term will be considered. So this is our new objective function. What is about this function so the f is probability. 
+
+15:42 Speaker 1
+1 1 minus x. Probability of choosing by the label is there. So the total. Function l represents total probability. F classifies. 
+
+16:17 Speaker 2
+Correctly. 
+
+16:24 Speaker 1
+And here I introduce a new term, which is the probability. Is this probability is f represents some probability. What is the definition of the probability? The probability for some support x so let's assume x is some random variable and the support set is just through one so there is only two different cases. And the probability. 
+
+17:10 Speaker 1
+Should be greater than zero or equal to one and less than one or equal to one, right, and second if we some full probability, just some Of this probability for each case super. So this is some necessary condition for the probability and how about this function? 
+
+17:47 Speaker 1
+So the output of this set function is less than one and greater than zero always so this messes to this first condition of the probability and as you have only two different cases this is zero and one and That's why we define the probability for zero class label as the one minus n because we some, those two dotations are some and the summation will be one, right, so the second condition is also matched. So you can think about the f function as a probability, that's why I'm introducing Newton probability. So you can think about the f as the probability value of the f as the probability value. 
+
+18:42 Speaker 1
+Understand and actually on the second part of our class after the metameters and I will give you some introduction about the derivative methods and derivative methods. Mainly focus on the probability method at the time I will introduce about some probability theory this kind of annotation will be detailed. We can just think about this as the probability because these functions mixes to the necessary condition of the probability. Okay, so. 
+
+19:29 Speaker 1
+If we do, we define logistic regression problem, which means in other words, we define our logistic function, sigmoid function as my function, as my solution and we designed a new target function or performance measure which is the l. We're introducing some probability notation and now I want to maximize this function. And how can you solve this problem, same procedure take the derivative with respect to the parameter w. And steps equal to zero bind w equation and if you can get some closer form solution there will be our global form solution and if you cannot calculate the closer form solution then we will apply the gradient descent algorithm as in your For this. 
+
+20:28 Speaker 2
+Wait. 
+
+20:29 Speaker 1
+여기 메뉴 퀘스천스오빠 잘 따라오고 있어요. 
+
+20:33 Speaker 2
+네, 알겠습니다. 
+
+20:35 Speaker 1
+제가 이 부분을 잘 설명하고 싶었는데, 항상 잘 전달이 됐으면 좋겠는데 Okay, So So the next part will be very similar to the last lecture just think about the derivative gradient capable of the gradient, what is our solution? To keep problem. To the I1 minus y. 
+
+21:30 Speaker 1
+And I will give you another trick to solve this optimization problem. In this original optimization problem. 
+
+22:14 Speaker 1
+This looks quite complex, right, because the optimization equation contains multiplication term, this is very Hard to solve directly so we will introduce another tree so we will introduce the log function what is the log function? What is the main characteristics of the low function this is the monotonically increasing function which means If there is two different inputs and if x2 is greater than x1, then this function is output. 
+
+23:15 Speaker 1
+Y x2 will greater than this one so the order of the x input will not be changed that you're applying this monitoring function. In other words. So Actually, the original optimization problem would not want to solve this. 
+
+24:04 Speaker 1
+This migration problem, but if I apply a low function to my original objective function and solve The maximization problem. Then the solution will be same. Do you agree with this statement? 
+
+24:39 Speaker 1
+So if I solve this right hand side, so if I solve the my nature problem with the loop function, it means So after applying the low function, I found the optimization points, then that point will correspond to the original inverse base x two because the low function is the monotonical increase function so order will not be changed. 
+
+25:22 Speaker 1
+By applying the log function so this is very famous log trip if your original function is very complex then apply the log function and solve the optimization problem then solution will be same the same solution will be applied to the original problem. You should know about that the minimum maximum point you will have the same, right? That is very trivial. Statesman. 
+
+26:10 Speaker 1
+For the optimal point x two, so the maximum value will not be same, different, it will be different, right, but the arguments that maximize this function will be same. So we will use this log trick to solve our optimization problem, to solve our logistic regression problem. Our optimization problem is now changed with this equation, so the multiplication term will be changed to the summation. 
+
+27:11 Speaker 1
+It's more easier than the multiplication term and why I. And look. 1 minus yi load. This is our new optimization problem and you cancel this problem and there is n number of terms inside of this equation. 
+
+27:54 Speaker 2
+So 
+
+27:55 Speaker 1
+I think about only one function to make the equation. So if I introduce M notation to denote one from l of term, an equilibrium term, so that is y, m and f and I want to ignore the x and y notation here. Plus 1 minus y with 1 minus f. Now, what should we do take the derivative of this function with respect to dw and rose dw inside of the f? And we will apply the chain loop discussing the last lecture because the w is inside of the f and n is our function, right? 
+
+28:48 Speaker 1
+So m is somehow the outer function and at least the outer function, right, and w is inside of the m, so we will apply to We want to calculate f. Do you know the derivative of this ligametic function? 이거 배우지 않아 Over one plus exponential minus t if we define this signal function as f minus the d f d. Do you need deservation for this function? 예 배워요 하지마 해 필요해 You want? 
+
+29:46 Speaker 1
+자 빨리 말해 하는 거면 안 하게 Okay, so the f function is not the linear function, all right, simpler one, the f function is the sigmoid function so as the derivative of the inside function in a function first of all we should about this derivative. So what is the this one? So f is the 1 over 1 plus financial minus tablet transpose x. 
+
+30:44 Speaker 1
+So this is the derivative for the fraction number. So if the y is very simple fraction number f over three. What is the y prime f prime g minus f g prime over g square so that's really the applied To calculate this EFTW. 
+
+31:16 Speaker 1
+So The luminator is just one so the first term of the luminator will be ignored and the second term is the minus f g prime, right, so minus Sponential minus w transplus x and minus x over square root of the denominator one plus sponential minus Scale so I will give you detailed derivation for this one but the main flow is not related to this one right so just 그러니까 왜 속지 마세요? 이게 별게 아닌데 괜히 이게 수식이 빌어가 좀 짜증날 수 있는 게 그렇죠? 
+
+32:12 Speaker 1
+Okay, So as one tree for the nominator actually that's not the plus word that is the minus signal will be you think cancel so there is only one term, but I just want to introduce some tricks so x will be added and then the substrate so plus x and minus x means one plus financial minus w transpose x. X minus x, right, so just plus x minus x is applied to the nominator. And here's two. Then. 
+
+33:12 Speaker 1
+One over one plus exponential. Public transpose is going to pop up. Then 1 minus variable to the right, 1 over 1 plus signature minus transpose 1. Is remained. And what's this, this is just f. 
+
+33:41 Speaker 2
+네 
+
+33:41 Speaker 1
+This is one when I said and this. So there are some. 30 equations inside of the derivation, but the result is very, very difficult. So the f prime is F1 minus FX, it is rejoint. The summarization so DF DW, the result is very, very beautiful, very simple NF one minus f and x. Actually that might be one minor reason to use the sigmoid function So the sigmoid function is very popular in the machine learning algorithm because the derivation is very, very simple. 
+
+34:37 Speaker 1
+But the derivative is very simple, so we have. We calculated the derivative for the inner function and then let's look at the original equation So originally what we want to calculate is We introduce the M notation and we want to take the derivative of the m function with respect to the w, right, and as the m is the composition of two different functions, we want to apply the chain rule. So The outer function derivative will be y. Again, the equation for the x. 
+
+35:38 Speaker 1
+If you take the derivative m with respect to EW, the result will be y and 1 minus f and One minus y, one over one minus f n. They're reviewed for the inner function. And we calculated this term. So y one logo f and what is the DFTW? F and minus f w. One minus y, one over one minus f and what is the derivative for that one is there is the minus signal. Minus f minus f x. 
+
+36:38 Speaker 1
+Very difficult patients so those parameters will be ignored so y 1 minus SW. 
+
+36:48 Speaker 2
+어 
+
+36:50 Speaker 1
+That's not a w just next. Kindness. Minus y fx, so this is just y minus f. 
+
+37:13 Speaker 2
+Thanks. 
+
+37:15 Speaker 1
+Very simplification. What is the meaning of this derivative so the red m is just. Performance target function for each data point. For each data, right, so there is n number of functions, n functions because we have n number of data points, we just introduce the m to represent this function for only one data point. And what's the meaning of the derivative for this n function? 
+
+38:00 Speaker 1
+Between the ground truth label y and function output x and So this is the difference between the outputs so this is a just scalar y minus f is just scalar value right and the x is our vector into vector so according to the f vector In terms of this step size or w will be updated so this is the gradient vector and the meaning of the gradient vector is x direction graded by the difference between those two values. So the meaning of this derivative is very similar to the MSE function, right, mean square data function in terms of the mean square data function. 
+
+38:55 Speaker 1
+The output and ground truth label is compared similar to the sword y minus f is very similar to the MSE function so there are a strong relationship between the Mslos and lower output function for the logistic regression output. So So that is not good. Result of our optimization problem is listened so we should consider n different number of functions yi. Xi let me w as the parameter and xi so this is our gradient. 
+
+39:55 Speaker 1
+So we calculated the derivative and let's check about the closest from solution can you calculate the closest from solution for this equation? So find some very good w value which makes this equation equal to 0, so set to 0 and solve some equation to get the w. Very good w positive solution can you find? What is your opinion? We cannot find the positive form solution for this equation there's no positive form solution so we will take the iterative method numerical method so our w will be iteratively updated. 
+
+40:49 Speaker 1
+Based on our gradient information, which is the derivative of our function, right, this is our derivative equation, gradient equation. Okay, so this is just a direction. You have to. The step size and this is the maximization problem. So that means we will assume that our loose function will be concave, so we will find the appeal direction. So the W will be updated with plus sign. So that will be our gradient descent aggressive equation. 
+
+42:08 Speaker 1
+잘 이해했어요. 중간에 그 시그모이드 미분하는 게 짜증나긴 했지만은 하고 나면은 결과는 간단하잖아요. 시그모이드가 F면 F프라임은 Of the d, then minus f of the DX. 그거 엘리베이션 해놓고, 나면은 그냥 체인물을 적용해가지고 곱하고 빼고 정리하면 되잖아요. 그랬더니, 그래디언트 식은 되게 간단했어요. y-f에다가 x도 그거를 데이터 전체에 대해서 더 하면은 그래서 So The important point on today's lecture might be the same procedure will be applied, is applied for different methods which are the logistic regression method and linear regression method. 
+
+43:09 Speaker 1
+So define your mapmark model so linear function or the logistic function so that was our mapmark model. And define your performance measure so for the linear regression problem the MSE function is defined and for the logistic regression problem introduce a new performance measure function actually the name of the function is the log likelihood function. Okay, so the localized company is defined so after that same procedure is applied, take the derivative of our performance measure function with respect to our parameter w. So calculate the derivative and set to zero if you can calculate the closure form solution and that will be your solution and if you cannot calculate the closure form solution, then we have to apply the iterative of the method. 
+
+44:08 Speaker 1
+To get the optimal w vector that is the main framework and again this framework will be applied to every Machine learning algorithm so chatgpt or Bali Internet is every machine learning algorithm you will be sold with in the same framework let's calculate the derivative and update your w iteratively. Give any question, okay, so. For the midterm exam, maybe many three parts will be the first part is chapter one of learning from data book second is the linear method. 
+
+45:09 Speaker 1
+So linear regression problem logistic regression and FDA and neural network values will be discussed in a way so today we discussed about the logistic regression problem and on the Thursday I will give you Explanation about the FDA algorithm and basically all of those three methods belong to the linear regression algorithm, which means the logistic regression algorithm is one of the linear map even though the output function is not the linear method. This is just a transformation to calculate the output, but our boundary hyperplane is just the linear bound, linear bound. 
+
+46:03 Speaker 1
+That's why the logistic regression problem is going to the linear method and the stigma function is not the linear function. The hyperpoint is just the w linear because so x will be projected on the linear w vector, so the boundary is just linear. That might be another interesting point to discuss about the logistic regression problem, logistic regression is a classifier logistic regression is the linear model in terms of the boundary Thursday. 
+
+46:51 Speaker 1
+We will discuss about the FDA algorithm so to discuss about the FDA algorithm I recommend that please review about the inner product or projection vector projection. Or cosine low of cosine so do you remember do you know about the low of cosine so there are two vectors? You can go sit up and. 
+
+47:39 Speaker 2
+That's this. 
+
+47:40 Speaker 1
+The length of the diverse between those two vectors do you remember how can you prepare this? Minus of x, minus of w minus two. It's nothing. Using this equation. 코사인 제2법칙인가? 그렇지 제2법칙 그럼 코사인 법칙이잖아. 이거 가지고 뭘 계산할 수 있어 We can calculate the projected vector. So I want to project x vector onto w vector with this equation. 
+
+48:38 Speaker 1
+We discuss about this characteristics to discuss about the FDAI to prepare the Thursday lecture. Do you have any questions? Again, the training third in April. You would take the return exam. Thursday and some problems that will be provided maybe one more two weeks soldier than you need to examine. And from the last lecture. And if we are covering the chapter book of the PRM membrane, do you think? 질문 없으면 Okay, So you got any other questions and see you guys. 
+

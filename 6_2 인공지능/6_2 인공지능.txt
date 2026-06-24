@@ -1,0 +1,471 @@
+6_2 인공지능
+2026.06.02 화 오후 2:34 ・ 68분 50초
+
+참석자 1 00:05
+This Thursday class will be the last class of our semester so there will be no class until next Tuesday so we have only two more lectures according to this lecture for this week
+
+참석자 1 00:35
+Okay then in the final topic of our semester This semester our class you will get the undirected rectical Model.
+
+참석자 1 01:17
+We talk about the classification methods or the repression methods.
+So to discuss about the discriminating methods we should know about the label information.
+Usually we use the y variable to give us related information right and according to the characteristics of the y variable if the y is the categorical variable then we can define the classification problem and it wides a real value
+
+참석자 1 01:49
+variable then we can define the regression problem right?
+So if we have y the class level we can use a Drypt method and if our goal is to Model about the underlying distribution with the probability of functions then you can use the junctive method right?
+So basically there are two big categories disperative method and dctive method.
+And for the disciplining methods we talk about multiple linear methods right and we talk about the neuraletor 하고 어
+
+참석자 1 02:28
+for this for the generative methods parts we talked about the directed acycle graphic
+
+참석자 1 02:39
+and there are another topics another kinds of the methods included in the different methods for example the division models or the game based models like this.
+So there are so many other examples included in the jur method but in this semester we focused on the graphical models to discuss about the Jermy method.
+So in the Dermon method we talk about the grac Model and according to the types of the graphs.
+
+참석자 1 03:10
+So in the previous lecture we talked about the diverted of cycl graph where we call that method base on network.
+
+참석자 1 03:34
+So bean netwok is based on the directed acyclic graph directed acyclic grap.
+
+참석자 1 03:54
+So those are the name of the methods Beijan Netooks and Marco refil Beijan Netook is based on the
+
+참석자 1 04:14
+that is the most difference between those two methods.
+
+참석자 1 04:39
+So let's review about the previous lecture.
+So to discuss about the bian network we assume that I have some prior nullies for my problem.
+So the prior nullies explain about some independences conditional independences among variables or among features right
+
+참석자 1 05:11
+during the war I can construct a directed grap for the conditional independences among the improvisers that we can apply the BON models.
+And what was the goal?
+
+참석자 1 05:35
+Basically what I want to do is I want to know more about this joint distribution for so as there are five input features in the variables So from the generic perspective what I want to know is
+
+참석자 1 06:12
+to know about this joint distribution we should introduce some hypothesis or a Model right and usually the van distribution will be used if the variables are K just random variables and usually the van will be used right So this probability will be models with regression distribution and the goal of the training process will be the estimate the peters employed in the thousand distribution which are the MU and sigma.
+
+참석자 1 06:47
+But if I know about some prior knowledge if I have very strong prior nalyists or useful prior nalyists the goal of the B on the CCAL is a miss.
+We can reduce the parameters to be estimated.
+So if I don't have any prior knowledge related to the input variables to know to estimate the four parameters included in this five dimensional mal distribution then might be five parameters for the new vector and
+
+참석자 1 07:21
+five times six over 2 so fifteen number of pronters so totally 20 prunters will should be estimated
+
+참석자 1 07:37
+primal knowledge related to my input variables then we can reduce the number of parameters right So how can you reduce the pometers for this PDF?
+The main idea is you can decompose the complex drinted distribution into small probability functions Okay that was the main idea.
+We want to decompose the joint distribution into smaller ones stand and how can you decompose this Dr the distribution?
+So first of all we can apply the chain rule.
+
+참석자 1 08:22
+So if the if we talk about the probability PDF we can apply we can always apply the chain rule right There's no any conditions to apply the change rule always you can apply the change rule right because this is the probability function so we can apply any composition of the smaller ones so we can apply we can derived any combination of the decomposition so always the step from this one to the decomposed one will be always
+
+참석자 1 08:58
+satisfied okay so after decomposing the strength distribution into the smaller one now if we apply this condition independences described in this graphical Model then we can reduce the number of pence because we can apply some condition independences.
+So so for example if I just apply the chain rule maybe I can't think about this
+
+참석자 1 09:48
+so from line 1 to line 2 I just apply the chain and with this decomposition maybe we cannot reduce the number of parameters because for this conditional PDF the same same number of parameters is required right but from second equation to the last one if I apply some knowledge from this GFC Model that means in other words from this graph we can check we can extract some fusional independences between some variable right and we can reduce the number of properties right
+
+참석자 1 10:35
+So in the previous lecture we I introduced three types of the conditional dependencies which can be extracted from the directed graph right so I call the parents D separation.
+So based on this equation we derived a very simple rule to reduce the number of parameters included in this conditional Pia.
+So the rule was very simple just think about probability function density function for each note and if there is no current then we can just think about the modular distribution.
+
+참석자 1 11:20
+And for the second mode is there's one parent in the show so we should add 이한 컨디션 하고 빼려고.
+
+참석자 1 11:45
+So from the second occasion to the third occasion we apply the traditional independences from this graph then based on the third equation we reduce the parameters to estimate so you can check the number of parameters for each equation.
+So that was the main story for the previous lecture.
+So the main goal of that process is we want to reduce the number of parameters based on conditional independencies.
+So if you have some prior knowledge
+
+참석자 1 12:25
+that means the prior knowledge related to the condition independencies between the features using the conditional independences we decompose the complex strength distribution into smaller marginal WC functions.
+So there was a main points from the previous lecture and I think from this derivation you should know about
+
+참석자 1 13:02
+the decomposed one itself.
+The decomposed one is the PDF itself.
+So in the first the probability review lecture I told you the definition of the PDF function.
+So for every input domain the probability the value should be greater than zero right and to satisfy the to be the PDF function you should check the internal constraint right?
+So if
+
+참석자 1 14:01
+with this constraint the P is PDF function PDF probability density function right so to be the PDF this integral conn should be satisfied from the first occasion to the second occasion we apply the chain rule and the chain rule means the decomposed function is PDF itself that's why we can use the small P over here.
+So this is the PDF so this is the marginal distribution function density function for x1 and this is the conditional one and simple like this.
+
+참석자 1 14:46
+So this is a very useful characteristics from the graphical Model specifically the directive graphical Model and today we will talk about the on directed graph.
+So I have some prior knowledge okay for my variables into features but there is no causal relationships.
+So this direction this edge represents x1 causes x2 so you can think about x1 as the cause x2 as the effect.
+So there is some CAL effect codal link causal relationship so we call this graph as causality graph right?
+
+참석자 1 15:45
+So if there is a clear causal relationship between the imparables we can draw the directed edge between the inc features but I know some relationship or correlation between impre features but I don't know about the causality between among the people that you can draw maybe on directx graph that sense so you can think about this scrap as a more general case.
+
+참석자 1 16:18
+I have only the relationship correlation information but I don't know about the codal information between the edges between the nose that we can draw the undirected where.
+
+참석자 1 16:35
+But the ultimate goal with this undirected graph is the same basically as this is the general method.
+The ultimate goal is again I'm going to estimate this joint probability right
+
+참석자 1 17:04
+and according to the types of the random variables if the x is the discrete random variable then you can apply the multinomial distribution and if these are the continuous random variable and we will again apply the pan distribution right so ultimate goal is same I want to know about the joint distribution with my assumption or Model Then again what I want to do is I want to reduce the number of parameters based on some paralysis related to the imput features.
+
+참석자 1 17:43
+And the main idea to to reduce the number of mometers are we decompose the we drink the distribution into the smaller one.
+So the things we will be discussing today's lecture I want to decompose the drift distribution into smaller ones Okay so that will be the main topic of today's lecture.
+So same flow will be discussed for the directed cycle breath and the undirected breath.
+So the main question of today and next lecture will be how can we decompose the under bread into the snow
+
+참석자 1 18:31
+but unfortunately we can decompose this one but the decomposed function it's not the probability density function itself.
+So we should introduce another notation
+
+참석자 1 18:57
+the supplication function will be defined as two random variable and the third one will be so the function PI is similar to the probability function but this is not a PDA function.
+So the chain rule if we can apply the chain rule the decomposed one is the PGA function itself but for theire kleograph we can decompose this into smaller one but the decomposed one is not the P function because the side cannot satisfy the integral condition.
+So this is similar to the probability but not the.
+
+참석자 1 19:47
+So that might be the difference one very big difference between the direct cutograph and the undirect cutograph but the goal or main flow the logistics are similar So does hy say we want to estimate the joint distribution but as there are so many parameters should be estimated we want to reduce the number of parameters.
+
+참석자 1 20:11
+So the prior knowledge will be rever will be used to reduce the number of parameters.
+So if I have some prior knowledge we can decompose the digital distribution into the smaller one.
+But for the graphical Model directed graphs the decomposition process will be very easy because by changing rule and by applying the condition independently we can I can decompose this one into small PDA functional cell
+
+참석자 1 20:42
+multiplication of the smaller small Pedia.
+But for the undirected graphs we should define another precise function because this precise function cannot satisfy the internal constrict.
+So that will be the main ST discussion on this week.
+
+참석자 1 21:10
+Before we discuss about the side function I want to introduce another distribution function.
+So for the generative methods we discussed about the general Gaussian distribution only right but I think we should know about own board PD function.
+
+참석자 1 21:50
+So if your random variables are the condition random variables then usually you use a VGING distribution but if you are if access the discrete types random variable 이 상담수 then we cannot use the gasha distribution right for the discret NDOM variable the multi noma distribution is the most popular 통ion to be used.
+So I wanted to introduce the multinomial distribution that means
+
+참석자 1 22:19
+we should know about what is the what are the parameters included in the multinomal distribution and how can you estimate the parameters in the multi numer distribution from data So this process will be discussed so we so the same flow for the Gaussian district Gaussian function is already discussed right So we talk about I introduced the function right multi variion distribution function and I told you that the purves are mu and sigma and we can estimate those two purves from the data right
+
+참석자 1 22:58
+So to apply to estimate the parameters we constructed a objective function which is the likelihood function right and we disconstruct some optimization problem which is we want to maximize that likelyhood function to estimate the mutant sigma and their baby.
+There was closest from solution to estimate the mutan sigma from data right
+
+참석자 1 23:31
+the impromine and impric covariance will be the optimal parameters for the Gaussian distribution from there.
+There was another topic discussion point in the previous lecture saying flow will be discussed today again for the multinomial distribution Okay so I will talk to the function PDF function for you.
+
+참석자 1 23:55
+It is specifically PM right because this is now continuous on the very so I will introduce a function related to this multi number distribution.
+There should be some picers you should know about that and what I want to do is I want to estimate the parameters from data right So again we should construct a objective function which will be the likelihood function
+
+참석자 1 24:24
+in this mult NUMA distribution.
+Let with a training process right so the same story will be discussed for this multimon noma distribution.
+
+참석자 1 24:40
+You already know about the relationship between the binomial distribution and multinomial distribution right Yes usually to discuss about the multinomial distribution usually we
+
+참석자 1 25:04
+do you think about a coin hosing problem if there's a fair coin and usually we can define two events from a coin right from coin to sing situation so there will be two you pains which are head or pale.
+And what is the meaning of the random variables defined with this quantism problem?
+So usually I'm going to use the M1 and M2 as our random variables for the final distribution among the serial events we want to count.
+So the number of head events will be
+
+참석자 1 25:54
+might be the M1 random variable and the number of PAL events will be the M2 random variable right
+
+참석자 1 26:18
+are the variables more generally so that means if you consider the multinomal distribution
+
+참석자 1 26:32
+the random variables are those K M1 to mk and what are the parameters?
+There are some probability related to each event right so before defining this probable misfunction I can give you more easier examples.
+So for the Quitosin problem we usually define this probability random variable N1 three and random variable N2 equal 4 which means the ecoin was 7 times among the 7 trial we observe three hands and four tails right and we can calculate the probability for this trial.
+
+참석자 1 27:29
+How can if we assume the fair coin which means the probability for the head events will be one over two and probability for the T events for each trial the probability of the same.
+So if I had those two probability PV is equal 12 and PT is also one over two then we can compute this probability.
+How can you calculate this probability?
+
+참석자 1 28:25
+Let's say this is the probability and those N1 and N2 are random variables
+
+참석자 1 28:47
+so we want to estimate PH PT from our data.
+So
+
+참석자 1 29:07
+events M1 first events and M2 is the number of second events and for each event the probability will be assigned okay So for the head events one over two is defined assumed right and for the tail event the same probability is assumed so those two are the parameters so for each event there should be the corresponding probability and those will be the parameters.
+So if the parameters are mu 1 to muk you want to calculate the probability for this event please try.
+
+참석자 1 29:55
+So the probability is in combination this correct
+
+참석자 1 30:14
+viewk to the NK will be multiplied.
+
+참석자 1 30:48
+So I think in this problem setting we should know about those are the parameters but in
+
+참석자 1 31:04
+define PH and PT with specific number in advance right and after assuming this probability we just calculated some probability for specific events but in the jury method setting those are the parameters that means we want to estimate mu to muk from the data
+
+참석자 1 31:50
+the high school probability class usually we as we assume that I have some probability
+
+참석자 1 32:25
+and usually we assume that I have some information related to this probability table.
+So for example if I have unfair lies the probability will not be distribution so maybe the key of x equal to 1 there will be 1 over 12 and 1 over six one number twelve one three one number six one number six the summation should be equal to 1 So if we can assume I have this probability table then we can calculate some probabilities right?
+So for example if I observe this
+
+참석자 1 33:23
+and if I observe this event then we can calculate this sequence okay the probability will be 7 팩토리오 오븐 트 팩토리오 트 팩토리오 3 팩토리오.
+Probability for first events is one over two so the number of events is two for the second the probability is one of the six two one of the three to three so this is the probability for joving this sequence of events.
+So usually based on this probability table we calculated some specific probability
+
+참석자 1 34:15
+for a specific sequence of the trial or events Okay from the general method perspective we have only this kind of the event so I toast the nights multiple times so first events first trial I observed 1 1 2 2 4 5 something like this so I have a bunch of observations from this observation I want to estimate this probability table so the goal is different.
+So from the Merchine learning perspective we observed a bunch of events a bunch of trial from this data.
+
+참석자 1 34:59
+What I want to estimate is I want to estimate the probability consists of the mu one mu two muk
+
+참석자 1 35:33
+The most important print over here is mut to muk are depositors this is unknown those are the unknown information we should estimate those values from the data so that will be the full of the Germon method of using the multinomial distribution.
+So this is very similar to the Gashan distribution estimation.
+So as we assume if we assume the continuous random variables
+
+참석자 1 36:18
+we can assume some gausion distribution then there are two so each point represent the data right So we have only a bunch of data points from these data points we should estimate the mu and covariants parameters right So similar to this one for the multimomile distribution estimation process Also we should have some data points a series of the event trials so that will be our data set from the series of the trial events
+
+참석자 1 36:58
+we should estimate the new probabilities.
+So more specifically you should estimate the probability table itself.
+
+참석자 1 37:29
+I have totally any number of data points among any events tot any events I can count the number of events correspond to the each event maybe any one number of hat events can be observed.
+M2 number events something like this so M12 MK represent the number of events for
+
+참석자 1 38:16
+just data set right and there is for the information I have I have only this information M1 M2 and MK that's whole information I have from this data points I want to estimate.
+
+참석자 1 38:47
+So the same process will be applied so we should construct our hypothesis actually those are some event related problems so usually we can assume the multinomal distribution right So I want to use the multinomial distribution to explain about my problem and there are those key number of pomics and I want to estimate those pomics.
+So similar to the GUAN distribution we should define the objective function that will be the like hod function
+
+참석자 1 39:37
+and we will use the maximum likelihood estimation method so the same we can use the same function right so this will be the light cler function itself the PMF probably a mixed bcern for this distribution we will be the likelihood function itself twice the same for the caution distribution the multivator culture and cution function is used as the likelihood function Okay so the PMF function will be the likelyhood function 있어 that means
+
+참석자 1 40:29
+mixing mars is likely to function and the role is I want to find this arguments which makes this probability the mist of value.
+We know that inside of this PMF function there is a very complex load multiplecation terms so the log function can be used so log likelihood function can be optimized to solve this problem right The solution will be the same as applying the loop function to the original CAMA function.
+So I want to maximize this loop like with move function
+
+참석자 1 41:16
+and actually there's one more constraints related to the multinomial distribution.
+Can you guess the constraints there are SW constraints for the new cake
+
+참석자 1 41:45
+Okay so we have one constraint richness we should think about the optimization of the constraint problem.
+So if you have one if we have some constraint then we can apply the log runs multiplier all right so the constraint equation can be added or subtracted with the original objective function.
+
+참석자 1 42:30
+So this is the objective function of the parameter estimation step for the boltinomial distribution
+
+참석자 1 43:23
+Okay so this is my objective version and I have K number parameters and the next step is partial derivative OK So take the derivative of this equation with respect to each parameter which you want to mate and we can check the closer phone solution for each partial dirtification and if we can drive the education that will be a very good solution.
+And if there's no closed phone solution then we can use the gradient information to update new case which are kill.
+It's the same process understand
+
+참석자 1 44:01
+even though there are so many terms inside the subjective function the PAL derivatives will be very significant so the derivation stelly will be very easy.
+So just think about the partial derivative if I use this if I use L location to represent this objective function
+
+참석자 1 44:40
+surround there around with kate for each punkers.
+
+참석자 1 44:56
+If we apply the log function to the polynomial distribution we will have only very simple summation trend
+
+참석자 1 45:19
+all right so the literature will be very simple just and k times one over new K 그래스 만다 and we can find the closest home solution.
+So for this partial divertification wk will be minus mk over 반다.
+
+참석자 1 45:57
+The muk summation should be equal to 1 and I know the muk is minus n kilool that right
+
+참석자 1 46:18
+interestingly volumbda is just the total events total number of events which is the so from those two occasions we can calculate the optimal solution optimal parameter UK head it is just end capable end so the meaning is also very interesting.
+And case the number of events were each each case right over total events so very similar to the mean or average
+
+참석자 1 47:17
+okay so there are total end trials right then I have N data points for each trial I observed one face for two three like this and among the end trial we can just count the trial for each case right so anyone is the 1 events and I observed M to the number of two events something like this right So that is my data for and if my Model is the multinomial distribution the PMF will be defined with medication with nbacteria or something like this and that probability function contains mu number of mu
+
+참석자 1 48:08
+the mu can be estimated with a very simplification.
+So this is the optimal solution using the maximum life CLID estimation method and I told you that there are is another type of the estimation problem for example NAP methods testimated parameters for the denting methods.
+So if I use another different type of the estimation method then the results will be different.
+But what results? To estimate the parameters
+
+참석자 1 48:44
+using the gentle method uses the eery and very popular method the solution The results will be
+
+참석자 1 49:16
+for the discrete types random variable usually you can use the multinomial distribution function as bimodel
+
+참석자 1 49:41
+and my Model my function contains hey number of parameters with this
+
+참석자 1 50:12
+these end numbers are my data points that is information I have so this is my data set and number of data points and we can count the N1 and NK for each case.
+Anyway I have only N number of data points discretized data with discretized random discretized values so this is my data and if I assume the multinomial distribution that means I should estimate k number of particles from this end data points Okay so this is the problem said.
+So from this data points and number of data points
+
+참석자 1 50:59
+I want to estimate the optimal new ponters and
+
+참석자 1 51:11
+using the Emery method Emery approach maximum likelihood estimation we derive the solution.
+
+참석자 1 51:23
+The cable solutions are just m1 over n m2 over n.
+
+참석자 1 51:38
+So that means after calculating these very simple probabilities we can construct the probability table right so that is the ponter estimation step for the discretized random variable.
+
+참석자 1 51:58
+에메니 캐션 잘 이해했어요. 제가 이거 지난번에도 한 번 강조했던 건데 보통 이제 사람들이 연속 변수에 대한 함수를 모델 가설로 세우고 그 함수에 포함되어 있는 파라미터를 에스티메이션 하는 거에는 익숙한데 생각보다 우리가 가지고 있는 변수들이 이상한 변수가 많고 그 이상 변수를 어떻게 다뤄야 되는지 정확하게 모르는 사람이 되게 많아요.
+그게 진짜 이 사람이 제대로 공부를 한 사람인가 아닌가를 판가름하는 하나의 지표가 되는데 이제 이상 변수일 때 쓰는 이제 모델이 뭔지 알고 이상 변수일 때 프로bility 모델링을 한다는 게 뭔지를 정확히 알아야 돼요.
+이상 변수일 때에는 저 확률 테이블을 채우는 것 자체가 학습하는 거예요.
+그러니까 연속 변수일 때에는 내가 가오션을 가져간다고 하면 그 가오션 함수를 정확하게 딱 찾으면은 다 되는 건데 이상 변수라고 하면 확률 테이블을 다 찾을 수 있으면 되는 거예요.
+
+참석자 1 53:11
+그 확률 테이블 자체가 이상 변수에 대한 확률 모델이에요.
+그걸 이제 정확히 알아야 돼요. 그걸 모르는 사람이 너무 많아요.
+확률 테이블이 이상 변수에 대한 확률 모델이에요.
+확률 테이블이 뭐냐면 이상 분수가 가질 수 있는 모든 경우의 수를 축으로 나열해가지고 각각의 경우에 대한 카운트를 세우는 거잖아요.
+그래 고객 이상 변수에 대한 확률 모델을 학습하는 건데 그 이상 변수에 대한 확률 모델을 세울 때 이런 멀티 노 같은 거를 우리가 가정할 수가 있고 확률 모델로서 멀티 농요를 가져간다고 하면 그 확률 테이블을 이렇게 평균으로 그냥 에스티메이션해서 채울 수가 있어요.
+내 모델이 멀티노이얼이다라고 가정을 하면 그 확률 테이블은 그냥 m1을 n으로 나누고 m2를 n으로 나누고 그러니까 내가 주사이를 100번 던졌는데 거기에 1이 10번 나왔고 2가 50번 나왔고
+
+참석자 1 54:07
+그 까 예를 들면 내가 주사를 6천 번 던졌어요. 6천 번 던졌는데 1이 1천 번 나오고 2가 1천 번 나오고 3이 1천 번 나오고 다 1천 번 나오면 다 대충 각각의 면이 나올 확률이 6분의 1 구나.
+우리가 에스티메이션 하는 거잖아요. 그런 당연한 과정을 멀티노미얼로 우리가 계산을 해보는 거거든요.
+내가 내 주사위가 페어 주사인 줄 알았는데 내가 6천 번을 던졌는데 500번, 1500번, 천 번, 천 번 천 번 이렇게 나왔을 수 있잖아.
+그럼 각각의 면이 나올 확률이 똑같이 패어하게 6분의 1이 아닌 거잖아.
+지금 그런 걸 하겠다는 거야. 데 이제 보통은 우리가 고등학교 때 수학 시간에 배울 때에는 각각의 면이 나올 확률이 6분의 1이 다는 게 알려져 있고 그걸 기반으로 어떤 시컨스 이벤트가 옵저베이션 된 확률을 계산을 했다면 이제 머신러닝 관점에서는 이제 반대로 하는 거죠.
+나는 데이터만 가지고 있어.
+
+참석자 1 54:59
+이 주사위가 어떤 모양을 가졌는지 나는 모르는데 그 주사위를 던져서 나오는 업저베이션만 가지고 있어요.
+관측된 뭔가 감방 가지고 있어요. 그 주사를 6천 번 받았을 때에 어떤 면이 나온 그 뭐라고 해야지 결과들 사건에 대한 결과들이 그냥 있는 거고 그걸 가지고 각각의 면에 나온 확률을 맞추는 게 우리가 하고 싶은 거야.
+머신러닝 관점에서 하고 싶은 거야. 그 이제 내가 멀티노미얼이라고 내 모델을 세웠다고 하면 그냥 전체 6천 번 중에 1위 나왔던 개수를 600으로 나눈 첫 번째 면이 나올 확률이 되는 거예요.
+그건 멀티도미알로 우리가 가정을 했기 때문에 m 방법을 가지고 에스티메이션을 하는 결과 그렇게 되면 이제 환율 테이블을 채우게 되는 거죠.
+멀티노미얼을 가정한 환율 테이블 만약에 내가 멀티노미 얼이 아닌 다른 거였으면은 환율 테이블이 바뀌겠죠 그래도 목표는 확률 테이블을 채우는 거야.
+확률 테이블이 이상 변수에 대한 확률 모델이니까 카우 샵 했을 때 뷰 시그마 찾는 것처럼
+
+참석자 1 56:00
+이상 변수는 확률 테이블 찾는 거 그 자체가 못해. 그니까 확률 테이블 각각의 값을 어떻게 채우느냐 멀티노미어를 가정하면 n원 오버 n으로 하면 된다.
+요 흐름이 잘 전달이 됐으면 좋겠어요. 그래서
+
+참석자 1 56:29
+the multinomial is the most popular function used for the discrete tasndom variable and gaohan is the FM for the continuous random variable right?
+So for both past we discussed two most popular functions can be used as your hypothesis or Model and now you are ready to discuss about the undirectedical Model right?
+So
+
+참석자 1 57:14
+case that's why we discussed the volcano description
+
+참석자 1 57:26
+the graphic Model using the undirected graphs usually in this case we called particle RND of fil
+
+참석자 1 57:42
+so the assumption the problem setting is
+
+참석자 1 57:53
+okay. I want to estimate the joint distribution of eggs.
+
+참석자 1 58:10
+I don't know about the dury distribution right and I have some prior knowledge related to my problem and the pinal list can be represented with this undirected threat because there is no causal relationship but I have only correlation information on my eco features.
+Then I can use this directed vertel vert presentation to denote my prioris케이.
+나. What should I do? I want to check some independencies between random variable input features to reduce the number of parameters.
+
+참석자 1 58:52
+So that will be the remaining parts discussion point of our semester for the great our kilograph we use the chain rule and the separation two FS are used for the MR function.
+There are a very simple conditional incandes so if there is
+
+참석자 1 1:00:17
+so just think about direct edge between some of those so between x1 and x2 those are directly connected with one edge then those two variables are correlated.
+Think about x1 and x4 there's no direct edge right?
+That means there's some conditional independency.
+So conditional independence means with some const condition there is some independences right so this is dexlish okay so this represents accepts
+
+참석자 1 1:01:35
+and x1 and x5 there's no direct edge right so these two are independent.
+
+참석자 1 1:01:58
+So from some undirect kitigraph by checking the direct edge you can capture some condition of independences.
+If there are direct ET then those two are dependent but there's no direct catch then those two are independent.
+So using this rule we can decompose the joint distribution into smaller functions but you can reduce the number of temperatures.
+
+참석자 1 1:02:36
+So itually those two are some criterion or the background biry to decompose the underar to the graph.
+And there's a very simple rule to decompose the joints into the smaller ones.
+
+참석자 1 1:03:02
+So to decompose the complex I'm not to rect into the smaller one have you heard about the click
+
+참석자 1 1:03:31
+for this scrap we can find click which is a sub grap so coupling T graph which means all modes are connected.
+That is the definition of the plate.
+So from the left graph you can find the number of click so this will be on one click
+
+참석자 1 1:04:29
+click can be extracted from the overall graph and from this click I want to find the maximum click so I want to find the minimum number of combination
+
+참석자 1 1:04:56
+all right and to cover the original graph I should add two more smaller click right so using those three click you can cover the right so that's the maximum click so three read those quickly we can reconstruct the source graph so based on the maximum click we will define some probability related function.
+
+참석자 1 1:05:46
+So if we think about the bjan network problem then the Dr distribution will be decomposed into five functions right part probability function and each function is key at itself.
+For the undirected graph we will find a click number of click and for each click we will define some positive function to define the probability related function.
+So that will be the next copy of the Thursday election.
+
+참석자 1 1:06:29
+다이티 대지로 정의가 되는 베이지안 네트워크로 하려고 하는 거는 전체 조인트를 작은 항수들로 나누고 싶은 건데 베이저 네트워크는 운이 좋아서 조인트도 PDF고 걔를 쪼개는 애들도 그냥 프로버빌리티 펑션이에요.
+우리가 그랬어 스물 피를 썼잖아요. 걔네들이 그냥 다 가우향이라고 우리가 가정하고 있었잖아요 걔네들이 브레이크 자체가 피들이 있거든요.
+근데 언날 티즈도 내가 쪼개고 싶어요. 어쨌든 개면 쪼개면 파트를 줄일 수가 있으니까 그래서 내가 쪼개고 싶은데 이제 쪼개는 거에 대한 룰이 이 맥시멈 클릭을 찾는 거고 즉 클릭마다 어떤 함수를 정의를 할 건데 얘는 클릭마다 PDF를 정의할 수는 없어.
+그니까 근데 내가 아까 계속 강조했던 게 뭐야 PDF고 PDF가 아니고를 결정 짓는 건 요 인테그랄이잖아.
+일단 p는 프ability 롤이티드 되는 거니까 일단 양의 함수이고 걔를 도메인 전체에 대해서 인테그했을 때 이게 되면 PDF잖아요.
+
+참석자 1 1:07:34
+근데 베이전 네트워크는 운이 좋게 얘를 쪼개도 각각이 다 PDF거든요.
+그 각각이 다 인터벌을 취하면 1이 된다는 거예요.
+그게 사실 숨겨져 있는 아주 큰 어드벤티지 그냥 쉐프를 적용을 하고 컨디션 인디펜던스를 적용을 해서 얻게 되면 이 컴포스 된 작은 애들이 그냥 PDF 라는 거예요.
+그래서 인테그할 조건을 신경 쓸 필요가 없어요. 근데 언더티드 그래프를 가지고 똑같이 내가 쪼개 텐데 언더럴티드 그래프를 쪼개서 얻게 되는 이 작은 애들은 PDF가 아니 즉 요 조건을 만족시킬 수가 없어요.
+요 조건을 만족시키는 디컴포지션을 찾을 수가 없어서 걔를 우회하는 건데 얘가 저 PDF가 되려면 이게 양의 함수여야 되고 그다음에 인테그럴 해서 1이 돼야 되는 거니까 이제 그 조건을 만족시키도록 어떤 함수를 정의를 할 거예요.
+그 아까 잠깐 얘기했지만 프사이라고 하는 함수를 정의를 하고 그 프사이는 양의 함수이고 걔가 모든 조합에 대해서 1이 된다는 거를
+
+참석자 1 1:08:36
+컨스트레이트를 걸어서 PDF처럼 우리가 만들어 줄 거예요.
+그게 이제 마지막 나 하니까 okay then I'll see you on Thursday.
+
+
+clovanote.naver.com

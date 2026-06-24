@@ -1,0 +1,504 @@
+﻿5_21 인공지능
+2026.05.21 목 오전 10:35 ・ 68분 20초
+조지훈
+
+
+참석자 1 00:12
+Correct or robust definition related to the inference of the germ methods.
+I will give you that explanation in a minute but we call this process sampling a new data points or generating new data points.
+If we called this process inference or sample so the news or SMLY what I want to do is I want to generate a new sample.
+So you can assume this very simple Gaussian distribution and you can assume that this is the underline distribution
+
+참석자 1 00:52
+generating our trending data.
+So we estimated the position of the new
+
+참석자 1 01:06
+the variance so we can determine the motion distribution here right so we have very good probability distribution functions to represent our training benefits and how can you sample or generate new data points following this distribution?
+That was the main question of the previous lecture and I told you that's the most difficult problem in MN M.
+So as we are the other graduated students so in this class we we cannot discuss about the modern generalchy methods Generchy PROs for example the cism
+
+참석자 1 01:52
+The main topic were Cron's remaining problem questions related to the busion process is to make very efficient sampling methods because the sampling itself is very very difficult haline as we discussed in the previous lecture.
+So with the computer we cannot generate some data points following this complex distribution even though this is a very simple conent distribution.
+With our modern computer we can sample the randomness we can sample a value following the live distribution
+
+참석자 1 02:31
+usually from zero to one right in the region we can sample we can randomly select 1 value which we can generate a value following income distribution right that is a similar meaning that has similar meaning with the randomness right in this region random can randomly pick a value which means we can generate a value following the unitum distribution in this region.
+So using modern computer it can only deal with the unit distribution
+
+참석자 1 03:10
+so we cannot generate some data points following the clon distribution.
+So that's why here is the an explanation about the cumulative distribution because what is the cumulative distribution?
+So usually we use the F to represent the cumulative value.
+
+참석자 1 03:49
+An important property of the CDF is that it monotonically increased from zero to one all right so that's the important property and that's why we will use the CDF for the sampling process.
+So this is very interesting because uniform random numbers are also distributed between zero to one
+
+참석자 1 04:21
+very similar that's why we see here.
+So instead of sampling directly from a complicate probability distribution for example from the Gaohan we cannot directly sample inference generated from that distribution.
+So we first sample a value uniformly between z to 1 and then map the value through the inverse.
+So here as you can see here at the second step a uniform random number can be generated because this is uniform distribution we can sample from that
+
+참석자 1 05:03
+unong distribution and you can take the inverse of this value then we can sample we can generate a new data point x and we can say that the x follows the Gaussian distribution the probability peak.
+So the meaning the intuition can be represented with this graph.
+So it's the DAN distribution
+
+참석자 1 05:46
+for this kind of decusion distribution and I calculate the CDs.
+So the meaning is the reason.
+With high probability high probability density becomes stretched up in the city region
+
+참석자 1 06:26
+and the high density 이거 그리면 조시 안 high density is stretched out in this axis and the slow density will be in this SS that is the tion of using the seed definition.
+So according to the density the reason is this case was stretched out right and we can sample randomly in this axis and this will follow some ratio of the density.
+
+참석자 1 07:08
+Take the inverse and the gradient of the cilia function is represent it will be representing the density of the probable F.
+So that is the inverse transform sampling process and this is the most fundamentally right sampling method.
+But as you can expect with this slice this process is quite complex.
+I think we need DAN distribution.
+We can calculate the CDF for the other distribution functions.
+I think there's no analytical equations.
+
+참석자 1 08:11
+That is one of the very popular topics in the Ming American leather.
+So do you have any questions so far?
+So I just wanted to make some clear discussion about the inverse thinking.
+질문 있어요. 지난 시간에 조금 설명이 엉크리였던 것 같아서 다시 설명한 건데 다 잘 이해했어요.
+
+참석자 1 08:49
+이게 삼성 내 학기 느낌이 다른데 수업할 먹그라을 수도 있겠지만 이번 학기에는 조용하긴 하지만 뭔가 잘 얘기가 되고 있는 느낌이라서 이것저것 많이 얘기를 하다가 진도가 너무 늦었어요.
+틀렸어요. Now today will은 더 커버 다.
+마우샤 디스트뷰션 Can you write down the adoption distribution function for the multivariate random variables Okay So before that why should we talk about the Russian distribution?
+So for the discriminative parts we basically use the linear functions as our method
+
+참석자 1 09:45
+all right So that is there is the linear functions are our hypothesis our Model that contains some parameters Right?
+So the goal is similar with the Druging method.
+We want to use some functions
+
+참석자 1 10:11
+we will use some functions we will specifically as we focus on the gentive methods the function should be some probability distribution functions and Gaoxan is the most popular one.
+And do you know why the laoshan is the popular functions?
+Can you guess the reason why aion is the most popular?
+There are several reasons why we use the bon distribution as our first distribution function.
+Actually we should think about the random continuous random variable right?
+
+참석자 1 10:50
+So for the press random variable we cannot use the VA function.
+So in the next Tuesday lecture I will I will we talk about the binomial or the multinomial distribution function right?
+So for the random continuous random variable x we will use the dosan distribution and y that is the most popular.
+
+참석자 1 11:25
+리미 정이 중심 극한 정이 이렇게 센트 로 했을 때 리미가 어때?
+센트 로 미스
+
+참석자 1 11:43
+the dimensional continuous random variables and if we collect the independently generated samples I think you need to know about the meaning of this IID setting independently identically distributed distribution.
+So that is a very strong assumption but this is very basic assumption in the M to give you the robust definition related to the central learning theorem I should this about the I definition but you don't need to know about this.
+
+참석자 1 12:25
+If I have any number of x from the variables If those are sample for me the IRID study
+
+참석자 1 12:37
+and if we collect spunct of the ex random variables then the distribution follows the CASA distribution.
+
+참석자 1 12:52
+When many small and independent random men by there are some tend to follow a Russian distribution
+
+참석자 1 13:09
+we collect a bunch of data points right we collect huge number of data points so as those are randomly generated and randomly sampled so if we some some m of those independently simple are generated and we can expect that the sum of those random effects will follow the larger distribution.
+So if you collect a huge number of data points then the Russian distribution might be the most reasonable choice.
+
+참석자 1 13:52
+If you use the gum distribution then we can expect very good mathematical convenience.
+So today's lecture we will talk about that.
+So the most important property of the Gaussian distribution is the conditional distribution is also Gaussian.
+The marginal distribution is also a function that is the most important property of the Masan distribution.
+There's no other distribution functions that has those kind of properties.
+So today's lecture I will we will talk about
+
+참석자 1 14:27
+what is the longing process of the jumping method using the option distribution.
+And after training that means after estimating some parameters in the Busan distribution and what kind of a problem can be solved with the Gausion distribution.
+So that process we call that process inference.
+So to do some inference or to solve some problems related to that problem we should calculate the marginal distribution or conditional distribution
+
+참석자 1 14:59
+okay that is the most important process calculating those two distribution.
+And very interestingly if our Model the joint distribution is the dmpion then condition conditional distribution is also Gausion and marginal is also Gausion that is very very important.
+So that's very convenient that gives us very huge mathematical convenience.
+And there might be another reason of using the vasion distribution because from the information theory the Rashion distribution is the
+
+참석자 1 15:37
+guaranteed the maximum entropy principle.
+So there are some other reasons but today's lecture we will focus on the mathematical convenience in this pack from the Gasha distribution
+
+참석자 1 16:12
+the Deedom based a Model based on the C causion distribution.
+So the GAN distribution is everywhere very very important.
+Most of the German method current versional method is based of the GAN distribution so you should know about it.
+
+참석자 1 16:39
+Let's start with the univariate notion distribution
+
+참석자 1 16:58
+probability density function because we consider the random variable so probability density function for the discrete test random variable we should think about the probability mess motion right anyway So what is the G PDF or the UN stndom variable?
+So the shape is there will be only one maximum value right in the budget distribution so there's one maximum and this is a symmetry function that is the basic property of the bion distribution so the maximum value will getting new
+
+참석자 1 18:11
+so the run over root two high sigma spare
+
+참석자 1 18:28
+the new is the mean parameter and sigma scare is the variance.
+
+참석자 1 18:55
+We use these occasions the end follows the normal distribution and as there are two different parameters we should denote those two.
+Dom How about the multivariate random variable
+
+참석자 1 19:35
+x minus mu transpose sigma universe x minus mu 오케이 So this is a multi varied GHIP he did and again the parameters
+
+참석자 1 20:12
+what's the citima covariance matrix so this is the matrix the shape will be D by and what is the characteristics of the covarus matrix sigma This is a symmetry matrix but also this is a PA positive step to meat the matrix.
+In the San lecture we discussed about the positive definiteness of the matrix right and I told that you should remember the definition of the positive definiteness of the matrix right
+
+참석자 1 20:50
+All of the eigen values of the matrix should be greater than zero That is the matrix that is a necessary condition for the PD matrix right and with that condition we can define the PD positive definiteness of the function.
+We discussed about that so you should remember that concept.
+Anyway the coverus matrix of the gotion distribution is the symmetric matrix and also the pig matrix.
+So that might be one interesting property of the GAN distribution symmetric KD matrix.
+
+참석자 1 21:48
+So according to the value or the information in the sigma for various vectors the different kinds of the control here can be visualized.
+So for example as I told you earlier the sigma is the symmetry and also PD that is very very important for those here.
+
+참석자 1 22:33
+First element will be the covariance of the first axis and the second the elements represent the correlation between the first variable and the second variable and third one is the correlation between first and third elements features something like this.
+So the diagonal lims represent the covariance
+
+참석자 1 23:02
+elements right? So in a D dimensional vector there's key elements right so we can calculate the and decombination two kinds of correlations right?
+So in the OP diagonal term the correlations are represented and the diagonal term represent the variance of its it exists.
+So there is the meaning of the covariance matrix and as this is asymmetry matrix they find know about this
+
+참석자 1 24:00
+in this occasion represent a symmetry.
+We can think of a very simple VM distribution which is the iotropic ocean.
+What's the meaning of the ice Tropic Ocean?
+이거 다 배우잖아 배우겠지 이런 말 너무 폭력적이라 어 What is the definition of the isotro precution?
+If the covariance matrix is identity matrix then the gomion is isotropic gion
+
+참석자 1 24:55
+in a middle school if there is some positive correlation between the two features for example for x between x and y if there's a positive collation you know there is some is kind of the control right?
+But for the isotropic ocean there's no off diagonal tone and I told you that the OP diagonal elements represent the correlation right and there's no correlation right?
+So if we consider two dimensional option distribution as there's no correlusion between those two elements
+
+참석자 1 25:41
+the control will be just aceptable.
+
+참석자 1 25:50
+So I just want to give you some intrition related to the coverance matrix.
+So the covariance matrix contains the variance of each axis and correlation between axis two axis
+
+참석자 1 26:12
+and the next topic is I think this is very very important and interesting.
+Do you remember the definition of the independence of two relevant variables?
+If X1 and X2 are independent what is the definition of the independence of the random variable?
+물 아주 면접 잘 보시는 분들 이렇게 랜덤 베리어블 두 개가 독립인 거 정의가 뭐야?
+The definition of the independence of two random variables 알아야지 두 랜덤 베려으로 독립을 그럼 뭐가 성공해?
+
+참석자 1 27:11
+You should know about the definition 알아야지 어떻게 해?
+So the D probability of those 20 variables
+
+참석자 1 27:33
+so that's the definition of the independence of random variables two random variables right and we can derive this property from the Gaussian distribution PDF function.
+
+참석자 1 27:53
+In the meaning of the independence is there is no correlation between those two and the Merles so we can think about this properly with the covariance matrix.
+So if we think about two dimensional option distribution with xx two and as those two are independent certain variables then the off fire content will be zero there will be variables for its random variables.
+
+참석자 1 28:37
+So starting from this definition of a covariance matrix we can derive this couple of so that would be very interesting
+
+참석자 1 28:51
+joint probability. So the one assumption is x1 and x2 follows Gaussian distribution multivari Gaussian distribution and the covariance matrix will like this.
+So we want to derive this equation.
+
+참석자 1 29:32
+The sigma inverse can be easily calculated because the sigma has just bio electron right so sigma inverse is just 1 over RM다 1 zero zero 1 over RDA two 오케이 So this is the joint probability joint PDF for this condition for this study then we can expand this equation very easily This is just a very simple scalar value right so actually we don't need to calculate this value exactly but inside the exponential function there is two terms there are two terms right so one of two
+
+참석자 1 30:40
+let's keep. So this is the x1 minus new one right x2 minus new two those are also x minus mu 1 that's 2 minus mu 2k.
+So those are two dimensional column vector and row vector and we can multiply those two terms very easily but then we will get two terms.
+
+참석자 1 31:29
+Maybe you can divide this scale of value into two scalar values but we're going to need to exactly calculate about that scalar value.
+So discover the constants Can you represent me with just a CA
+
+참석자 1 32:20
+So this is the marmal distribution Culturean Pedia and Gultan Pedia for the next two Okay so we derived some independence related to patient starting from just the Sion.
+So if two random variable X1 and X2 are independent that means there's no
+
+참석자 1 32:48
+even though you don't know about that relationship P x1 M2 is equal to that you don't remember that one but you can derive that decision from this.
+So if X1 minus two are dependence then the Coburnus matrix will be something like this.
+And by plugging this sigma into the determination of the key drinking process can rewrite this one and we can find this relationship.
+
+참석자 1 33:52
+I told you that there are many properties from the DHA distribution.
+There is only one maximum value and the lion PDF is symmetry function and the covariance matrix is the symmetry and PD matrix.
+Those are all of the properties related to the causion PDF.
+And for the equation perspective the most important point is the Gaussian PDF contains one exponential term exponential function and actually this is just a scale of
+
+참석자 1 34:32
+all right this is not complex or difficult one This is just scalaring right to satisfy the normalization constraint right because this is the PGA function by definition to satisfy the PG function constraints underneath the intertal there should be one right?
+So with this constant you can satisfy this constant.
+So you to the focus of this party this is just scalaring concentrating.
+So the main part of the PDF cion PDF function is the exponential function
+
+참석자 1 35:09
+and inside of the exporting function what is the property of this function?
+This is the cordon function
+
+참석자 1 35:27
+complex terms but if you can think about this as the productive function with the exponential function then you can guess that okay this is this might be the mal distribution right
+
+참석자 1 35:49
+property of the OION function is once again this is just scalar value
+
+참석자 1 36:40
+and this is just scaling constant
+
+참석자 1 36:59
+several pits should be one right?
+So to satisfy this constraints the scale constant can be used
+
+참석자 1 37:16
+with the cductive function the properties are determined and if you have a very complex equation
+
+참석자 1 38:15
+there's some constant and there is a transfer function and inside of that function there's only productic terms
+
+참석자 1 38:44
+so this is the meaning of the conductive version right So we can expect that this is the Gaussian distribution This represents the Gaussian distribution
+
+참석자 1 39:06
+to train our Model to train our buchan distribution to train my dermic methods with the busan distribution.
+What are the prometers for the lion distribution mu and sigma?
+So from that equation what I want to know is just new and sigma
+
+참석자 1 39:40
+extract some information related to the new and sigma.
+Let's see. 지금 뭔 말하는지 알겠어요?
+제가 이거를 왜 얘기하려고 하냐면
+
+참석자 2 39:54
+보통 저렇게 깔끔하게
+
+참석자 1 39:57
+트랜스포트와 시그나 인버스로 정리가 된 식이 주어지지 않죠 보통 여러분들이 얻게 되는 식은 이런 식인데 어떤 식이 주어졌을 때 이게 가우시안일지 아니면 하이스케어 디스트리뷰션일지 뭐 이상한 디스트리뷰션일지를 먼저 디스를 해야 되는데 그걸 개스를 하는 프라이테이어가 익스포네이션 함수가 있는가 지수 함수가 있는가 그다음에 지성 수 안에 x에 대한 컬렉트 팀들만 있는 가 그 조건을 만족하면 그 시간 바웃이 아니라는 거예요.
+일단 거기까지 판단이 되고 나면 그다음부터 해야 되는 일은 명확해요.
+그게 제가 지금 방금 영어로 얘기한 건데 가오시안이라고 가정을 하는 순간 우리가 알아내야 되는 정보는 오직 묘랑 시그마죠 나는 묘랑 시그마만 알아내면 다 알아내면 돼요.
+그래서 이렇게 복잡한 식이 있을 때 내가 묘랑 시나만 끄집어낼 수 있으면 그런 풍경도 필요가 없어요.
+
+참석자 1 40:58
+그래서 어떤 복잡한 식이 주어졌을 때 이게 가오션일지 뭘지 판단을 하고 만약에 가오션이다 하면 그냥 물런 시그물만 나오는 거예요.
+그러면은 다 알게 돼요.
+
+참석자 1 41:21
+Based on some criteria to determine the current distribution right So what is the criteria?
+There is explanential function.
+Inside of the explanential function there should be only productive function related to the eggs.
+So if you are F satisfying that caria then we can think about this situation representing gion distribution.
+And after that process what I have to do is let me extract some information related to the new and sigma.
+
+참석자 1 42:07
+So let's let's think about the mu and sigma for this occasion.
+Do you have any idea? Calculate the muan signal from this very complex equation complex terms.
+So the idea is perfect scareform 완전 제로 from the middle school.
+What is the perfect carpum?
+So A
+
+참석자 1 43:15
+the meaning is the EG should be transforming this structure and actually those are the lather constants right So we can ignore this now
+
+참석자 1 43:43
+So despite the exponential function there is x minus mus care If you think about the sigma inverse as the constant then there is only x minus muus pair.
+
+참석자 1 44:08
+The distribution and the sigma can be represented with some constant that's the main idea.
+So if you are given some locations and those are the productive functions in the exponential function and the adoption and by applying the perfect carpone then you can find the mu and sigma related function.
+
+참석자 1 44:53
+For the previous example I can give you one exercise to find a new value.
+
+참석자 1 45:19
+So what I want to do is I want to change this part into the perfect scale.
+
+참석자 1 45:49
+혹시 내가 틀리게 말해줘야
+
+참석자 1 46:35
+I've considered this occasion to calculate some condition probably in in fion.
+So you go back to the slide in a minute after discussing about the functional distribution.
+So this equation will be used in the M.
+
+참석자 1 47:12
+I should mention about the conditional distribution and the maginal distribution of the cultural distribution Okay so I told you that one of the advantages over using the duction distribution is the most metrical convenience.
+
+참석자 1 47:37
+If x follows ggan distribution and x is the multivariate random variable then we can divide this dimensional d dimensional vector into two parts which are x1 and x2
+
+참석자 1 48:15
+The first parts might be the x1 and the second part might be the X2 so both X1 and X2 are also colon vectors the d24d elements divided into two parts then the original mu is also the deep mental vector and also the mush can be divided into two parts and then the sigma is d by the matrix right that we can make about four small parts.
+
+참석자 1 49:04
+What I want to calculate is
+
+참석자 1 49:25
+and if the X the joint distribution x is the Gaussian distribution then the Quinisan distribution is also a ban distribution.
+So that is most most important points of today's election.
+If the joint is csion then the conditions of dion will be also vion as this is the gasan as this conditional distribution is also the gasan distribution then this if I know about only two information it's just new so this represents one given two here for the condition distribution.
+
+참석자 1 50:18
+And if I can calculate those two information then we can determine every information related to that condition of probability but also more interestingly there is no already another such as already calculated some ecretion to calculate this year.
+This is just a very simple calculus
+
+참석자 1 51:19
+Okay so the point is if x follows the Russian distribution then the Pisan distribution also follows the Russian distribution.
+That means if we can calculate the mule and sigma for the conditional pedia then we can
+
+참석자 1 51:44
+the remaining step is we have to calculate the mu and sigma for the functional distribution and also there's on relationship 언 그래서 온
+
+참석자 1 52:04
+So and this equation is very very simple equation because I know the new one from the original joint distribution right so this first part of the mu that will be the new one and also I'm know the sigma to which is the second elements of the joint covarus matrix right just plug that part into this equation and also I'm know the sigma 2 also and 2 is the variable and I will let you know about the new to
+
+참석자 1 52:57
+also I know every elements included in this equation to calculate the condition of metrics.
+So if I know about the joint distribution now you can you derive the necessary conditions to require my condition 어떻게?
+And again this is not a trivial process this is only probability distribution which can assume this very simple relationship.
+So if your assumption is not the version distribution for example the P secure distribution
+
+참석자 1 53:33
+then the pan distribution for that distribution is not a PI distribution.
+There's another pair distribution to define the T but for the gasan distribution if your joint is vent the conditioning is also gausion.
+That means
+
+참석자 1 53:58
+more interestingly we know the relationship to car the new as the mark of the city.
+So that's the very
+
+참석자 1 54:15
+이게 전달이 아주 잘 됐으면 좋겠는데 영어로도 얘기했던 것처럼 가우시안이 아니고서는 조인트랑 컨디셔널이 같은 게 없어요.
+가우시안은 근데 조인트가 가오시안이면 컨디셔널도 가오시안이에요.
+조건부 확률도 가우시안이에 그게 시사하는 것 다가 뭐냐면 제가 오늘 하는 얘기에서 이 부분만 여러분들이 캐치를 해도 앞으로 공부할 때 도움이 많이 될 텐데 어쨌든 내가 모델을 세울 내 모델을 가오샤으로 세운다 하면 그냥 뮤랑 시그마만 알면 돼.
+뮤와 시그마만 나면 가오션에 대해서 모든 걸 정의를 한 거 그렇기 때문에 만약에 조인트가 가오한이다 그러면 조건부 확률도 가우셔야 돼.
+그러면 루랑 시그마만 알면 돼. 근데 진짜 땡큐하게 컨디션 CDF에 대한 뭐랑 시그마를 계산하는 방법까지 사람들이 다 알아놨어요.
+이거 계산 그냥 이게 그냥 이거 그냥 아무 될 거 아니죠 왜냐하면 내가 저 위에 이미 보인트를 다 안다는 거는 x x 그다음에 뷰를 다는 거고 유가 뒤 지매점을 벡터인데 그 백터를 그냥
+
+참석자 1 55:26
+파트로 그냥 자른 거고 그러니까 뮤 원 이 아닌 거고 뮤 2도 아닌 거고 시그마도 다 아는 건데 그냥 이렇게 네 동관이 된 거니까 각각 이렇게 크로마트 갖고 오면 되는 거거든요.
+니 저거를 다 안다는 거는 여기 있는 정보 다 안 보여요.
+그냥 갖고 와서 그냥 계산만 하면 돼요. 그러니까 요 반기식을 알아내는 게 힘든데 그걸 기존의 연구자들이 다 해놨고 내가 가오션이라고 가정을 하면 내 시리크도 가오션인데 그 시리크의 유럽 식용화를 계산하는 방법도 들어.
+그게 그냥 계산이잖아. 스스 아무것도 할 게 아니잖아.
+그래서 가오션을 쓰는 게 쓰면은 편하잖아. 가오시아니 졸트가 가오시안이요 시리트도 가오시안이라는 것도 아주 너무 감사한 일인데 그거에 파라미터를 계산하는 방법도 다 알려줬어요.
+너무 편하죠
+
+참석자 1 56:27
+so if you're interested in some debrivation parts to get this equation then in our textbook prmo text book there are some derivation cours if you are interested in this part and you can read the second chapter chapter two for PMO but it is enough to know about this relationship.
+
+참석자 1 57:00
+So in the previous lecture I told you that we grose some intreated visualization control functions and we will discuss about the meaning of conditional distribution right so okay we thinking about two dimensional pan distribution PDF and what is the meaning of the CDF This
+
+참석자 1 57:40
+maybe the maximum value will be over there and now we know that the CDF of the guan PDF is also Gaussian so you can draw this red color You know the CDF is also Gaussian right so we can draw this red Gaussian function I'm also OK This is the condition of PDF right so this is the function and what is the input of this function What is the variable of this CVF?
+So actually this is only the x1 related function because x2 is now fixed x3 is not a variable now right so x2 is fixed to A1
+
+참석자 1 58:32
+scalabil So x2 is another random variable for the CDF so the CDF is a function of just x1 right so that there will be another import point so the red line represent this xl1 related function so one dend of a function
+
+참석자 1 58:59
+by definition in the left block on the left side so maybe new 1 Plus
+
+참석자 1 59:52
+the last part of this lecture will be the module distribution.
+
+참석자 1 1:00:06
+I think you cannot expect about the results of this marginal kit.
+If the joint is Gaussian then the marginal discription will be also Gaussian.
+What is the modular distribution?
+So we are thinking about some joint pedia and the joint discussion this is our assumption
+
+참석자 1 1:00:38
+I want to calculate about this pigf marginal pigf right the x2 is marginalized out
+
+참석자 1 1:00:58
+usually calculating the margin of PDF include the integration part.
+So to calculate the margin of PDF process is usually very complex because you should think about the integral calculation.
+But if our jury distribution is the Gaussian OK the mat will be also Gaussian that means as the marginalist dion We just know about we should just know about the mu and sigma for the ian distribution we should not we don't need to calculate the integral calculus right
+
+참석자 1 1:01:54
+more interesting than the conditional.
+So also there are two components in the and new is also divided into two parts a signema
+
+참석자 1 1:02:23
+The px1 is another varion distribution and the result is very very interesting.
+So mu is just mu one and sigma will be just sigma
+
+참석자 1 1:02:41
+compared to the conditional one.
+To calculate the mu for thec deb we calculate the but for the modern distribution there's no additional calculus just thinking about the first part of the new
+
+참석자 1 1:03:08
+very interesting right 재밌지 않아요 재밌다고 해주세요.
+너무 너무 멋있지 않아요? 내가 멋있는데 너무 아름답지 않아요?
+어떻게 이럴 수 있지? 마지널을 계산하는 게 사실은 제일 어려운 거예요.
+컨디셔널보다. 그 좀 직관적으로 뭔가 마즈놀은 모든 x2에 대한 영향력을 없애는 거니까 그 수식적으로 포함하면 인테그랄이고 인테그랄은 보통 어렵잖아요.
+계산이 모든 조합을 다 알아야지 되는 거니까 사실 마지막 개선해야 될 일이 많아요.
+여러분들이 나중에 딥러닝이나 컴퓨터 비전 같은 거를 어드벤스트 토픽을 들으면 그때 저기 메서드에 가장 큰 고질적인 문제가 저 마지놀라이제이션 청 계산하는 게 어렵기 때문이다.
+그걸 이제 어프로션 메이션이 되게 많은 거고 그걸 이제 디퓨전이 엄청 잘했기 때문에 요즘은 잘 되는 건데 요 마지널라이제이션은 항상 골치예요.
+인테그랄이 들어가기 때문에
+
+참석자 1 1:04:13
+오히려 미분하는 건 쉽죠. 요즘에 그냥 오토 라드 쓰면 되니까.
+근데 마지널 라이제이션 인테그럴은 트레비 하잖아요.
+그래서 뭔가 어쨌든 인테그럴이 항상 어려워. 고등학교 때 배웠던 배웠잖아요.
+근데 이제 마지널라이제이션에 인테리어를 포함한단 말이에요.
+근데 이제 가오시안은 마지막에 그냥 가오시안이라고 알 수 있어요.
+그 제가 이거 그렇게 빈도가 늦어가지고 제가 오늘 수업에서는 굳이 베리베이션을 안 하고 책을 보거나 제가 저거 베리베이션 해 놓은 거를 그냥 슬라이드 노트로 만들어서 올릴게요.
+어쨌든 로고를 유도하는 방법이 있는데 유도를 잘 해보면 조인트가 바오샤이면 마지막이 바오샤인데 심지어 그 가오안이라고 하면 다시 가오안이라고 하면 모양 시그마를 만든다는데 그 모양 시그마를 계산을 해봤더니 그냥 원래 있던 조인트 뷰의 퍼스 파이트랑 원래 있던 조인트 코베렌스의 퍼스 에이스를 갖고 오면 마지막에 뷰랑 시그마가 됩니다.
+엄청나게 간단하고 아름다운 기 인테리어를 할 필요가 없어요.
+
+참석자 1 1:05:17
+그냥 이 단계만 알면 내가 조이트에서 알고 있었던 정보를 그냥 원하는 파트만 뺏어서 여기다 넣어 이게 트리별하잖아요.
+그러니까 우리가 바로 처음부터 시작하기 때문에 그냥 원래 그런가 보다 할 수 있지만 이게 트리별하잖아요.
+다른 디스트리뷰션에서 적용되는 게 아니고 특히 마지막은 마지막 개선하는 게 항상 어려운 건데 그걸 저렇게 저 그냥 프런트 에스티메이션을 저만큼만 가지고 할 수 있다는 게 아주 중요한 사실이죠.
+
+참석자 1 1:06:03
+We discussed so today's lecture we discuss about the gausion distribution.
+So I tried to introduce some property related to the gausion distribution because shan function is the one of the popular function used in the probability or generating methods in MIL and maybe there are so many interesting properties related to the HAN distribution.
+One might be the covarnt metric is the symmetry and PD matrix and another important point might be the condition of PD
+
+참석자 1 1:06:38
+of the Gaussian is also Gaussian and marginal Pia The Gaussian drink distribution will be also the Maran distribution and already there are very clear vivation to purpolate the parameters for the conditional PDF and marginal PDF.
+There's very clear occasions to calculate those meters for the CDF and and Marsan PA.
+So that's why the van is popular popularly used one because there's a very huge mathematical
+
+참석자 1 1:07:24
+or we can bypass the integration calculus to get the marginal video if you are sentionistic option.
+So we discuss about this part and the next some during method using the Gaussian distribution non So we will discuss about the training process of the Gaussian phase and what is the training process estimating parameters and what are the parameters of the Gion distribution that's are the MU and sigma right?
+So we will estimate the sigma and M
+
+참석자 1 1:08:06
+from our data points okay so this part will be discussing the next week.
+Do you have any questions?
+
+
+clovanote.naver.com

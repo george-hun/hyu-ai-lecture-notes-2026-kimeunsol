@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23f7e6f2' stroke='%23722e5d' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23c44fa0'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>4</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23722e5d' text-anchor='middle'>16</text></svg>">
+<title>인공지능 강의 노트 — CNN(합성곱 신경망)의 원리</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — CNN(합성곱 신경망)의 원리</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.04.16 (목) 오전 10:42 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 65분<br>
+    <strong>주제:</strong> Convolutional Neural Network — MLP의 한계에서 출발해 국소 연결(Local Connectivity) · Convolution · Receptive Field · Pooling · 계층적 특징(Hierarchical Features)까지<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript (Clova Note). 손글씨 PDF 없음 — 개념·구조 중심 강의이므로 다이어그램 비중을 높여 정리.<br>
+    <strong>📊 다이어그램 19종 포함</strong> — MLP→CNN 흐름, Feature Vector, E/F 문자 문제, 실제 이미지의 변형, MLP 전체 연결, X의 패턴 분해, 국소 연결 비교, Convolution 슬라이딩, 내적=패턴 매칭, Translation Invariance, Receptive Field, Activation Map, X 검출 직관, Pooling, 다중 필터, 파라미터 카운팅, 전체 CNN 구조, 계층적 특징, 강의 한 장 요약
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">도입 — MLP 복습에서 CNN으로, 그리고 "Feature Vector"</a></li>
+    <li><a href="#sec2">Feature Vector의 의미 — 원본 픽셀 vs 추출된 특징</a></li>
+    <li><a href="#sec3">CNN이 풀려는 문제 — E/F 문자 인식과 "너무 정돈된" 셋업</a></li>
+    <li><a href="#sec4">실제 이미지의 어려움 — 위치·크기·회전이 제멋대로</a></li>
+    <li><a href="#sec5">MLP의 한계 — 전체 연결(Full Connectivity)이라는 함정</a></li>
+    <li><a href="#sec6">발상의 전환 — X는 작은 패턴들의 조합이다</a></li>
+    <li><a href="#sec7">국소 연결(Local Connectivity) — Yann LeCun의 아이디어</a></li>
+    <li><a href="#sec8">Convolution — 필터를 슬라이딩하며 내적하기</a></li>
+    <li><a href="#sec9">내적 = "패턴이 거기 있나?"의 측정</a></li>
+    <li><a href="#sec10">Translation Invariance — 위치를 기억하지 않아도 되는 이유</a></li>
+    <li><a href="#sec11">Receptive Field & Activation Map</a></li>
+    <li><a href="#sec12">[한국어 정리] MLP vs CNN, 그리고 X 검출의 직관</a></li>
+    <li><a href="#sec13">Pooling — 대표값 하나로 줄이기</a></li>
+    <li><a href="#sec14">Convolutional Layer 구조 — 여러 필터, 여러 Feature Map</a></li>
+    <li><a href="#sec15">파라미터 세기 — 5×5+1=26, Pooling은 0개</a></li>
+    <li><a href="#sec16">Model 완성과 학습 — 2D Feature Vector, Backprop, 계층적 특징</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 도입 — MLP 복습에서 CNN으로, 그리고 "Feature Vector" <span class="timestamp">00:43</span></h2>
+
+<p>오늘 강의는 지난 시간에 다룬 <strong>MLP(Multilayer Perceptron, 다층 퍼셉트론)</strong>를 이어받아, 이번 학기의 핵심 주제 중 하나인 <strong>CNN(Convolutional Neural Network, 합성곱 신경망)</strong>으로 넘어가는 전환점이다. 교수님은 곧바로 CNN 공식을 던지지 않고, "MLP의 히든 뉴런이 사실은 무엇을 하고 있었나"부터 다시 짚는다. 그 출발점이 바로 <strong>feature vector(특징 벡터)</strong>라는 개념이다.</p>
+
+<p>강의 맨 처음 등장하는 "위쪽에 가로선 두 개가 있는지, 아래쪽에 가로선 하나가 있는지"라는 표현은, 지난 시간에 쓰던 <strong>문자 인식 예제(E/F 같은 알파벳)</strong>를 가리킨다. 히든 뉴런 하나하나가 "이 이미지에 특정 선(line)이 있나?"를 검출하고, 그 검출 결과들이 모여 하나의 의미 있는 벡터가 된다는 그림이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:43]</span>
+  <div class="english">"Whether there are two vital lines at the top and whether there is one vital line at the bottom... so you can think about it as being some real terms, right? So some information on real values will be... the activation values of hidden neurons can be interpreted as [features]."</div>
+  <div class="korean">"위쪽에 가로선(horizontal line)이 두 개 있는지, 아래쪽에 가로선이 하나 있는지... 이걸 실수값(real value)으로 생각할 수 있어요. 그러니까 히든 뉴런의 activation 값들이 곧 어떤 정보, 즉 특징(feature)으로 해석될 수 있다는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: MLP의 히든 뉴런 하나가 내놓는 숫자(activation)는 그냥 무의미한 값이 아니라 "이 그림에 이런 선/패턴이 있다"는 답이다. 이 숫자들을 죽 늘어놓으면 그게 바로 feature vector — CNN으로 가는 첫 번째 다리다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 오늘 강의의 큰 흐름 (MLP → 한계 → CNN)</div>
+  <svg viewBox="0 0 820 230">
+    <defs>
+      <marker id="arrFlow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="20" y="80" width="180" height="80" rx="8" fill="#3498db"/>
+    <text x="110" y="112" text-anchor="middle" fill="white" font-weight="bold" font-size="15">MLP 복습</text>
+    <text x="110" y="135" text-anchor="middle" fill="#eaf2f8" font-size="11">히든 뉴런 = 특징 검출</text>
+
+    <line x1="200" y1="120" x2="245" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+
+    <rect x="250" y="80" width="180" height="80" rx="8" fill="#e74c3c"/>
+    <text x="340" y="106" text-anchor="middle" fill="white" font-weight="bold" font-size="14">실제 이미지에서</text>
+    <text x="340" y="126" text-anchor="middle" fill="white" font-weight="bold" font-size="14">MLP가 무너짐</text>
+    <text x="340" y="146" text-anchor="middle" fill="#fdebd0" font-size="11">위치·크기·회전 변형</text>
+
+    <line x1="430" y1="120" x2="475" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+
+    <rect x="480" y="80" width="180" height="80" rx="8" fill="#16a085"/>
+    <text x="570" y="112" text-anchor="middle" fill="white" font-weight="bold" font-size="15">CNN 등장</text>
+    <text x="570" y="135" text-anchor="middle" fill="#d1f2eb" font-size="11">작은 패턴을 국소 검출</text>
+
+    <line x1="660" y1="120" x2="705" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+    <rect x="710" y="88" width="95" height="64" rx="8" fill="#9b59b6"/>
+    <text x="757" y="116" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Conv·Pool</text>
+    <text x="757" y="136" text-anchor="middle" fill="#f4ecf7" font-size="11">계층 구조</text>
+
+    <text x="412" y="40" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">오늘 강의 한 줄: "왜 MLP로는 부족하고, CNN은 무엇을 다르게 하는가?"</text>
+  </svg>
+  <div class="figure-caption">MLP의 히든 뉴런이 특징을 뽑는다는 관점에서 출발 → 실제 이미지의 변형 문제로 한계를 만나고 → CNN의 국소 연결로 해결하는 흐름.</div>
+</div>
+
+<div class="key">
+오늘의 출발점: MLP 히든 뉴런의 출력은 단순한 숫자가 아니라 <strong>"특정 패턴이 이 이미지에 있는가"</strong>를 재는 특징 값이다. 이 특징들을 모은 것이 <code>feature vector</code>.
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. Feature Vector의 의미 — 원본 픽셀 vs 추출된 특징 <span class="timestamp">03:25</span></h2>
+
+<p>교수님은 새 용어 <strong>feature vector</strong>를 정식으로 도입한다. 핵심 대비는 <strong>원본 픽셀 벡터(raw pixel vector)</strong> vs <strong>특징 벡터(feature vector)</strong>다. 이미지를 픽셀 그대로 길게 펼친 것이 raw pixel vector라면, 거기서 "의미 있는 정보"만 추려낸 짧고 똑똑한 표현이 feature vector다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[03:25]</span>
+  <div class="english">"So now I just want to introduce the new term, specific feature. So compared to the raw pixel vector, the original pixel vector, the original vector — now we will use the original [representation] to be the input, and I want to use a feature vector instead of this raw vector."</div>
+  <div class="korean">"이제 새 용어 하나 소개할게요, 바로 feature(특징)예요. 원본 픽셀 벡터(raw pixel vector), 즉 원래 이미지를 그대로 펼친 벡터랑 비교하면 — 우리는 그 원본 대신 feature vector(특징 벡터)를 쓰고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: "픽셀을 그대로 쓰지 말고, 의미가 압축된 특징으로 바꿔 쓰자." 이게 신경망이 하는 일의 본질 — 날것의 데이터를 점점 더 쓸모 있는 표현(representation)으로 변환하는 것이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: Raw Pixel Vector vs Feature Vector</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrFeat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 원본 이미지 -->
+    <text x="80" y="40" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">원본 이미지</text>
+    <g stroke="#bdc3c7" stroke-width="1">
+      <rect x="40" y="55" width="80" height="80" fill="#ecf0f1"/>
+      <line x1="60" y1="55" x2="60" y2="135"/><line x1="80" y1="55" x2="80" y2="135"/><line x1="100" y1="55" x2="100" y2="135"/>
+      <line x1="40" y1="75" x2="120" y2="75"/><line x1="40" y1="95" x2="120" y2="95"/><line x1="40" y1="115" x2="120" y2="115"/>
+    </g>
+    <rect x="44" y="59" width="16" height="16" fill="#2c3e50"/>
+    <rect x="44" y="79" width="16" height="16" fill="#2c3e50"/>
+    <rect x="64" y="59" width="16" height="16" fill="#2c3e50"/>
+    <rect x="84" y="59" width="16" height="16" fill="#2c3e50"/>
+
+    <!-- 위: raw pixel 경로 -->
+    <line x1="125" y1="80" x2="180" y2="60" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFeat)"/>
+    <text x="290" y="40" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">① 그냥 펼치기 → Raw Pixel Vector</text>
+    <g>
+      <rect x="195" y="50" width="22" height="22" fill="#3498db"/>
+      <rect x="217" y="50" width="22" height="22" fill="#aed6f1"/>
+      <rect x="239" y="50" width="22" height="22" fill="#3498db"/>
+      <rect x="261" y="50" width="22" height="22" fill="#d6eaf8"/>
+      <rect x="283" y="50" width="22" height="22" fill="#3498db"/>
+      <rect x="305" y="50" width="22" height="22" fill="#aed6f1"/>
+      <rect x="327" y="50" width="22" height="22" fill="#3498db"/>
+      <rect x="349" y="50" width="22" height="22" fill="#d6eaf8"/>
+      <text x="385" y="66" font-size="14" fill="#2c3e50">⋯ (수천 차원)</text>
+    </g>
+    <text x="290" y="92" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">길고, 의미 없는 숫자의 나열 — 차원이 매우 큼</text>
+
+    <!-- 아래: feature 경로 -->
+    <line x1="125" y1="110" x2="180" y2="180" stroke="#16a085" stroke-width="2" marker-end="url(#arrFeat)"/>
+    <rect x="180" y="150" width="120" height="60" rx="8" fill="#16a085"/>
+    <text x="240" y="178" text-anchor="middle" fill="white" font-weight="bold" font-size="13">특징 추출</text>
+    <text x="240" y="197" text-anchor="middle" fill="#d1f2eb" font-size="10">(히든 뉴런 / 필터)</text>
+    <line x1="302" y1="180" x2="345" y2="180" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFeat)"/>
+    <text x="560" y="135" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">② 의미 추출 → Feature Vector</text>
+    <g>
+      <rect x="355" y="160" width="40" height="40" fill="#27ae60"/>
+      <text x="375" y="185" text-anchor="middle" fill="white" font-size="13">0.9</text>
+      <rect x="400" y="160" width="40" height="40" fill="#a9dfbf"/>
+      <text x="420" y="185" text-anchor="middle" fill="#2c3e50" font-size="13">0.1</text>
+      <rect x="445" y="160" width="40" height="40" fill="#27ae60"/>
+      <text x="465" y="185" text-anchor="middle" fill="white" font-size="13">0.8</text>
+    </g>
+    <text x="560" y="180" font-size="13" fill="#2c3e50">← 짧고, 각 값이 의미 있음</text>
+    <text x="560" y="200" font-size="11" fill="#7f8c8d" font-style="italic">예: "가로선 있음=0.9", "세로선 약함=0.1"</text>
+
+    <text x="400" y="270" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">같은 이미지라도, 어떻게 표현하느냐에 따라 "다루기 쉬운 정도"가 완전히 달라진다.</text>
+  </svg>
+  <div class="figure-caption">raw pixel vector는 길고 의미가 흩어져 있지만, feature vector는 <em>짧으면서 각 차원이 "어떤 패턴의 존재"</em>를 직접 가리킨다.</div>
+</div>
+
+<div class="example">
+손글씨 숫자 이미지가 28×28이라면 raw pixel vector는 784차원. 하지만 "동그라미가 있나", "위쪽 가로획이 있나" 같은 특징 몇 개로 줄이면 훨씬 짧은 feature vector로도 숫자를 구분할 수 있다. CNN은 바로 이 "좋은 feature를 자동으로 뽑는 기계"다.
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. CNN이 풀려는 문제 — E/F 문자 인식과 "너무 정돈된" 셋업 <span class="timestamp">06:20</span></h2>
+
+<p>교수님은 CNN의 동작이 기본적으로 신경망(MLP)과 닮았다고 운을 뗀 뒤, CNN이 정확히 어떤 문제를 풀려고 설계됐는지를 설명한다. 그 도구로 쓰는 것이 지난 시간의 <strong>E/F 문자 인식 문제</strong>다. 그런데 이 예제는 사실 "지나치게 쉽게 정돈된" 문제였다 — 그리고 바로 그 점이 CNN의 필요성을 드러낸다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[06:20]</span>
+  <div class="english">"CNN — the behavior of the CNN is similar to the [neural network], the MLP. The CNN algorithms are designed to solve [image problems]. Actually our E/F problem... the E/F problem is very very simple, because those characters are perfectly centered. So at the center the characters are placed and they are aligned with the same orientation."</div>
+  <div class="korean">"CNN의 동작은 사실 MLP(신경망)랑 비슷해요. CNN 알고리즘은 이미지 문제를 풀려고 설계된 거고요. 사실 우리가 쓰던 E/F 문제는 굉장히 단순해요. 왜냐하면 문자들이 완벽하게 중앙에 정렬돼 있고, 같은 방향(orientation)으로 가지런히 놓여 있거든요."</div>
+  <span class="interpret">💬 풀어쓰면: "MLP가 E/F를 잘 푼 건, 사실 문제를 너무 친절하게 차려놨기 때문"이라는 복선. 글자가 항상 가운데, 같은 크기, 똑바로 서 있으면 누구나 풀 수 있다. 진짜 어려움은 이 조건이 깨질 때 시작된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: "너무 정돈된" E/F 문자 — MLP가 풀기 쉬웠던 이유</div>
+  <svg viewBox="0 0 800 260">
+    <!-- E -->
+    <text x="170" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">문자 E</text>
+    <rect x="100" y="50" width="140" height="160" fill="#fdfdfd" stroke="#bdc3c7" stroke-dasharray="3,3"/>
+    <line x1="170" y1="50" x2="170" y2="210" stroke="#dfe6e9" stroke-width="1"/>
+    <line x1="100" y1="130" x2="240" y2="130" stroke="#dfe6e9" stroke-width="1"/>
+    <!-- E strokes -->
+    <rect x="130" y="65" width="14" height="130" fill="#3498db"/>
+    <rect x="130" y="65" width="80" height="14" fill="#3498db"/>
+    <rect x="130" y="123" width="64" height="14" fill="#3498db"/>
+    <rect x="130" y="181" width="80" height="14" fill="#3498db"/>
+    <text x="170" y="232" text-anchor="middle" font-size="11" fill="#16a085">가로선 3개 (위·중간·아래)</text>
+
+    <!-- F -->
+    <text x="420" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">문자 F</text>
+    <rect x="350" y="50" width="140" height="160" fill="#fdfdfd" stroke="#bdc3c7" stroke-dasharray="3,3"/>
+    <line x1="420" y1="50" x2="420" y2="210" stroke="#dfe6e9" stroke-width="1"/>
+    <line x1="350" y1="130" x2="490" y2="130" stroke="#dfe6e9" stroke-width="1"/>
+    <rect x="380" y="65" width="14" height="130" fill="#e74c3c"/>
+    <rect x="380" y="65" width="80" height="14" fill="#e74c3c"/>
+    <rect x="380" y="123" width="64" height="14" fill="#e74c3c"/>
+    <text x="420" y="232" text-anchor="middle" font-size="11" fill="#c0392b">가로선 2개 (아래선 없음)</text>
+
+    <!-- 차이 강조 -->
+    <rect x="560" y="70" width="210" height="120" rx="8" fill="#fff3cd" stroke="#b8860b"/>
+    <text x="665" y="98" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">구분의 핵심</text>
+    <text x="665" y="124" text-anchor="middle" font-size="12" fill="#2c3e50">아래쪽 가로선이</text>
+    <text x="665" y="144" text-anchor="middle" font-size="12" fill="#2c3e50">있으면 → E</text>
+    <text x="665" y="168" text-anchor="middle" font-size="12" fill="#2c3e50">없으면 → F</text>
+  </svg>
+  <div class="figure-caption">두 문자 모두 정확히 가운데, 같은 크기, 똑바로 정렬. 이 조건 덕분에 "<em>아래 가로선 유무</em>"라는 단순 규칙으로 MLP가 쉽게 구분했다.</div>
+</div>
+
+<div class="warning">
+이 E/F 예제가 "잘 풀린다"는 사실에 속으면 안 된다. 문제 자체가 모든 변형(위치·크기·회전)을 제거한 <strong>이상적 셋업</strong>이라서 쉬운 것이지, MLP가 일반 이미지에 강해서가 아니다.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 실제 이미지의 어려움 — 위치·크기·회전이 제멋대로 <span class="timestamp">07:57</span></h2>
+
+<p>이상적인 E/F 셋업과 달리, <strong>실제 이미지(real images)</strong>에서는 같은 문자라도 크기가 다르고, 위치가 다르고, 방향이 틀어져 있다. 교수님은 이 지점을 CNN 동기의 핵심으로 못 박는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[07:57]</span>
+  <div class="english">"To represent the [real] characters... the size will be quite different, and maybe the position of each character will be different. So the [E/F] problem was a very simply supplied [simplified] variant rather than the real problem. So in real images this is not the case. So usually the object can appear at different scales, there can be a [character] anywhere in the [image], and it can have various orientations."</div>
+  <div class="korean">"실제 문자를 표현하려고 하면... 크기가 제각각이고, 각 문자의 위치도 다 달라요. 그러니까 E/F 문제는 진짜 문제가 아니라 굉장히 단순화된 버전이었던 거죠. 실제 이미지에서는 그렇지 않아요. 보통 물체는 서로 다른 크기(scale)로 나타나고, 어디에든 있을 수 있고, 다양한 방향(orientation)으로 회전돼 있을 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 실제 세계의 변형(variation)은 세 가지 — 크기(scale), 위치(position), 회전(orientation). MLP는 "글자가 항상 같은 자리"라고 가정했기 때문에 이 셋 중 하나만 흔들려도 곧장 무너진다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 같은 문자 'A'라도 — 실제 이미지의 3가지 변형</div>
+  <svg viewBox="0 0 800 250">
+    <!-- 기준 -->
+    <text x="110" y="35" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">이상적 (E/F 셋업)</text>
+    <rect x="40" y="50" width="140" height="140" fill="#eafaf1" stroke="#27ae60"/>
+    <text x="110" y="145" text-anchor="middle" font-size="70" fill="#2c3e50" font-family="Georgia">A</text>
+    <text x="110" y="212" text-anchor="middle" font-size="10" fill="#27ae60">중앙·정자세·표준크기</text>
+
+    <!-- 위치 변형 -->
+    <text x="300" y="35" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">① 위치 이동</text>
+    <rect x="230" y="50" width="140" height="140" fill="#fdedec" stroke="#e74c3c"/>
+    <text x="330" y="100" text-anchor="middle" font-size="40" fill="#2c3e50" font-family="Georgia">A</text>
+    <text x="300" y="212" text-anchor="middle" font-size="10" fill="#c0392b">구석으로 치우침</text>
+
+    <!-- 크기 변형 -->
+    <text x="490" y="35" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">② 크기 변화</text>
+    <rect x="420" y="50" width="140" height="140" fill="#fdedec" stroke="#e74c3c"/>
+    <text x="490" y="130" text-anchor="middle" font-size="100" fill="#2c3e50" font-family="Georgia">A</text>
+    <text x="490" y="212" text-anchor="middle" font-size="10" fill="#c0392b">훨씬 커짐</text>
+
+    <!-- 회전 변형 -->
+    <text x="680" y="35" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">③ 회전</text>
+    <rect x="610" y="50" width="140" height="140" fill="#fdedec" stroke="#e74c3c"/>
+    <text x="680" y="140" text-anchor="middle" font-size="70" fill="#2c3e50" font-family="Georgia" transform="rotate(28 680 120)">A</text>
+    <text x="680" y="212" text-anchor="middle" font-size="10" fill="#c0392b">기울어짐</text>
+
+    <text x="400" y="240" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">사람 눈엔 다 똑같은 'A'. 하지만 raw pixel로 보면 완전히 다른 숫자 배열이다.</text>
+  </svg>
+  <div class="figure-caption">위치·크기·회전 중 하나만 바뀌어도 픽셀 패턴은 전혀 달라진다. MLP는 이 변형을 "다른 그림"으로 오해한다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[08:47]</span>
+  <div class="english">"So I'll keep discussing that this problem was very simplified, a very simple problem... and I have to solve this problem with the [new] algorithm. Help me solve this problem."</div>
+  <div class="korean">"그래서 이 문제(E/F)가 굉장히 단순화된, 아주 쉬운 문제였다는 걸 계속 강조할 거예요... 그리고 이걸 (실제 이미지로) 풀려면 새 알고리즘이 필요해요. 이 문제를 같이 풀어봅시다."</div>
+  <span class="interpret">💬 풀어쓰면: 교수님이 일부러 "쉬운 문제 → 어려운 문제"의 간극을 벌려 놓는다. 그 간극을 메우는 도구가 바로 CNN이라는 흐름.</span>
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. MLP의 한계 — 전체 연결(Full Connectivity)이라는 함정 <span class="timestamp">12:55</span></h2>
+
+<p>왜 MLP는 변형에 약할까? 답은 MLP의 구조 자체에 있다. MLP에서 <strong>히든 뉴런 하나는 입력 이미지의 모든 픽셀과 연결</strong>된다(full connectivity). 그래서 각 히든 뉴런은 "전체 이미지에 걸친 하나의 큰 패턴"을 통째로 찾으려 한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[12:55]</span>
+  <div class="english">"The hidden layer is connected to whole neurons in the previous layer. That means that each hidden neuron wants to detect [a] pattern [over the whole image]."</div>
+  <div class="korean">"히든 레이어는 이전 레이어의 모든 뉴런과 연결돼 있어요. 그 말은, 각 히든 뉴런이 (전체 이미지에 걸친) 하나의 패턴을 검출하려 한다는 뜻이에요."</div>
+  <span class="interpret">💬 풀어쓰면: MLP 히든 뉴런 = "전체 이미지 통짜 패턴 검출기". 그래서 글자가 조금만 옮겨가도 그 통짜 패턴이 어긋나 버린다. 이게 변형에 약한 근본 원인이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: MLP의 전체 연결 — 히든 뉴런 1개 = 이미지 전체 크기의 가중치</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrMLP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#95a5a6"/>
+      </marker>
+    </defs>
+    <!-- 입력 이미지 격자 -->
+    <text x="120" y="35" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">입력 이미지 (모든 픽셀)</text>
+    <g>
+      <rect x="50" y="50" width="140" height="140" fill="#ecf0f1" stroke="#bdc3c7"/>
+      <line x1="85" y1="50" x2="85" y2="190" stroke="#bdc3c7"/><line x1="120" y1="50" x2="120" y2="190" stroke="#bdc3c7"/><line x1="155" y1="50" x2="155" y2="190" stroke="#bdc3c7"/>
+      <line x1="50" y1="85" x2="190" y2="85" stroke="#bdc3c7"/><line x1="50" y1="120" x2="190" y2="120" stroke="#bdc3c7"/><line x1="50" y1="155" x2="190" y2="155" stroke="#bdc3c7"/>
+    </g>
+    <!-- 모든 픽셀에서 히든 뉴런으로 가는 선 -->
+    <g stroke="#95a5a6" stroke-width="0.8" opacity="0.55">
+      <line x1="67" y1="67" x2="560" y2="160"/>
+      <line x1="102" y1="67" x2="560" y2="160"/>
+      <line x1="137" y1="67" x2="560" y2="160"/>
+      <line x1="172" y1="67" x2="560" y2="160"/>
+      <line x1="67" y1="102" x2="560" y2="160"/>
+      <line x1="137" y1="102" x2="560" y2="160"/>
+      <line x1="172" y1="137" x2="560" y2="160"/>
+      <line x1="67" y1="137" x2="560" y2="160"/>
+      <line x1="102" y1="172" x2="560" y2="160"/>
+      <line x1="137" y1="172" x2="560" y2="160"/>
+      <line x1="172" y1="172" x2="560" y2="160"/>
+      <line x1="67" y1="155" x2="560" y2="160"/>
+    </g>
+    <!-- 히든 뉴런 -->
+    <circle cx="580" cy="160" r="34" fill="#3498db"/>
+    <text x="580" y="156" text-anchor="middle" fill="white" font-size="11" font-weight="bold">히든</text>
+    <text x="580" y="172" text-anchor="middle" fill="white" font-size="11" font-weight="bold">뉴런</text>
+    <!-- 출력 -->
+    <line x1="614" y1="160" x2="660" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMLP)"/>
+    <rect x="665" y="142" width="100" height="36" rx="6" fill="#e67e22"/>
+    <text x="715" y="165" text-anchor="middle" fill="white" font-size="12" font-weight="bold">스칼라 1개</text>
+
+    <text x="400" y="250" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">가중치 행렬 W의 크기 = 이미지 전체 크기 (예: 28×28 = 784개)</text>
+    <text x="400" y="278" text-anchor="middle" font-size="11.5" fill="#c0392b">→ 파라미터가 폭발하고, 패턴이 위치에 "고정"돼 버린다.</text>
+  </svg>
+  <div class="figure-caption">히든 뉴런 하나가 이미지의 <em>모든</em> 픽셀과 연결 → 가중치가 이미지 크기만큼 필요하고, 출력은 단 하나의 값. 위치가 바뀌면 이 통짜 패턴이 깨진다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[18:44]</span>
+  <div class="english">"This is the different point from the MLP algorithm. In the MLP algorithm, the weight matrix is multiplied to the entire image. In the [CNN] algorithm, this filter, this W matrix, is multiplied [only to a region]."</div>
+  <div class="korean">"이게 MLP랑 다른 점이에요. MLP에서는 가중치 행렬(W)이 이미지 전체에 곱해져요. 반면 CNN에서는 이 필터, 이 W 행렬이 (작은 영역에만) 곱해지죠."</div>
+  <span class="interpret">💬 풀어쓰면: 한 문장으로 MLP vs CNN의 차이가 끝난다 — "W를 전체에 곱하느냐(MLP), 작은 영역에만 곱하느냐(CNN)". 다음 섹션부터는 이 "작은 영역에만"을 어떻게 구현하는지가 주제다.</span>
+</div>
+
+<table>
+  <tr><th>관점</th><th>MLP (전체 연결)</th><th>CNN (국소 연결)</th></tr>
+  <tr><td><strong>각 뉴런이 보는 범위</strong></td><td>이미지 <strong>전체</strong></td><td>작은 <strong>영역</strong> (receptive field)</td></tr>
+  <tr><td><strong>찾는 패턴</strong></td><td>전체(global) 통짜 패턴</td><td>작은(local) 패턴</td></tr>
+  <tr><td><strong>가중치 W 크기</strong></td><td>이미지 크기 (큼)</td><td>필터 크기 (작음, 예 5×5)</td></tr>
+  <tr><td><strong>출력</strong></td><td>스칼라 1개</td><td>매트릭스 (activation map)</td></tr>
+  <tr><td><strong>위치 변형</strong></td><td>취약 (패턴 어긋남)</td><td>강함 (어디든 같은 필터로 검출)</td></tr>
+</table>
+
+<div class="key">
+MLP와 CNN의 차이는 결국 한 가지: <strong>W(가중치/필터)를 이미지 전체에 곱하느냐, 작은 영역에만 곱하느냐.</strong> 이 한 줄이 오늘 강의 전체를 관통한다.
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. 발상의 전환 — X는 작은 패턴들의 조합이다 <span class="timestamp">14:18</span></h2>
+
+<p>여기서 강의의 핵심 전환점이 등장한다. "전체 이미지를 통째로 보지 말고, <strong>작은 부분 패턴들(small parts/patterns)</strong>을 검출한 뒤 그것들을 조합하자"는 발상이다. 교수님은 알파벳 <strong>X</strong>를 예로 든다. X는 결국 <strong>↘ 대각선 + ✕ 교차(cross) + ↗ 대각선</strong> 같은 작은 조각들의 조합으로 볼 수 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[14:18]</span>
+  <div class="english">"The feature vector consists of multiple pieces of information of single parts, not the whole entire [image]. So the MLP layer tried to find some patterns from the entire image... but [now] to detect the X alphabet — maybe the meaning of the X can be determined by [the] combination of those three different small parts."</div>
+  <div class="korean">"feature vector는 전체 이미지가 아니라 작은 부분(part)들 각각의 정보로 이뤄져요. MLP는 전체 이미지에서 패턴을 찾으려 했지만... 이제 X라는 알파벳을 검출한다면, X의 의미는 세 개의 서로 다른 작은 부분의 조합으로 결정될 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: "전체를 한 번에" 대신 "작은 조각들을 따로 찾아 합치기". X = 내려긋는 대각 + 가운데 교차 + 올려긋는 대각. 이 분해가 CNN의 철학 그 자체다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 'X'를 작은 패턴들로 분해하기</div>
+  <svg viewBox="0 0 800 270">
+    <defs>
+      <marker id="arrX" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- X 전체 -->
+    <text x="110" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">전체 'X'</text>
+    <rect x="40" y="50" width="140" height="140" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="60" y1="70" x2="160" y2="170" stroke="#2c3e50" stroke-width="9" stroke-linecap="round"/>
+    <line x1="160" y1="70" x2="60" y2="170" stroke="#2c3e50" stroke-width="9" stroke-linecap="round"/>
+
+    <line x1="190" y1="120" x2="240" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrX)"/>
+    <text x="215" y="110" text-anchor="middle" font-size="11" fill="#7f8c8d">분해</text>
+
+    <!-- 패턴 1: 내려긋는 대각 -->
+    <text x="320" y="50" text-anchor="middle" font-size="11.5" fill="#16a085" font-weight="bold">① ↘ 대각선</text>
+    <rect x="270" y="60" width="100" height="100" fill="#eafaf1" stroke="#16a085"/>
+    <line x1="285" y1="75" x2="355" y2="145" stroke="#16a085" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- 패턴 2: 교차 -->
+    <text x="470" y="50" text-anchor="middle" font-size="11.5" fill="#e67e22" font-weight="bold">② ✕ 중앙 교차</text>
+    <rect x="420" y="60" width="100" height="100" fill="#fef5e7" stroke="#e67e22"/>
+    <line x1="435" y1="75" x2="505" y2="145" stroke="#e67e22" stroke-width="7" stroke-linecap="round"/>
+    <line x1="505" y1="75" x2="435" y2="145" stroke="#e67e22" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- 패턴 3: 올려긋는 대각 -->
+    <text x="620" y="50" text-anchor="middle" font-size="11.5" fill="#9b59b6" font-weight="bold">③ ↗ 대각선</text>
+    <rect x="570" y="60" width="100" height="100" fill="#f5eef8" stroke="#9b59b6"/>
+    <line x1="585" y1="145" x2="655" y2="75" stroke="#9b59b6" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- 조합 화살표 -->
+    <text x="400" y="215" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">"↘ 가 있고 + ✕ 가 1개 있고 + ↗ 가 있다" → 이건 X다</text>
+    <text x="400" y="245" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">각 조각을 따로 검출 → 그 존재 여부를 세서 조합 → 전체 의미 판정</text>
+  </svg>
+  <div class="figure-caption">전체를 한 번에 외우는 대신, <em>작은 부분 패턴들을 각각 검출</em>하고 그 조합으로 'X'임을 판단한다 — 이것이 CNN의 핵심 가설.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[18:22]</span>
+  <div class="english">"...downward by one part, [a] cross part, and upward by one part. So I guess that those three [parts] will be enough to detect the X."</div>
+  <div class="korean">"아래로 내려가는 부분 하나, 교차하는 부분 하나, 위로 올라가는 부분 하나. 제 생각엔 이 세 부분이면 X를 검출하기에 충분할 것 같아요."</div>
+  <span class="interpret">💬 풀어쓰면: X 검출에 필요한 건 단 세 종류의 작은 패턴. 이걸 "어디에 몇 개 있는지" 세기만 하면 된다. 위치를 정확히 외울 필요가 없다는 게 다음 섹션의 translation invariance로 이어진다.</span>
+</div>
+
+<div class="example">
+숫자 인식으로 바꿔 생각하면: '8'은 위 동그라미 + 아래 동그라미, '7'은 위 가로획 + 비스듬한 세로획. 작은 부분 패턴(곡선, 직선, 모서리)의 조합으로 전체 글자를 설명할 수 있다.
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. 국소 연결(Local Connectivity) — Yann LeCun의 아이디어 <span class="timestamp">17:02</span></h2>
+
+<p>이 "작은 패턴을 검출하자"는 가설을 신경망 구조로 어떻게 구현할까? 핵심은 <strong>국소 연결(local connectivity)</strong>이다. 히든 뉴런을 이전 층 전체가 아니라 <strong>작은 영역에만 연결</strong>한다. 이 아이디어를 처음 구현한 사람이 <strong>Yann LeCun(얀 르쿤)</strong>이다 — 녹취록의 "양형군"은 음성 인식이 그의 이름을 잘못 옮긴 것이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[17:02]</span>
+  <div class="english">"That means our hidden layer wants to detect the [pattern] in the entire image because this is connected to the entire neurons of the previous layer. But the idea of the [CNN] is different — you want to detect these small parts [only]."</div>
+  <div class="korean">"(MLP에서는) 히든 레이어가 이전 층의 모든 뉴런과 연결돼 있으니 전체 이미지에서 패턴을 찾으려 해요. 하지만 CNN의 아이디어는 달라요 — 이 작은 부분들만 검출하고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: "전체에 연결" → "작은 영역에만 연결"로 배선만 바꾼다. 구조가 곧 철학을 강제한다 — 작은 영역에만 연결하면 뉴런은 자연히 작은 패턴만 찾게 된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: 전체 연결(MLP) vs 국소 연결(CNN)</div>
+  <svg viewBox="0 0 800 300">
+    <!-- MLP -->
+    <text x="200" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">MLP — 전체 연결</text>
+    <rect x="60" y="50" width="120" height="120" fill="#ecf0f1" stroke="#bdc3c7"/>
+    <g stroke="#bdc3c7" stroke-width="0.8">
+      <line x1="90" y1="50" x2="90" y2="170"/><line x1="120" y1="50" x2="120" y2="170"/><line x1="150" y1="50" x2="150" y2="170"/>
+      <line x1="60" y1="80" x2="180" y2="80"/><line x1="60" y1="110" x2="180" y2="110"/><line x1="60" y1="140" x2="180" y2="140"/>
+    </g>
+    <g stroke="#e74c3c" stroke-width="0.7" opacity="0.5">
+      <line x1="75" y1="65" x2="320" y2="110"/><line x1="135" y1="65" x2="320" y2="110"/><line x1="165" y1="95" x2="320" y2="110"/>
+      <line x1="75" y1="125" x2="320" y2="110"/><line x1="105" y1="155" x2="320" y2="110"/><line x1="165" y1="155" x2="320" y2="110"/>
+      <line x1="135" y1="125" x2="320" y2="110"/><line x1="75" y1="95" x2="320" y2="110"/>
+    </g>
+    <circle cx="330" cy="110" r="22" fill="#e74c3c"/>
+    <text x="330" y="114" text-anchor="middle" fill="white" font-size="10" font-weight="bold">히든</text>
+    <text x="200" y="200" text-anchor="middle" font-size="11" fill="#c0392b">모든 픽셀 → 한 뉴런 (배선 폭발)</text>
+
+    <!-- CNN -->
+    <text x="600" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">CNN — 국소 연결</text>
+    <rect x="460" y="50" width="120" height="120" fill="#ecf0f1" stroke="#bdc3c7"/>
+    <g stroke="#bdc3c7" stroke-width="0.8">
+      <line x1="490" y1="50" x2="490" y2="170"/><line x1="520" y1="50" x2="520" y2="170"/><line x1="550" y1="50" x2="550" y2="170"/>
+      <line x1="460" y1="80" x2="580" y2="80"/><line x1="460" y1="110" x2="580" y2="110"/><line x1="460" y1="140" x2="580" y2="140"/>
+    </g>
+    <!-- 강조된 작은 영역 -->
+    <rect x="460" y="50" width="60" height="60" fill="#16a085" opacity="0.35" stroke="#16a085" stroke-width="2"/>
+    <g stroke="#16a085" stroke-width="1">
+      <line x1="475" y1="65" x2="700" y2="110"/><line x1="505" y1="65" x2="700" y2="110"/><line x1="475" y1="95" x2="700" y2="110"/><line x1="505" y1="95" x2="700" y2="110"/>
+    </g>
+    <circle cx="710" cy="110" r="22" fill="#16a085"/>
+    <text x="710" y="114" text-anchor="middle" fill="white" font-size="10" font-weight="bold">히든</text>
+    <text x="600" y="200" text-anchor="middle" font-size="11" fill="#16a085">작은 영역만 → 한 뉴런 (배선 절약)</text>
+
+    <text x="400" y="245" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">Yann LeCun: "이미지는 굳이 전체를 한 번에 연결할 필요가 없다."</text>
+    <text x="400" y="272" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">작은 영역에만 연결 → 뉴런이 자연스럽게 "국소 패턴 검출기"가 된다</text>
+  </svg>
+  <div class="figure-caption">왼쪽은 모든 픽셀이 한 뉴런에 연결(MLP), 오른쪽은 작은 영역만 연결(CNN). 배선을 줄이는 동시에 "작은 패턴 검출"이라는 철학을 구조로 못 박았다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[39:52]</span>
+  <div class="korean">"근데 이제 Yann LeCun이라고 하는 사람이 그 이미지들을 계속 보더니 생각한 게, '이미지는 굳이 큰 connectivity(연결)를 가질 필요가 없을 것 같다'는 거예요. MLP에서는 각각의 히든이 전체 이미지의 패턴을 찾는 건데, 이미지는 전체 패턴의 조합을 보지 않고 작은 패턴들의 조합으로 봐도 되지 않을까? 그게 LeCun의 아이디어였어요."</div>
+  <span class="interpret">💬 풀어쓰면: CNN은 천재적 수식에서 나온 게 아니라, "이미지를 오래 들여다본 직관"에서 나왔다. 전체를 다 연결하는 건 낭비다 — 작은 패턴들의 조합이면 충분하다는 통찰.</span>
+</div>
+
+<div class="key">
+<strong>국소 연결(local connectivity)</strong>: 히든 뉴런을 전체가 아닌 작은 영역에만 연결. CNN의 모든 것이 이 한 줄에서 출발한다.
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Convolution — 필터를 슬라이딩하며 내적하기 <span class="timestamp">18:44</span></h2>
+
+<p>그런데 작은 영역에만 연결한 뉴런 하나는 이미지의 <strong>한 자리</strong>밖에 못 본다. X는 어디에든 있을 수 있으니, 같은 패턴 검출기(필터)를 이미지의 <strong>모든 위치로 미끄러뜨리며(sliding)</strong> 반복 적용해야 한다. 이 "같은 작은 W를 옮겨가며 곱하는" 연산이 바로 <strong>convolution(합성곱)</strong>이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[19:34]</span>
+  <div class="english">"For the second region, the filter can be multiplied as well. So for example, in the red region [we slide the same W]... and as you heard about the convolutional [operation] from the [signal] processing [course] — so this is the meaning of the convolution."</div>
+  <div class="korean">"두 번째 영역에도 같은 필터를 곱할 수 있어요. 예를 들어 빨간 영역에서 같은 W를 미끄러뜨려 적용하는 거죠... 신호 처리(signal processing) 수업에서 convolution을 들어봤을 텐데, 바로 이게 convolution의 의미예요."</div>
+  <span class="interpret">💬 풀어쓰면: convolution = "같은 작은 필터를 이미지 위에서 한 칸씩 옮기며 곱하기". 신호처리의 합성곱과 같은 연산을, 이미지에서 패턴 검출용으로 쓰는 것뿐이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Convolution — 같은 필터를 슬라이딩</div>
+  <svg viewBox="0 0 800 290">
+    <defs>
+      <marker id="arrConv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#c0392b"/>
+      </marker>
+    </defs>
+    <!-- 입력 이미지 큰 격자 -->
+    <text x="160" y="30" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">입력 이미지</text>
+    <rect x="50" y="45" width="220" height="220" fill="#ecf0f1" stroke="#bdc3c7"/>
+    <g stroke="#cfd6da" stroke-width="0.8">
+      <line x1="94" y1="45" x2="94" y2="265"/><line x1="138" y1="45" x2="138" y2="265"/><line x1="182" y1="45" x2="182" y2="265"/><line x1="226" y1="45" x2="226" y2="265"/>
+      <line x1="50" y1="89" x2="270" y2="89"/><line x1="50" y1="133" x2="270" y2="133"/><line x1="50" y1="177" x2="270" y2="177"/><line x1="50" y1="221" x2="270" y2="221"/>
+    </g>
+    <!-- 필터 위치 1 -->
+    <rect x="50" y="45" width="88" height="88" fill="#3498db" opacity="0.35" stroke="#3498db" stroke-width="2.5"/>
+    <text x="94" y="93" text-anchor="middle" font-size="11" fill="#1f4e79" font-weight="bold">W 위치①</text>
+    <!-- 필터 위치 2 (슬라이드) -->
+    <rect x="138" y="45" width="88" height="88" fill="#e67e22" opacity="0.3" stroke="#e67e22" stroke-width="2.5" stroke-dasharray="5,3"/>
+    <text x="182" y="93" text-anchor="middle" font-size="11" fill="#b8860b" font-weight="bold">위치②</text>
+    <path d="M 100 160 Q 160 185 188 135" stroke="#c0392b" stroke-width="1.6" fill="none" marker-end="url(#arrConv)"/>
+    <text x="160" y="200" text-anchor="middle" font-size="10.5" fill="#c0392b" font-style="italic">한 칸씩 슬라이딩</text>
+
+    <!-- 필터 자체 -->
+    <text x="420" y="30" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">필터 W (작음, 예 5×5)</text>
+    <rect x="370" y="55" width="100" height="100" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+    <g stroke="#bdc3c7" stroke-width="0.8">
+      <line x1="390" y1="55" x2="390" y2="155"/><line x1="410" y1="55" x2="410" y2="155"/><line x1="430" y1="55" x2="430" y2="155"/><line x1="450" y1="55" x2="450" y2="155"/>
+      <line x1="370" y1="75" x2="470" y2="75"/><line x1="370" y1="95" x2="470" y2="95"/><line x1="370" y1="115" x2="470" y2="115"/><line x1="370" y1="135" x2="470" y2="135"/>
+    </g>
+    <line x1="378" y1="63" x2="462" y2="147" stroke="#16a085" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+    <text x="420" y="180" text-anchor="middle" font-size="10.5" fill="#16a085">↘ 대각 패턴 검출기</text>
+
+    <!-- 출력 맵 -->
+    <text x="640" y="30" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">출력 = Activation Map</text>
+    <rect x="560" y="55" width="160" height="160" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <g stroke="#cfd6da" stroke-width="0.8">
+      <line x1="600" y1="55" x2="600" y2="215"/><line x1="640" y1="55" x2="640" y2="215"/><line x1="680" y1="55" x2="680" y2="215"/>
+      <line x1="560" y1="95" x2="720" y2="95"/><line x1="560" y1="135" x2="720" y2="135"/><line x1="560" y1="175" x2="720" y2="175"/>
+    </g>
+    <rect x="560" y="55" width="40" height="40" fill="#27ae60"/>
+    <text x="580" y="80" text-anchor="middle" fill="white" font-size="12">0.9</text>
+    <rect x="600" y="55" width="40" height="40" fill="#a9dfbf"/>
+    <text x="620" y="80" text-anchor="middle" fill="#2c3e50" font-size="12">0.2</text>
+    <text x="640" y="245" text-anchor="middle" font-size="10.5" fill="#7f8c8d">각 위치의 "패턴 점수"가 칸을 채움</text>
+
+    <line x1="475" y1="105" x2="555" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrConv)"/>
+  </svg>
+  <div class="figure-caption">작은 필터 W를 입력 위에서 한 칸씩 옮기며(slide) 곱한다. 각 위치의 결과가 모여 <em>activation map</em>(특징 맵)을 이룬다.</div>
+</div>
+
+<div class="formula-block">
+  Convolution: &nbsp; a(i, j) = f( Σₚ Σ_q W(p, q) · X(i+p, j+q) + b )<br><br>
+  같은 W를 모든 (i, j) 위치에 반복 적용 → 출력 맵 a
+</div>
+
+<div class="key">
+Convolution = <strong>"같은 작은 필터 W를 이미지의 모든 위치로 슬라이딩하며 곱하기"</strong>. 한 자리만 보는 국소 연결을, 모든 위치로 확장하는 장치다.
+</div>
+
+<div class="example">
+입력이 7×7이고 필터가 3×3이면, 필터를 한 칸씩 옮길 수 있는 자리는 가로 5칸·세로 5칸 → 5×5 = 25번 곱셈을 반복한다(7−3+1=5). 같은 필터 1개로 25개의 출력값을 만들어 5×5 맵을 채운다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[42:13]</span>
+  <div class="korean">"지금 이 슬라이딩 윈도우를 사용하는 게 convolution operation이에요. convolution을 한다는 게 바로 이거예요 — 작은 W를 큰 입력 위에서 한 칸씩 미끄러뜨리는 거."</div>
+  <span class="interpret">💬 풀어쓰면: "sliding window"라는 말이 핵심. 신호처리에서 배운 convolution과 똑같은 연산을, 이미지에서 "패턴 훑기"로 재사용하는 것뿐이다.</span>
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. 내적 = "패턴이 거기 있나?"의 측정 <span class="timestamp">19:52</span></h2>
+
+<p>그렇다면 "필터 W를 영역에 곱한다"는 게 정확히 무슨 의미일까? 교수님이 던지는 질문이 바로 그것이다. 핵심은 <strong>내적(inner product)</strong>이다. 필터 W와 이미지 영역을 칸끼리 곱해 더하면(=내적), 그 값은 <strong>"이 영역에 필터가 찾는 패턴이 얼마나 들어 있나"</strong>를 잰다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[19:52]</span>
+  <div class="english">"What is the meaning of this multiplication? So as you can see here, the [pattern] inside of the W and the [pattern] inside of the red box are the same, right? If the W pattern is included — if the [small] parts are included — you can measure the existence of the pattern."</div>
+  <div class="korean">"이 곱셈이 무슨 의미일까요? 보면, 필터 W 안에 있는 패턴이랑 빨간 박스(이미지 영역) 안에 있는 패턴이 같죠? W의 패턴이 그 영역에 포함돼 있으면 — 그 작은 부분이 들어 있으면 — 패턴의 존재(existence)를 측정할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 내적이 크다 = "필터 모양과 영역 모양이 닮았다" = "그 패턴이 거기 있다". 내적이 작다 = "안 닮았다" = "그 패턴 없음". 즉 내적은 닮음 점수(matching score)다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: 내적이 크면 "패턴 있음", 작으면 "패턴 없음"</div>
+  <svg viewBox="0 0 800 290">
+    <!-- 케이스 1: 매칭 -->
+    <text x="200" y="30" text-anchor="middle" font-size="12.5" fill="#16a085" font-weight="bold">① 필터 ≈ 영역 (패턴 일치)</text>
+    <!-- 필터 -->
+    <rect x="55" y="55" width="80" height="80" fill="#fff" stroke="#16a085" stroke-width="2"/>
+    <line x1="62" y1="62" x2="128" y2="128" stroke="#16a085" stroke-width="7" stroke-linecap="round"/>
+    <text x="95" y="152" text-anchor="middle" font-size="10" fill="#16a085">필터 W (↘)</text>
+    <text x="160" y="100" text-anchor="middle" font-size="20" fill="#2c3e50">·</text>
+    <!-- 영역 -->
+    <rect x="185" y="55" width="80" height="80" fill="#eafaf1" stroke="#16a085" stroke-width="2"/>
+    <line x1="192" y1="62" x2="258" y2="128" stroke="#2c3e50" stroke-width="7" stroke-linecap="round"/>
+    <text x="225" y="152" text-anchor="middle" font-size="10" fill="#16a085">영역 (↘)</text>
+    <text x="290" y="100" text-anchor="middle" font-size="20" fill="#2c3e50">=</text>
+    <rect x="310" y="72" width="70" height="46" rx="6" fill="#27ae60"/>
+    <text x="345" y="101" text-anchor="middle" fill="white" font-size="16" font-weight="bold">0.95</text>
+    <text x="345" y="152" text-anchor="middle" font-size="10.5" fill="#27ae60" font-weight="bold">큰 값 → 패턴 있음 ✓</text>
+
+    <!-- 케이스 2: 불일치 -->
+    <text x="200" y="200" text-anchor="middle" font-size="12.5" fill="#c0392b" font-weight="bold" transform="translate(0,-10)">② 필터 ≠ 영역 (패턴 불일치)</text>
+    <rect x="55" y="200" width="80" height="80" fill="#fff" stroke="#16a085" stroke-width="2"/>
+    <line x1="62" y1="207" x2="128" y2="273" stroke="#16a085" stroke-width="7" stroke-linecap="round"/>
+    <text x="160" y="245" text-anchor="middle" font-size="20" fill="#2c3e50">·</text>
+    <rect x="185" y="200" width="80" height="80" fill="#fdedec" stroke="#e74c3c" stroke-width="2"/>
+    <line x1="192" y1="240" x2="258" y2="240" stroke="#2c3e50" stroke-width="7" stroke-linecap="round"/>
+    <text x="225" y="297" text-anchor="middle" font-size="10" fill="#c0392b">영역 (— 가로)</text>
+    <text x="290" y="245" text-anchor="middle" font-size="20" fill="#2c3e50">=</text>
+    <rect x="310" y="217" width="70" height="46" rx="6" fill="#f5b7b1"/>
+    <text x="345" y="246" text-anchor="middle" fill="#922b21" font-size="16" font-weight="bold">0.1</text>
+    <text x="345" y="297" text-anchor="middle" font-size="10.5" fill="#c0392b" font-weight="bold">작은 값 → 패턴 없음 ✗</text>
+
+    <!-- 설명 박스 -->
+    <rect x="440" y="70" width="330" height="150" rx="10" fill="#fff8e1" stroke="#e67e22"/>
+    <text x="605" y="100" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">내적(inner product)의 의미</text>
+    <text x="460" y="130" font-size="12" fill="#2c3e50">⟨W, 영역⟩ = Σ (필터칸 × 영역칸)</text>
+    <text x="460" y="158" font-size="12" fill="#2c3e50">• 모양이 닮을수록 → 값이 큼</text>
+    <text x="460" y="182" font-size="12" fill="#2c3e50">• 안 닮을수록 → 값이 작음</text>
+    <text x="460" y="208" font-size="12" fill="#c0392b" font-weight="bold">→ 곧 "패턴 존재 점수"</text>
+  </svg>
+  <div class="figure-caption">필터와 영역의 내적은 <em>닮은 정도</em>를 잰다. 닮으면 큰 값(패턴 있음), 안 닮으면 작은 값(패턴 없음).</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[43:56]</span>
+  <div class="korean">"그래서 정확하게 그 지점에 내려가는 대각(↘)이 있으면 내적 값이 가장 크고, 없으면 가장 작게 나오죠. 근데 말하고 싶은 건, 값 하나가 아니라 영역마다 다 나오니까 — activation이 값 하나가 아니고 매트릭스(matrix) 형태로 나와요."</div>
+  <span class="interpret">💬 풀어쓰면: 두 가지를 한 번에 정리 — (1) 내적은 패턴 닮음 점수, (2) 모든 위치에서 재니까 결과가 "하나의 숫자"가 아니라 "숫자들의 격자(matrix=activation map)"가 된다. MLP가 스칼라 1개였던 것과 결정적으로 다른 지점.</span>
+</div>
+
+<div class="formula-block">
+  내적(패턴 점수): &nbsp; ⟨W, region⟩ = Σₖ wₖ · xₖ<br><br>
+  값이 크다 → 패턴 있음 &nbsp;|&nbsp; 값이 작다 → 패턴 없음
+</div>
+
+<div class="key">
+필터·영역의 <strong>내적</strong>은 "그 자리에 이 패턴이 있나"를 재는 점수다. MLP는 이걸 한 번만(스칼라), CNN은 모든 위치에서(매트릭스) 잰다.
+</div>
+
+<details class="toggle-section">
+  <summary>📖 [개념] 왜 내적이 "닮음"을 재는가 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>두 벡터 a, b의 내적은 <code>a·b = ‖a‖‖b‖cos θ</code>다. 여기서 θ는 두 벡터 사이 각도. 방향이 비슷할수록(θ가 작을수록) cos θ가 1에 가까워 내적이 커진다. 즉 내적은 "방향이 얼마나 일치하는가"를 재는 도구다.</p>
+    <p>필터 W와 이미지 영역을 각각 길게 펼친 벡터로 보면, 두 모양이 닮았다 = 두 벡터의 방향이 같다 = 내적이 크다. 그래서 "↘ 필터"가 "↘ 영역"을 만나면 내적이 최대가 되고, "— 가로 영역"을 만나면 작아진다. CNN의 패턴 검출은 결국 이 단순한 기하학에 기댄다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Translation Invariance — 위치를 기억하지 않아도 되는 이유 <span class="timestamp">26:27</span></h2>
+
+<p>같은 필터를 모든 위치로 슬라이딩하므로, 패턴이 <strong>어디에 있든</strong> 같은 필터가 검출한다. 그래서 분류(classification)에서는 "X가 어디에 있는지"를 정확히 기억할 필요가 없다 — 있는지 없는지만 알면 된다. 이것이 CNN이 위치 변형에 강한 이유, <strong>translation invariance(이동 불변성)</strong>다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[26:27]</span>
+  <div class="english">"We do [not] need to know about the exact position and size of the object to classify the label of my [target] images. We don't need to know about the size or rotation or [translation]."</div>
+  <div class="korean">"이미지의 라벨을 분류하는 데는 물체의 정확한 위치나 크기를 알 필요가 없어요. 크기나 회전이나 위치 이동을 몰라도 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 분류 문제의 질문은 "여기 X가 있냐?"이지 "X가 정확히 몇 픽셀 지점에 있냐?"가 아니다. 그래서 위치·크기·회전을 무시할 수 있고, 같은 필터를 전 위치에 돌리는 CNN이 딱 맞는다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: 같은 패턴이 어디 있든, 같은 필터가 잡는다</div>
+  <svg viewBox="0 0 800 250">
+    <!-- 이미지 1: 좌상단에 X -->
+    <rect x="50" y="50" width="160" height="160" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <g transform="translate(70,70)">
+      <line x1="0" y1="0" x2="40" y2="40" stroke="#2c3e50" stroke-width="5" stroke-linecap="round"/>
+      <line x1="40" y1="0" x2="0" y2="40" stroke="#2c3e50" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <rect x="64" y="64" width="52" height="52" fill="none" stroke="#16a085" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <text x="130" y="230" text-anchor="middle" font-size="11" fill="#2c3e50">X가 좌상단</text>
+
+    <!-- 이미지 2: 우하단에 X -->
+    <rect x="250" y="50" width="160" height="160" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <g transform="translate(330,150)">
+      <line x1="0" y1="0" x2="40" y2="40" stroke="#2c3e50" stroke-width="5" stroke-linecap="round"/>
+      <line x1="40" y1="0" x2="0" y2="40" stroke="#2c3e50" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <rect x="324" y="144" width="52" height="52" fill="none" stroke="#16a085" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <text x="330" y="230" text-anchor="middle" font-size="11" fill="#2c3e50">X가 우하단</text>
+
+    <!-- 화살표 -->
+    <text x="470" y="135" text-anchor="middle" font-size="26" fill="#16a085">⇒</text>
+
+    <!-- 결과 -->
+    <rect x="510" y="80" width="260" height="100" rx="10" fill="#eafaf1" stroke="#16a085"/>
+    <text x="640" y="112" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">같은 ✕ 필터가</text>
+    <text x="640" y="138" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">두 위치 모두에서 반응</text>
+    <text x="640" y="164" text-anchor="middle" font-size="11.5" fill="#16a085">→ "X 있음" 판정은 동일</text>
+  </svg>
+  <div class="figure-caption">필터를 전 위치로 슬라이딩하니, X가 좌상단이든 우하단이든 같은 필터가 검출한다 — 위치가 바뀌어도 결과 불변(translation invariance).</div>
+</div>
+
+<p>단, 반대로 <strong>"물체가 어디에 있는지"를 알아야 하는 문제</strong>(localization, object detection)라면 위치 정보를 버리면 안 된다. 교수님은 이 경계를 분명히 한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[48:33]</span>
+  <div class="english">"So we don't need to remember the exact position of the parts, according to your problem. If your problem is related to the [localization / object detection], that means we should know about the exact position. So if you want to solve that kind of problem, then you should remember the [position] information."</div>
+  <div class="korean">"문제에 따라 다른데, (분류라면) 부분들의 정확한 위치를 기억할 필요가 없어요. 하지만 문제가 localization(위치 검출)이라면 정확한 위치를 알아야 하죠. 그런 문제를 풀려면 위치 정보를 기억해야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: "위치 무시"는 공짜 미덕이 아니라 분류 문제에 한정된 선택이다. 객체가 어디 있는지 찾아야 하면(detection), 오히려 위치를 보존해야 한다 — 문제 종류에 맞춰 설계가 달라진다.</span>
+</div>
+
+<table>
+  <tr><th>구분</th><th>Classification (분류)</th><th>Localization / Detection (위치 검출)</th></tr>
+  <tr><td><strong>질문</strong></td><td>"이미지에 무엇이 있나?"</td><td>"그게 어디에 있나?"</td></tr>
+  <tr><td><strong>위치 정보</strong></td><td>필요 없음 (무시 OK)</td><td>반드시 필요 (보존해야 함)</td></tr>
+  <tr><td><strong>translation invariance</strong></td><td>장점 (강건함)</td><td>그대로 쓰면 위치를 잃음</td></tr>
+  <tr><td><strong>예</strong></td><td>"이 사진은 고양이"</td><td>"고양이가 좌표 (x, y)에"</td></tr>
+</table>
+
+<div class="key">
+같은 필터를 전 위치로 슬라이딩 → <strong>위치가 바뀌어도 패턴을 검출</strong>(translation invariance). 분류엔 큰 장점이지만, 위치 검출 문제에선 위치를 일부러 보존해야 한다.
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Receptive Field & Activation Map <span class="timestamp">30:02</span></h2>
+
+<p>국소 연결을 정식 용어로 부르면 <strong>receptive field(수용 영역)</strong>다 — 한 히든 뉴런이 "들여다보는" 작은 입력 영역. 그리고 한 필터를 전 위치로 슬라이딩한 결과 격자가 <strong>activation map(= feature map, 특징 맵)</strong>이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[30:25]</span>
+  <div class="english">"So we put this [region] as the receptive field — receptive fields. So the size is 5×5, because the [filter] vector is [that size]. So we can divide the whole image into multiple receptive fields by [that] size."</div>
+  <div class="korean">"이 영역을 receptive field(수용 영역)라고 불러요. 크기는 5×5인데, 필터 벡터가 그 크기이기 때문이에요. 그래서 전체 이미지를 그 크기의 여러 receptive field로 나눌 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: receptive field = 한 뉴런이 보는 창문(window). 필터가 5×5면 receptive field도 5×5. 이미지는 이런 창문들로 촘촘히 덮인다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: Receptive Field — 한 뉴런이 보는 5×5 창문</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arrRF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 입력 격자 -->
+    <text x="130" y="30" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">입력 이미지</text>
+    <rect x="40" y="45" width="180" height="180" fill="#ecf0f1" stroke="#bdc3c7"/>
+    <g stroke="#cfd6da" stroke-width="0.7">
+      <line x1="76" y1="45" x2="76" y2="225"/><line x1="112" y1="45" x2="112" y2="225"/><line x1="148" y1="45" x2="148" y2="225"/><line x1="184" y1="45" x2="184" y2="225"/>
+      <line x1="40" y1="81" x2="220" y2="81"/><line x1="40" y1="117" x2="220" y2="117"/><line x1="40" y1="153" x2="220" y2="153"/><line x1="40" y1="189" x2="220" y2="189"/>
+    </g>
+    <!-- receptive field 강조 -->
+    <rect x="76" y="81" width="72" height="72" fill="#3498db" opacity="0.4" stroke="#3498db" stroke-width="3"/>
+    <text x="112" y="122" text-anchor="middle" font-size="11" fill="#1f4e79" font-weight="bold">5×5</text>
+    <text x="112" y="138" text-anchor="middle" font-size="9.5" fill="#1f4e79">receptive field</text>
+
+    <!-- 화살표 -->
+    <line x1="225" y1="117" x2="290" y2="117" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRF)"/>
+    <!-- 뉴런 -->
+    <circle cx="330" cy="117" r="28" fill="#16a085"/>
+    <text x="330" y="113" text-anchor="middle" fill="white" font-size="10" font-weight="bold">히든</text>
+    <text x="330" y="127" text-anchor="middle" fill="white" font-size="10" font-weight="bold">뉴런</text>
+    <line x1="358" y1="117" x2="410" y2="117" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRF)"/>
+    <rect x="415" y="100" width="60" height="34" rx="5" fill="#27ae60"/>
+    <text x="445" y="122" text-anchor="middle" fill="white" font-size="12">값 1개</text>
+
+    <!-- 설명 -->
+    <rect x="510" y="70" width="260" height="110" rx="10" fill="#fff8e1" stroke="#e67e22"/>
+    <text x="640" y="100" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">핵심 정리</text>
+    <text x="528" y="126" font-size="11.5" fill="#2c3e50">• 뉴런 1개 ↔ 작은 창문 1개</text>
+    <text x="528" y="148" font-size="11.5" fill="#2c3e50">• 창문 크기 = 필터 크기 (5×5)</text>
+    <text x="528" y="170" font-size="11.5" fill="#2c3e50">• 창문을 옮기면 다음 뉴런</text>
+  </svg>
+  <div class="figure-caption">receptive field는 한 뉴런이 들여다보는 작은 입력 영역. 그 크기는 필터 크기와 같다(여기선 5×5).</div>
+</div>
+
+<p>이 필터를 입력 전체로 슬라이딩하면, 각 위치의 출력값이 모여 하나의 격자 — <strong>activation map</strong>이 된다. 입력이 32×32이고 필터가 5×5라면, 출력 맵은 <code>32 − 5 + 1 = 28</code>, 즉 28×28이 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[32:33]</span>
+  <div class="english">"The 28 by 28 activation map — the [one] activation map is calculated for [one filter]. Those neurons are connected to [a] small region... if they [respond strongly to] a small region, you think this small region contains the similar pattern [described by the filter] vector."</div>
+  <div class="korean">"28×28 activation map — 하나의 activation map이 하나의 필터에 대해 계산돼요. 그 뉴런들은 작은 영역에 연결돼 있고... 어떤 작은 영역에 강하게 반응하면, 그 영역이 (필터가 나타내는) 비슷한 패턴을 담고 있다고 보는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: activation map의 각 칸 = "그 위치 영역이 이 필터 패턴을 얼마나 담고 있나"의 점수. 맵이 밝게 켜진 자리 = 그 패턴이 발견된 자리. 필터 1개 → 맵 1장.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: 32×32 입력 → (5×5 필터) → 28×28 Activation Map</div>
+  <svg viewBox="0 0 800 230">
+    <defs>
+      <marker id="arrMap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="50" y="50" width="150" height="150" fill="#d6eaf8" stroke="#3498db" stroke-width="2"/>
+    <text x="125" y="125" text-anchor="middle" font-size="15" fill="#1f4e79" font-weight="bold">32 × 32</text>
+    <text x="125" y="225" text-anchor="middle" font-size="11" fill="#2c3e50">입력 이미지</text>
+
+    <line x1="205" y1="125" x2="280" y2="125" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMap)"/>
+    <rect x="290" y="95" width="60" height="60" fill="#fff" stroke="#16a085" stroke-width="2"/>
+    <line x1="297" y1="102" x2="343" y2="148" stroke="#16a085" stroke-width="5" stroke-linecap="round"/>
+    <text x="320" y="175" text-anchor="middle" font-size="11" fill="#16a085">5×5 필터</text>
+    <text x="320" y="80" text-anchor="middle" font-size="11" fill="#7f8c8d">convolution</text>
+
+    <line x1="355" y1="125" x2="430" y2="125" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMap)"/>
+    <rect x="440" y="60" width="132" height="132" fill="#d5f5e3" stroke="#27ae60" stroke-width="2"/>
+    <text x="506" y="122" text-anchor="middle" font-size="15" fill="#1e8449" font-weight="bold">28 × 28</text>
+    <text x="506" y="217" text-anchor="middle" font-size="11" fill="#2c3e50">activation map</text>
+
+    <rect x="610" y="75" width="160" height="100" rx="10" fill="#2c3e50"/>
+    <text x="690" y="105" text-anchor="middle" font-size="12" fill="#ecf0f1">출력 크기 공식</text>
+    <text x="690" y="135" text-anchor="middle" font-size="14" fill="#fff" font-family="monospace">N − F + 1</text>
+    <text x="690" y="160" text-anchor="middle" font-size="13" fill="#a9dfbf" font-family="monospace">32 − 5 + 1 = 28</text>
+  </svg>
+  <div class="figure-caption">필터 1개를 슬라이딩하면 맵 1장이 나온다. 입력 32×32에 5×5 필터 → <code>32−5+1=28</code> → 28×28 activation map.</div>
+</div>
+
+<div class="formula-block">
+  출력 한 변의 크기: &nbsp; N_out = N_in − F + 1<br><br>
+  (예: 32 − 5 + 1 = 28) &nbsp;&nbsp;·&nbsp;&nbsp; 필터 1개 → activation map 1장
+</div>
+
+<div class="example">
+입력 32×32에 5×5 receptive field를 한 칸씩 옮기면 가로 28번·세로 28번 놓을 수 있다(32−5+1=28). 즉 28×28 = 784개의 뉴런이 각자 자기 창문(5×5)을 보고 값 하나씩 내며, 그 784개 값이 모여 한 장의 activation map이 된다.
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. [한국어 정리] MLP vs CNN, 그리고 X 검출의 직관 <span class="timestamp">37:20</span></h2>
+
+<p>강의 중반, 교수님이 영어 설명을 멈추고 한국어로 길게 정리하는 대목이다. "가장 핵심은 MLP와 CNN의 차이를 이해하는 것"이라며, 지금까지의 흐름을 학생 눈높이로 다시 묶어 준다. 이 구간이 오늘 강의에서 개념이 가장 또렷하게 정리되는 부분이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[37:20]</span>
+  <div class="korean">"제가 생각하기에 가장 핵심은 MLP랑 CNN 차이를 이해하는 거예요. MLP를 쓴다고 하면, 히든 레이어에 있는 히든 뉴런은 인풋이랑 다 연결이 되기 때문에 전체 이미지에 있는 어떤 패턴을 찾으려고 하는 거예요. 그래서 히든 뉴런 하나마다 스칼라 값(value) 하나가 나오죠."</div>
+  <span class="interpret">💬 풀어쓰면: MLP의 정체 = "전체 이미지 통짜 패턴 검출기, 출력은 값 하나". 이 한 문장이 §5에서 본 그림 그대로다. 교수님이 영어로 흩어 말했던 걸 한국어로 한 번에 묶어 준다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[37:20]</span>
+  <div class="korean">"우리가 E/F 예제에서 한 걸 생각해 보면, E에 해당하는 이미지가 들어오면 국소 패턴이 다 있는 거니까 activation 돼서 1이 되고, 다른 문자가 들어오면 0, 또 다른 게 들어오면... 결국 고차원 이미지가 2차원 정보로 줄어드는데, 이 2D 정보면 E/F를 구분하기에 충분하죠. 이제 그게 학습이 되는 거고요."</div>
+  <span class="interpret">💬 풀어쓰면: 거대한 픽셀 이미지 → 의미 있는 2차원 feature vector로 압축. 그 짧은 벡터만으로 분류가 끝난다. "특징을 잘 뽑으면 분류는 쉬워진다"는 §2의 메시지가 여기서 완성된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[38:40]</span>
+  <div class="korean">"제가 여태까지 영어로 얘기한 게, E/F가 왜 쉬웠냐면 — 글자가 8×8 안에 테두리는 다 비어 있고, 문자가 가운데에 딱 있고, 센터가 항상 센터고, 똑바로 서 있었거든요. 근데 그건 사실 실제 이미지(real image)에선 안 맞잖아요. 크기가 다 다르고, 사람이 쓰면 글씨 크기도 위치도 제각각이고요. 그래서 E/F는 굉장히 단순화된 버전의 문제였어요. CNN은 그런 변형(위치·크기·회전)을 없애서 실제 이미지 데이터를 잘 풀기 위한 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: §3~§4를 한국어로 재확인. "E/F가 쉬웠던 건 문제를 차려놨기 때문"이라는 복선의 회수. CNN의 존재 이유 = 실제 이미지의 변형을 견디기.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[40:58]</span>
+  <div class="korean">"제 문제는 이미지에서 X 알파벳을 검출하는 건데, 그냥 작은 조각들을 조합하면 X인지 아닌지 알 수 있을 것 같아요. MLP는 하나가 전체 인풋이랑 다 연결돼 있었다면, LeCun이 구현한 건 히든 뉴런들이 전체가 아니라 일부분하고만 연결되도록 한 거예요. 그래서 전체 이미지에서 아래로 내려가는 대각(다이아몬드) 패턴이 어디에 얼마나 있는지, 크로스가 몇 개 있는지, 올라가는 대각이 몇 개 있는지 — 다운워드 몇 개 + 크로스 1개 + 업워드 몇 개면 X라고 판단할 수 있는 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: §6(X 분해) + §7(국소 연결)의 한국어 종합. "작은 패턴을 세서 조합" = CNN의 검출 논리. ↘ 있고 + ✕ 1개 + ↗ 있으면 → X. 위치를 외우는 게 아니라 "개수/존재"를 센다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: X 검출의 직관 — 작은 패턴을 세서 조합</div>
+  <svg viewBox="0 0 800 260">
+    <defs>
+      <marker id="arrKR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- X 이미지 -->
+    <rect x="40" y="55" width="150" height="150" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="60" y1="75" x2="170" y2="185" stroke="#2c3e50" stroke-width="9" stroke-linecap="round"/>
+    <line x1="170" y1="75" x2="60" y2="185" stroke="#2c3e50" stroke-width="9" stroke-linecap="round"/>
+    <text x="115" y="230" text-anchor="middle" font-size="11" fill="#2c3e50">입력: X 이미지</text>
+
+    <line x1="195" y1="130" x2="250" y2="130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrKR)"/>
+
+    <!-- 검출 카운트 -->
+    <rect x="265" y="60" width="230" height="140" rx="8" fill="#f8f9fa" stroke="#bdc3c7"/>
+    <text x="380" y="85" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">필터별 검출 결과</text>
+    <text x="285" y="115" font-size="13" fill="#16a085">↘ 대각:</text>
+    <text x="460" y="115" text-anchor="end" font-size="13" fill="#16a085" font-weight="bold">있음 ✓</text>
+    <text x="285" y="145" font-size="13" fill="#e67e22">✕ 크로스:</text>
+    <text x="460" y="145" text-anchor="end" font-size="13" fill="#e67e22" font-weight="bold">1개 ✓</text>
+    <text x="285" y="175" font-size="13" fill="#9b59b6">↗ 대각:</text>
+    <text x="460" y="175" text-anchor="end" font-size="13" fill="#9b59b6" font-weight="bold">있음 ✓</text>
+
+    <line x1="500" y1="130" x2="555" y2="130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrKR)"/>
+
+    <!-- 결론 -->
+    <rect x="570" y="90" width="200" height="80" rx="10" fill="#27ae60"/>
+    <text x="670" y="125" text-anchor="middle" fill="white" font-size="16" font-weight="bold">"이건 X다"</text>
+    <text x="670" y="150" text-anchor="middle" fill="#d5f5e3" font-size="11">위치는 안 외워도 됨</text>
+
+    <text x="400" y="245" text-anchor="middle" font-size="11.5" fill="#7f8c8d" font-style="italic">전체를 통째로 외우지 않고, 작은 부분의 존재/개수를 세서 전체를 판정한다.</text>
+  </svg>
+  <div class="figure-caption">교수님 한국어 정리의 시각화: "↘ 있고, ✕ 하나, ↗ 있으면 → X". 작은 패턴의 조합으로 전체 의미를 읽는 CNN의 논리.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[42:13]</span>
+  <div class="korean">"그런 아이디어를 어떻게 convolution 기반 연산으로 구현할 것인가까지 얘기하는 거죠. CNN은 전체만 연결되는 게 아니고 작은 영역(local region)만 연결되도록 한다 — 그게 핵심이고, convolution 방식으로 구현이 돼요. MLP는 히든 뉴런 하나가 activation 값 하나가 나오는데, CNN은 인풋은 큰데 필터(W)는 작으니까 W가 곱해질 수 있는 영역이 많잖아요. 그래서 슬라이딩 윈도우를 쓰는 convolution operation인 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: §8(convolution)의 한국어 종합. "입력 크고 + 필터 작다 → 곱할 자리가 많다 → 슬라이딩". MLP=값 하나, CNN=슬라이딩해서 맵 하나. 이 대비가 오늘의 결론.</span>
+</div>
+
+<table>
+  <tr><th>질문</th><th>MLP의 답</th><th>CNN의 답</th></tr>
+  <tr><td>히든 뉴런이 보는 것은?</td><td>전체 이미지</td><td>작은 영역(receptive field)</td></tr>
+  <tr><td>W(가중치/필터) 크기는?</td><td>이미지만큼 큼</td><td>작음 (5×5)</td></tr>
+  <tr><td>한 뉴런/필터의 출력은?</td><td>스칼라 값 1개</td><td>매트릭스(activation map)</td></tr>
+  <tr><td>패턴을 보는 방식은?</td><td>전체 통짜로 한 번</td><td>슬라이딩하며 모든 위치에서</td></tr>
+  <tr><td>위치가 바뀌면?</td><td>패턴이 깨짐</td><td>같은 필터가 그대로 검출</td></tr>
+</table>
+
+<div class="key">
+이 섹션이 오늘 강의의 심장: <strong>MLP = 전체 연결·값 하나, CNN = 국소 연결·슬라이딩·맵 하나.</strong> 작은 패턴들의 존재를 세서 전체를 판정한다.
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Pooling — 대표값 하나로 줄이기 <span class="timestamp">46:42</span></h2>
+
+<p>convolution으로 activation map을 얻은 뒤, 교수님은 <strong>pooling(풀링)</strong>을 도입한다. 핵심 아이디어는 "작은 영역에서 <strong>대표값 하나</strong>만 고르기". 패턴이 정확히 어느 픽셀에 있는지는 중요치 않으니, 영역을 대표하는 값(보통 최댓값)만 남기고 맵의 크기를 줄인다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[46:42]</span>
+  <div class="english">"Okay, so the [pooling] represents — you want to select some representative value. One representative value from the [region that] has the existence of some pattern. So if the small pattern is included in the red region [we keep its representative score]."</div>
+  <div class="korean">"pooling은 대표값(representative value)을 하나 고르는 거예요. 어떤 패턴이 들어 있는 영역에서 대표값 하나만 선택하는 거죠. 작은 패턴이 빨간 영역 안에 있으면, 그 대표 점수만 남기는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: pooling = "이 근방에 패턴 있었으면 그 강도만 한 칸으로 요약". 정확한 위치를 버리고 "있었다/없었다"의 요약만 남긴다 → §10의 위치 무시와 같은 철학.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: Max Pooling — 2×2 영역에서 최댓값 하나만</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arrPool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 28x28 맵 -->
+    <text x="150" y="30" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">activation map (예: 28×28)</text>
+    <g font-size="13" fill="#2c3e50" text-anchor="middle">
+      <rect x="60" y="50" width="45" height="45" fill="#aed6f1" stroke="#2c3e50"/><text x="82" y="78">1</text>
+      <rect x="105" y="50" width="45" height="45" fill="#5dade2" stroke="#2c3e50"/><text x="127" y="78">3</text>
+      <rect x="150" y="50" width="45" height="45" fill="#aed6f1" stroke="#2c3e50"/><text x="172" y="78">2</text>
+      <rect x="195" y="50" width="45" height="45" fill="#d6eaf8" stroke="#2c3e50"/><text x="217" y="78">0</text>
+      <rect x="60" y="95" width="45" height="45" fill="#5dade2" stroke="#2c3e50"/><text x="82" y="123">4</text>
+      <rect x="105" y="95" width="45" height="45" fill="#aed6f1" stroke="#2c3e50"/><text x="127" y="123">2</text>
+      <rect x="150" y="95" width="45" height="45" fill="#d6eaf8" stroke="#2c3e50"/><text x="172" y="123">1</text>
+      <rect x="195" y="95" width="45" height="45" fill="#aed6f1" stroke="#2c3e50"/><text x="217" y="123">2</text>
+    </g>
+    <!-- 2x2 강조 -->
+    <rect x="60" y="50" width="90" height="90" fill="none" stroke="#e74c3c" stroke-width="3"/>
+    <rect x="150" y="50" width="90" height="90" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="5,3"/>
+
+    <line x1="255" y1="95" x2="320" y2="95" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPool)"/>
+    <text x="287" y="83" text-anchor="middle" font-size="10.5" fill="#7f8c8d">max</text>
+
+    <!-- 14x14 결과 -->
+    <text x="430" y="30" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">pooled map (14×14)</text>
+    <g font-size="15" fill="white" text-anchor="middle">
+      <rect x="350" y="55" width="55" height="55" fill="#e74c3c" stroke="#2c3e50"/><text x="377" y="89">4</text>
+      <rect x="405" y="55" width="55" height="55" fill="#e67e22" stroke="#2c3e50"/><text x="432" y="89">2</text>
+    </g>
+    <text x="405" y="135" text-anchor="middle" font-size="10.5" fill="#7f8c8d">빨강 2×2의 max=4, 주황 2×2의 max=2</text>
+
+    <!-- 설명 -->
+    <rect x="500" y="55" width="280" height="120" rx="10" fill="#fff8e1" stroke="#e67e22"/>
+    <text x="640" y="83" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">Pooling이 하는 일</text>
+    <text x="518" y="110" font-size="11.5" fill="#2c3e50">• 2×2 영역 → 값 1개로 요약</text>
+    <text x="518" y="133" font-size="11.5" fill="#2c3e50">• 맵 크기 절반 (28 → 14)</text>
+    <text x="518" y="156" font-size="11.5" fill="#c0392b">• 학습 파라미터 없음!</text>
+  </svg>
+  <div class="figure-caption">2×2 영역마다 최댓값 하나만 남긴다(max pooling). 맵 크기가 절반(28→14)으로 줄고, 정확한 위치 정보는 의도적으로 버린다.</div>
+</div>
+
+<p>중요한 사실: <strong>pooling 층에는 학습할 파라미터가 없다.</strong> 그냥 최댓값/평균값을 고르는 고정 연산이기 때문이다. 파라미터를 가진 것은 convolution 층뿐이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[53:17]</span>
+  <div class="english">"So the picture size is reduced to 14 by 14... how many parameters are included in this pooling layer? There's no parameters, right? Just to select one representative value from some small region. So in the pooling layer there's no [parameters] — only the convolution layer [has parameters]."</div>
+  <div class="korean">"그래서 맵 크기가 14×14로 줄어요... 이 pooling 층에는 파라미터가 몇 개 있을까요? 없어요, 그쵸? 그냥 작은 영역에서 대표값 하나를 고르는 거니까요. pooling 층에는 파라미터가 없고, convolution 층만 파라미터를 가져요."</div>
+  <span class="interpret">💬 풀어쓰면: 시험 포인트 — "pooling은 파라미터 0개". 학습되는 건 오직 convolution의 필터 W뿐. pooling은 크기를 줄이고 위치를 무디게 하는 고정 연산일 뿐이다.</span>
+</div>
+
+<table>
+  <tr><th>관점</th><th>Convolutional Layer</th><th>Pooling Layer</th></tr>
+  <tr><td><strong>역할</strong></td><td>패턴 검출 (필터로 내적)</td><td>크기 축소 / 대표값 요약</td></tr>
+  <tr><td><strong>학습 파라미터</strong></td><td>있음 (필터 W + bias)</td><td><strong>없음 (0개)</strong></td></tr>
+  <tr><td><strong>연산</strong></td><td>convolution (내적)</td><td>max 또는 average 선택</td></tr>
+  <tr><td><strong>크기 변화</strong></td><td>약간 축소 (N−F+1)</td><td>크게 축소 (예 절반)</td></tr>
+</table>
+
+<div class="formula-block">
+  Max Pooling: &nbsp; y = max( 영역 안의 값들 )<br><br>
+  2×2 풀링 → 맵 크기 절반 (28×28 → 14×14) &nbsp;|&nbsp; 학습 파라미터 0개
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[52:44]</span>
+  <div class="english">"After that, I just want to apply the [pooling] operator, because I just want to know about the existence of the parts, all right? So in this layer I decided to divide the feature [map] into four small regions [and keep one value each]."</div>
+  <div class="korean">"그다음에 pooling 연산을 적용하고 싶어요. 왜냐하면 그 부분(패턴)이 있는지 없는지만 알고 싶으니까요. 그래서 이 층에서는 feature map을 작은 영역들로 나누고 (각 영역에서 값 하나씩만 남기기로) 했어요."</div>
+  <span class="interpret">💬 풀어쓰면: pooling의 목적은 "있었나/없었나"의 요약. 정확한 위치는 버리고 존재 여부만 남기니, 자연스럽게 위치 변형에 둔감해지고 계산량도 준다.</span>
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. Convolutional Layer 구조 — 여러 필터, 여러 Feature Map <span class="timestamp">50:05</span></h2>
+
+<p>필터 하나는 패턴 한 종류만 검출한다. 그런데 X에는 ↘, ✕, ↗ 등 여러 패턴이 필요했다. 그래서 한 convolution 층에 <strong>여러 개의 필터</strong>를 둔다. 필터가 4개면 서로 다른 패턴 4종을 검출하고, 결과로 <strong>activation map이 4장</strong> 나온다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[50:05]</span>
+  <div class="english">"First of all, the convolutional layer is introduced. I want to detect some [feature] information [with] the W matrix. So for example, [if] the [input] size is 32 by 32, my first W matrix, the size is 5 by 5. Then four W matrices are introduced — so we want to select four different small patterns. That's why there are four different [filters]."</div>
+  <div class="korean">"우선 convolution 층을 도입해요. W 행렬로 특징 정보를 검출하고 싶은 거죠. 예를 들어 입력이 32×32면, 첫 W 행렬 크기는 5×5예요. 그리고 W 행렬을 네 개 두는데 — 서로 다른 작은 패턴 4종을 고르고 싶기 때문이에요. 그래서 서로 다른 필터가 4개인 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 필터 개수 = 검출하려는 패턴 종류 수. 4개 필터 = "4가지 다른 패턴을 동시에 찾기". 각 필터가 자기 맵을 한 장씩 만들어 → 맵 4장.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: 필터 4개 → Feature Map 4장</div>
+  <svg viewBox="0 0 800 290">
+    <defs>
+      <marker id="arrFilters" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 입력 -->
+    <rect x="40" y="105" width="100" height="100" fill="#d6eaf8" stroke="#3498db" stroke-width="2"/>
+    <text x="90" y="160" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">32×32</text>
+    <text x="90" y="222" text-anchor="middle" font-size="11" fill="#2c3e50">입력</text>
+
+    <!-- 필터 4개 -->
+    <g>
+      <rect x="200" y="40" width="44" height="44" fill="#fff" stroke="#16a085" stroke-width="2"/>
+      <line x1="206" y1="46" x2="238" y2="78" stroke="#16a085" stroke-width="4" stroke-linecap="round"/>
+      <rect x="200" y="95" width="44" height="44" fill="#fff" stroke="#e67e22" stroke-width="2"/>
+      <line x1="206" y1="101" x2="238" y2="133" stroke="#e67e22" stroke-width="4" stroke-linecap="round"/>
+      <line x1="238" y1="101" x2="206" y2="133" stroke="#e67e22" stroke-width="4" stroke-linecap="round"/>
+      <rect x="200" y="150" width="44" height="44" fill="#fff" stroke="#9b59b6" stroke-width="2"/>
+      <line x1="206" y1="188" x2="238" y2="156" stroke="#9b59b6" stroke-width="4" stroke-linecap="round"/>
+      <rect x="200" y="205" width="44" height="44" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+      <line x1="206" y1="227" x2="238" y2="227" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <text x="222" y="272" text-anchor="middle" font-size="11" fill="#2c3e50">4개 필터 (5×5)</text>
+
+    <line x1="150" y1="120" x2="195" y2="62" stroke="#2c3e50" stroke-width="1.3" marker-end="url(#arrFilters)"/>
+    <line x1="150" y1="150" x2="195" y2="117" stroke="#2c3e50" stroke-width="1.3" marker-end="url(#arrFilters)"/>
+    <line x1="150" y1="160" x2="195" y2="172" stroke="#2c3e50" stroke-width="1.3" marker-end="url(#arrFilters)"/>
+    <line x1="150" y1="190" x2="195" y2="227" stroke="#2c3e50" stroke-width="1.3" marker-end="url(#arrFilters)"/>
+
+    <!-- 맵 4장 -->
+    <line x1="250" y1="145" x2="300" y2="145" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFilters)"/>
+    <g>
+      <rect x="320" y="35" width="60" height="60" fill="#d5f5e3" stroke="#16a085" stroke-width="2"/>
+      <text x="350" y="70" text-anchor="middle" font-size="11" fill="#1e8449">map ①</text>
+      <rect x="320" y="100" width="60" height="60" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+      <text x="350" y="135" text-anchor="middle" font-size="11" fill="#b8860b">map ②</text>
+      <rect x="320" y="165" width="60" height="60" fill="#f5eef8" stroke="#9b59b6" stroke-width="2"/>
+      <text x="350" y="200" text-anchor="middle" font-size="11" fill="#6c3483">map ③</text>
+      <rect x="320" y="230" width="60" height="60" fill="#fdedec" stroke="#c0392b" stroke-width="2"/>
+      <text x="350" y="265" text-anchor="middle" font-size="11" fill="#922b21">map ④</text>
+    </g>
+    <text x="350" y="20" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">28×28 × 4장</text>
+
+    <!-- 설명 -->
+    <rect x="430" y="90" width="340" height="110" rx="10" fill="#f8f9fa" stroke="#bdc3c7"/>
+    <text x="600" y="118" text-anchor="middle" font-size="12.5" fill="#2c3e50" font-weight="bold">필터 1개 = 패턴 1종 = 맵 1장</text>
+    <text x="448" y="146" font-size="11.5" fill="#16a085">① ↘ 대각선 검출 맵</text>
+    <text x="448" y="168" font-size="11.5" fill="#e67e22">② ✕ 크로스 검출 맵</text>
+    <text x="610" y="146" font-size="11.5" fill="#9b59b6">③ ↗ 대각선 검출 맵</text>
+    <text x="610" y="168" font-size="11.5" fill="#c0392b">④ — 가로선 검출 맵</text>
+    <text x="600" y="190" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">4개의 "패턴 지도"가 동시에 만들어진다</text>
+  </svg>
+  <div class="figure-caption">필터를 N개 두면 서로 다른 패턴 N종을 검출하고, activation map도 N장 나온다. 필터 개수 = 출력 맵의 깊이(채널 수).</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[55:33]</span>
+  <div class="english">"So for the input, if we apply the four hidden neurons or four filters or four weight matrices, you will get four [feature maps], right? This is a transformed input after applying the weight matrix. If you apply three different [filters], there are three different filters, we will have three different feature [maps], right?"</div>
+  <div class="korean">"입력에 네 개의 필터(가중치 행렬)를 적용하면 feature map이 4장 나오죠? 이건 가중치 행렬을 적용한 뒤의 '변환된 입력'이에요. 만약 서로 다른 필터 3개를 적용하면 feature map이 3장 나오고요."</div>
+  <span class="interpret">💬 풀어쓰면: feature map들은 "원본을 패턴 관점으로 다시 쓴 새 이미지"다. 이 변환된 맵에 또 conv·pool을 쌓으면 더 복잡한 패턴을 찾는 다층 구조가 된다 — 다음 섹션의 핵심.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[54:12]</span>
+  <div class="english">"For each feature map, the 5×5 convolution [filter] is applied. So for the first small region the weights will be multiplied — the [inner product] for this first small region is calculated."</div>
+  <div class="korean">"각 feature map마다 5×5 convolution 필터가 적용돼요. 첫 번째 작은 영역에서 가중치가 곱해지고 — 이 첫 영역의 내적이 계산되는 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 다음 층의 convolution은 "원본 픽셀"이 아니라 "앞 층이 만든 feature map들" 위에서 일어난다. 그래서 층을 쌓을수록 점점 더 고차원 패턴을 보게 된다 — §16의 계층적 특징으로 이어지는 다리.</span>
+</div>
+
+<div class="warning">
+필터 개수와 feature map "장수"를 혼동하지 말 것: 필터 K개를 쓰면 출력 맵이 K장 생긴다(맵의 깊이 = K). 그리고 다음 conv 층의 필터는 이 K장 전체를 함께 받아 처리하므로, 필터의 "깊이"는 입력 맵의 장수와 같아야 한다.
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. 파라미터 세기 — 5×5+1=26, Pooling은 0개 <span class="timestamp">54:27</span></h2>
+
+<p>CNN이 MLP보다 효율적인 이유를 숫자로 확인하는 대목이다. 필터 하나는 5×5=25개의 가중치 + bias 1개 = <strong>26개 파라미터</strong>면 끝이다. 이 작은 필터를 이미지 전체로 슬라이딩하므로, 위치마다 새 가중치를 만들지 않는다(weight sharing). MLP가 이미지 크기만큼 가중치를 쓰던 것과 극적인 차이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[56:10]</span>
+  <div class="english">"Already we calculate the number of [parameters] for each [filter] — there are 25 [weight] values and one bias value, right? So 26 [parameters] will be included [per filter]. The size of the feature [map] is not related to the number of parameters."</div>
+  <div class="korean">"각 필터의 파라미터 수를 세어 보면 — 가중치 값 25개랑 bias 값 1개, 그쵸? 그래서 필터당 26개 파라미터가 들어가요. feature map의 크기는 파라미터 수랑 관계가 없고요."</div>
+  <span class="interpret">💬 풀어쓰면: 결정적 포인트 — 파라미터 수는 필터 크기로만 정해지지, 입력/맵 크기와 무관하다. 32×32든 1000×1000이든 5×5 필터는 똑같이 26개. 이게 CNN이 큰 이미지에도 가벼운 이유.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 5×5 필터의 파라미터 = 25 + 1 = 26</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arrParam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 5x5 필터 -->
+    <text x="120" y="35" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">필터 W (5×5)</text>
+    <g stroke="#2c3e50" stroke-width="1">
+      <rect x="50" y="50" width="140" height="140" fill="#eef5fb"/>
+      <line x1="78" y1="50" x2="78" y2="190"/><line x1="106" y1="50" x2="106" y2="190"/><line x1="134" y1="50" x2="134" y2="190"/><line x1="162" y1="50" x2="162" y2="190"/>
+      <line x1="50" y1="78" x2="190" y2="78"/><line x1="50" y1="106" x2="190" y2="106"/><line x1="50" y1="134" x2="190" y2="134"/><line x1="50" y1="162" x2="190" y2="162"/>
+    </g>
+    <text x="120" y="212" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">25개 가중치</text>
+
+    <text x="220" y="125" text-anchor="middle" font-size="24" fill="#2c3e50">+</text>
+
+    <!-- bias -->
+    <circle cx="290" cy="120" r="32" fill="#e67e22"/>
+    <text x="290" y="116" text-anchor="middle" fill="white" font-size="14" font-weight="bold">bias</text>
+    <text x="290" y="133" text-anchor="middle" fill="white" font-size="13">b</text>
+    <text x="290" y="180" text-anchor="middle" font-size="13" fill="#b8860b" font-weight="bold">1개</text>
+
+    <text x="350" y="125" text-anchor="middle" font-size="24" fill="#2c3e50">=</text>
+
+    <!-- 결과 -->
+    <rect x="395" y="85" width="120" height="70" rx="10" fill="#27ae60"/>
+    <text x="455" y="120" text-anchor="middle" fill="white" font-size="22" font-weight="bold">26</text>
+    <text x="455" y="143" text-anchor="middle" fill="#d5f5e3" font-size="11">파라미터/필터</text>
+
+    <!-- 비교 박스 -->
+    <rect x="545" y="60" width="230" height="130" rx="10" fill="#f8d7da" stroke="#dc3545"/>
+    <text x="660" y="88" text-anchor="middle" font-size="12.5" fill="#721c24" font-weight="bold">MLP였다면?</text>
+    <text x="563" y="115" font-size="11.5" fill="#721c24">32×32 입력 + 히든 1개</text>
+    <text x="563" y="138" font-size="11.5" fill="#721c24">→ 1024개 가중치 필요</text>
+    <text x="563" y="166" font-size="11.5" fill="#c0392b" font-weight="bold">CNN: 26개로 끝 (39배 절약)</text>
+  </svg>
+  <div class="figure-caption">필터 하나의 파라미터는 5×5 가중치(25) + bias(1) = 26개. 입력이 아무리 커도 이 수는 변하지 않는다(weight sharing).</div>
+</div>
+
+<div class="formula-block">
+  필터 1개 파라미터 수 = (F × F) + 1 = (5 × 5) + 1 = 26<br><br>
+  필터 K개 → 26 × K &nbsp;|&nbsp; Pooling 층 → 0 (학습 파라미터 없음)
+</div>
+
+<table>
+  <tr><th>구성</th><th>가중치</th><th>bias</th><th>합계</th></tr>
+  <tr><td>5×5 필터 1개</td><td>25</td><td>1</td><td><strong>26</strong></td></tr>
+  <tr><td>5×5 필터 4개</td><td>100</td><td>4</td><td><strong>104</strong></td></tr>
+  <tr><td>Pooling 층</td><td>0</td><td>0</td><td><strong>0</strong></td></tr>
+  <tr><td>MLP (32×32 → 히든 1개)</td><td>1024</td><td>1</td><td>1025</td></tr>
+</table>
+
+<div class="key">
+CNN이 가벼운 핵심 이유: 작은 필터를 전 위치에 <strong>재사용(weight sharing)</strong>하므로 파라미터가 입력 크기와 무관하다. 5×5 필터는 언제나 26개. Pooling은 0개.
+</div>
+
+<details class="toggle-section">
+  <summary>🎓 [시험 대비] 파라미터 vs Feature Map 크기 — 헷갈리지 말 것 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>두 가지를 분명히 구분하자.</p>
+    <ul>
+      <li><strong>파라미터 수</strong>: 필터 크기와 개수로만 결정. (5×5+1)×K. 입력/맵 크기와 <em>무관</em>.</li>
+      <li><strong>Feature map 크기</strong>: 입력 크기와 필터 크기로 결정. N−F+1. 파라미터 수와 <em>무관</em>.</li>
+    </ul>
+    <p>교수님이 "feature map의 크기는 파라미터 수와 관계없다"고 한 게 바로 이 구분이다. 큰 이미지를 넣으면 맵은 커지지만, 필터(=파라미터)는 그대로다. 시험에서 "32×32 입력에 5×5 필터 4개를 쓸 때 파라미터 수는?" → (25+1)×4 = 104. 맵 크기는? → 28×28×4. 두 답을 섞지 말 것.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. Model 완성과 학습 — 2D Feature Vector, Backprop, 계층적 특징 <span class="timestamp">58:37</span></h2>
+
+<p>이제 조각들을 쌓아 전체 모델을 완성한다. <strong>Conv → Pool → Conv → Pool → …</strong>를 거치며 맵은 점점 작아지고 추상적이 되어, 마지막엔 분류에 충분한 작은 <strong>feature vector</strong>(예: 2차원)로 압축된다. 그 위에 분류기를 붙이면 모델이 완성된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[58:37]</span>
+  <div class="english">"[With] two hidden neurons we will get the two-dimensional [feature] vector, the activation vector. And I told you that this vector is enough to distinguish the classes. So the 2-dimensional activation vector is the feature vector, and this is a transformed [representation] of the original images."</div>
+  <div class="korean">"두 개의 히든 뉴런이면 2차원 feature vector(activation vector)를 얻어요. 그리고 이 벡터면 클래스를 구분하기에 충분하다고 했죠. 그러니까 이 2차원 activation vector가 곧 feature vector이고, 원본 이미지를 변환한 표현인 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: §2의 약속이 여기서 닫힌다 — 거대한 이미지가 conv·pool을 거쳐 단 2차원으로 압축되고, 그 짧은 벡터만으로 분류가 된다. CNN = "좋은 feature vector를 만드는 자동 변환기".</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 전체 CNN 구조 (LeNet 스타일 흐름)</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrArch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 입력 -->
+    <rect x="20" y="105" width="70" height="70" fill="#d6eaf8" stroke="#3498db" stroke-width="2"/>
+    <text x="55" y="145" text-anchor="middle" font-size="11" fill="#1f4e79" font-weight="bold">32×32</text>
+    <text x="55" y="195" text-anchor="middle" font-size="10" fill="#2c3e50">입력</text>
+
+    <line x1="92" y1="140" x2="118" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrArch)"/>
+
+    <!-- conv1 -->
+    <rect x="122" y="100" width="60" height="80" fill="#d5f5e3" stroke="#16a085" stroke-width="2"/>
+    <rect x="128" y="106" width="60" height="80" fill="#d5f5e3" stroke="#16a085" stroke-width="2"/>
+    <text x="158" y="150" text-anchor="middle" font-size="10" fill="#1e8449" font-weight="bold">Conv</text>
+    <text x="158" y="200" text-anchor="middle" font-size="9.5" fill="#2c3e50">28×28×N</text>
+
+    <line x1="190" y1="140" x2="214" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrArch)"/>
+
+    <!-- pool1 -->
+    <rect x="218" y="112" width="48" height="58" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+    <rect x="224" y="118" width="48" height="58" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+    <text x="248" y="150" text-anchor="middle" font-size="10" fill="#b8860b" font-weight="bold">Pool</text>
+    <text x="248" y="200" text-anchor="middle" font-size="9.5" fill="#2c3e50">14×14×N</text>
+
+    <line x1="278" y1="140" x2="302" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrArch)"/>
+
+    <!-- conv2 -->
+    <rect x="306" y="118" width="40" height="46" fill="#d5f5e3" stroke="#16a085" stroke-width="2"/>
+    <rect x="312" y="124" width="40" height="46" fill="#d5f5e3" stroke="#16a085" stroke-width="2"/>
+    <text x="334" y="150" text-anchor="middle" font-size="9.5" fill="#1e8449" font-weight="bold">Conv</text>
+    <text x="334" y="200" text-anchor="middle" font-size="9.5" fill="#2c3e50">10×10</text>
+
+    <line x1="358" y1="140" x2="382" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrArch)"/>
+
+    <!-- pool2 -->
+    <rect x="386" y="124" width="32" height="34" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+    <rect x="392" y="130" width="32" height="34" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+    <text x="410" y="150" text-anchor="middle" font-size="9" fill="#b8860b" font-weight="bold">Pool</text>
+    <text x="410" y="200" text-anchor="middle" font-size="9.5" fill="#2c3e50">5×5</text>
+
+    <line x1="430" y1="140" x2="454" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrArch)"/>
+
+    <!-- flatten -->
+    <g>
+      <rect x="458" y="105" width="14" height="14" fill="#9b59b6"/>
+      <rect x="458" y="121" width="14" height="14" fill="#9b59b6"/>
+      <rect x="458" y="137" width="14" height="14" fill="#9b59b6"/>
+      <rect x="458" y="153" width="14" height="14" fill="#9b59b6"/>
+      <rect x="458" y="169" width="14" height="14" fill="#9b59b6"/>
+    </g>
+    <text x="465" y="200" text-anchor="middle" font-size="9.5" fill="#2c3e50">flatten</text>
+
+    <line x1="478" y1="140" x2="502" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrArch)"/>
+
+    <!-- FC -->
+    <rect x="506" y="115" width="56" height="50" rx="6" fill="#34495e"/>
+    <text x="534" y="138" text-anchor="middle" fill="white" font-size="10" font-weight="bold">FC</text>
+    <text x="534" y="153" text-anchor="middle" fill="#bdc3c7" font-size="9">분류기</text>
+
+    <line x1="566" y1="140" x2="590" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrArch)"/>
+
+    <!-- 2D feature -->
+    <rect x="594" y="120" width="40" height="40" fill="#27ae60"/>
+    <text x="614" y="145" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2D</text>
+    <text x="614" y="200" text-anchor="middle" font-size="9" fill="#2c3e50">feature</text>
+
+    <line x1="638" y1="140" x2="662" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrArch)"/>
+
+    <!-- output -->
+    <rect x="666" y="118" width="110" height="44" rx="6" fill="#c0392b"/>
+    <text x="721" y="138" text-anchor="middle" fill="white" font-size="11" font-weight="bold">클래스 분류</text>
+    <text x="721" y="154" text-anchor="middle" fill="#fadbd8" font-size="10">E? F? X?</text>
+
+    <!-- 라벨 -->
+    <text x="400" y="40" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">Conv·Pool을 반복하며 맵은 작아지고, 특징은 추상적이 된다</text>
+    <text x="400" y="262" text-anchor="middle" font-size="11.5" fill="#16a085">Conv = 패턴 검출 (파라미터 O)</text>
+    <text x="400" y="282" text-anchor="middle" font-size="11.5" fill="#e67e22">Pool = 크기 축소 (파라미터 X)</text>
+  </svg>
+  <div class="figure-caption">입력 → (Conv→Pool) 반복 → flatten → FC 분류기. 큰 이미지가 점점 작은 feature로 압축되어, 마지막엔 2D 벡터만으로 클래스를 가른다.</div>
+</div>
+
+<table>
+  <tr><th>단계</th><th>출력 크기</th><th>학습 파라미터</th><th>비고</th></tr>
+  <tr><td>입력</td><td>32×32</td><td>—</td><td>원본 이미지</td></tr>
+  <tr><td>Conv (5×5, 필터 K개)</td><td>28×28×K</td><td>(25+1)×K</td><td>28 = 32−5+1</td></tr>
+  <tr><td>Pooling (2×2)</td><td>14×14×K</td><td>0</td><td>절반 축소</td></tr>
+  <tr><td>Conv (5×5)</td><td>10×10</td><td>있음</td><td>14−5+1</td></tr>
+  <tr><td>Pooling (2×2)</td><td>5×5</td><td>0</td><td>다시 절반</td></tr>
+  <tr><td>Flatten → FC</td><td>2차원 feature</td><td>있음</td><td>분류에 충분</td></tr>
+</table>
+
+<p>그렇다면 필터 W의 값들은 누가 정할까? <strong>학습(training)</strong>이다. CNN도 MLP와 <strong>같은 학습 절차</strong> — 출력의 오차(error)를 계산하고, 그 오차를 거꾸로 전파(backpropagation)해 필터 가중치를 갱신한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:04:01]</span>
+  <div class="english">"And the same training procedure will be applied — this same procedure will be applied to train our [filters]. So that means we calculate the error, and the error will be propagated, so we will [use] the error to update [the filters] later."</div>
+  <div class="korean">"그리고 똑같은 학습 절차가 적용돼요 — 우리 필터들을 학습시키는 데 같은 절차를 쓰는 거죠. 오차(error)를 계산하고, 그 오차가 (거꾸로) 전파돼서, 나중에 그 오차로 필터를 업데이트하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: CNN의 학습 = MLP와 동일한 backpropagation. 다른 건 구조(국소 연결·weight sharing)뿐, 학습 원리는 똑같다. 필터 값은 사람이 정하는 게 아니라 데이터에서 자동으로 학습된다.</span>
+</div>
+
+<p>마지막으로 교수님은 CNN이 학습하는 특징의 성질을 한 단어로 요약한다 — <strong>계층적 특징(hierarchical features)</strong>. 앞쪽 층은 단순한 선·모서리를, 뒤쪽 층은 그것들이 조합된 더 복잡한 부분·물체를 검출한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:04:43]</span>
+  <div class="english">"So after [training], I want to give you some interpretation about the [features] included in the [CNN] algorithm — [it] detects the hierarchical features. Okay, so let's look for the next lecture. Do you have any questions?"</div>
+  <div class="korean">"학습이 끝나면, CNN 알고리즘이 잡아내는 특징에 대해 해석을 좀 해줄게요 — CNN은 계층적 특징(hierarchical features)을 검출해요. 자, 그럼 다음 강의에서 이어가죠. 질문 있나요?"</div>
+  <span class="interpret">💬 풀어쓰면: CNN이 강력한 진짜 이유 — 층을 쌓을수록 "선 → 모서리 → 부분 → 물체"로 점점 추상적인 특징을 자동으로 학습한다. 오늘 배운 작은 패턴 검출이 층층이 쌓여 계층을 이룬다는 마무리.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 18: 계층적 특징 — 선 → 부분 → 물체</div>
+  <svg viewBox="0 0 800 240">
+    <defs>
+      <marker id="arrHier" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- low -->
+    <rect x="40" y="60" width="160" height="120" rx="8" fill="#d6eaf8" stroke="#3498db" stroke-width="2"/>
+    <text x="120" y="50" text-anchor="middle" font-size="12" fill="#1f4e79" font-weight="bold">저수준 (앞쪽 층)</text>
+    <line x1="65" y1="90" x2="105" y2="130" stroke="#2c3e50" stroke-width="4" stroke-linecap="round"/>
+    <line x1="120" y1="90" x2="120" y2="135" stroke="#2c3e50" stroke-width="4" stroke-linecap="round"/>
+    <line x1="140" y1="95" x2="180" y2="95" stroke="#2c3e50" stroke-width="4" stroke-linecap="round"/>
+    <text x="120" y="165" text-anchor="middle" font-size="11" fill="#2c3e50">선 · 모서리 · 방향</text>
+
+    <line x1="205" y1="120" x2="245" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrHier)"/>
+
+    <!-- mid -->
+    <rect x="250" y="60" width="160" height="120" rx="8" fill="#d5f5e3" stroke="#16a085" stroke-width="2"/>
+    <text x="330" y="50" text-anchor="middle" font-size="12" fill="#1e8449" font-weight="bold">중수준 (중간 층)</text>
+    <circle cx="300" cy="110" r="18" fill="none" stroke="#2c3e50" stroke-width="3"/>
+    <path d="M 345 95 L 365 110 L 345 125" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="330" y="165" text-anchor="middle" font-size="11" fill="#2c3e50">모서리 · 곡선 · 부분</text>
+
+    <line x1="415" y1="120" x2="455" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrHier)"/>
+
+    <!-- high -->
+    <rect x="460" y="60" width="160" height="120" rx="8" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+    <text x="540" y="50" text-anchor="middle" font-size="12" fill="#b8860b" font-weight="bold">고수준 (뒤쪽 층)</text>
+    <circle cx="540" cy="105" r="28" fill="#fadbd8" stroke="#2c3e50" stroke-width="1.5"/>
+    <circle cx="530" cy="100" r="3.5" fill="#2c3e50"/>
+    <circle cx="552" cy="100" r="3.5" fill="#2c3e50"/>
+    <path d="M 528 116 Q 540 126 553 116" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <text x="540" y="165" text-anchor="middle" font-size="11" fill="#2c3e50">물체 · 얼굴 · 전체</text>
+
+    <line x1="625" y1="120" x2="665" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrHier)"/>
+    <rect x="670" y="95" width="110" height="50" rx="8" fill="#c0392b"/>
+    <text x="725" y="118" text-anchor="middle" fill="white" font-size="12" font-weight="bold">분류 결과</text>
+    <text x="725" y="135" text-anchor="middle" fill="#fadbd8" font-size="10">"고양이"</text>
+
+    <text x="400" y="220" text-anchor="middle" font-size="11.5" fill="#7f8c8d" font-style="italic">층이 깊어질수록 단순한 선이 모여 점점 복잡하고 의미 있는 특징이 된다 — 자동으로.</text>
+  </svg>
+  <div class="figure-caption">CNN의 계층적 특징: 앞 층은 선/모서리 같은 단순 패턴을, 뒤 층은 그것들이 조합된 부분·물체를 검출한다. 오늘 배운 "작은 패턴 검출"이 층층이 쌓인 결과.</div>
+</div>
+
+<div class="quote">
+다음 강의 예고: 오늘은 CNN의 구조(국소 연결·convolution·pooling)와 "왜 그렇게 설계했나"의 직관까지 다뤘다. 다음 시간엔 이 필터들을 실제로 학습시키는 과정(backpropagation을 CNN에 적용)과 계층적 특징의 해석으로 이어진다.
+</div>
+
+<div class="key">
+오늘의 종착점: <strong>Conv(패턴 검출) + Pool(요약)을 쌓아 → 작은 feature vector로 압축 → 분류.</strong> 필터는 backprop으로 학습되고, 층이 깊어질수록 <strong>계층적 특징</strong>(선→부분→물체)을 자동으로 잡아낸다.
+</div>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 <span class="timestamp">1:05:12</span></h2>
+
+<p>65분 강의를 한 장으로 정리하면: <strong>"MLP는 왜 실제 이미지에 약한가 → CNN은 무엇을 다르게 했는가"</strong>의 이야기다. 핵심은 "전체를 한 번에"에서 "작은 패턴을 슬라이딩으로"로의 발상 전환이다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 19: 오늘 강의 한 장 요약</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrSum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 문제 -->
+    <rect x="30" y="30" width="740" height="55" rx="8" fill="#e74c3c"/>
+    <text x="400" y="55" text-anchor="middle" fill="white" font-size="14" font-weight="bold">문제: 실제 이미지는 위치·크기·회전이 제각각 → MLP(전체 연결)는 변형에 무너진다</text>
+    <text x="400" y="74" text-anchor="middle" fill="#fadbd8" font-size="11">E/F 예제가 쉬웠던 건 모든 변형을 제거한 "차려진" 셋업이었기 때문</text>
+
+    <line x1="400" y1="88" x2="400" y2="108" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSum)"/>
+
+    <!-- 발상 -->
+    <rect x="30" y="112" width="740" height="50" rx="8" fill="#9b59b6"/>
+    <text x="400" y="135" text-anchor="middle" fill="white" font-size="13.5" font-weight="bold">발상 전환 (Yann LeCun): 전체를 통째로 보지 말고, 작은 패턴들의 조합으로 보자</text>
+    <text x="400" y="153" text-anchor="middle" fill="#f4ecf7" font-size="11">X = ↘ + ✕ + ↗ &nbsp;·&nbsp; 작은 패턴의 존재/개수를 세서 전체를 판정</text>
+
+    <line x1="400" y1="165" x2="400" y2="185" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSum)"/>
+
+    <!-- 메커니즘 3개 -->
+    <rect x="30" y="190" width="235" height="90" rx="8" fill="#3498db"/>
+    <text x="147" y="215" text-anchor="middle" fill="white" font-size="13" font-weight="bold">① 국소 연결 + Convolution</text>
+    <text x="147" y="238" text-anchor="middle" fill="#eaf2f8" font-size="11">작은 필터 W를 전 위치로 슬라이딩</text>
+    <text x="147" y="258" text-anchor="middle" fill="#eaf2f8" font-size="11">내적 = "패턴 있나?" 측정</text>
+    <text x="147" y="274" text-anchor="middle" fill="#d6eaf8" font-size="10.5">→ activation map (N−F+1)</text>
+
+    <rect x="282" y="190" width="235" height="90" rx="8" fill="#16a085"/>
+    <text x="399" y="215" text-anchor="middle" fill="white" font-size="13" font-weight="bold">② Translation Invariance</text>
+    <text x="399" y="238" text-anchor="middle" fill="#d1f2eb" font-size="11">같은 필터를 전 위치에 적용</text>
+    <text x="399" y="258" text-anchor="middle" fill="#d1f2eb" font-size="11">→ 위치 바뀌어도 검출</text>
+    <text x="399" y="274" text-anchor="middle" fill="#a9dfbf" font-size="10.5">분류엔 장점 / 검출엔 위치 보존</text>
+
+    <rect x="534" y="190" width="236" height="90" rx="8" fill="#e67e22"/>
+    <text x="652" y="215" text-anchor="middle" fill="white" font-size="13" font-weight="bold">③ Pooling + 효율</text>
+    <text x="652" y="238" text-anchor="middle" fill="#fdebd0" font-size="11">대표값으로 크기 축소 (28→14)</text>
+    <text x="652" y="258" text-anchor="middle" fill="#fdebd0" font-size="11">Conv 파라미터 5×5+1=26</text>
+    <text x="652" y="274" text-anchor="middle" fill="#fdf2e9" font-size="10.5">Pooling 파라미터 = 0</text>
+
+    <line x1="400" y1="283" x2="400" y2="303" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSum)"/>
+
+    <!-- 결과 -->
+    <rect x="30" y="307" width="740" height="48" rx="8" fill="#27ae60"/>
+    <text x="400" y="330" text-anchor="middle" fill="white" font-size="13.5" font-weight="bold">결과: Conv·Pool을 쌓아 작은 feature vector로 압축 → 분류 / backprop으로 필터 학습 / 계층적 특징</text>
+    <text x="400" y="348" text-anchor="middle" fill="#d5f5e3" font-size="11">선 → 부분 → 물체로 점점 추상화되는 특징을 자동으로 학습</text>
+  </svg>
+  <div class="figure-caption">문제(변형) → 발상(작은 패턴 조합) → 메커니즘(convolution·invariance·pooling) → 결과(압축된 feature + 학습 + 계층적 특징)의 한 장 흐름.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 CNN 핵심 정리</h3>
+
+  <h4>1. 왜 CNN인가 — MLP의 한계</h4>
+  <ul>
+    <li>MLP의 히든 뉴런은 이미지 <strong>전체</strong>에 연결(full connectivity) → 전체 통짜 패턴을 찾음.</li>
+    <li>실제 이미지는 위치·크기·회전이 제각각이라, 위치가 조금만 바뀌어도 MLP가 무너진다.</li>
+    <li>E/F 예제가 쉬웠던 건 모든 변형을 제거한 "정돈된" 셋업이었기 때문.</li>
+  </ul>
+
+  <h4>2. 핵심 발상 — 작은 패턴들의 조합</h4>
+  <ul>
+    <li><strong>Yann LeCun</strong>: 전체를 통째로 보지 말고 작은 부분 패턴들을 검출해 조합하자.</li>
+    <li>X = ↘ 대각 + ✕ 크로스 + ↗ 대각. 부분의 존재/개수를 세서 전체를 판정.</li>
+    <li>구현: 히든 뉴런을 작은 영역에만 연결(<strong>국소 연결, local connectivity</strong>).</li>
+  </ul>
+
+  <h4>3. Convolution & Activation Map</h4>
+  <ul>
+    <li>같은 작은 필터 W를 이미지 전 위치로 <strong>슬라이딩</strong>하며 곱한다 = convolution.</li>
+    <li>필터·영역의 <strong>내적</strong> = "그 패턴이 거기 있나"의 점수 (닮으면 큰 값).</li>
+    <li>필터 1개 → activation map 1장. 출력 크기 = <code>N − F + 1</code> (예: 32−5+1=28).</li>
+    <li>출력은 스칼라가 아니라 <strong>매트릭스(맵)</strong> — MLP와의 결정적 차이.</li>
+  </ul>
+
+  <h4>4. Translation Invariance & Receptive Field</h4>
+  <ul>
+    <li>같은 필터를 전 위치에 적용하니 패턴이 <strong>어디 있든 검출</strong>(이동 불변성).</li>
+    <li>분류(classification)엔 큰 장점. 단, 위치 검출(localization)엔 위치를 보존해야 함.</li>
+    <li><strong>receptive field</strong> = 한 뉴런이 보는 작은 입력 창문(크기 = 필터 크기).</li>
+  </ul>
+
+  <h4>5. Pooling & 파라미터 효율</h4>
+  <ul>
+    <li><strong>Pooling</strong>: 작은 영역의 대표값(보통 max)만 남겨 크기 축소(28→14), 위치를 무디게.</li>
+    <li><strong>Pooling은 학습 파라미터 0개.</strong> 파라미터는 convolution의 필터 W뿐.</li>
+    <li>필터 1개 파라미터 = 5×5 + 1 bias = <strong>26개</strong>. 입력 크기와 무관(weight sharing).</li>
+    <li>필터 개수 = 검출 패턴 종류 = feature map 장수.</li>
+  </ul>
+
+  <h4>6. 모델 완성과 학습</h4>
+  <ul>
+    <li><strong>Conv → Pool</strong>을 반복 → 큰 이미지를 작은 <strong>feature vector</strong>(예 2D)로 압축 → 분류.</li>
+    <li>학습은 MLP와 동일 — 오차를 <strong>backpropagation</strong>으로 전파해 필터를 갱신.</li>
+    <li>층이 깊어질수록 <strong>계층적 특징</strong>(선 → 부분 → 물체)을 자동으로 학습.</li>
+  </ul>
+</div>
+
+<div class="key">
+한 문장 요약: <strong>CNN은 "작은 필터를 전 위치로 슬라이딩(convolution)해 패턴을 검출하고, pooling으로 요약하며, 층을 쌓아 계층적 특징을 자동 학습하는" 신경망</strong>이다. MLP의 전체 연결을 국소 연결 + weight sharing으로 바꾼 것이 모든 차이의 출발점.
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 4_16 인공지능 | 강의자: 김은솔 교수님 | 강의일: 2026.04.16</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (Clova Note) 기반 정리. 손글씨 PDF 없음 — 개념·구조 중심 강의이므로 다이어그램 비중을 높임.</p>
+  <p>💡 이 노트는 강의 녹음 정리. 교수님 직접 발언 인용 박스 34개(영어 원문 26 + 한국어 단독 8) + 인라인 SVG 다이어그램 19개 + 비교 표 6개 + 수식 블록 5개 포함.</p>
+  <p style="text-align:center; margin-top:14px;">2026.04.16 인공지능 강의 노트 | 김은솔 교수님</p>
+</footer>
+
+</body>
+</html>

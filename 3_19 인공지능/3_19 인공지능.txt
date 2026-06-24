@@ -1,0 +1,427 @@
+3/19 인공지능
+2026.03.19 목 오전 10:34 ・ 64분 48초
+조지훈
+
+
+참석자 1 00:22
+According to that information we can define some type of request learning algorithm.
+So we discuss about three different types of the learning algorithm
+
+참석자 1 01:03
+and there is a very spiritual setup.
+
+참석자 1 01:18
+I didn't give you some detailed information related to the RO but if I have some new work version actually to design some environment so if I have if I do some action then the environment will give me some rewards.
+
+참석자 1 01:51
+Original question what was the components of the mashing learning?
+We discussed the size of different components
+
+참석자 1 02:06
+so that was our first part of the semester and we discuss we are discussing about what is the general vization of L which is the very fundamental.
+
+참석자 1 02:21
+So we have on this final number of samples training data set and we will design some 면 AI system based on training data set.
+But what I really want to do is I want to make very good decision for the unsimple steps even though we cannot see the test data set in advance we have the only training data set training information.
+We want to generalize some pattern extraction algorithm to the OS test data.
+
+참석자 1 02:56
+So that is the main underlying very fundamental discussion behind the E system.
+And today I want to talk about some Robal theory behind the generalization of PPS which is the hosting detection
+
+참석자 1 03:20
+complex but I just want to give you the
+
+참석자 1 03:32
+so you don't need to try to understand the full detailed information is included in these slides.
+So I think you don't need to remember this occasion so for the EG so you don't need to remember this equation in terms of the IGZ dismination.
+But if you are interested in this kind of discussion of course you can remember this but in terms of the igzent you don't need to remember this occasion.
+
+참석자 1 04:03
+So the main purpose of this classes I just want to give you a very clear explanation and I just want to give you some deliver very very clearly they only the main flow under the stand generalization of how can you guarantee the performance of Boriginal algorithm to the Unsat.
+So the main equation main theory is the holdings inequality HINGS equation.
+Based on that equation we can guarantee something so that is the main idea.
+So let's go to
+
+참석자 1 04:54
+brief recap related to the related to the last lecture I introduced the perception learning mod already understood about the mechanism of we perfect How can you update the vectors according to the ER
+
+참석자 1 05:26
+Okay So in this slide what I want to say is as I mentioned earlier we should define some performance Laser so we can compare these two hypoteth or this two functions.
+The first one might be the G prime and the second one might be the G2 prime and naturally those two functions are from our hypothesis as our hypothesis was the whole different types of the if number of linear functions those two functions can be included in my linear function by hypothesis that and we can compare those two
+
+참석자 1 06:12
+you can compare the performance of those two functions according to your performance measure.
+So what was our performance measure?
+Something like looks good and looks good Me if my function can classify correctly that makes the performance is very so according to the classification letter the first one is very perfect for given nine data points our pot JIP prime can classify correctly
+
+참석자 1 06:46
+so there is no error zero ER.
+But in terms of this performance measure classification error the second version give us some EDER because the answer represent the Bronchus label.
+So we can compare the Bronchus label and the results from my hypothetic the ER and the three types of the So there are five Eders so we can compare the performance between those two functions.
+We can
+
+참석자 1 07:28
+lecture what I want to say is how can you guarantee the performance of our gen prime function to my UNCMPX data set?
+We just we just the deep prime function to my training data set all right So we don't know we don't have any information related to the test data set right So even though my G prime function is very good for my training data set but if this I the underlying distribution of my real data set or the test data set is not linear set.
+So for example
+
+참석자 1 08:24
+the linear separable configuration So even if I apply my G prime function to test ONS data set there is some error.
+So the perception learning algorithm can find optimal solution with finite iteration.
+If my data configuration is linearly separable the data set is not minally separable and we cannot find perfect solution.
+
+참석자 1 09:00
+So this we can be related to the second example also this example is discussed in the last lecture.
+So in this slide what I want to say the main story is safe similar to the previous in the previous lecture you guys are you guys can think about very perplex gene function to bit my 6 20 DA right so we discussed two different types of the G functions.
+So the first G function was the G function can capture this metric in the training data.
+So
+
+참석자 1 10:18
+so even though those two different functions I can correctly explain about my training data set.
+
+참석자 1 10:33
+So that is the main point of our whole semester.
+So how can you
+
+참석자 1 10:46
+in here the good means we want to generalize we want to achieve the generalization of the moody So I want to apply the same function trained on my training data set to the Unspcic.
+But as you can see here even though you have very propect function can be applied to your training data set that might be that might not work for the test data.
+
+참석자 1 11:19
+So for the two different gene function we cannot determine we cannot rule out either possibility.
+
+참석자 1 11:34
+So behind this example we can think about something like G F there so we cannot know anything for sure about that function outside the data set training data set without making any assumption
+
+참석자 1 12:02
+We cannot say the first function maybe the capturing symmetry is good We cannot say that so capturing the cmmetry is better than the other one You cannot say that but you can say that probably something is better than something so probably we can say something so that's why we will talk about something something some equation from the probability theory is in hing situation so we cannot sure we cannot be sure my results training results but we can say probably
+
+참석자 1 12:47
+so the main question of today's lecture is can we infer something outside of the training data set?
+Usually we need training there but that is our ultimate goal of the Marchion larning M we want to do something for the test X
+
+참석자 1 13:17
+but we have a retraining GS How can you do that?
+So in the previous slides we understood about this size from this example we now know that you cannot be sure for the past Ant Deva said though we can say it's something probable 다 이해하고 있죠 잘 잘 따라오고 있죠 질문 있으면 한국말로라도 좋으니까 꼭 질문하세요.
+오케이 I think this is a very famous example 이거 나때는 고등학교 때 배웠는데 요즘에도 in high school probability course this is a very famous citizen Don't know 오케이 안 배웠어요 뭐라 그랬지?
+
+참석자 1 14:13
+No but you already took the probability course in second year second second 2학년 때 다 보죠 확률 통계 전체랑 야 한국말도 못 하는 표본 표본과 전체 원래가 있고 거기서 표본 세트를 하는 거기서 비유가 얼마나 다른가 타이치 I believe you already learned about this topic
+
+참석자 1 14:55
+so in any number of data so that might be the open hole to design so this is the hold the overall population but we cannot collect those number of pat so what we do is we can select some small number of data points holes from the beam as soon as you can construct some training data set.
+But in this slide we call this sample so we can sample some data points to construct a small number of subs.
+
+참석자 1 15:37
+And here what I want to do is I want to estimate the mu which is the probability to pick a red Model.
+In other words the fraction of the red Model would be that is the company I want to estimate.
+So what what I want to do is I want to estimate a mute the fraction of the road in my be
+
+참석자 1 16:16
+the concept of a sample and you can now calculate the fraction of your red Model in my sample in my training ER that will be the new and the question is the moon is how close to the how far from the moon where M is similar to the mu so that is the question and I think you pise already want to do with this equation 서 표본 샘플 표본 평균 표본 평균이 얼마나 전체를 커버할 수 있는가 표본이 얼마나 전체 평균이랑 가까운가?
+실내 공간
+
+참석자 1 17:02
+okay so we summarized with some stigments.
+So the problem setting of this slif is cabin.
+Cabin is the whole population so being contains red and green models and I just want to estimate the mu and mu is the probability of a red Model which is the fraction of the red Model
+
+참석자 1 17:35
+models included in my we will construct a training data set sample so we will pick an example of end robles independently and I think this is very imp
+
+참석자 1 17:57
+i ID condition is the fundamental assumption of the emotion learning 하거든 So in motion learning system we assume that my training data set is sampled I definition.
+So this is a very popular question from the graduate school interviews something like this So이 되게 중요한.
+So the detailed meaning the meaning of this IID conditions will be explained in detail and maybe two weeks later
+
+참석자 1 18:42
+distribute is something simple but anyway so in this source the independently sample is very important.
+So anyway so my sample my training data set contains any number of samples and what we can calculate it is just new a virtional red models in my training data set.
+You can calculate that because this is my training data set.
+So here is the main question I want to approximate the mu from the mu how can you do?
+So there is a very famous equation which is the cooking inequality.
+So
+
+참석자 1 19:32
+even though this is seems to be quite complex but you can translate the meaning of this occasion very easily.
+So this is the difference between the new and new right So if the difference is small then that is the root situation right so we want to minimize the difference between the mu and mu.
+So actually the second situation is 1 we want to ove the second one because we want to minimize those two country difference between those two country.
+So the probability of
+
+참석자 1 20:16
+the difference between those two countries is smaller than the epsilon so epsilon is something constant so the probability will be something like this and as this is the financial functions so this company will be always for miner
+
+참석자 1 20:42
+so this quantity one minus this quantity will be less than one
+
+참석자 1 20:57
+and if the end is very large number then this cont the expansion plan will be very small so this probability will be very high so this probability will be close to the one if the end is very low.
+
+참석자 1 21:20
+So if you want to minimize we want to minimize those two difference between those two computer right if you have really the last number of training data set
+
+참석자 1 21:40
+and I prepared some examples to explain about this occasion.
+So if I have a data set containing 10 1 thousand different models right so this is my first training data set and we can calculate the moon and based on this new quantity I want to estimate the mute and we cannot do anything for sure all right but we can say something probably based on this occasion so probably the new
+
+참석자 1 22:28
+the range is the absolute so the ER
+
+참석자 1 22:45
+for 99 percent so that is something like a probab we can say probably for 99 percent of chance the new will be in this range.
+So it is very good results right because that one is very small.
+So that is the something like the generalization of the please just take a look at the new face using my training data set and the training data set is a subset of my full population.
+It means the beam can be think about similar to the test.
+So the beam contains training data set and test data set.
+
+참석자 1 23:34
+I can just collect the training G I said I can collect something and the new can be applied to the outside of my training data set which means this information can be applied to the test data set.
+
+참석자 1 24:28
+So they construct some sample training 내다어 and they create some Model and this Model the performance is very good because this Model can be applied to the unseen test which is something like the personal consent.
+
+참석자 1 24:49
+Collect some information related to my personal concern of vessel So that is something like the test data set but my concern can be included in the whole data points.
+So the beam the whole lata plan contains infinite number of every possible equations or questions from the world but we can collect small subset of the customs so we apply this equation to this we cannot be sure but we can say something probable.
+So that is the miser of the today's election.
+아니 캐스 잘 이해하고 있어요. 이거를 이제 확장을 할 건데
+
+참석자 1 25:38
+So this is very simple the simple because we just consider very simple one contry it's just a new and new.
+So in the next slize we will expand this to D some function.
+So actually I think the main idea of the today's lecture is already discussed.
+So do you have any questions so far?
+Okay
+
+참석자 2 26:03
+professor why do we need the second part of the equation the one minus two exponential of minus to
+
+참석자 1 26:19
+so this is the probability so probability of this continent smaller than the tum and the tunum will be very small something like this zero five so this probability will be pick the lower bound of this probability is this one minus this and this is depends on the number of the size of my training we set.
+So if the size of tin get uset is very large then the exoment of tone will be very small.
+
+참석자 1 26:59
+So the probability so the bu will be very close to the mu with high probability.
+그래서
+
+참석자 1 27:36
+and this is I will explain about that equation.
+So based on that equation as we know the low L of that company so we can think about if the moon is pculated with some
+
+참석자 2 27:58
+but then we got that we got it only from the absolute value of mu minus mu is less or equal
+
+참석자 1 28:05
+all right so in terms of bad equation the explent represent this one and they represent ninety nine percent of
+
+참석자 1 28:56
+He says the meaning of the medication is very clearly explained in this slice so I think you can read this slice or summary.
+So maybe the third one is very important.
+If the end is not then the explanation come will be very small which means the probability will be very poor.
+To do it's missing in the previous example the probability close to the one represent this high probable night percent or close to the one hundred person.
+So that correspond to the one problem.
+
+참석자 1 29:43
+The second statement is also interesting.
+The law about over here right side left hand side lower bound does not depend on M 2 Bronchus spreadsheet or the size of the beam.
+We don't need to know about those two information so this bounce only depends on the end it is the training set size we don't need to know about the size of the beam or the branches value it's a mu.
+So that is a very good.
+
+참석자 1 30:37
+I give you a very simple example that says estimating only one simple quity new and we want to extend this discussion to my motion learning algorithm.
+So I want to extend this single single parameter estimation to the function estimation because in the previous lecture we talked about the hypothesis set.
+So machine learning algorithm is somehow to select very good function for my hypothesis set in terms of the performance measure right
+
+참석자 1 31:11
+so we have to extend this discussion estimate review to the function for so the last from now on the later slide slated to the function form hope things inequality for the functions but the main story will be there is similar to the previous so in terms of the merchant learning loration so let's remind the examples for preding approval system.
+So we discussed only two pictures actually on the left side that is something like the
+
+참석자 1 32:03
+and again we don't know anything related to this air function.
+After you have we only have some training samples generated from this A function but we don't know the exact form or any small information related to this F function.
+So this left side here it's unknown as we knows something like the right size.
+So maybe we have a minimal number of training data set and we design my hypothetic set and according to your performance measure I just pick a function as my solution which is the age
+
+참석자 1 32:50
+or in the previous loss you put this as a K function.
+
+참석자 1 32:58
+I selected a very good one GI a very good function GE as my solution my results so that simple like this.
+So how can you measure the performance of my G function in terms of the general vision ability?
+So my performance measure is based on the training data center so our performance measure was the classification accuracy.
+So based on my performance measure my G function is very compact
+
+참석자 1 33:30
+but I want to apply this function to my unknown unseen test data set and can you calculate that generalization mobility?
+So that is the main so that is very similar to the previous S in the bean Model I estimated the new quantity based on my sample and they can be applied to the whole being Model with some probability right so in the previous slides we discuss about that.
+So very similar to this I constructed a function G using my training
+
+참석자 1 34:11
+and this could be applied to the unsympa data set or the pool data distribution.
+
+참석자 1 34:26
+So that is the main flow of today's lecture.
+So if we can assume that I have some information related to my underline distribution the left side but again we don't know about the app function but theoretically if we have some information related to the E So if I know about the LAD function that figure and right is my hypothesis my motion larning 거든 then the error of my machine learning algorithm in terms of the task data set can be represented with this red M
+
+참석자 1 35:07
+you listen. So my hypothesis is the linear function in so the build of this linear function for example the label will be minus 1 플러스 1 so the red glad region represented minus sun and the blue one representive plus sun.
+Then inside of this green region the two labels between those two functions will be away.
+
+참석자 1 35:43
+So the red regions will be something like the header of my function for my test 어 So the only goal of my Marchion Loning mgorithm or AR system is to minimize this red bunch but again we don't know about the information about the left left side.
+So that is very similar to the beam Model right We don't know any fit to my beam You don't know about the size of the beam You don't know about the meal of my beam you only have a calic to the sample.
+
+참석자 1 36:40
+So the ultimate goal of my MER learning is minimize this function.
+So if we speak ground truth function hidden function right we don't know about this.
+
+참석자 1 37:23
+I want to apply my function to the test data set.
+This the notation represent the out of my training data set and or I represent the who.
+
+참석자 1 37:55
+So actually my training my most tony my goon will be trained because of this computer.
+So the in represent the training data.
+So as we have only training data S we will optimize my F function tops make the E function So we want to minimize this quantity but this is not the ultimate go.
+We want to achieve very good the list function in terms of the A distribution test distribution.
+So and now the question is we can calculate this because we have training 어
+
+참석자 1 38:38
+I mean we designed by hypothesis by function and we know about some information in terms of the training data set.
+This means we have labels for a training data set.
+So in terms of the training data set the F function can be calculated which is the gramus lvel w.
+So we can calculate this quantity using the training 데어.
+
+참석자 1 39:12
+Now I think you can guess the main of space lecture.
+So this is very similar to the new fiction of the red Model in my training sample training data set.
+And using this equation I want to approximate my generalization mobility in terms of the test set which corresponds to the mu
+
+참석자 1 39:37
+okay so that's the nice 괜찮죠?
+그니까 그냥 책 보면은 수식이 조금 많을 수는 있지만 그 스토리는 이거.
+So again I think the most important point over here is we want to achieve the lowest E in terms of the out of this train distribution.
+Actually we can achieve the zero error for the training data set.
+We can memorize everything in terms of the training data.
+I maybe in the three weeks later during the discussion related to the mural neto algorithm I will give you some introduction miniaosle approximation.
+
+참석자 1 40:21
+So if you're neural network cover or if your Merchine learning algorithm contains a huge number of parameters rather than the test data rather than the training data points then your Mirchion learning algorithm can memorize everything for the training data set.
+So in terms of the training data set if you machine learning algorithm cont enough parameters, enough capacity then you can achieve zero error in terms of the training deficit but that's not
+
+참석자 1 40:53
+what I want to achieve. What I want to achieve is I want to minimize this.
+
+참석자 1 41:08
+So we have to check like the optionalization ability of my age to function in terms of this.
+
+참석자 1 41:31
+So even though we don't know the shape or the eact form of the cy function G we have 30 lata set.
+That means we can calculate the H over x it is the regional to my motion line LGISM right so we can pick like this based on your location and also we can
+
+참석자 1 42:04
+so that is the meaning of this presentation slice.
+So in the previous slides very small or the region represent the whole distri.
+So we assume that in my world there are a huge number of small bats or you can think about this example continuous experience you can think about this as a subscribe region so if you like
+
+참석자 1 42:43
+so we want to estimate this rate region but in the real world you cannot collect every data set every data point from my data distribution.
+What can you do is just collect a small number of data points and for the small number of data points we can calculate those two and three which means we can calculate the E
+
+참석자 1 43:16
+in terms of the training data set because we know the branches label will go my training data set.
+So for that small number of subset we have some information related to the ED so we can calculate this one.
+So that is the summary and we can compare those two examples with this one slide.
+So actually we want to estimate the generalization ability of my F function current my solution which is the age
+
+참석자 1 43:56
+but we cannot C this because we don't know we don't know about this E function for full data points
+
+참석자 1 44:16
+generalization mobility of my cross solution This is my cross solution How can I guarantee the performance of my age for the tests?
+This is the basic question behind this L so the performance measure for the generalization of ability should be related to the out of sample error not the training error
+
+참석자 1 45:02
+but using very simple only one scalar quantity which is the mean.
+So we discussed about the mean Model and we understood about this one right so compare those two examples so the new is the the content I want to estimate ultimately but I cannot calculate this one exactly
+
+참석자 1 45:38
+we already know discuss about the equation for the scalar complete new and new and the same equation can be applied to the function form which is the E a error in test data set and error in training data set.
+So the same lower bound can be applied this I want to he viewed the beating Model as the first example and we expended thision to be functionful.
+
+참석자 1 46:15
+So again the main point over here is if your training data set contains a large number of data points so if the end is very large then we can say something probably with high probability.
+So if you collecting a large number of end
+
+참석자 1 46:46
+01 and you can say with high probability for example ninety ninety percent of the chains my train and my algorithm will have same very lower error for test days.
+So the low bound this only depends on the number of your gifts.
+
+참석자 1 47:36
+This general lage popularly that means the alpha is reached at this moment but let's think about the loning I in the last lecture we show some diagrams so we have some hypothesis that and the motion learning iran that I basically want to pick a function from my hypothesis so eactively my hypothesis will be exam.
+
+참석자 1 48:07
+This the eat out of sample error can be a very good performance measure in terms of the Model selection.
+
+참석자 1 48:25
+So those are the different functions from my hypothesis.
+So okay so there is education same as the last lecture my hypothetic said is just the linear sets instead of the linear functions in two dimensional weed in space.
+So this is the first hypothesis This is another hypothesis third one
+
+참석자 1 49:00
+you can calculate the performance measure for my training data.
+So according to my HR function those two are the ER and according to my scolum there's no error in terms of the training data set and there's five errors and 9 and six ER.
+But ultimately if you have some information related to your underlying distribution F then you can say that let me see what is the
+
+참석자 1 49:41
+we can compare the exact reason of the WE between those first two examples right maybe the first one will be better than second or something like that in terms of the tasks ER.
+But from the final samples we have a matrix more higher number of training example we can calculate 됐어
+
+참석자 1 50:18
+and what we go is we want to achieve that kind of the error minimize that kind of the error.
+
+참석자 1 50:32
+So that is the master of today's lecture This for today's lecture Do you have any questions?
+
+참석자 1 50:56
+I only one thing one stage generalization of is the ultimate goal of the AI system.
+We want to make some function to memorize everything related to the training example.
+Let's not 권 you have to make a good decision for the unsympplastic but we have only training MCS so we can
+
+참석자 1 51:26
+so we will build some function based on those training data set and how can you guarantee that?
+Can you guarantee that these functions trained on the small limited data set can be applied to the simple data set?
+So there is some very
+
+참석자 1 51:48
+so the main point might be the if you collect large number of data sets then your training data set if you are training if you Merchin ling algorism has good performance for the training data set and if the size of the training data set is enough enough then the performance for the test data set will be good problem 여기 위 나.
+So that is the whole story for maybe two weeks lectures.
+
+참석자 1 52:28
+This tree is about the chapter 1 of our learning from data.
+So you can read that chapter again more information related to our two weeks electr and if you have any question related to the chap the bot text and please let me know or you can send an email to me.
+And in the next week we will start discussion about 내가 찍은 게 아니라서 새로운 페이지를 어떻게 In the next week I will give you some brief summarization related to the linear system.
+
+참석자 1 53:23
+So if you want to prepare something for the next two week's class you will think about the situation.
+You know about this situation I think we can skip the next lecture.
+My function f is double transpose x and here DX is the d dimedonal vector and w is also the diminonal vector.
+And what is the derivative of this function with respect to the x?
+Do you know the solution?
+
+참석자 1 54:02
+It's just a okay So I will give you some introduction related to this kind of locations line algebra for the differential ocation for the motivated vector.
+What function
+
+참석자 1 54:23
+have you heard about? The narratives for the matrix?
+Do you have some matrix?
+
+참석자 1 54:44
+It is matrix and we can calculate we can take the derivative of this first function with respect to the matrix.
+If you can calculate this directive then you can skip the next two weeks.
+Next week two lrics If you are not okay So I will give you a discussion about this kind of dictations.
+
+참석자 1 55:24
+혹시 질문 있어요? In Korean we can okay then see you next.

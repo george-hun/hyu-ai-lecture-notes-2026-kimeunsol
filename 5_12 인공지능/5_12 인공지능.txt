@@ -1,0 +1,495 @@
+﻿5_12 인공지능
+2026.05.12 화 오후 2:34 ・ 60분 57초
+조지훈
+
+
+참석자 1 00:18
+Okay so we will discuss how to apply large margin classifiers we've been discussing until until months.
+So so we discuss about we have discussed about the large mart classifiers right so today I want to apply the larger MART classifier to non medial proble sets
+
+참석자 1 00:50
+the data configuration and the data configuration be linearable setting right so we assume that our data computations are very simple so you can find find the clear linear functions which can be divide our data set even to clear to label sets right correctly
+
+참석자 1 01:14
+and based on the study we want to find some very robust classifier or the correct classifiers by increasing the Model.
+There was the main idea for the last lecture and today I want to apply this lotion flash fire to the non B I proble say
+
+참석자 1 01:40
+storm assumption. So there might be some limitation for the last M classifier so I want to reserve the limitations many of this problem sets.
+So what we are going to cover today is very interesting I think because the idea is
+
+참석자 1 02:06
+color tree so I think those two theorems or the theories are very interesting and very so it's the conflation.
+So after class I encourage you to think about think carefully about how neural network creates non linear decision boundaries and compare the approach with the one used NB.
+I think in the previous lecture I was pub
+
+참석자 1 02:40
+we applied several non linear functions and we select some of the layers right to get the non linear boundaries right because only the perceptron having the linear transformation with WP pers right EW transpose at close being there will be a very simple linear boundary and we should apply some non linear functions for example the sigma function or the real function right
+
+참석자 1 03:10
+So after applying those non linear function to the double transposx we can get some non minium function and we set that operators to get more complex than minion.
+And today I will give you another explanation about the non media boundaries all right so you can compare those two characteristics 여러
+
+참석자 1 03:43
+that might be very interesting for anyway So as I said so far we have discussed how to pay robust policeifiers by maximizing the marin in linearly separable setting.
+And today we'll talk about how the rumical fires can be applied in non vincro setting Okay that will be our today's main topic.
+So the core in the previous lecture we derived those two equations.
+Actually the equations are derived from the linearly separable setic assumption
+
+참석자 1 04:20
+and among the correct class biers I want to maximize the margin right So this is the first term let it to the margin and the second term related to the constraints which are we should select some classifier among the correct classifier so the correct classifier that is our constraint and the constraints is representative with those kind of the end number constraint equations
+
+참석자 1 04:46
+and we apply the end number lagrnd multipliers So we designed our new objective function right applying the lagrnd multiplier I differentiate our objective pion with respect to our two parameters which are the B WWMB So we have three equations We apply this equation to the original objective function to derive some dual representation dual objective function right So there was a primal OB젝티 unction We can derive the dual objective function which has only the hour parts as the parameters.
+
+참석자 1 05:33
+So our original objective function contains WNB as the pons the df DFM there's no WMB right in your representation your objective function we don't have WMB anymore but our new panter are eat out.
+And I told you that there is a very clear reason to derive this adop because today we will talk about the Connor tree and we should derive the durephone to apply the Connor tree.
+So the reason why we derive this very complex sion
+
+참석자 1 06:26
+So as I called to earlier the main goal of today's lecture is we want to apply this algorithm to be non inseparable city.
+So for example in the left hand side we have a bunch of data points from two classes right so there are soft classes and data from the cross data PL.
+So we have a binary classification problem in two dimensional space and clearly definitely we cannot find the linear classifier
+
+참석자 1 07:05
+in this data configuration.
+So how can you solve this problem?
+If you want to solve this problem with the Neuralk algorithm you can select some layer right You can drive you can design some multilayer perception algorithm to design the non linear boundaries but using the linear classifier linear classification problem approach you can solve this problem.
+We don't need to set some layers.
+So the main idea comes from the culvert F.
+
+참석자 1 07:44
+I think this is a very very interesting theorem.
+So what is the cover theorem?
+Is the dimensionality of the input data set d increases then the power of linear clash fire also increases.
+So
+
+참석자 1 08:17
+so when we increase the dimensionology of the space where the data exists so the B is the dimensionology of the input right?
+So for example in this example 2 is our input dimensionology.
+If we increase the demisimility then the performance of linear classifier can improve.
+This is the main idea of the CP theory.
+In other words even if a data set cannot be separated by a linear classifier in a two dimensional space as you can see here
+
+참석자 1 08:52
+but it may become lineariscroal after being met transformed into a high dimensional space 됐어 So I will give you a very detailed explanation about this example that if we can transform the original data into the three dimensional space with some rules then the socle data points will be collected here by doors and and the cross data points will be over there in the three dimensional space.
+So we can design the linear classifier in this
+
+참석자 1 09:34
+three dimensional space which can practically classify those data points in this space right?
+So the only difference between those two configurations are the dimensionalities is increased right?
+So originally the 2 was the day first day dion melody but these data points is transformed into the three dimensional space so the dimensionality is increased and after this transformation
+
+참석자 1 10:10
+a configuration in this case that's the main idea of the color theorem Okay So how can you change or how can you transform the original data points into the highmend전나 space is about the mapping function.
+So you can design some rule to transform the original data points into the high dimensional space.
+So here the pie is our role you can design your own group and in this example PI is our group.
+So I designed this kind of function or making rule.
+
+참석자 1 10:51
+So as this is our original data points in the two dimensional space so each data point x can be represented with the two dimensional column vector x1 and X2 This is our original data points and I designed this kind of rule so the first element will be powered right so the second element will be the extra scale and the second element will be root 2, x1 x2 So I designed this role
+
+참석자 1 11:19
+you can design your own rule but that leadership with some constraint to design those kind of new functions so that will be also result explained in a meaning you can design your own role PI to transform the roll demindonal data into the high demendonal space.
+And I want to introduce this tiple as our first BING function.
+So after applying this rule to our original data points the so called data points will be
+
+참석자 1 11:59
+so the data points for the cross class labels will be in some plane because so the so called this class label can be represented with some equation.
+It says
+
+참석자 1 12:30
+all right after applying the mapping function to this occasion maybe our data points will be on some play.
+So this data configuration is transformed into simple and this then we can find some linear hyperplane between those two clusters.
+So you can apply the linear classifier and three dimensional space so we don't need to apply the nonlinear activation function or we don't need to stack some layers
+
+참석자 1 13:09
+just increase your demandability then we might find that the linear classifier can be quickly classify our data PL.
+Do you understand the main idea of the cover there?
+If the dimensionality increases and the power the performance will be our leader class fire will increase.
+So this is very Sony's theoretical foundation.
+Based on this theorem the technique and CHELC some Munning researchers going to apply the
+
+참석자 1 13:47
+large massifier algorithm idea to the non nar separable setting by increasing the demand bality of the original data.
+So if I have some data data set and if the data set is has a non minial teparable configuration but I want to use the just the lito classifier then based on the cover here I can increase the number of dimensionality and we might find the lead classifier and then the LG masin classifier algorithm can be applied.
+After increasing the dimensionability
+
+참석자 1 14:27
+maybe we can find the line we can get the can find the very good linear classifier right then the lasmas classifier idea can be applied.
+So the dimensionality of the data configuration is transformed the data representation is transform changed to apply the last mat classifier IDE Do you have any questions?
+I think this is this might be the very important point of our lecture
+
+참석자 1 15:08
+the idea of the large margin classifier.
+We define the margin we want to maximize the margin among the correct classifier but we should assume the linear separable setting which is very very strong assumption.
+And if I want to redove that assumption we can increase the number of demaginality of the because we have covered there if the demendionality is increased then the power of the lent classifier also increased.
+So after increasing the dimendionality
+
+참석자 1 15:44
+we can expect that if you find the correct slum classifier then you can apply the largeman classifier 하고 idea that is the main flow
+
+참석자 2 15:54
+or the logistics to understand the es.
+
+참석자 1 15:59
+오케이 잘 이해돼 지 요 흐름을 알고 있는 게 중요해요.
+내가 계속 얘기하지만 디테일한 것도 물론 알아야 되지만 흐름을 아는 게 중요한데 SVM을 이해하는 요즘에는 이제 제가 또 혼데 갔지만 제가 이제 공부할 때는 SVM이 엄청나게 어려운 알고리즘이고 그걸 무조건 이해를 해야 되거든요.
+근데 그때는 이제 여러분들처럼 좋은 벌 킬러도 없고 채주 PT도 없어서 진짜 좀 힘들게 공부를 했는데 이 유도하는 게 되게 어렵단 말이에요.
+제 유도하는 것 자체는 지금 생각하면 그렇게 중요한 건 아니었던 것 같아요.
+그러니까 수식이 너무 어려워서 이 효능을 잘 캐치를 못했어요.
+라지 마진 클래스 파이어가 뭘 하려고 하는 건가 거기에서 어떤 게 뭔가 제약 조건이고 그걸 어떤 아이디어로 리졸브를 하려고 했고 그래서 어떤 수식이 나오는가 그다음에 우리가 왜 듀얼을 좀 복잡한 수식을 왜 유도를 했는가 그 이제 흐름이 있거든요.
+그 흐름을 알고 있는 게 중요한 다 이해했죠? 이해 안 갔으면 지금 물어보세요.
+
+참석자 1 17:19
+If we can increase the number of dimensionality then the power of the nuclassifier will be very good right?
+The performance will be very good.
+Then how can you increase the dimensionality of the that is the remaining question of today's lecture right?
+So as you can see here from this example you can design something like this function or we have another very simple example I think.
+
+참석자 1 17:52
+So actually do three data points correspond to the cross class and there are another data points correspond to the success.
+So again this is about the binary classification problem right in this data configuration there original distribution we cannot find a legal classifier right for this data set but and this the dimensionality of the original problem is just one one dimensional problem right but we can design another room to increase the number of dimensionality right So the xersent the
+
+참석자 1 18:36
+could you sh up the data points that we can design those two dimensional coordinate right The first element is just the x and second element will be the x pair.
+After applying this rule to each original data points then we will get this kind of data distribution.
+So this is very simple calculation and as you can see here we can find some very simple linear classify linear boundary
+
+참석자 1 19:08
+to classify those errors into two classes.
+So the demandability is increased and the power ability of classifier is also increased.
+That is the main idea of the cover.
+The So the remaining question is how can we increase the demandionality of the data points?
+So we should design this rule and we will call this rule mapping function.
+We want to find or we want to design a mapping function from original low dimensional data space into the high dimensional data space.
+
+참석자 1 19:46
+So we will call the mapping function this idea mapping function and usually we will use the pie location to denote the mapping function
+
+참석자 1 20:10
+but usually to design the mapping function that is difficult right?
+Why is it difficult?
+
+참석자 1 20:25
+Has very high high demendionality right?
+So for example our image classification problem we discussed in the previous lectures maybe for the Elf problem even though that is very simple Grace scale demage classification problem the demy was SLE right?
+So for the 64 elements in our original input column vector you should design some rules that is quite complex quite difficult and usually in a real road problem for example
+
+참석자 1 21:03
+the high quality color 이미지 그 dimensionality might be the 10 thousand something like this right?
+So to design the pie mapping function the SLA is very difficult right?
+So if your problem is quite simple for example the dimensionality of the original problem is two or three then you might consider or design your own pie function.
+For example SS is the same as the previous example So I just wanted to give you more another interesting theoretical
+
+참석자 1 21:44
+idea which is the Connor trick Connor method.
+So the main idea can be explained with this very simplification.
+So
+
+참석자 1 22:03
+for the two data points so let's assume I have two data points in our original open space which are exce and as the original data stress the dimendionality is 2 because the indicut of the pyunction is just x1x2 right?
+So the original dimendionality is two.
+So if I introduce two data points in our original data space maybe it's one and it's two and I like to we can represents the two data points and we can calculate some similarity between the transformed vector
+
+참석자 1 22:45
+So by applying the pie to the ex data points so PI x will be the transformed vector of the x right and the piy is just a transform the vector of the y.
+So the PI x will be the 3 dimensional vector and PI why?
+요기 하나 the 3 dimension 백터 because the mapping function is something like this.
+So the output of the mapping function is three dimensional vector so the pix is just 3 dimensional vector
+
+참석자 1 23:23
+and this is another 3igmentional vector which are transformed vector the threeigmentional space for the x and y database.
+And here I just want to calculate the singularity between those two transformed the vector and we know that the inner product or the cosine similarity by calculating the quantity we can measure some similarity between two vectors right so the inner product represents some similarity between two vectors so I just want to calculate the inner product between PI x and PI y.
+
+참석자 1 23:57
+So PI x transpose piy can be calculated something like this.
+So this is just a very simple calculation so I just inproduct those two vectors and with this kind of videoation the result is very interesting.
+So I think you guys can ally downloaded the slide address so you can read this.
+
+참석자 1 24:29
+The meaning is very very interesting and very very important.
+What I calculated is the similarity between the transformed vector in the three dimensional space right?
+The results can be calculated with in just low dimensional space right x and y's on the original 2D space right We don't need to calculate the PI we don't need to apply the PI function right So there is no pie we have only x and y which are on the just two dimensional space.
+
+참석자 1 25:13
+Using this information I can calculate the similarity between the transformed high dimensional vector.
+
+참석자 1 25:31
+So if the goal if your fundamental goal is simply to measure the similarity between the data points in high dimensional space we do not necessarily need to explicitly design the mapping function 이 because designing the pie is very complex and very difficult.
+But if you are old is just calculate the similarity then you don't need to design the pie you can buy pass this designing this pie step your fundament하고 or ultimate goal is just measure the similarity Okay that is the connol trick.
+
+참석자 1 26:18
+So conna represent the PI function and t represent the weekend bypass to design this pie metting function by just calculating the similarity in the oral data space so this might be the result.
+So the K represents the connel the corner represents a similarity between the transformed vector in a high dimensional space that can be calculated in the original space.
+
+참석자 1 27:08
+So x and y's are in the two dimensional states right and I want to increase the number of dimensionality because I want to increase the power of my linear classifier right So I want to increase the dimensionality by applying the pie function.
+So if I apply the pie function to its data conception why?
+On the three dimensional space then x will be transformed mat into this point and y will be on this point
+
+참석자 1 27:38
+and the similarity or inner products between of those two vectors it is PI x transpose piy is can be calculated.
+We don't need the two dimensional information we don't need to design the pie.
+So if your goal is just to measure the similarity between the transformed vector then we don't need to explicitly design the pie function 어 if we are machine learning 이 or artificial intelligence system requires the exact position of the high dimensional space then you should design the pile function.
+
+참석자 1 28:21
+Usually for example the SVM algorithm requires just the similarity between those two vectors.
+That's why we don't need to design the PI function.
+That's why we derived the year go.
+So
+
+참석자 1 28:59
+displaying the main idea of the super spectrum marine first and the detailed explanation about the cry or connor functional constraint will be explained in the Me.
+So what is the support vector merchine I already several explained several times the main goal of the main idea of the support vector machine is to increase that to apply the linear classifier to the non linear separable setting by applying the cover theorem
+
+참석자 1 29:34
+all right So to apply the cover theorem we should increase the number of dimensionality right?
+So there might be other various approaches to increase the number of dimensionality but the one idea might be the mapping function to design the pie function so to increase the number of demony I want to design some pie function but usually to design the pie function is very difficult because we usually deal with the high dimensional data.
+So
+
+참석자 1 30:15
+I just want to bypass this best step which is designing the pie function.
+So that's why we derived the jeo form because in a jo form which is the function of the alpas not of WMB's function right so our dual representation of our objective function L alpa or something like this.
+And inside of this function the most interesting point over here is these points there is in a product tong ex transpose XI transpose extrape right
+
+참석자 1 31:01
+actually those terms are very simple color of the pass and wides are just colorbid here right those two are vectors input vectors and they are sing of production and this beautiform is the defined in a linear linear approbble setting.
+And if we apply the pie function mapping function to our data set which is x and y then the data the coordinate will be changed to something like this.
+So if we apply the PI to each data point then the x will be changed to PI x i
+
+참석자 1 31:47
+and the ext day will be returned to high ex day but the cluster labels will not be changed and all parts will not be changed.
+
+참석자 1 32:05
+The PI mapping function is applied to increase the dimensionality right then our location will be changed to the second location then we have the inner product term between the transformed vectors.
+
+참석자 1 32:25
+By applying the Connor trick we don't need to design the explicit pie because we only need to calculate the similarity between those two vectors.
+You understand very interesting flow right logistics right applying the pie function to increase the number of demandability.
+But in a dual phone we just need to calculate the similarity between the transformed vector.
+This means we can use the color tree which means you don't need to explicitly design the pri function.
+
+참석자 1 33:01
+The similarity between those two pie vectors can be calculated with only the low demand on the vector information.
+
+참석자 1 33:22
+We can say that our classifier can be applied to non linearly septical setting.
+Implicitly we expect that our data set, our data points is transformed in the high dimensional space.
+In this case our alpan or WMB represent the linear pier linear boundary.
+If we met this linear boundary in our low dependence space they will first home to some non linear boundary.
+
+참석자 1 34:07
+Do you have any questions so far?
+
+참석자 1 34:28
+에저선트 기브 코리안 익스플레네이션 가고 있어요.
+다 이해했어요. 그러다 하신 i디어 우리가 왜 지난 시간에 저 힘든 과정을 통해서 듀얼 프레젠테이션을 얻었는지 오늘 그 설명을 하게 된 건데 그러니까 이 흐름이 너무 재미있지 않아?
+커버 띄엄을 적용을 생각하면 디멘전 널리트를 올리면 되고 디멘전 널리트를 올리는 방법이 여러 가지가 있을 수 있죠.
+근데 이제 매핑 펌션을 디자인을 해서 디맨저널리티를 올릴 수가 있는데 아까도 얘기했던 것처럼 디맨저널리티를 올리는 매핑 펌션을 디자인하는 게 사실 쉽지는 않아요.
+크리비얼한 건 아니에요. 왜냐하면 우리가 다루는 게 elf 간단한 것만 해도 640원이고 제가 가르는 이미지 데이터 셋은 1만천 막 이러는데 각각의 엘리멘트를 어떻게 조합해서 디맨 더널리티를 늘릴지 디자인 하는 게 진짜 짜진다는 얘기거든요.
+그다음에 이제 이 뒤에 설명하겠지만 그 파인 펑션이 어떤 조건을 만족을 해야 되기 때문에
+
+참석자 1 35:44
+그 파일을 디자인하는 게 사실 바플렉이에요. 그래서 그 파일을 이제 바이 패스 할 수 있으면 좋은데 그게 이제 커널 그 너무 너무 너무 딱딱딱 맞는 그 아이디어들이 있는 거 같죠?
+디맨드 널리트를 올릴 건데 리트를 올리기 위해서 어떤 매핑 펑션을 디자인을 하려고 하는데 사실 그 매핑 펑션을 디자인을 하는 게 어렵고 그 매핑 펑션을 이해할 수 있는 방법이 있으면 좋겠는데 어떤 게 있냐면 만약에 내 알고리즘에서 원하는 게 정확한 하이디맨드는 스페이스에서의 위치가 아니고 하이드 벤터 스페이스에 있는 두 포인트들 사이에 유사도만 알면 되면 그것만 알면 되면 굳이 파일을 알지 않아도 된다는 거예요.
+이 너무 재미있네요. 아이디 여러분의 아이디어가 파이 디맨드 스페이스의 정확한 코디네이을 요구한다.
+그러면 파일을 디자인을 해야 되는데 내 알고리즘이 굳이 그 이기제트 포지션을 알 필요는 없고
+
+참석자 1 36:40
+내가 데이터가 n 개가 있으면 n 제공만큼의 이제 페어가 있는데 그 페어 사이에 유사도만 계산하면 되면 그것만 알면 되는 거라면 그지 파일을 디자인하지 않아도 된다는 거예요.
+유사도는 오리지널 스페이스에서의 오퍼레이션으로 계산이 되기 때문에 계산을 할 수가 있기 때문에 굳이 파일로 디자인을 하지 않아도 된다.
+그게 이제 커널 트릭이에요. 아까도 제가 얘기했지만 이제 커널이라고 하는 게 정확히 뭐냐면 두 점 사이의 유사도인데 그 두 점 사이의 유사도를 파이 디멘전 스페이스에서의 유사도를 로우 디멘전에서의 정보로 계산할 수 있는 파이를 계산하지 않아도 제 파이 디자인이 바플랙인데 그걸로 구회를 하는 거예요.
+그게 이제 메인 아이디어고 그러면 이제 유사도라는 게 두 점 사이의 유사도는 여러 가지로 또 계산할 수 있지만 우리가 리얼 스네이버에서도 얘기했던 유클리디한 거리로 계산을 할 수도 있겠지만 이 두 점 사이 유사도 우리가 코스 사인스널 기록은 이어 프로덕트로 계산할 수 있다고 했고
+
+참석자 1 37:39
+래 내 알고리즘이 유사도만 요구한다면 즉 내 알고리즘이 이너 프로덕트 텀을 가지고 있다면 고 정보는 파일을 디자인하지 않아도 된다.
+그래서 우리가 오리지널 오젝티브 펑션은 w랑 b를 가지는 마즈 맥시마이제이션 프로그램이었는데 그걸 어떠한 이렇게 디케이션을 막 드라이브 해가지고 저 이너 프로덕트 펌을 가지는 꼴로 바꾼 거예요.
+그게 알고리즘이 이너 프로덕트를 요구한다. 걔는 커널티를 쓸 수 있대요.
+그렇게 해서 디멘더널리티를 높였고 파일로 어플라이했으니까 디멘저널리티가 올라갔고 그다음에 그 파일 사이에 이어 프로덕트를 요구하는 term이 있으니까 그 텀은 파이 없이 그냥 개설할 수 있는 트릭을 쓸 수 있다.
+이렇게 되면 이제 리얼 클래스 파이어에 대한 아이디어를 넌 미니얼 리셉러블한 세팅에 적용할 수 있게 된 거죠.
+고 메인 흐름이 본인한테 잘 이렇게 이해가 되고 납득이 되면 좋겠어요.
+그게 만약에 요 흐름이 이해가 잘 안 되면 저한테 질문을 하세요.
+
+참석자 1 38:45
+So far clear okay then the remaining things slide notes are minor things.
+How can we design the connel or is there any constraint to design our Connor function?
+That is our remaining question of today's lecture but the main blow is let's plain So if you have any questions or unclear point related to this flow then please.
+So
+
+참석자 1 39:25
+the definition of the connel is just the similarity between two data points.
+So usually the input number of inputs of the connor functions is two because we should compare something right So I want to compare x and y the similarity or distance something like this but usually we will use the kusan similary or inner product to measure the smer between two vectors.
+So the connor represent the similarity and usually we'll call it Connor function because the input of this function is to
+
+참석자 1 40:03
+and the result will be a calaalue representing the similar.
+So connor is something like this but the similarity of the high dimensional vectors can be calculated.
+We don't need low demand on the information that is the main idea.
+So in this CA function there's no pidolatic tones
+
+참석자 1 40:40
+좀 왔다 갔다 해서 미안한데 뭔가 표정을 잘 얘기하고 싶어서.
+So as you can see in the previous example we designed the pie function transforming the two dimensional data into the three dimensional space data.
+You can calculate the similarity of those high dimensional vectors on a three dimensional space right You can calculate this and the function The result was this simple This extrinsic pose wide spear So the connor represent the similarity between the high dimensional vectors but this value can be calculated
+
+참석자 1 41:37
+just use this equation to calculate the pie transpose pie.
+So now the remaining question is how can we design this color function to measure the similarity of the high dimensional data points that is the remaining points and there's another theorem
+
+참석자 1 42:33
+I just want to give you another example related to the color function.
+So another example is original data spaces too okay
+
+참석자 1 42:57
+relationship between the Connor function.
+So first of all now I did not design the par function first but I designed the connor function.
+So connor function The meaning of this one is the similarity of the high dimensional vectors right but this country can be calculated with the original data points so I designed some function corner function and in this example what I want to do is if I design some color function we can find the corresponding the pile function
+
+참석자 1 43:37
+so there is some existence relationship.
+So with some constraints if I design some corner function using the low dimensional vectors we can expect that there might be the corresponding depy function.
+So for example I design the color function first even though I don't know the function mapping function related to this term but I just designed the color function and reversely we can derive the mapping function for pond to this relationships
+
+참석자 1 44:11
+OK So the by definition the connel as the original data space is the two so the x and 2 are the x and y are the two dimensional vectors so x1 and x2 and y and y2 can we represent the two data points in the original data space?
+So I designed this conger function and imply assume the dimention only le is to then the cor function can be represented something like this and we can expand this equation something like this and we can decompose this equation into those two vectors.
+
+참석자 1 44:56
+I think this is not a very hard process varvation just to expend the occasion and collect the extra related
+
+참석자 1 45:21
+this occasion the color function corresponds to this inner product and we can think about exxon an ex to two dimendional vector is transformed into six dimendional vector.
+So this is something like the pie function but we did not design the P function.
+First we designed the corner function with it in a two dimensional space and we can find the corresponding pip that's why we use the corner trip.
+So
+
+참석자 1 45:56
+again the meaning of the color the role of the color tree is I just I don't want to design the pie function right?
+I just want to measure the similarity of the high dimensional vectors using the color function.
+And the color function can be defined on a low dimagon a space.
+So with some constraints we can design the connor function and we can expect that even though I don't know the exact explicit form of the pie function but for this color function there might be some corresponding pie function
+
+참석자 1 46:33
+you can just expect that.
+And there's some other theorem which is mercial theorem.
+If the key function satisfies some constraint then there's always the pressing punct.
+
+참석자 1 47:01
+If the key tunnel function is positive detonate function so that is one constraint to design the cornel function.
+If K is positive definite function then there's always the PI function coming the pie function and I think you should know about the definition of the positive definiteness of the function.
+This is a very popular interview question in a graduate school the company but most of the students
+
+참석자 1 47:38
+don't know about the definition of the positive definitiveness but I think you guys already learned this in a linear VER course right?
+What is the definition of the positive definiteness of the function or do you know the definition of the positive definite matrix you should know about?
+So this is the definition.
+So you can define the positive definities of the function by designing some matrics
+
+참석자 1 48:14
+As we have end number of data points then we can think about end scare combination because we should compare something right You should select two points among the end number of data points right and there might be the end scare combination to select the two data points right so we can construct the end end by end color matrix.
+Each elements represent the similarity between two data points and the similarity can be measured using the connor function right?
+
+참석자 1 48:54
+So for any end number of data points we can construct this kind of the matrix similarity matrix and if this color matrix is positive definite then the function will be positive definite.
+So there are two steps to define the positive definitiveness of the function.
+We should construct the A matrix QUN matrix and if this QUER matrix is positively then the function will be positive.
+So we can define the KD function by constructing the KD matrix
+
+참석자 1 49:43
+and then what is the definition of the pic definiteness of the function A matrix?
+How can we define the
+
+참석자 1 50:01
+that is the definition of the KD matrix P TNI matrix This is very important right
+
+참석자 1 50:16
+for every column vector x If we calculate this by linear quantity then the country will be always greater than zero.
+And this is same if we can calculate the Irigan values of the m and if all of these Iigan values are positive then the matrix is positive.
+
+참석자 1 50:51
+Design some conor function to calculate the similarity of two high dimensional vectors.
+
+참석자 1 51:07
+If the case is positively then there's always the pie function corresponding pie function.
+So you should design some positive definitive function is your conduct function then you can guarantee that there is some PI function valid PIP function but we don't need to calculate the explicit PY function we can just use the Connor function to calculate the PI transpose PI.
+You can assume PY commercial theater there will be very valid PIP functions.
+One constraint
+
+참석자 1 51:48
+for the corner function is positive definitness.
+Your function should be PD and the definition of the PD is after constructing the corner matrix the corner matrix should be the pzer definit and we know the definition of the positive definiteness of the matrix it is all positive idem values right so you can define your functions comp function with this.
+
+참석자 1 52:27
+Usually there are very popular color functions which are the polynomial functions.
+
+참석자 1 52:42
+So this is one of the most popular con of function which is the polynomial functions right
+
+참석자 1 53:02
+functions CNOR functions and another popular functions is the Gaussian COR
+
+참석자 1 53:19
+two input data points. After applying this occation you will have a scalar similar value and the meaning of this causion function is very very interesting.
+So this is a CA function right and this is positive definite function.
+So you can use this Gaussian function as your connor function to bypass the designing step of the PI metting function.
+But if you are interested in deriving the pie function correspond to the Gaussian function the result is very very interesting.
+So the similar
+
+참석자 1 54:02
+a derivation can be applied.
+So the main idea is applying the Taylor extension.
+What about this exponential function?
+Because inside of this pure function there are three tuns.
+So this function can be divided into three different exponential function.
+And for each exponential function you can apply the T expansion and if you apply the tail expansion and you can divide you can collect the exltic tum and the wide related tum and the dimensionality of the extrelated term is infinity dimension.
+
+참석자 1 54:51
+So the mapping function correspond to the Gaussian cnel is transforming the two dimensional data points into the infinite dimensional datas space.
+And from the cover if it can increase the number of demandionaly then the power of linear classifier load will increase.
+And if you apply this causan function this means that the pie function will transform our two dimensional data points into the infinite dimensional space.
+
+참석자 1 55:28
+So we can expect that the power of the linear classifier in the infinite image of the space will be very large right
+
+참석자 1 55:43
+you can expect that our pipeln will correspond to the infinite dimension of transporting function.
+
+참석자 1 56:07
+So once again the main goal was I want to maximize the margin with some constraints and this was our original objective function.
+And as you can see here there's no innoproductor between the invectors it is transports like this.
+Inside of this original function I want to increase the number of demandion mody to apply the cover theorem
+
+참석자 1 56:42
+product related tone. So we derive the dual objective dual form of the our objective function which is this.
+And in this viewform there is interproduct between data points and we apply the necking function to increase the number of gentality which is the PI XI and PI.
+And the similarity of those two high dimensional vector can be calculated with very simple corner function which is defined in the original interspace.
+That is the main idea of the SCM algorithm and
+
+참석자 1 57:22
+decision rule. I think I should explain about this decision.
+So using the primal equation which is the object the goal of the objective objective function go to find the WMB right so Orison objective function contains WMD as our peters.
+So by optimizing this objective function we will the WMB which means our final decision rule will be public transpose x minus b but we changed our objective function.
+In your home there's no WMB we have only our pass as our parameters.
+So
+
+참석자 1 58:06
+our decision rule boundary WW transpose x minus b should be changed because we derived some equations related to the WMB right so our decision boundary will be changed with that kind of equations because in our gfone there's no WMB right so we should define our decision pounds using only the ALPA and data points.
+This is our new decision boundaries.
+As you can see here there is no ALPA and node WMD right by getting the ALPA value we can define our decision boundaries.
+
+참석자 1 58:50
+So again there is another interproduction between the two data points.
+This is our data points training data points and next prime is the test data points.
+
+참석자 1 59:16
+Okay that's all for today's lecture.
+So until now we discuss about the discriminative methods we discussed about the classification problems every algorithm we discussed so far was the examples of the classification problems linear classification logistic regression feature discriminantal analysis and perceptron metal algorithm A Standan algorithm and the SM algorithm all of those methods are related to the classification study and
+
+참석자 1 1:00:02
+from the next class we will discuss about the generative method which is I just want to understand the underlying distribution of my training data set there's a related classification problem so from the Thursday lecture we will discuss about the probability distribution.
+So if you are interested in this setting so please read about articles related to the CASA distribution A the chapter two of PMM our textbook there is some chapter related to NaN distribution so you can read the chapter.
+
+
+clovanote.naver.com

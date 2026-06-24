@@ -1,0 +1,479 @@
+﻿4/14 인공지능
+2026.04.14 화 오후 2:32 ・ 69분 33초
+조지훈
+
+
+참석자 1 00:09
+Characteristics between the arguments.
+
+참석자 1 00:17
+So design your machine artificial intelligence algorithm for give some situation
+
+참석자 1 00:59
+two or two and three and there are some chapters related to the linear models and ural network with the PARM network right so you can remember that parts or text book So anyway the main three parts will be covered at the so the hole things inequality So what is the learning problem and the three different linear models linear reversion and ludist reversion and FD order and you should compare some
+
+참석자 1 01:29
+characteristics or the percent costs between those three models right So for the linear regression and the FD algorithm you can derive the coslution so we can solve that.
+There's two problems with the analytic approach but for the ladest region algorithm we cannot Dr the C contion so we have to the WR solutions eatively using basically the gradient information
+
+참석자 1 02:06
+the linear models that those are quite simple because the linear models represent only one linear boundaries right but if my data configuration is very complex and if my data contains multiple classes and I cannot solve there's a problem only with the one hyperoplace right So we want to add multiple hyperoplace where we want to introduce the non linear boundary That's why we increase the number of percept her in one layer and we can spect
+
+참석자 1 02:48
+multiple layers together in linear boundaries.
+That's why we constructed the muralector architecture and we derive the equations to calculate the output of manu electric algorithm and reconstructed the objective function but very simple objective function.
+So our views such as MSLS or the lighting views are in introduced to so define the objective function for the new algorithm and based on that
+
+참석자 1 03:23
+objective function we can right the propagation algorism of the parameters including my ends right So that's all for the
+
+참석자 1 03:43
+It will be enough to give you some information related to the link If you want to if you have any other questions do you need to meet to me said 다음 주 화요일에 Okay so the next Tuesday there will be no class
+
+참석자 1 04:13
+OK so the answer should be written in English
+
+참석자 1 04:27
+localize on Tuesday or next week and you will have with them on Thursday but in this week Tuesday Thursday we will have
+
+참석자 1 04:55
+when we discuss we derive the propagation algorithm right
+
+참석자 1 05:06
+included in the each layer will be recursively updated right so the first total the time layer parameters will be updated and some information will be reduced to calculate the gradient for the inner layer right So recursively some information will be reused and the parameters will be updated so we derive that role propagation algorithm.
+
+참석자 1 06:06
+I will introduce the convolution of Muleto cibrate and today I want to give you some rap up session related to the multilayer perception or the Muleto Cr.
+So in the last lecture I told you that we have to think about some different objective functions according to your problem given problem.
+So in the previous lecture we discussed about two different types of the image recognition problem.
+So what problem is just a
+
+참석자 1 06:43
+object detection problem with any other any other concerns but one problem was some op your problem with unique constructs.
+So according to your problem according to your problem we have to define different type of the objective function.
+That will be our one topic of today's lecture
+
+참석자 1 07:17
+N objective detection problem classification problem without any constraint
+
+참석자 1 07:36
+fruits maybe there might be three different types of fruits included in images.
+And we discussed about how can you define a feature vector of the image data set right So if the size of my image is sixty four by sixty four with color image then
+
+참석자 1 08:12
+into one dimensional into a column vector and the number of elements included in this column vector will be and this is actually twelve thousand 2 hundred eighty eight which is just sixty four by sixty four by three we have that number of pixels.
+Anyway we define the input vector x so input vector is just x and basically I want to assume that this problem is very simple so we can just introduce the list regression algorithm or perceptual but we should think about some objective function.
+
+참석자 1 09:07
+Different types of the objective function are according to the types of the problem.
+So as we want to detect three different types of diff in an image I think we should introduce three different perception
+
+참석자 1 09:39
+and what kind of the function can be used to solve this problem as the objective function.
+Do you have any idea? So basically is this is a just simple perception we can define the output of each perception so I think we need to use the layer index the sucript just use the subscript to denote the index of the perception.
+So we will calculate the three different values which is the output values from the each perceptor.
+And as this is just a perception there will be the WOU vector
+
+참석자 1 10:27
+and the B bias value for each perception.
+So maybe for the first perception W1 B1 it will be applied and WW2 mb2 will be applied to the second perceptron collect.
+
+참석자 1 10:46
+So the output of the first perception will be maybe why?
+One pat and that is just a one and if we decided to use the signal function as the activation function of this perceptor the output can be.
+
+참석자 1 11:26
+So I constructed my Model there was some problem definition with the design the interficture vector as D d멘전을 컬럼 vector and my Model is 3 percent and in my Model three different set of parameters are already included right So the course of my training will be updating the W and W matrix.
+If you collect three different W vectors as a 1 matrix right then the parameters will be W matrix and vector right so two parameters are included in my Model.
+
+참석자 1 12:14
+So we constructed my Model defined my Model and to define the training algorithm what should we do?
+We should design some objective function to train my Model.
+So what is your idea about the objective function?
+
+참석자 1 12:43
+So we can train each perception independently right there's no dependencies between three outputs.
+If I detect and on apple in my image the words can be could be detected in the same image right so the event of detecting its fruits three events are independent and we know the objective function for the perception right So as this is the logister regression with the same WID function you can define you can use the MSC function as your objective function or the
+
+참석자 1 13:34
+maximal likelihood function as you function right So maybe three different likelihood function can be used to update your WWMB parameters 오케이 So for the first perceptr as that is a just binary classification to detect the ele
+
+참석자 1 14:23
+and why you want represent a Grntus label.
+If there was an unle then the label will be one but if my image does not contain the apple then the label will be zero.
+So for the apple case zero or one the binary classification problem is defined.
+So for the EPC the objective function will be this
+
+참석자 1 14:56
+and how about the second class which is the maybe what the second orange and for the orange case the same objective function will be used the output is Y2 heat and for the orange case the graditus label will be one if my ims contain an orange and if there's no orange then the label will be zero which is the topic y2 so the y2 and the probability or the output of mind perception will be compared.
+So the objective function for the second class which is the orange is this one.
+
+참석자 1 15:45
+The same likelihood function will be used for the third class and those three objective function will be combined so one equation this will be my objective function for my second problem my problem.
+So this will be maybe the loose function second loose function because the first one was discussed in the last lecture but that was the second problem right
+
+참석자 1 16:26
+those are the likelihood function right so we want to maximize those quantities but in terms of the los we can introduce the naboring sign that means we can minimize this country so we can minimize the loss right
+
+참석자 1 16:54
+the second likelihood function minus second like third likelihood function so we can combine.
+
+참석자 1 17:15
+So that is my objective function and one thing I should notice this point is our label will be defined in a vector form which means my input was on image all right so the size was something like this and the label y now is not a scholar z so the label will be defined in a vele which means if my image contains apple orange then my label
+
+참석자 1 18:12
+will be 1 as there's anorance and as there's no langle so the y3 will be zero right So if we can define some lable function 이 타one we can define three different logistic regression algorithm which means you can divide our problem into three independent finer classification problem.
+Each element in the Bronchus labor vector each element will be pri to its final classification.
+So now the vector form is introduced to define our bronous lab of life
+
+참석자 1 19:02
+Okay So all said the problem is defined objective function is also defined and we want to train our Model it as we want to find very good parameter vectors parameter values to achieve this objective function.
+So we will calculate the derivative of this loss function with respect to six different kinds of dprometers Right we have six different kinds of dprometers or you can introduce the vector notation or vector notation for the WM That's
+
+참석자 1 19:45
+to divide this into three different independence finite classification problem.
+There might be the sixth difference parameters right So W1 B1 W2 B2 W3 and B3 and those parameters are included in this YK term.
+Then we can calculate the derivative in terms of the six parameters and maybe you will get the same results of the list reversion of the same gradient to be derived because as those are the independent So to calculate the gradient with respect to the W1
+
+참석자 1 20:32
+then those two likely of function will be ignored because W1 is included only in this W1 term right and calculate the gradient for the W1 based on this situation the same as the gradient from the low distribution igorism right So the same gradient vector will be calculated you right because those are just independent combination of the three binary equation problem
+
+참석자 1 21:08
+unique classification unique existence constraint.
+So the third problem was
+
+참석자 1 21:47
+so same Model will be applied the same
+
+참석자 1 22:04
+pixel values will be flatted to construct a D dimensional column vector and also I want to introduce three percept
+
+참석자 1 22:18
+So what is the fundamental difference between those two problems?
+For the third problem there are some dependencies between classes right?
+That means if one event a event A occurs then the probability of B and C occerring decrease right if A is MLE is detected and there will be no chance of detection about these second and third places right with this equation with these three independent perceptions those constrains cannot be implemented.
+
+참석자 1 23:10
+So to implement these unique constraints What kind of the functions objective function can be used do you have any 아이디어?
+
+참석자 1 23:41
+So the three events affect each other and this is a problem right because one can be true only one event can be true at a time.
+So in this case I commonly use the approaches to use the soft max function and I will introduce the meaning of that function
+
+참석자 1 24:09
+with by introducing the soft max function we can ensure that each class has a positive probability.
+네 if we can assume that the output each output of this perception is positively value and we can introduce the Baluastic probability and if I introduce one constraint which is the sum of all probabilities is constrainted to be one.
+So within this situation the three output values will be always puzzley and the slum of those three values will be always one
+
+참석자 1 24:55
+to be one. That means if the probability for the first case is very high then the probability for the second and third case will be very low right so we can implement this unique constraints with this summation constraints.
+Do you agree with this idea?
+That is the main idea of the soft max function still
+
+참석자 1 25:32
+okay So as we will use the another activation function which is the soft max function we will need to apply the sigmoid function for each perception.
+So basically we will calculate the just linear combination of the input and the parameter which is we can we use the z location to represent the just linear combination.
+
+참석자 1 26:19
+So first of all we should define the positive output value for its perceptor so that's not a positive function positive value so just a output of the linear function we want to change this function the value
+
+참석자 1 26:58
+if you apply the exponential function to the z then the value will be always greater than zero right So same calculation will be applied to two more perception and we have another constraint the sum of those three values.
+
+참석자 1 27:26
+We can divide this quantity into the zero by the summation of co
+
+참석자 1 27:55
+so this is the first output and this is the second one the third
+
+참석자 1 28:17
+right and every value is greater than zero.
+So if the probability if they the first value is very high large for example the 7 then the probability of being second or third second class will be decreased right So the unique constraint and is implemented by by designing these kind of the output functions and that is the example of using the soft max function.
+So the soft max function is
+
+참석자 1 28:53
+take the exponential function to the output of my function and divide it by the value with the summation of the whole okay so I defined my third problem third Model.
+So the basic basic building block of my third algorithm is very simple which is the just perception and using the based on the perception the different types of the output is defined because we have another
+
+참석자 1 29:29
+constraint the uniqueness constraints right so the different output is applied to the perception and now what kind of the objective function should be apply to optimize this problem
+
+참석자 1 29:46
+the same objective function can be applied but
+
+참석자 1 30:06
+as there is the uniqueness constraint when you one element it will be one all right so if I if I have the number of different classes and if we have the uniqueness constraint only one element will be 1 and other elements will be zero.
+So for example for the three class classification problem two elements will be zero and only one element will be one.
+So this type of the label is one hot 인코딩
+
+참석자 1 30:47
+so this is different from the previous one right because for the second problem there was no uniqueness constraint right so the two different CRS can be detected in the same image so the wide label will have could have two different one elements but for the third the uniqueness problem only one element will be
+
+참석자 1 31:24
+any one element will be assigned to any other elements will be listed anyway So the label is also defined our input is defined a Model is defined if you calculated we derive the equation to calculate the outputs.
+Now we should define the objective function for the loose function for the third problem it will be quite different from the second problem which is
+
+참석자 1 32:15
+so this is a generalization form from the finary likelihoods function.
+So let's think about the likelihood function for the binary classification.
+So if I define the y head as the probability of being class 1 then the the to maximize the probability we define the y1 lob y1 head and as there is only two different cases the probability of being the another class will be 1 minus life one right so there we will need two different cases
+
+참석자 1 33:00
+so why on head and 1 minus why on head but we have now the three different classes so we want to generalize the idea of the victim likel function to the more than three classes.
+For the first class the likelihood will be y1 low y 1 hat and for the second class the likelihood will be y two low why to head?
+And there will be another third cases as there is one constraint because the y is the output of the SoftMax function
+
+참석자 1 33:55
+what was the likelyhood function for the minor classification so for the competitors
+
+참석자 1 34:24
+so this is the likelihood function for the binary classic which means we just considered two different classes two different type of classes.
+So this is for the first class class number 1 and this is for the class number two.
+This is a generalization form of bus as we should consider more than three different classes we have three different classes there will be three different times right
+
+참석자 1 34:58
+and already the y is the output of this optimax function.
+So we don't need to use this like the substrate for because y 1 plus y2 and y3 will be always what right equal to be what so we don't need to use the 1 minus something for this is just a generalization to the more than three different causes and we call this type of the objective function the cross entropes
+
+참석자 1 36:02
+and this is just a scalar function and we have six different types of the parameters in my Model.
+So you can take the derivative the L3 function with respect to that h a compress and we can calculate the gradient and we can update the wt.
+So main story the implicant point of today's lecture is according to your problem we should define different types of the output function and different types of the objective function.
+
+참석자 1 36:56
+So if you don't have any questions I want to summarize our discussion related to the multilayer perception with this slide we used in the previous lecture maybe the last week.
+So by definition the multilayer receptor is called MLP.
+Usually we use the MLP notation to denote the multilayer perception or we can also use the fully connected neuteral netoch
+
+참석자 1 37:40
+contains multiple layers right so we select multiple layers and inside in the each layer there are multiple hidden neurons but there's no connection between hidden urons included in the same layer there's no lateral connection right but the nose in the different layers between the nose in the different layer the nose are the fully connected all right That's why fully connected neural network is the another name of the multilayer perceptor
+
+참석자 1 38:22
+so usually the multilayer perceptor and fully connected the mutor network the two terms are has the same
+
+참석자 1 38:35
+so this is the general form of the neuronetor algorithm.
+So all neurons in the different layers are fully connected but there's no connection between the murals in the same layer.
+That is the general form of the neuro network.
+We calculated the equation we derived the equation to get the output of my network but that is very simple that was very simple that was just the composition of the functions for each layer.
+
+참석자 1 39:16
+And we also derived the training algorithm can be applied to the Neurolato algorithm or the MLP structure or the fully connected neuroletoch.
+So at the top layer we calculated the output of my neuroletoch and the output will be compared with migrant label that will be the error and then the function the error function will be differentiating with respect to the parameters.
+And in the Muralteric algorithm or the MIP algorithm the WMB parameters are included in the each layer.
+
+참석자 1 39:58
+So the same derivative technique will be applied but as there is the multiple layer which means the my output is the composition of the functions.
+So to calculate the derivative for the inner layer we will apply the multiple chain rules to
+
+참석자 1 40:23
+so we derive the so the we call the back propagation 다님 알고리즘 for these types right because the for the process the output will be calculated and starting from the top layer the error will be back propagated to get the gradient for the inner layer.
+That is the meaning of the back propagation learning.
+So I think this example is very very interesting and intuitive to understand the behavior of the mur letter cor.
+So the structure of this MIP algorithm is
+
+참석자 1 41:07
+so the problem is I want to separate the training examples into three class labels.
+So there are three different types of declasses so E class A class A class or you can use the 012 decim to represent the class level.
+Anyway this is one of the examples of the three class classification problem.
+My training example or my test example will be divided into three different sets
+
+참석자 1 41:45
+three class classification problem and input is the gray scale of the image which means there is no dep.
+So as there say degree S kit means for each pixel value there will be only one value right so maybe the size will be eight by eight so there will be 64 pixel values and for each pixel there will be only one value so sixty four values will be used to define in your input.
+
+참석자 1 42:36
+Might have three notes because this is this three different three class classification problem right
+
+참석자 1 42:50
+one hot including factor right we discussed in the previous slide.
+So if the this current input x correspond to the E class then the label will be 0 1 1 because this is another uniqueness constraint.
+And if my training example second training example
+
+참석자 1 43:22
+so using the ornet inputing vector the wide branches will be defined anyway so this is the input and this is the output and you can just introduce the three different perceptions similar to the previous one but
+
+참석자 1 43:47
+I just want to apply the multilayer perception architecture which means I want to introduce one hidden layer with two different perceptions.
+This is just a design choice.
+You can add more hidden neurons in that layer or you can add more layers you can stick more layers you don't need to make you might not want to use that E hidden layer so you can design just three different perception to solve the problem.
+So this is just a
+
+참석자 1 44:24
+your intuition or your choice.
+This is the architecture using this slide so this is my structure and inside of this very simple MLP architecture maybe first of all we can check the number of parameters included in this architecture so I think you can calculate the parameters now.
+So in the first hidden layer for each perception sixty four dimensional W vector is applied right and there's one bias and we have two hidden units right so 130 parameters
+
+참석자 1 45:15
+ie. In the first layer for the second layer for each output node we have two dimensional W vector and we have one bias and we have three different output flows right
+
+참석자 1 45:47
+So now what is the procedure of my training step?
+So first of all our parameters will be randomly chosen right so the initial parameter wm B will be randomly selected so usually the WMBS will be sampled from some Gaussian distribution so the initial solution it's very poor the performance of my initial solution will be very poor.
+Surrendom values are assigned to its parameters but after designing my training objective objective function
+
+참석자 1 46:29
+and if we update the WW vectors according to the gradient vector the WW will have some meaning some valuable information so we can interpret the final results of my vector.
+So that is the result. So after training set inside of the first layer so in the first layer for the each perceptt he the muron there are 64 WW vectors right right so we have two different neurons.
+For the first neuron we have 64 parameters so the 1 64 dimensional column vector is reshaped
+
+참석자 1 47:21
+to two dimensional vector or matrix and the weight vectors included in the second hidden neuron there are also distical WW values so the 64 vectors is reshaped into this eight by eight 2디면전을 matrix.
+So this is the result of my training set so this is a value this is the parnal W vector so we iteratively updated W vectors and this is the result of my training step.
+So my W value will have some values according to that value we can assign some color
+
+참석자 1 48:12
+and we can interpret the meaning of this W.
+Do you have any idea? So what is the meaning of this 더블 벤트?
+
+참석자 1 48:33
+So by definition for each perceptor we will calculate some activation all right that means for its perception for the first perception sigmal
+
+참석자 1 49:01
+if this value is greater than zero after applying the sigmoid function the activation the value of this hidden neuron first perception will be one right that means if W transpose x plus d is greater than 0 then this nerve will be activated for the first hidden neurant first perception will have large value greater than zero point five right because the signal function for the zero input the output will be 5 right So if the double transpose expose k is greater than zero
+
+참석자 1 49:45
+then the output will be lost which means that the output this value will be greater than zero point 1 all right And what is the meaning of this equation?
+If the value is large that means the W transpose x will be lot.
+This means we know that this is related to the inner product between two vectors.
+That means if the WM x has the similar direction then double transpose x will have large value.
+
+참석자 1 50:31
+Then we can understand where we can interpret about this two matrix so this is D WW WW 백터.
+If my input is similar to this one then W transpose will have a large value right So if my input is similar to this shape then the forcing the MIRA will be activated and if my input is similar to this one then the second interv will get activated.
+And think about some activation patterns.
+So for the E class label eel the E contains two lateral black lines right
+
+참석자 1 51:18
+so for the E class the first hidden uron will be activated and also the second hidden uron will be activated
+
+참석자 1 51:33
+all right so F contains usually contains the first patter but there's no bottom horizontal all right So for the this seed the 20 year sample the first season ER will be activated but the second will be activated.
+How about the E? For the E the first roman activated the second activated right so for the eclass so the for the E class first hidden and second hidden two hidden neurons will be ED
+
+참석자 1 52:11
+but the E class the first is remon activated and second activated were the F activated and not activate right?
+So based on the activation pattern of my hidden neuron we can discriminate this F vectors input vectors into three different classes.
+Do you understand? So we can understand what we can interpret the W vector The solution of my training algorithm with this kind of interpretation Hey we can agree about this behavior right So
+
+참석자 1 52:55
+whose parents aren't enough to classify or divide the Turny example into the three D classes So maybe those two informations are sufficient condition to solve this three classification problem.
+And most important points might be we did not design or we did not provide some information related to this that means this is automatically extracted.
+The initial WW are randomly chosen right so the random values are assigned to W vectors
+
+참석자 1 53:46
+and the W vector values are vital kebly updated and the only signal was the gradient information to achieve the low lose value or to solve that minimization are the main problem.
+The WWS are updated and as a result we have very good solution.
+So the neural network algorithm or back propagation algorithm automatically finds very good information to classify the training images into three classes.
+So if you have another
+
+참석자 1 54:37
+with the same so we can design another type of the classification problem with the same training same data set right so maybe the class label might be the the number of verticle axis or horicenterxis something like this right?
+We can define the different types of the goal or the problem and the solution.
+You have different types of the trap or the patter so according to the pose of your problem the WW will be trained.
+So this might be very enough good solution
+
+참석자 1 55:21
+good pattern to classify the input images into el that classes.
+I think this is a very very interesting problem but nowadays the CHiP algorithm contains
+
+참석자 1 55:45
+one hundred seventy five billion number of peters are included in this example 64 and 64 so around 100 parameters included right So as we have only very small number of parameters we can visualize the WW we can interpret the meaning of the vectors but you check the algorithm there are a huge number of parameters so we cannot visualize the pictures and we cannot interpret the meaning or role of these parameters.
+
+참석자 1 56:22
+So for the very small and very steady we can interpret or we can analyze the results of my terming alborism but usually for the UR 네트워크 알고 있지 you cannot interpret the results so that is the main of the elect you cannot interpret the results prediction result prediction results function.
+We cannot analyze the inner behavior inner process of the ectoc because there are a huge number of factors.
+So that is the very well known limitation of the neural net no interpretation no analysis.
+
+참석자 1 57:12
+So after the midterm exam we will discuss about the SVM algorithm or grift comodel.
+So basically the graphical Model gave us very good interpretation ability but the performances but your net pus and usual has very strong performance but we cannot interpret or analyze the video or the kin process.
+I think there are some procycles so we already discussed about the limitations of the propagation 알 그죠 so the only information used to update our whole parameters is the one error
+
+참석자 1 58:01
+at the top layer the error is calculated and that is the only one unique information to update our ppometers.
+So you know near the in layer the error does not propagate because there are so many multiplication terms and usually the less than one terms will be multiplied because usually the sigmoid functions are used to as our activation function right so the gradients cannot be propagated to the input layer so the back propagation algorithm
+
+참석자 1 58:42
+barely changes the lower layer parameters so the parameters in the input layers cannot be updated.
+So this phenomena to represent this phenomena the venishing gradient phenomena it's a very well known problem of the back propagation algorithm.
+So the mur neto algorithm has very strong limitations but to resolve this problem there are so many techniques.
+So the one most important breakthrough might be the deep the unsupervised pre training algorithm introduced in the deep lipped network.
+
+참석자 1 59:35
+So 힌트 suggested the pre training 알고리즘 and the main idea of the pre training is we want to design another type of the error to train the palize the networks.
+So we select the two layers and we designed another type of the error.
+So the error can affect the parameters included in my Model and for the next two layer define another pre training loss.
+So this loss can affect to every single
+
+참석자 1 1:00:12
+parameters included in this two layer and pretrain the two layers and after that check the whole layers and find team the parameters based on the ervalue.
+And in the Thursday lecture I will introduce about the convolution 레터든.
+So the MLP algorithm contains a huge number of parameters because the every neurons in the inter layer has fully connected right so the conversion etc igorithm want to reduce the number of parameters
+
+참석자 1 1:00:53
+프로퍼게이션 알선 이팩티브 죠 and another important breakthrough might be the identified linear units.
+So we use we call that function as relevant function.
+So so basically the finishing gradient algorithm is okay so the simpoid function is the main problem right the Knife MIP algorithm contains the sigmoid function as the activation function and we know the shape of this E so it must have deeper the most input the gradient is zero right So that's why the email layer cannot be updated because at the
+
+참석자 1 1:02:01
+if you want to change the activation function with very simple result function so the shape is very simple.
+So for the negative input the gradient will be zero.
+For the positive input the gradient to will be one
+
+참석자 1 1:02:29
+if very small gradient for the never and there will be very large gradient.
+So because nowadays we don't need to derive the gradient rules by hand one reason using the sigmited function was the greatment was very simple because in the two years or three years ago we should derive the gradient vector equation all right and the gradient the sigmoid gradient is very simple sigmoid prime minus sigmoid will be the R gradient derivative.
+There was the one
+
+참석자 1 1:03:12
+reason of using the but nowadays we don't need to derive the gradientification so automatically the gradient will be calculated.
+So that's why we can use the introduce the non differential function as our activation function.
+So for the lput the positive input the gradient will be propagated right to the inner later so this is the electrified linear unit so you're replacing the signaling function with this regular function
+
+참석자 1 1:03:52
+the gradient can be effectively propagated to the innolator.
+So our algorithm can be the current vector can be effective.
+So I think the third one was the very powerful techniques
+
+참석자 1 1:04:24
+and we also discussed about the stochastic right this algorithm which is only a small number of examples will be used to calculate our error function right So fundamentally to calculate the error one error we should consider whole data points included in my data set right But nowadays in more than error we collected a huge number of data set right so we collected collect the error that is very time consuming work so we divided our data set into some buckets we call that mini batch.
+
+참석자 1 1:05:05
+According to the minibit we calculate be one error based on the EDER we update the vdium so there might be some noise because we should we consider small number of data points right so the gradient vector calculated from the minibags might contain some noise but based on the minibar algorism we can update WMOR openly
+
+참석자 1 1:05:41
+openly updated so we can achieve very good performance than the 알고 because for the batch update a very small number of iterations can be applied right so to calculate the error for the cool data set there requires huge time right
+
+참석자 1 1:06:10
+but most of the modern machine learning algorithm based on the stock as a great PRIVS and we also discuss about the role of the running late.
+So the derivative equation just gave us some gradient vector information which means the gradient just give us the direction information right?
+So we should decide the step size so how much W vector will be updated according to that direction so the direction is deep
+
+참석자 1 1:06:46
+The direction is calculated from the gradient vector but we should define the step size of updating the W vector according to the direction.
+So basically if you can find very good step size or learning rate so let's assume that if we starting from this point that will be the optimal points.
+And after calculating the gradient we note that this direction is a very good optimal direction and we have to decide the step size how much step or how much amount of the our will be updated.
+
+참석자 1 1:07:24
+So if we know the optimal step size then with one step you can go to the optimal point.
+But if we introduce a large learning rate to start so for example for the DC so if we starting from this point we know that this right direction is the optimal direction to update Rw.
+So this direction is calculated from our gradient vector but if the loaning rate is very large then the next point next will be over there which means the error will be increased.
+
+참석자 1 1:08:02
+So that is not a good training process right?
+So if we use the live line step then the error will be excluded something like the digester.
+So usually we use the small lunning rate because if we use the small lunning rate then very bunch of the large number of reperion step is required but we can get we can find the promation so we should find very good learning rate for you.
+And nowadays there are some very good techniques
+
+참석자 1 1:08:45
+to change the learning rate adaptively.
+So based on your training error or the validation error your learning rate can be changed.
+So the first step usually the last learning grade is applied and if your loose is increased then we can change to the small learning rate.
+So during the training the running rate is elective.
+Okay so that's all for today's lecture.
+Do you have any questions?
+I see you. Third.
+
+
+clovanote.naver.com

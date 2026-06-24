@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23f7e6f2' stroke='%23722e5d' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23c44fa0'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>4</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23722e5d' text-anchor='middle'>2</text></svg>">
+<title>4/2 인공지능 강의 노트 - Linear Models의 기하학과 Fisher Discriminant Analysis</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; letter-spacing: 0; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+@media (max-width: 720px) {
+  body { padding: 18px 16px; }
+  h1 { font-size: 1.55rem; }
+  h2 { font-size: 1.15rem; }
+  th, td { padding: 8px; }
+  .prof-quote { padding-left: 46px; }
+}
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — Linear Models의 기하학과 Fisher Discriminant Analysis</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.04.02 (목) | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 76분<br>
+    <strong>주제:</strong> Law of Cosines와 projection으로 linear/logistic regression을 해석하고, variance 기준으로 Fisher Discriminant Analysis(LDA)의 objective와 closed-form solution을 설계하는 강의<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript (Clova Note). 동봉 PDF 없음.<br>
+    <strong>📊 다이어그램 17종 포함</strong> — cosine rule, projection vector, linear boundary, good/bad normal vector, sigmoid-projection map, objective comparison, gradient local minima, FDA corner case, variance/covariance derivation, Fisher ratio, generalized eigenvector, 최종 요약 지도
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">오늘의 로드맵 — Logistic Regression을 기하학으로 다시 보기</a></li>
+    <li><a href="#sec2">Law of Cosines와 inner product — xᵀw가 왜 projection인가</a></li>
+    <li><a href="#sec3">Projection vector 공식 — 길이와 방향을 분리해서 보기</a></li>
+    <li><a href="#sec4">‖w‖=1 가정의 의미 — wᵀx를 projected length로 읽기</a></li>
+    <li><a href="#sec5">Linear classifier의 geometry — boundary, normal vector, bias</a></li>
+    <li><a href="#sec6">좋은 w와 나쁜 w — projection 후 class가 섞이는가</a></li>
+    <li><a href="#sec7">Logistic Regression의 sigmoid — projection을 probability로 바꾸기</a></li>
+    <li><a href="#sec8">Likelihood와 MSE — 같은 model, 다른 objective</a></li>
+    <li><a href="#sec9">Objective function과 local minimum — gradient descent가 만드는 차이</a></li>
+    <li><a href="#sec10">FDA/LDA 도입 — variance 정보를 왜 추가해야 하는가</a></li>
+    <li><a href="#sec11">Fisher의 두 조건 — class 안은 작게, class 사이는 크게</a></li>
+    <li><a href="#sec12">Projected variance 유도 — scalar variance 속 covariance matrix</a></li>
+    <li><a href="#sec13">Binary classification notation — N₁, N₂, μ₁, μ₂, Σ₁, Σ₂</a></li>
+    <li><a href="#sec14">Fisher objective — total variance / within-class variance</a></li>
+    <li><a href="#sec15">미분과 정리 — quotient rule에서 generalized eigenproblem까지</a></li>
+    <li><a href="#sec16">세 linear method 비교 — closed form과 iterative update</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 오늘의 로드맵 — Logistic Regression을 기하학으로 다시 보기 <span class="timestamp">00:00</span></h2>
+
+<p>이번 강의의 큰 흐름은 두 갈래다. 먼저 지난 시간의 <strong>logistic regression</strong>을 식의 관점이 아니라 <strong>벡터의 내적과 projection</strong> 관점에서 다시 읽는다. 그다음 이 기하학적 해석을 바탕으로 <strong>Fisher Discriminant Analysis</strong>, 또는 <strong>Linear Discriminant Analysis</strong>라고 부르는 새 linear method를 설계한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:00]</span>
+  <div class="english">"We revisit the logistic regression algorithm from the geometric perspective. After that, we will discuss the FDA algorithm. Actually, the setting is we have two different vectors, x and w, and the equation comes from the rule of cosines."</div>
+  <div class="korean">"Logistic regression algorithm을 geometric perspective에서 다시 볼 겁니다. 그다음 FDA algorithm을 이야기할 거예요. 기본 설정은 두 벡터 x와 w가 있고, 여기서 cosine rule이 등장한다는 것입니다."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의는 새로운 공식을 외우는 수업이 아니라, 이미 알고 있는 linear model의 <code>wᵀx</code>가 실제로 어떤 기하학적 의미를 갖는지 확인하는 수업이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 강의 전체 흐름 — projection에서 Fisher criterion까지</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrRoad1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="35" y="90" width="145" height="88" rx="8" fill="#eef5fb" stroke="#3498db" stroke-width="2"/>
+    <text x="107" y="123" text-anchor="middle" font-weight="bold" fill="#2c3e50">cosine rule</text>
+    <text x="107" y="151" text-anchor="middle" font-size="13" fill="#7f8c8d">‖x − w‖²</text>
+    <line x1="188" y1="134" x2="248" y2="134" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrRoad1)"/>
+
+    <rect x="255" y="90" width="145" height="88" rx="8" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="327" y="123" text-anchor="middle" font-weight="bold" fill="#2c3e50">inner product</text>
+    <text x="327" y="151" text-anchor="middle" font-size="13" fill="#7f8c8d">wᵀx = projection</text>
+    <line x1="408" y1="134" x2="468" y2="134" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrRoad1)"/>
+
+    <rect x="475" y="90" width="145" height="88" rx="8" fill="#d4edda" stroke="#16a085" stroke-width="2"/>
+    <text x="547" y="123" text-anchor="middle" font-weight="bold" fill="#2c3e50">classifier</text>
+    <text x="547" y="151" text-anchor="middle" font-size="13" fill="#7f8c8d">good w vs bad w</text>
+    <line x1="628" y1="134" x2="688" y2="134" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrRoad1)"/>
+
+    <rect x="695" y="90" width="70" height="88" rx="8" fill="#f4ecf7" stroke="#9b59b6" stroke-width="2"/>
+    <text x="730" y="123" text-anchor="middle" font-weight="bold" fill="#2c3e50">FDA</text>
+    <text x="730" y="151" text-anchor="middle" font-size="13" fill="#7f8c8d">variance</text>
+
+    <text x="400" y="230" text-anchor="middle" font-size="15" fill="#2c3e50">linear/logistic regression의 해석 → variance criterion을 추가한 Fisher/LDA</text>
+  </svg>
+  <div class="figure-caption">오늘 강의는 <em>내적의 기하학적 의미</em>를 먼저 잡고, 그 의미를 FDA의 목적함수 설계로 연결한다.</div>
+</div>
+
+<div class="key">Linear model에서 계속 등장하는 <code>wᵀx</code>는 단순한 곱셈 기호가 아니라, 데이터를 어떤 방향 <code>w</code>로 눌러 보는 projection 값이다.</div>
+
+<table>
+  <tr><th>강의 전반</th><th>핵심 질문</th><th>도착점</th></tr>
+  <tr><td><strong>기하학 복습</strong></td><td><code>wᵀx</code>는 무엇을 의미하는가?</td><td>projection의 길이</td></tr>
+  <tr><td><strong>Logistic regression</strong></td><td>projection 값을 어떻게 확률로 바꾸는가?</td><td>sigmoid(<code>wᵀx</code>)</td></tr>
+  <tr><td><strong>FDA/LDA</strong></td><td>projection 뒤 class가 잘 모이려면 무엇을 최적화해야 하는가?</td><td>variance ratio</td></tr>
+</table>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. Law of Cosines와 inner product — xᵀw가 왜 projection인가 <span class="timestamp">00:48</span></h2>
+
+<p>교수님은 두 벡터 <code>x</code>와 <code>w</code> 사이의 관계를 두 방식으로 계산한다. 하나는 벡터 대수로 <code>‖x − w‖²</code>를 전개하는 방식이고, 다른 하나는 삼각형에서 배운 <strong>law of cosines</strong>를 쓰는 방식이다. 같은 길이를 두 번 계산하면, 가운데에 숨어 있던 <code>wᵀx</code>가 cosine과 연결된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:31]</span>
+  <div class="english">"If you expand the equation, we have x transpose x plus w transpose w minus two w transpose x. Also we can derive a different equation for the same quantity x minus w by applying the law of cosines."</div>
+  <div class="korean">"식을 전개하면 xᵀx + wᵀw − 2wᵀx가 나옵니다. 그런데 같은 x − w의 길이를 cosine rule을 적용해서도 다른 식으로 유도할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 같은 값을 두 방식으로 표현하면, 선형대수의 내적과 기하학의 각도(cos θ)가 사실 같은 정보를 담고 있다는 것이 드러난다.</span>
+</div>
+
+<div class="formula-block">
+  ‖x − w‖² = (x − w)ᵀ(x − w) = xᵀx + wᵀw − 2wᵀx<br><br>
+  ‖x − w‖² = ‖x‖² + ‖w‖² − 2‖x‖‖w‖cosθ
+</div>
+
+<div class="formula-block">
+  두 식을 비교하면 &nbsp;&nbsp; wᵀx = ‖w‖‖x‖cosθ
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: 같은 변 ‖x − w‖를 두 식으로 보기</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrCos2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <line x1="170" y1="260" x2="555" y2="260" stroke="#3498db" stroke-width="4" marker-end="url(#arrCos2)"/>
+    <line x1="170" y1="260" x2="430" y2="90" stroke="#e67e22" stroke-width="4" marker-end="url(#arrCos2)"/>
+    <line x1="555" y1="260" x2="430" y2="90" stroke="#16a085" stroke-width="4" stroke-dasharray="8 6"/>
+    <text x="350" y="288" text-anchor="middle" font-size="18" fill="#3498db" font-weight="bold">w</text>
+    <text x="295" y="145" text-anchor="middle" font-size="18" fill="#e67e22" font-weight="bold">x</text>
+    <text x="520" y="155" text-anchor="middle" font-size="18" fill="#16a085" font-weight="bold">x − w</text>
+    <path d="M235 260 A65 65 0 0 1 224 224" fill="none" stroke="#9b59b6" stroke-width="3"/>
+    <text x="250" y="232" font-size="17" fill="#9b59b6" font-weight="bold">θ</text>
+    <rect x="92" y="35" width="615" height="45" rx="6" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="400" y="63" text-anchor="middle" font-size="15" fill="#2c3e50">algebra expansion과 cosine rule이 만나는 지점: wᵀx = ‖w‖‖x‖cosθ</text>
+  </svg>
+  <div class="figure-caption"><code>wᵀx</code>는 두 벡터의 길이와 각도 정보가 함께 들어간 scalar다.</div>
+</div>
+
+<table>
+  <tr><th>표현</th><th>계산 관점</th><th>의미</th></tr>
+  <tr><td><code>xᵀx</code>, <code>wᵀw</code></td><td>linear algebra</td><td>각 벡터 길이의 제곱</td></tr>
+  <tr><td><code>−2wᵀx</code></td><td>inner product</td><td>두 벡터의 방향 정렬 정도</td></tr>
+  <tr><td><code>−2‖w‖‖x‖cosθ</code></td><td>geometry</td><td>각도 θ가 반영된 길이 관계</td></tr>
+</table>
+
+<div class="key">내적은 <code>두 벡터가 얼마나 같은 방향을 보고 있는가</code>를 나타낸다. 같은 길이라도 θ가 작으면 내적이 커지고, θ가 90도에 가까우면 내적은 작아진다.</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. Projection vector 공식 — 길이와 방향을 분리해서 보기 <span class="timestamp">04:26</span></h2>
+
+<p>내적이 projection과 연결된다는 사실을 확인했으니, 이제 실제 projection vector를 쓴다. 어떤 벡터 <code>x</code>를 <code>w</code> 방향으로 projection하면 두 요소가 필요하다. 첫째는 그 방향으로 얼마만큼 뻗는지 나타내는 <strong>길이</strong>, 둘째는 어느 방향으로 뻗는지 나타내는 <strong>unit vector</strong>다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[05:15 ~ 06:59]</span>
+  <div class="english">"If I project the x vector onto the w vector, we have to calculate this component. The first one represents the length of the projected vector, and if I want to think about the projected vector, then you have to multiply the unit vector of the w vector."</div>
+  <div class="korean">"x vector를 w vector 위로 projection하면 먼저 그 component, 즉 projected vector의 길이를 계산해야 합니다. 그리고 실제 projected vector를 생각하려면 w 방향의 unit vector를 곱해야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: projection은 scalar 하나가 아니라, '얼마나 가는가'와 '어느 방향으로 가는가'를 합친 벡터 연산이다.</span>
+</div>
+
+<div class="formula-block">
+  proj_w(x) = (wᵀx / ‖w‖²) w = (wᵀx / ‖w‖) · (w / ‖w‖)<br><br>
+  projected length = wᵀx / ‖w‖ &nbsp;&nbsp;|&nbsp;&nbsp; direction = w / ‖w‖
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: Projection은 길이 × 방향이다</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrProj3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <line x1="130" y1="285" x2="650" y2="285" stroke="#bdc3c7" stroke-width="2"/>
+    <line x1="160" y1="285" x2="605" y2="120" stroke="#3498db" stroke-width="4" marker-end="url(#arrProj3)"/>
+    <line x1="160" y1="285" x2="635" y2="285" stroke="#e67e22" stroke-width="5" marker-end="url(#arrProj3)"/>
+    <line x1="605" y1="120" x2="605" y2="285" stroke="#7f8c8d" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="605" cy="285" r="6" fill="#16a085"/>
+    <text x="385" y="185" font-size="18" fill="#3498db" font-weight="bold">x</text>
+    <text x="395" y="312" text-anchor="middle" font-size="18" fill="#e67e22" font-weight="bold">proj_w(x)</text>
+    <text x="690" y="289" font-size="18" fill="#2c3e50" font-weight="bold">w direction</text>
+    <rect x="70" y="40" width="305" height="70" rx="8" fill="#fff3cd" stroke="#e67e22"/>
+    <text x="222" y="68" text-anchor="middle" font-weight="bold" fill="#2c3e50">length</text>
+    <text x="222" y="93" text-anchor="middle" font-size="14" fill="#7f8c8d">wᵀx / ‖w‖</text>
+    <rect x="425" y="40" width="305" height="70" rx="8" fill="#eef5fb" stroke="#3498db"/>
+    <text x="577" y="68" text-anchor="middle" font-weight="bold" fill="#2c3e50">direction</text>
+    <text x="577" y="93" text-anchor="middle" font-size="14" fill="#7f8c8d">w / ‖w‖</text>
+  </svg>
+  <div class="figure-caption">Projected vector는 w 방향의 unit vector에 projected length를 곱한 것이다.</div>
+</div>
+
+<div class="example">예를 들어 <code>w</code>가 오른쪽을 향하는 단위 벡터라면, <code>wᵀx</code>는 x의 오른쪽 성분만 뽑아낸 숫자가 된다. 위쪽 성분은 projection 뒤 사라진다.</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. ‖w‖=1 가정의 의미 — wᵀx를 projected length로 읽기 <span class="timestamp">08:54</span></h2>
+
+<p>교수님은 설명을 단순하게 만들기 위해 <code>‖w‖ = 1</code>이라고 가정한다. 이 가정은 classifier의 본질을 바꾸는 조건이 아니라, projection 공식에서 분모를 없애 주는 정규화다. 그러면 <code>wᵀx / ‖w‖</code>가 그냥 <code>wᵀx</code>가 되고, linear model의 핵심 항을 훨씬 직관적으로 읽을 수 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[08:54]</span>
+  <div class="english">"If I can assume the length of the w vector is one, then we can ignore the scalar denominator and the length of the projected vector is just w transpose x. Again, we are very familiar with this inner product term in linear models."</div>
+  <div class="korean">"w vector의 길이가 1이라고 가정하면 scalar denominator를 무시할 수 있고, projected vector의 길이는 그냥 wᵀx가 됩니다. Linear model에서 우리가 매우 익숙하게 보던 inner product term이죠."</div>
+  <span class="interpret">💬 풀어쓰면: <code>wᵀx</code>는 linear model에 우연히 붙은 항이 아니라, 데이터를 w 방향으로 재서 얻은 1차원 좌표다.</span>
+</div>
+
+<div class="formula-block">
+  if ‖w‖ = 1, &nbsp;&nbsp; projected length = wᵀx / ‖w‖ = wᵀx
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 단위 w에서 wᵀx는 1차원 좌표가 된다</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="arrUnit4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <line x1="100" y1="250" x2="700" y2="250" stroke="#7f8c8d" stroke-width="2"/>
+    <line x1="160" y1="250" x2="650" y2="145" stroke="#e67e22" stroke-width="4" marker-end="url(#arrUnit4)"/>
+    <text x="672" y="144" font-size="17" fill="#e67e22" font-weight="bold">w, ‖w‖=1</text>
+    <circle cx="270" cy="185" r="7" fill="#3498db"/>
+    <circle cx="410" cy="160" r="7" fill="#3498db"/>
+    <text x="270" y="168" text-anchor="middle" font-size="14" fill="#3498db">x₁</text>
+    <text x="410" y="143" text-anchor="middle" font-size="14" fill="#3498db">x₂</text>
+    <line x1="270" y1="185" x2="283" y2="250" stroke="#95a5a6" stroke-dasharray="5 4"/>
+    <line x1="410" y1="160" x2="430" y2="250" stroke="#95a5a6" stroke-dasharray="5 4"/>
+    <circle cx="283" cy="250" r="6" fill="#16a085"/>
+    <circle cx="430" cy="250" r="6" fill="#16a085"/>
+    <text x="283" y="278" text-anchor="middle" font-size="14" fill="#2c3e50">wᵀx₁</text>
+    <text x="430" y="278" text-anchor="middle" font-size="14" fill="#2c3e50">wᵀx₂</text>
+    <rect x="95" y="45" width="610" height="50" rx="6" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="400" y="76" text-anchor="middle" font-size="15" fill="#2c3e50">D차원 데이터 x → w 방향의 1차원 값 wᵀx</text>
+  </svg>
+  <div class="figure-caption">분류기는 고차원 데이터를 한 방향으로 투영한 뒤, 그 축 위에서 class가 갈라지는지 본다.</div>
+</div>
+
+<div class="warning">정규화 가정 <code>‖w‖=1</code>은 설명을 깔끔하게 만드는 장치다. 실제 학습에서는 scale과 bias가 함께 움직일 수 있으므로, 여기서는 <code>wᵀx</code>의 의미를 이해하는 데 초점을 둔다.</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. Linear classifier의 geometry — boundary, normal vector, bias <span class="timestamp">10:08</span></h2>
+
+<p>Linear classifier는 <code>f(x) = wᵀx + b</code> 형태의 함수를 학습한다. 기하학적으로 보면 <code>f(x)=0</code>은 decision boundary이고, <code>w</code>는 그 boundary에 수직인 normal vector다. Bias <code>b</code>는 boundary가 원점에서 얼마나 떨어져 있는지를 조절한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[10:08 ~ 11:01]</span>
+  <div class="english">"My function will be something like a linear classifier, a linear boundary or hyperplane. The w vector represents the normal vector of this linear boundary."</div>
+  <div class="korean">"내 함수는 linear classifier, linear boundary 또는 hyperplane처럼 됩니다. 그리고 w vector는 이 linear boundary의 normal vector를 나타냅니다."</div>
+  <span class="interpret">💬 풀어쓰면: <code>w</code>는 경계선 위로 누워 있는 벡터가 아니라, 경계선에 수직으로 서서 어느 쪽이 +이고 어느 쪽이 −인지 정하는 방향이다.</span>
+</div>
+
+<div class="formula-block">
+  f(x) = wᵀx + b<br><br>
+  decision boundary: f(x)=0 &nbsp;&nbsp;⇒&nbsp;&nbsp; wᵀx + b = 0
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: Decision boundary와 normal vector w</div>
+  <svg viewBox="0 0 800 390">
+    <defs>
+      <marker id="arrBoundary5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#16a085"/>
+      </marker>
+    </defs>
+    <rect x="70" y="40" width="660" height="300" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="165" y1="310" x2="630" y2="70" stroke="#16a085" stroke-width="4" stroke-dasharray="9 7"/>
+    <line x1="390" y1="195" x2="475" y2="360" stroke="#e67e22" stroke-width="4" marker-end="url(#arrBoundary5)"/>
+    <text x="494" y="360" font-size="18" fill="#e67e22" font-weight="bold">w</text>
+    <text x="615" y="95" font-size="15" fill="#16a085" font-weight="bold">f(x)=0</text>
+    <text x="200" y="98" font-size="15" fill="#2c3e50">f(x) &lt; 0</text>
+    <text x="545" y="300" font-size="15" fill="#2c3e50">f(x) &gt; 0</text>
+    <circle cx="225" cy="250" r="8" fill="#3498db"/>
+    <circle cx="260" cy="212" r="8" fill="#3498db"/>
+    <circle cx="310" cy="275" r="8" fill="#3498db"/>
+    <text x="520" y="180" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="570" y="222" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="620" y="260" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <circle cx="390" cy="195" r="6" fill="#2c3e50"/>
+    <text x="405" y="188" font-size="13" fill="#7f8c8d">bias로 이동한 위치</text>
+  </svg>
+  <div class="figure-caption">Boundary는 점들을 가르는 선이고, w는 그 선의 수직 방향을 지정한다.</div>
+</div>
+
+<div class="key"><code>w</code>를 잘 고른다는 말은, 데이터를 projection했을 때 class별 값이 잘 갈라지는 방향을 찾는다는 뜻이다.</div>
+
+<table>
+  <tr><th>요소</th><th>식</th><th>기하학적 역할</th></tr>
+  <tr><td><strong>weight</strong></td><td><code>w</code></td><td>boundary의 normal direction</td></tr>
+  <tr><td><strong>bias</strong></td><td><code>b</code></td><td>boundary를 원점에서 이동</td></tr>
+  <tr><td><strong>score</strong></td><td><code>wᵀx + b</code></td><td>점이 경계의 어느 쪽에 있는지 나타내는 signed value</td></tr>
+</table>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. 좋은 w와 나쁜 w — projection 후 class가 섞이는가 <span class="timestamp">14:28</span></h2>
+
+<p>교수님은 같은 데이터라도 어떤 <code>w</code>를 고르느냐에 따라 projection 결과가 전혀 달라진다고 설명한다. 좋은 <code>w</code>는 class 0과 class 1의 projected value를 서로 다른 영역으로 보낸다. 나쁜 <code>w</code>는 projected value가 섞이게 만들어서 threshold 하나로는 분류하기 어렵게 만든다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[14:28 ~ 16:25]</span>
+  <div class="english">"The linear classifier finds some w vector. A good w vector means that if you project your data points onto your w vector, the data points will be separated according to the class label. If you select another w vector, the projected positions will be mixed."</div>
+  <div class="korean">"Linear classifier는 어떤 w vector를 찾습니다. 좋은 w vector라는 건 데이터를 그 w vector 위로 projection했을 때 class label에 따라 잘 분리된다는 뜻이에요. 다른 w vector를 고르면 projected position이 섞일 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 학습은 결국 '어느 방향에서 보면 두 class가 가장 잘 갈라져 보이는가'를 찾는 과정으로 이해할 수 있다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: Good projection axis vs bad projection axis</div>
+  <svg viewBox="0 0 800 430">
+    <defs>
+      <marker id="arrGoodBad6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="45" y="45" width="330" height="260" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="210" y="75" text-anchor="middle" font-weight="bold" fill="#16a085">Good w₁</text>
+    <circle cx="140" cy="185" r="8" fill="#3498db"/><circle cx="165" cy="215" r="8" fill="#3498db"/><circle cx="190" cy="165" r="8" fill="#3498db"/>
+    <text x="265" y="160" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="292" y="205" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="320" y="175" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <line x1="100" y1="260" x2="325" y2="110" stroke="#16a085" stroke-width="3" marker-end="url(#arrGoodBad6)"/>
+    <line x1="85" y1="335" x2="335" y2="335" stroke="#7f8c8d" stroke-width="2"/>
+    <circle cx="130" cy="335" r="6" fill="#3498db"/><circle cx="160" cy="335" r="6" fill="#3498db"/><circle cx="190" cy="335" r="6" fill="#3498db"/>
+    <text x="260" y="341" fill="#e74c3c" font-weight="bold">✕</text><text x="292" y="341" fill="#e74c3c" font-weight="bold">✕</text><text x="322" y="341" fill="#e74c3c" font-weight="bold">✕</text>
+
+    <rect x="425" y="45" width="330" height="260" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="590" y="75" text-anchor="middle" font-weight="bold" fill="#c0392b">Bad w₂</text>
+    <circle cx="520" cy="185" r="8" fill="#3498db"/><circle cx="545" cy="215" r="8" fill="#3498db"/><circle cx="570" cy="165" r="8" fill="#3498db"/>
+    <text x="645" y="160" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="672" y="205" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="700" y="175" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <line x1="500" y1="105" x2="690" y2="260" stroke="#c0392b" stroke-width="3" marker-end="url(#arrGoodBad6)"/>
+    <line x1="465" y1="335" x2="715" y2="335" stroke="#7f8c8d" stroke-width="2"/>
+    <circle cx="535" cy="335" r="6" fill="#3498db"/><text x="565" y="341" fill="#e74c3c" font-weight="bold">✕</text><circle cx="590" cy="335" r="6" fill="#3498db"/><text x="620" y="341" fill="#e74c3c" font-weight="bold">✕</text><circle cx="650" cy="335" r="6" fill="#3498db"/>
+  </svg>
+  <div class="figure-caption">좋은 w에서는 projection 축 위에서 두 class가 분리되고, 나쁜 w에서는 순서가 섞인다.</div>
+</div>
+
+<div class="example"><code>w₁</code> 방향으로 보면 파란 점은 왼쪽, 빨간 X는 오른쪽에 몰린다. 반대로 <code>w₂</code> 방향으로 보면 파란 점과 빨간 X가 번갈아 나타나므로 classifier가 불안정해진다.</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Logistic Regression의 sigmoid — projection을 probability로 바꾸기 <span class="timestamp">17:06</span></h2>
+
+<p>Logistic regression도 linear boundary를 쓴다. 다만 raw score <code>wᵀx + b</code>를 그대로 class label로 쓰지 않고, sigmoid function을 통과시켜 0과 1 사이의 probability처럼 해석한다. 그래서 좋은 <code>w</code>를 고르면 한 class는 sigmoid 오른쪽의 높은 확률 영역으로, 다른 class는 왼쪽의 낮은 확률 영역으로 간다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[18:03 ~ 20:28]</span>
+  <div class="english">"The model of logistic regression is represented with the sigmoid function, one over one plus exp minus w transpose x. If w one is very good in terms of classification, the circle data points will have a large value and the cross data points will have a small value in terms of probability."</div>
+  <div class="korean">"Logistic regression의 model은 sigmoid function, 1 / (1 + exp(−wᵀx))로 표현됩니다. w₁이 classification 측면에서 좋다면 circle data points는 큰 probability 값을 갖고, cross data points는 작은 probability 값을 갖게 됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: logistic regression은 projection score를 확률처럼 읽도록 sigmoid로 눌러 주는 linear classifier다.</span>
+</div>
+
+<div class="formula-block">
+  f(x) = σ(wᵀx + b), &nbsp;&nbsp; σ(z) = 1 / (1 + exp(−z))
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Projection score z = wᵀx가 sigmoid를 통과하는 과정</div>
+  <svg viewBox="0 0 800 370">
+    <defs>
+      <marker id="arrSig7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <line x1="80" y1="290" x2="720" y2="290" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSig7)"/>
+    <line x1="400" y1="320" x2="400" y2="50" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSig7)"/>
+    <text x="730" y="294" font-size="14" fill="#2c3e50">z = wᵀx</text>
+    <text x="409" y="55" font-size="14" fill="#2c3e50">σ(z)</text>
+    <path d="M95 282 C220 278, 280 250, 350 188 C420 126, 480 96, 705 88" fill="none" stroke="#16a085" stroke-width="4"/>
+    <line x1="90" y1="100" x2="720" y2="100" stroke="#bdc3c7" stroke-dasharray="6 5"/>
+    <line x1="90" y1="190" x2="720" y2="190" stroke="#bdc3c7" stroke-dasharray="6 5"/>
+    <text x="55" y="105" font-size="13" fill="#7f8c8d">1</text>
+    <text x="52" y="195" font-size="13" fill="#7f8c8d">0.5</text>
+    <text x="55" y="295" font-size="13" fill="#7f8c8d">0</text>
+    <circle cx="260" cy="252" r="7" fill="#3498db"/><circle cx="300" cy="235" r="7" fill="#3498db"/><circle cx="335" cy="205" r="7" fill="#3498db"/>
+    <text x="500" y="122" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="560" y="104" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="620" y="96" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <rect x="105" y="28" width="250" height="42" rx="6" fill="#eef5fb" stroke="#3498db"/>
+    <text x="230" y="55" text-anchor="middle" font-size="14" fill="#2c3e50">작은 z → 낮은 probability</text>
+    <rect x="450" y="28" width="250" height="42" rx="6" fill="#fff3cd" stroke="#e67e22"/>
+    <text x="575" y="55" text-anchor="middle" font-size="14" fill="#2c3e50">큰 z → 높은 probability</text>
+  </svg>
+  <div class="figure-caption">좋은 w는 class별 projection score를 sigmoid의 서로 다른 영역으로 보낸다.</div>
+</div>
+
+<div class="key">Logistic regression의 비선형성은 boundary가 비선형이라는 뜻이 아니다. Boundary는 여전히 <code>wᵀx + b = 0</code>인 linear hyperplane이고, sigmoid는 score를 확률로 해석하기 위한 출력 변환이다.</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Likelihood와 MSE — 같은 model, 다른 objective <span class="timestamp">21:28</span></h2>
+
+<p>같은 logistic regression model을 두고도 어떤 objective function을 쓸지는 설계 선택이다. 지난 시간에는 probability를 최대화하는 <strong>likelihood</strong>를 썼고, multiplication이 복잡하므로 log를 취해 <strong>log-likelihood</strong>로 바꾸었다. 하지만 교수님은 여기서 MSE도 적용 자체는 가능하다고 말한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[22:24 ~ 25:14]</span>
+  <div class="english">"As f is something like the probability, we want to maximize the probability. The name of this performance measure is the likelihood function. But can we apply the mean squared error target function for this logistic regression algorithm? Of course we can apply it."</div>
+  <div class="korean">"f가 probability처럼 해석되기 때문에 우리는 probability를 maximize하고 싶습니다. 이런 performance measure를 likelihood function이라고 해요. 그런데 logistic regression algorithm에 mean squared error target function을 적용할 수 있을까요? 물론 적용할 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: model과 objective는 같은 것이 아니다. 같은 <code>f(x)</code>라도 어떤 기준으로 좋다고 할지에 따라 다른 학습 문제가 된다.</span>
+</div>
+
+<div class="formula-block">
+  Likelihood: &nbsp; L(w) = Πᵢ P(yᵢ | xᵢ; w)<br><br>
+  Log-likelihood: &nbsp; log L(w) = Σᵢ log P(yᵢ | xᵢ; w)<br><br>
+  MSE alternative: &nbsp; E(w) = (1/N)Σᵢ (f(xᵢ) − yᵢ)²
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: 같은 logistic model, 다른 objective function</div>
+  <svg viewBox="0 0 800 340">
+    <defs>
+      <marker id="arrObj8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="270" y="45" width="260" height="70" rx="8" fill="#eef5fb" stroke="#3498db" stroke-width="2"/>
+    <text x="400" y="75" text-anchor="middle" font-weight="bold" fill="#2c3e50">model</text>
+    <text x="400" y="100" text-anchor="middle" font-size="14" fill="#7f8c8d">f(x)=σ(wᵀx+b)</text>
+    <line x1="350" y1="120" x2="220" y2="185" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrObj8)"/>
+    <line x1="450" y1="120" x2="580" y2="185" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrObj8)"/>
+    <rect x="80" y="190" width="250" height="90" rx="8" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="205" y="222" text-anchor="middle" font-weight="bold" fill="#2c3e50">likelihood</text>
+    <text x="205" y="248" text-anchor="middle" font-size="13" fill="#7f8c8d">maximize probability</text>
+    <text x="205" y="270" text-anchor="middle" font-size="13" fill="#7f8c8d">log로 합으로 변환</text>
+    <rect x="470" y="190" width="250" height="90" rx="8" fill="#d4edda" stroke="#16a085" stroke-width="2"/>
+    <text x="595" y="222" text-anchor="middle" font-weight="bold" fill="#2c3e50">MSE</text>
+    <text x="595" y="248" text-anchor="middle" font-size="13" fill="#7f8c8d">compare f(xᵢ) and yᵢ</text>
+    <text x="595" y="270" text-anchor="middle" font-size="13" fill="#7f8c8d">minimize squared error</text>
+  </svg>
+  <div class="figure-caption">Objective는 model을 평가하는 기준이므로, 같은 model에 여러 objective를 붙일 수 있다.</div>
+</div>
+
+<table>
+  <tr><th>구분</th><th>Likelihood / Log-likelihood</th><th>MSE</th></tr>
+  <tr><td><strong>철학</strong></td><td>정답 label이 나올 확률을 키움</td><td>출력값과 label의 차이를 줄임</td></tr>
+  <tr><td><strong>방향</strong></td><td>maximize</td><td>minimize</td></tr>
+  <tr><td><strong>logistic regression에서</strong></td><td>표준 선택</td><td>적용은 가능하지만 optimization 성질이 다를 수 있음</td></tr>
+</table>
+
+<div class="warning">"적용 가능"과 "좋은 선택"은 다르다. Objective를 바꾸면 gradient landscape가 바뀌고, 따라서 같은 초기값이 아니더라도 다른 해에 도착할 수 있다.</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. Objective function과 local minimum — gradient descent가 만드는 차이 <span class="timestamp">26:13</span></h2>
+
+<p>Logistic regression에서는 보통 closed-form solution이 없으므로 gradient descent로 <code>w</code>를 업데이트한다. 이때 objective function이 복잡해서 local minimum이 여러 개라면, random initialization에 따라 서로 다른 결과를 얻을 수 있다. 교수님은 이 지점을 통해 objective 설계가 단순한 취향 문제가 아니라 학습 결과와 직접 연결된다는 점을 강조한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[26:41 ~ 28:35]</span>
+  <div class="english">"If my loss function contains multiple local minima, then we can have different results. According to the starting point, if your starting point is over here, the gradient will lead to this solution. If the starting point is different, we may reach a different solution."</div>
+  <div class="korean">"Loss function에 여러 local minimum이 있으면 서로 다른 결과를 얻을 수 있습니다. Starting point가 여기라면 gradient를 따라 이 solution으로 가고, starting point가 다르면 다른 solution에 도착할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: closed-form이 없고 iterative update를 쓰는 순간, objective의 모양과 초기값이 실제 학습 결과에 영향을 준다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[29:18 ~ 31:10]</span>
+  <div class="korean">"Performance measure를 바탕으로 objective function 또는 target function을 설계합니다. MSE function과 log-likelihood function은 classification analysis에서 많이 쓰이는 objective function이고, 같은 model에도 다른 objective를 적용할 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 실제 accuracy는 최종 성능 척도이고, objective function은 그 성능을 잘 얻기 위해 학습 중에 최적화하는 대리 목표다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Initial point가 다르면 다른 local minimum으로 갈 수 있다</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrGrad9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <line x1="80" y1="300" x2="730" y2="300" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="90" y1="310" x2="90" y2="50" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M95 120 C145 70, 200 310, 260 245 C320 180, 350 130, 405 210 C465 300, 545 280, 610 120 C650 55, 690 85, 725 210" fill="none" stroke="#9b59b6" stroke-width="4"/>
+    <circle cx="255" cy="245" r="8" fill="#3498db"/>
+    <circle cx="545" cy="280" r="8" fill="#e74c3c"/>
+    <text x="255" y="270" text-anchor="middle" font-size="13" fill="#3498db">local min A</text>
+    <text x="545" y="305" text-anchor="middle" font-size="13" fill="#e74c3c">local min B</text>
+    <circle cx="155" cy="95" r="7" fill="#2c3e50"/>
+    <line x1="155" y1="95" x2="218" y2="212" stroke="#3498db" stroke-width="3" marker-end="url(#arrGrad9)"/>
+    <circle cx="660" cy="80" r="7" fill="#2c3e50"/>
+    <line x1="660" y1="80" x2="588" y2="225" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrGrad9)"/>
+    <text x="155" y="72" text-anchor="middle" font-size="13" fill="#2c3e50">start 1</text>
+    <text x="660" y="58" text-anchor="middle" font-size="13" fill="#2c3e50">start 2</text>
+  </svg>
+  <div class="figure-caption">Gradient descent는 주변 기울기를 따라가므로 시작점과 objective landscape에 민감하다.</div>
+</div>
+
+<table>
+  <tr><th>용어</th><th>의미</th><th>이번 강의에서의 위치</th></tr>
+  <tr><td><strong>performance measure</strong></td><td>최종적으로 알고 싶은 성능 척도</td><td>classification accuracy/error</td></tr>
+  <tr><td><strong>objective function</strong></td><td>학습 중 최적화하는 함수</td><td>MSE, log-likelihood, Fisher ratio</td></tr>
+  <tr><td><strong>target function</strong></td><td>objective function과 거의 같은 맥락의 표현</td><td>minimize 또는 maximize 대상</td></tr>
+</table>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 왜 log를 취해도 likelihood의 해가 바뀌지 않는가 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>Log function은 증가 함수다. 따라서 어떤 <code>w₁</code>이 <code>L(w₁) &gt; L(w₂)</code>를 만족하면, <code>log L(w₁) &gt; log L(w₂)</code>도 그대로 성립한다. 즉 maximize하는 위치는 바뀌지 않는다.</p>
+    <div class="formula-block">
+      argmax_w L(w) = argmax_w log L(w)
+    </div>
+    <p>대신 곱셈 <code>Πᵢ</code>가 덧셈 <code>Σᵢ</code>으로 바뀌므로 미분과 계산이 훨씬 쉬워진다.</p>
+    <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+  </div>
+</details>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. FDA/LDA 도입 — variance 정보를 왜 추가해야 하는가 <span class="timestamp">32:01</span></h2>
+
+<p>이제 강의는 <strong>Fisher Discriminant Analysis(FDA)</strong> 또는 <strong>Linear Discriminant Analysis(LDA)</strong>로 넘어간다. Logistic regression과 마찬가지로 linear boundary를 쓰지만, FDA의 출발점은 조금 다르다. 단순히 class별 projection이 같은 쪽에 모이면 충분한가? 교수님은 여기서 corner case를 제시하며 variance 정보가 필요하다고 설명한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[32:01 ~ 33:40]</span>
+  <div class="english">"Based on the understanding related to inner products, we can think about a very interesting linear method, which is Fisher Discriminant Analysis. The main idea is to consider the variance information."</div>
+  <div class="korean">"Inner product에 대한 이해를 바탕으로 아주 흥미로운 linear method를 생각할 수 있습니다. 그것이 Fisher Discriminant Analysis이고, 핵심 아이디어는 variance information을 고려하는 것입니다."</div>
+  <span class="interpret">💬 풀어쓰면: FDA는 projection이라는 같은 도구를 쓰지만, projection 결과의 '흩어짐'까지 objective에 넣는다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: Same-side clustering만 보면 생기는 corner case</div>
+  <svg viewBox="0 0 800 420">
+    <defs>
+      <marker id="arrCorner10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="55" y="55" width="690" height="245" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <circle cx="210" cy="145" r="8" fill="#3498db"/><circle cx="230" cy="185" r="8" fill="#3498db"/><circle cx="250" cy="225" r="8" fill="#3498db"/>
+    <text x="540" y="145" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="560" y="185" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="580" y="225" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <line x1="400" y1="275" x2="400" y2="80" stroke="#16a085" stroke-width="4" marker-end="url(#arrCorner10)"/>
+    <text x="416" y="87" font-size="14" fill="#16a085" font-weight="bold">good separation axis</text>
+    <line x1="120" y1="260" x2="690" y2="260" stroke="#c0392b" stroke-width="4" marker-end="url(#arrCorner10)"/>
+    <text x="450" y="285" font-size="14" fill="#c0392b" font-weight="bold">bad but compact projection</text>
+    <line x1="100" y1="345" x2="700" y2="345" stroke="#7f8c8d"/>
+    <circle cx="395" cy="345" r="6" fill="#3498db"/><circle cx="400" cy="345" r="6" fill="#3498db"/><circle cx="405" cy="345" r="6" fill="#3498db"/>
+    <text x="410" y="351" fill="#e74c3c" font-weight="bold">✕</text><text x="416" y="351" fill="#e74c3c" font-weight="bold">✕</text><text x="422" y="351" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="400" y="378" text-anchor="middle" font-size="13" fill="#7f8c8d">모두 한 점 근처로 가면 class별 compactness만으로는 좋아 보일 수 있다.</text>
+  </svg>
+  <div class="figure-caption">Class 안에서만 잘 뭉치라는 조건은 모든 점을 한곳에 보내는 나쁜 해도 허용할 수 있다.</div>
+</div>
+
+<div class="warning">Projection 뒤 같은 class가 작게 뭉치는 것만 요구하면, 서로 다른 class까지 같은 위치에 뭉치는 해를 막지 못한다. 그래서 FDA에는 class 사이를 멀게 만드는 조건이 함께 필요하다.</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Fisher의 두 조건 — class 안은 작게, class 사이는 크게 <span class="timestamp">40:19</span></h2>
+
+<p>Fisher의 아이디어는 놀랄 만큼 간단하다. Projection 후 같은 class 안에서는 variance가 작아야 하고, 전체 데이터 또는 class 사이 관점에서는 variance가 커야 한다. 교수님은 한국어로 이 부분을 길게 풀어 설명하면서, machine learning algorithm을 설계할 때 corner case와 side effect를 계속 점검해야 한다고 강조한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[44:23 ~ 47:09]</span>
+  <div class="korean">"피셔의 아이디어는 클래스끼리 뭉쳤으면 좋겠다는 거예요. 그런데 뭉치되 다른 클래스는 떨어져야 된다는 조건을 같이 넣어주자는 거예요. 뭉친다는 것을 variance가 작아야 된다고 정의하고, 전체 데이터의 variance가 크면 전체 데이터는 퍼져 있으면서 같은 클래스 애들끼리 모이는 결과가 나올 겁니다."</div>
+  <span class="interpret">💬 풀어쓰면: Fisher criterion은 '같은 팀은 가까이, 다른 팀은 멀리'라는 직관을 variance라는 수학적 언어로 바꾼 것이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[47:09]</span>
+  <div class="korean">"어떤 문제가 주어졌을 때 어떤 아이디어를 세우고, 그게 왜 정의된 건지 계속 생각하고, 약점이 있으면 뭔가를 추가하고, 추가한 게 원래 것과 충돌하는지 보는 사고의 프로세스가 중요합니다."</div>
+  <span class="interpret">💬 풀어쓰면: 이 강의에서 FDA는 단순한 공식이 아니라, objective function을 설계하는 사고법의 예시다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: Fisher criterion의 두 힘</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrFisher11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="70" y="70" width="290" height="200" rx="8" fill="#eef5fb" stroke="#3498db"/>
+    <text x="215" y="105" text-anchor="middle" font-weight="bold" fill="#2c3e50">within-class variance ↓</text>
+    <circle cx="185" cy="175" r="8" fill="#3498db"/><circle cx="205" cy="160" r="8" fill="#3498db"/><circle cx="218" cy="188" r="8" fill="#3498db"/>
+    <text x="260" y="168" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="282" y="190" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="292" y="155" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <path d="M150 210 Q205 235 245 205" fill="none" stroke="#3498db" stroke-width="2" marker-end="url(#arrFisher11)"/>
+    <path d="M320 210 Q275 235 245 205" fill="none" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrFisher11)"/>
+
+    <rect x="440" y="70" width="290" height="200" rx="8" fill="#fff3cd" stroke="#e67e22"/>
+    <text x="585" y="105" text-anchor="middle" font-weight="bold" fill="#2c3e50">between/overall variance ↑</text>
+    <circle cx="505" cy="180" r="8" fill="#3498db"/><circle cx="530" cy="165" r="8" fill="#3498db"/><circle cx="545" cy="190" r="8" fill="#3498db"/>
+    <text x="645" y="175" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="670" y="198" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="685" y="155" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <line x1="560" y1="182" x2="625" y2="182" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrFisher11)"/>
+    <line x1="620" y1="182" x2="555" y2="182" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrFisher11)"/>
+    <text x="590" y="225" text-anchor="middle" font-size="14" fill="#7f8c8d">clusters apart</text>
+  </svg>
+  <div class="figure-caption">FDA는 compactness와 separation을 동시에 최적화하려는 방법이다.</div>
+</div>
+
+<table>
+  <tr><th>조건</th><th>수학적 표현</th><th>직관</th></tr>
+  <tr><td><strong>같은 class 안</strong></td><td>within-class variance 작게</td><td>한 class의 projected points가 촘촘히 모임</td></tr>
+  <tr><td><strong>class 사이 / 전체</strong></td><td>overall variance 크게</td><td>서로 다른 class cluster가 멀리 떨어짐</td></tr>
+  <tr><td><strong>동시 최적화</strong></td><td>ratio maximize</td><td>작게 모으면서 크게 벌림</td></tr>
+</table>
+
+<div class="key">Fisher의 핵심은 "projection 뒤의 1차원 세계"에서 class 구조가 가장 또렷해지는 방향 <code>w</code>를 찾는 것이다.</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. Projected variance 유도 — scalar variance 속 covariance matrix <span class="timestamp">47:54</span></h2>
+
+<p>이제 수식 유도가 시작된다. 우리는 projection 뒤의 scalar 값 <code>wᵀxᵢ</code>들의 variance를 계산하고 싶다. 평균도 projection한 뒤 평균을 내는 것과, 원래 데이터의 평균 vector를 projection하는 것이 같다는 점을 사용한다. 그 결과 projected variance는 <code>wᵀΣw</code> 꼴로 정리된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[48:58 ~ 52:49]</span>
+  <div class="english">"Each data point is w transpose x_i, and we need to calculate the mean. The w transpose is not related to the i index, so it can move outside the summation. This is just the average vector of the original data, and the mean becomes w transpose mu."</div>
+  <div class="korean">"각 data point는 wᵀxᵢ이고, 평균을 계산해야 합니다. wᵀ는 i index와 관련이 없기 때문에 summation 밖으로 나올 수 있어요. 그러면 원래 data의 average vector가 되고, 평균은 wᵀμ가 됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: 평균을 먼저 내고 projection해도, projection을 먼저 하고 평균을 내도 같은 값이 나온다.</span>
+</div>
+
+<div class="formula-block">
+  projected scalar: zᵢ = wᵀxᵢ<br><br>
+  mean of projected values:<br>
+  m̂ = (1/N)Σᵢ wᵀxᵢ = wᵀ((1/N)Σᵢxᵢ) = wᵀμ
+</div>
+
+<div class="formula-block">
+  Var(z) = (1/N)Σᵢ(wᵀxᵢ − wᵀμ)²<br><br>
+  = wᵀ[(1/N)Σᵢ(xᵢ − μ)(xᵢ − μ)ᵀ]w = wᵀΣw
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: projected scalar의 variance가 wᵀΣw로 바뀌는 과정</div>
+  <svg viewBox="0 0 800 390">
+    <defs>
+      <marker id="arrVar12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="80" width="155" height="90" rx="8" fill="#eef5fb" stroke="#3498db"/>
+    <text x="118" y="113" text-anchor="middle" font-weight="bold" fill="#2c3e50">xᵢ ∈ ℝᴰ</text>
+    <text x="118" y="142" text-anchor="middle" font-size="13" fill="#7f8c8d">original vectors</text>
+    <line x1="200" y1="125" x2="270" y2="125" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrVar12)"/>
+    <rect x="275" y="80" width="155" height="90" rx="8" fill="#fff3cd" stroke="#e67e22"/>
+    <text x="353" y="113" text-anchor="middle" font-weight="bold" fill="#2c3e50">wᵀxᵢ</text>
+    <text x="353" y="142" text-anchor="middle" font-size="13" fill="#7f8c8d">projected scalars</text>
+    <line x1="435" y1="125" x2="505" y2="125" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrVar12)"/>
+    <rect x="510" y="80" width="250" height="90" rx="8" fill="#d4edda" stroke="#16a085"/>
+    <text x="635" y="113" text-anchor="middle" font-weight="bold" fill="#2c3e50">variance of scalars</text>
+    <text x="635" y="142" text-anchor="middle" font-size="13" fill="#7f8c8d">Var(wᵀx) = wᵀΣw</text>
+
+    <rect x="120" y="230" width="560" height="70" rx="8" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="400" y="260" text-anchor="middle" font-size="15" fill="#2c3e50">D×D covariance matrix Σ가 양쪽 w와 만나면 scalar variance가 된다</text>
+    <text x="400" y="285" text-anchor="middle" font-size="15" fill="#7f8c8d">wᵀ(D) · Σ(D×D) · w(D) → 1×1</text>
+  </svg>
+  <div class="figure-caption">Projection된 값은 scalar지만, 그 variance는 원래 공간의 covariance matrix를 통해 계산된다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] wᵀΣw의 shape 확인 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p><code>w</code>를 D×1 column vector라고 하면 <code>wᵀ</code>는 1×D다. Covariance matrix <code>Σ</code>는 D×D다. 따라서 <code>wᵀΣw</code>는 최종적으로 1×1 scalar가 된다.</p>
+    <div class="formula-block">
+      wᵀΣw: &nbsp;&nbsp; (1×D)(D×D)(D×1) = 1×1
+    </div>
+    <p>그래서 이 값은 projection된 scalar들의 variance로 해석할 수 있다.</p>
+    <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+  </div>
+</details>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Binary classification notation — N₁, N₂, μ₁, μ₂, Σ₁, Σ₂ <span class="timestamp">55:51</span></h2>
+
+<p>FDA를 정확히 쓰려면 class별 notation이 필요하다. 전체 데이터는 <code>N</code>개이고 class label은 1과 2라고 둔다. Class 1에 속한 데이터 수를 <code>N₁</code>, class 2에 속한 데이터 수를 <code>N₂</code>라고 두며, 당연히 <code>N₁ + N₂ = N</code>이다. 각 class는 자기만의 mean vector와 covariance matrix를 가진다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[55:51 ~ 58:42]</span>
+  <div class="english">"We consider binary classification, which means in the training data there will be two different sets of data points belonging to each class. Mu one is the average vector of class number one, and the same equation will be applied to the second class label."</div>
+  <div class="korean">"Binary classification을 생각합니다. Training data 안에는 각 class에 속한 두 개의 data point set이 있어요. μ₁은 class number one의 average vector이고, 같은 식이 second class label에도 적용됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: FDA는 전체 데이터 하나만 보지 않고, class별 평균과 class별 covariance를 따로 계산한다.</span>
+</div>
+
+<div class="formula-block">
+  D = {(xᵢ, yᵢ)}ᵢ₌₁ᴺ, &nbsp;&nbsp; xᵢ ∈ ℝᴰ, &nbsp;&nbsp; yᵢ ∈ {1, 2}<br><br>
+  N₁ = |{i : yᵢ = 1}|, &nbsp;&nbsp; N₂ = |{i : yᵢ = 2}|, &nbsp;&nbsp; N₁ + N₂ = N
+</div>
+
+<div class="formula-block">
+  μ₁ = (1/N₁)Σ_{i:yᵢ=1} xᵢ, &nbsp;&nbsp; Σ₁ = (1/N₁)Σ_{i:yᵢ=1}(xᵢ−μ₁)(xᵢ−μ₁)ᵀ<br><br>
+  μ₂ = (1/N₂)Σ_{i:yᵢ=2} xᵢ, &nbsp;&nbsp; Σ₂ = (1/N₂)Σ_{i:yᵢ=2}(xᵢ−μ₂)(xᵢ−μ₂)ᵀ
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: Class별 mean과 covariance</div>
+  <svg viewBox="0 0 800 390">
+    <ellipse cx="265" cy="195" rx="110" ry="65" fill="#eef5fb" stroke="#3498db" stroke-width="2"/>
+    <circle cx="230" cy="185" r="8" fill="#3498db"/><circle cx="265" cy="160" r="8" fill="#3498db"/><circle cx="290" cy="205" r="8" fill="#3498db"/><circle cx="250" cy="225" r="8" fill="#3498db"/>
+    <circle cx="265" cy="195" r="9" fill="#2c3e50"/>
+    <text x="265" y="285" text-anchor="middle" font-weight="bold" fill="#3498db">class 1: μ₁, Σ₁, N₁</text>
+
+    <ellipse cx="535" cy="195" rx="115" ry="75" fill="#fdecea" stroke="#e74c3c" stroke-width="2"/>
+    <text x="500" y="178" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="535" y="155" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="565" y="205" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="520" y="230" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <circle cx="535" cy="195" r="9" fill="#2c3e50"/>
+    <text x="535" y="285" text-anchor="middle" font-weight="bold" fill="#e74c3c">class 2: μ₂, Σ₂, N₂</text>
+    <rect x="135" y="45" width="530" height="50" rx="6" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="400" y="76" text-anchor="middle" font-size="15" fill="#2c3e50">FDA는 class별 분포 요약값을 objective에 넣는다</text>
+  </svg>
+  <div class="figure-caption">Class별 mean은 중심, covariance는 그 class가 어떻게 퍼져 있는지를 나타낸다.</div>
+</div>
+
+<table>
+  <tr><th>기호</th><th>정의</th><th>역할</th></tr>
+  <tr><td><code>N₁, N₂</code></td><td>각 class의 data count</td><td>class 비율 가중치</td></tr>
+  <tr><td><code>μ₁, μ₂</code></td><td>각 class의 mean vector</td><td>cluster 중심</td></tr>
+  <tr><td><code>Σ₁, Σ₂</code></td><td>각 class의 covariance matrix</td><td>within-class spread</td></tr>
+  <tr><td><code>Σ</code></td><td>전체 데이터 covariance matrix</td><td>overall spread</td></tr>
+</table>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. Fisher objective — total variance / within-class variance <span class="timestamp">59:37</span></h2>
+
+<p>Class별 covariance를 준비했으니 이제 Fisher objective를 만든다. Projection 뒤 class 1의 variance는 <code>wᵀΣ₁w</code>, class 2의 variance는 <code>wᵀΣ₂w</code>가 된다. 전체 데이터의 variance는 <code>wᵀΣw</code>다. 전체 variance는 크게 만들고 class별 variance는 작게 만들고 싶으므로 ratio 형태가 자연스럽게 나온다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[59:37 ~ 1:03:24]</span>
+  <div class="english">"If I project whole data points on the w vector, the variance of the first class will be w transpose sigma one w, and the variance for the second class is w transpose sigma two w. We want to maximize the overall variance and minimize the variance for each class. This is our new objective function."</div>
+  <div class="korean">"전체 data point를 w vector 위로 projection하면 first class의 variance는 wᵀΣ₁w가 되고, second class의 variance는 wᵀΣ₂w가 됩니다. 우리는 overall variance를 maximize하고 각 class의 variance를 minimize하고 싶습니다. 이것이 새로운 objective function입니다."</div>
+  <span class="interpret">💬 풀어쓰면: Fisher objective는 분자를 키우고 분모를 줄이는 ratio로, '멀리 떨어진 compact cluster'를 수식화한다.</span>
+</div>
+
+<div class="formula-block">
+  J(w) = wᵀΣw / [(N₁/N)wᵀΣ₁w + (N₂/N)wᵀΣ₂w]
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: Fisher ratio의 분자와 분모</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrRatio14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="120" y="50" width="560" height="85" rx="8" fill="#d4edda" stroke="#16a085" stroke-width="2"/>
+    <text x="400" y="82" text-anchor="middle" font-weight="bold" fill="#2c3e50">Numerator: overall variance ↑</text>
+    <text x="400" y="110" text-anchor="middle" font-size="15" fill="#7f8c8d">wᵀΣw</text>
+    <line x1="400" y1="145" x2="400" y2="195" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrRatio14)"/>
+    <rect x="120" y="205" width="560" height="95" rx="8" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="400" y="238" text-anchor="middle" font-weight="bold" fill="#2c3e50">Denominator: weighted within-class variance ↓</text>
+    <text x="400" y="268" text-anchor="middle" font-size="15" fill="#7f8c8d">(N₁/N)wᵀΣ₁w + (N₂/N)wᵀΣ₂w</text>
+    <text x="706" y="178" text-anchor="middle" font-size="28" fill="#9b59b6" font-weight="bold">maximize ratio</text>
+  </svg>
+  <div class="figure-caption">분자는 class 사이를 벌리는 힘, 분모는 class 안을 조이는 힘으로 이해하면 된다.</div>
+</div>
+
+<div class="key">FDA의 objective는 probability가 아니라 geometry에서 온 criterion이다. 그래서 likelihood나 MSE와 다른 모양을 갖지만, 여전히 <code>w</code>를 찾는 최적화 문제다.</div>
+
+<table>
+  <tr><th>항</th><th>커져야/작아져야</th><th>의미</th></tr>
+  <tr><td><code>wᵀΣw</code></td><td>커져야 함</td><td>전체 projected points가 넓게 퍼짐</td></tr>
+  <tr><td><code>wᵀΣ₁w</code></td><td>작아져야 함</td><td>class 1 projected points가 촘촘함</td></tr>
+  <tr><td><code>wᵀΣ₂w</code></td><td>작아져야 함</td><td>class 2 projected points가 촘촘함</td></tr>
+  <tr><td><code>N₁/N, N₂/N</code></td><td>가중치</td><td>class size 차이를 반영</td></tr>
+</table>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. 미분과 정리 — quotient rule에서 generalized eigenproblem까지 <span class="timestamp">1:05:21</span></h2>
+
+<p>분모가 길기 때문에 교수님은 weighted within-class covariance를 하나의 matrix로 묶는다. 그러면 Fisher objective는 <code>wᵀΣw / wᵀΣ₁₂w</code>처럼 단순해진다. 이 ratio를 quotient rule로 미분하고 <code>∂J/∂w = 0</code> 조건을 풀면, 식은 generalized eigenvalue problem의 형태가 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:05:33 ~ 1:07:28]</span>
+  <div class="english">"N one over N is just a scalar value. Those scalar values can be multiplied with the covariance matrices, and we can combine these two covariance matrices with this new covariance matrix to make our function more simple."</div>
+  <div class="korean">"N₁/N은 scalar value입니다. 이 scalar들을 covariance matrix에 곱할 수 있고, 두 covariance matrix를 새로운 covariance matrix로 합쳐서 함수를 더 단순하게 만들 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 복잡해 보이는 분모도 결국 weighted covariance matrix 하나로 묶을 수 있다.</span>
+</div>
+
+<div class="formula-block">
+  Σ₁₂ = (N₁/N)Σ₁ + (N₂/N)Σ₂<br><br>
+  J(w) = (wᵀΣw) / (wᵀΣ₁₂w)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 수식 설명</span>
+  <span class="timestamp-inline">[1:08:11 ~ 1:10:56]</span>
+  <div class="english">"We can apply the derivative rule for a fraction: f prime g minus f g prime over g square. Even though there are many terms, the calculation is very simple. Can you calculate the analytic solution for this equation? Interestingly, there is a closed-form solution."</div>
+  <div class="korean">"분수의 derivative rule, 즉 f'g − fg' over g²를 적용할 수 있습니다. 항은 많아 보이지만 계산은 단순해요. 이 equation의 analytic solution을 구할 수 있을까요? 흥미롭게도 closed-form solution이 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: FDA는 ratio objective라서 복잡해 보이지만, 정리하면 반복 update 없이 eigenvector 문제로 풀 수 있다.</span>
+</div>
+
+<div class="formula-block">
+  ∂J/∂w = 0 &nbsp;&nbsp;⇒&nbsp;&nbsp; Σw = λΣ₁₂w<br><br>
+  generalized eigenvalue problem: &nbsp; A w = λ B w
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: Fisher objective를 eigenvector 문제로 바꾸기</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrEig15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="45" y="90" width="160" height="90" rx="8" fill="#eef5fb" stroke="#3498db"/>
+    <text x="125" y="122" text-anchor="middle" font-weight="bold" fill="#2c3e50">Fisher ratio</text>
+    <text x="125" y="150" text-anchor="middle" font-size="13" fill="#7f8c8d">J(w)</text>
+    <line x1="210" y1="135" x2="280" y2="135" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrEig15)"/>
+    <rect x="285" y="90" width="160" height="90" rx="8" fill="#fff3cd" stroke="#e67e22"/>
+    <text x="365" y="122" text-anchor="middle" font-weight="bold" fill="#2c3e50">differentiate</text>
+    <text x="365" y="150" text-anchor="middle" font-size="13" fill="#7f8c8d">∂J/∂w = 0</text>
+    <line x1="450" y1="135" x2="520" y2="135" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrEig15)"/>
+    <rect x="525" y="90" width="230" height="90" rx="8" fill="#d4edda" stroke="#16a085"/>
+    <text x="640" y="122" text-anchor="middle" font-weight="bold" fill="#2c3e50">generalized eigenproblem</text>
+    <text x="640" y="150" text-anchor="middle" font-size="13" fill="#7f8c8d">Σw = λΣ₁₂w</text>
+    <rect x="170" y="235" width="460" height="60" rx="8" fill="#f4ecf7" stroke="#9b59b6"/>
+    <text x="400" y="270" text-anchor="middle" font-size="15" fill="#2c3e50">solution w = eigenvector with the best Fisher ratio</text>
+  </svg>
+  <div class="figure-caption">Optimization 문제가 matrix eigenvector 문제로 바뀌면 closed-form solution을 얻을 수 있다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] quotient rule의 구조만 보기 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p><code>F(w)=wᵀΣw</code>, <code>G(w)=wᵀΣ₁₂w</code>라고 두면 <code>J(w)=F(w)/G(w)</code>다. Symmetric matrix를 가정하면 <code>∂F/∂w = 2Σw</code>, <code>∂G/∂w = 2Σ₁₂w</code>로 쓸 수 있다.</p>
+    <div class="formula-block">
+      ∂J/∂w = [(2Σw)G(w) − F(w)(2Σ₁₂w)] / [G(w)]²
+    </div>
+    <p>이 식을 0으로 두면 분자는 0이어야 하고, 결국 <code>Σw</code>와 <code>Σ₁₂w</code>가 scalar 배 관계라는 형태가 된다.</p>
+    <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+  </div>
+</details>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. 세 linear method 비교 — closed form과 iterative update <span class="timestamp">1:12:37</span></h2>
+
+<p>마지막으로 교수님은 오늘까지 다룬 세 linear method를 비교한다. Linear regression과 FDA는 closed-form solution을 유도할 수 있지만, logistic regression은 일반적으로 closed-form이 없어서 gradient descent로 iterative update를 수행한다. 세 방법은 모두 linear boundary를 쓰지만, objective와 solution strategy가 다르다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:12:37 ~ 1:15:59]</span>
+  <div class="english">"This equation can be solved with the generalized eigenvector problem. The unknown term is w, and the eigenvector will be our solution. We discussed three different types of linear model: linear regression, logistic regression, and FDA. For linear regression and FDA, we can derive a closed-form solution. For logistic regression, we cannot derive the closed-form solution, so we update w using gradient descent."</div>
+  <div class="korean">"이 equation은 generalized eigenvector problem으로 풀 수 있습니다. Unknown term은 w이고 eigenvector가 solution이 됩니다. 우리는 linear regression, logistic regression, FDA라는 세 가지 linear model을 논의했습니다. Linear regression과 FDA는 closed-form solution을 유도할 수 있고, logistic regression은 closed-form solution이 없으므로 gradient descent로 w를 업데이트합니다."</div>
+  <span class="interpret">💬 풀어쓰면: 같은 linear family 안에서도 objective가 무엇이냐에 따라 해법이 normal equation, gradient descent, generalized eigenvector로 갈린다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 세 linear method의 공통점과 차이</div>
+  <svg viewBox="0 0 800 390">
+    <defs>
+      <marker id="arrLinear16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="250" y="35" width="300" height="65" rx="8" fill="#fdfdfd" stroke="#2c3e50" stroke-width="2"/>
+    <text x="400" y="75" text-anchor="middle" font-weight="bold" fill="#2c3e50">linear boundary: wᵀx + b</text>
+    <line x1="400" y1="105" x2="170" y2="170" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrLinear16)"/>
+    <line x1="400" y1="105" x2="400" y2="170" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrLinear16)"/>
+    <line x1="400" y1="105" x2="630" y2="170" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrLinear16)"/>
+    <rect x="55" y="180" width="220" height="130" rx="8" fill="#eef5fb" stroke="#3498db"/>
+    <text x="165" y="212" text-anchor="middle" font-weight="bold" fill="#2c3e50">Linear Regression</text>
+    <text x="165" y="242" text-anchor="middle" font-size="13" fill="#7f8c8d">MSE</text>
+    <text x="165" y="268" text-anchor="middle" font-size="13" fill="#7f8c8d">closed form</text>
+    <text x="165" y="292" text-anchor="middle" font-size="13" fill="#7f8c8d">normal equation</text>
+    <rect x="290" y="180" width="220" height="130" rx="8" fill="#fff3cd" stroke="#e67e22"/>
+    <text x="400" y="212" text-anchor="middle" font-weight="bold" fill="#2c3e50">Logistic Regression</text>
+    <text x="400" y="242" text-anchor="middle" font-size="13" fill="#7f8c8d">log-likelihood</text>
+    <text x="400" y="268" text-anchor="middle" font-size="13" fill="#7f8c8d">no closed form</text>
+    <text x="400" y="292" text-anchor="middle" font-size="13" fill="#7f8c8d">gradient descent</text>
+    <rect x="525" y="180" width="220" height="130" rx="8" fill="#d4edda" stroke="#16a085"/>
+    <text x="635" y="212" text-anchor="middle" font-weight="bold" fill="#2c3e50">FDA / LDA</text>
+    <text x="635" y="242" text-anchor="middle" font-size="13" fill="#7f8c8d">variance ratio</text>
+    <text x="635" y="268" text-anchor="middle" font-size="13" fill="#7f8c8d">closed form</text>
+    <text x="635" y="292" text-anchor="middle" font-size="13" fill="#7f8c8d">generalized eigenvector</text>
+  </svg>
+  <div class="figure-caption">모두 linear model이지만, 무엇을 최적화하느냐에 따라 해법이 갈린다.</div>
+</div>
+
+<table>
+  <tr><th>Method</th><th>목표</th><th>Objective</th><th>Solution</th></tr>
+  <tr><td><strong>Linear Regression</strong></td><td>연속값 예측</td><td>MSE</td><td>closed-form normal equation</td></tr>
+  <tr><td><strong>Logistic Regression</strong></td><td>확률 기반 분류</td><td>log-likelihood / cross-entropy 계열</td><td>gradient descent</td></tr>
+  <tr><td><strong>FDA/LDA</strong></td><td>projection 뒤 class separation</td><td>Fisher variance ratio</td><td>generalized eigenvector</td></tr>
+</table>
+
+<div class="quote">다음 강의 예고: 교수님은 마지막에 "next week we will start discussion on the neural network topic"이라고 마무리했다. 즉 linear model의 기하학과 FDA까지 정리한 뒤, 다음 흐름은 neural network로 넘어간다.</div>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 <span class="timestamp">1:15:59</span></h2>
+
+<p>이번 강의는 <code>wᵀx</code>라는 한 항을 중심에 놓고 linear model들을 다시 연결한다. 처음에는 law of cosines로 inner product의 기하학적 의미를 보였고, 중간에는 logistic regression을 projection 위의 sigmoid로 해석했으며, 마지막에는 projection 뒤 variance를 기준으로 FDA objective를 만들었다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 4/2 강의 한 장 지도</div>
+  <svg viewBox="0 0 800 520">
+    <defs>
+      <marker id="arrSummary17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="260" y="30" width="280" height="60" rx="8" fill="#2c3e50"/>
+    <text x="400" y="67" text-anchor="middle" fill="white" font-weight="bold">wᵀx = projection score</text>
+    <line x1="400" y1="95" x2="185" y2="165" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSummary17)"/>
+    <line x1="400" y1="95" x2="400" y2="165" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSummary17)"/>
+    <line x1="400" y1="95" x2="615" y2="165" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSummary17)"/>
+
+    <rect x="45" y="170" width="250" height="105" rx="8" fill="#eef5fb" stroke="#3498db"/>
+    <text x="170" y="202" text-anchor="middle" font-weight="bold" fill="#2c3e50">Geometry</text>
+    <text x="170" y="230" text-anchor="middle" font-size="13" fill="#7f8c8d">cosine rule</text>
+    <text x="170" y="253" text-anchor="middle" font-size="13" fill="#7f8c8d">projection length</text>
+
+    <rect x="275" y="170" width="250" height="105" rx="8" fill="#fff3cd" stroke="#e67e22"/>
+    <text x="400" y="202" text-anchor="middle" font-weight="bold" fill="#2c3e50">Logistic Regression</text>
+    <text x="400" y="230" text-anchor="middle" font-size="13" fill="#7f8c8d">σ(wᵀx+b)</text>
+    <text x="400" y="253" text-anchor="middle" font-size="13" fill="#7f8c8d">likelihood or MSE</text>
+
+    <rect x="505" y="170" width="250" height="105" rx="8" fill="#d4edda" stroke="#16a085"/>
+    <text x="630" y="202" text-anchor="middle" font-weight="bold" fill="#2c3e50">FDA / LDA</text>
+    <text x="630" y="230" text-anchor="middle" font-size="13" fill="#7f8c8d">within variance ↓</text>
+    <text x="630" y="253" text-anchor="middle" font-size="13" fill="#7f8c8d">overall variance ↑</text>
+
+    <line x1="170" y1="280" x2="170" y2="345" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSummary17)"/>
+    <line x1="400" y1="280" x2="400" y2="345" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSummary17)"/>
+    <line x1="630" y1="280" x2="630" y2="345" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSummary17)"/>
+
+    <rect x="45" y="350" width="250" height="85" rx="8" fill="#fdfdfd" stroke="#3498db"/>
+    <text x="170" y="383" text-anchor="middle" font-weight="bold" fill="#2c3e50">linear classifier 해석</text>
+    <text x="170" y="410" text-anchor="middle" font-size="13" fill="#7f8c8d">좋은 w는 class를 분리</text>
+
+    <rect x="275" y="350" width="250" height="85" rx="8" fill="#fdfdfd" stroke="#e67e22"/>
+    <text x="400" y="383" text-anchor="middle" font-weight="bold" fill="#2c3e50">gradient descent</text>
+    <text x="400" y="410" text-anchor="middle" font-size="13" fill="#7f8c8d">closed form 없음</text>
+
+    <rect x="505" y="350" width="250" height="85" rx="8" fill="#fdfdfd" stroke="#16a085"/>
+    <text x="630" y="383" text-anchor="middle" font-weight="bold" fill="#2c3e50">generalized eigenvector</text>
+    <text x="630" y="410" text-anchor="middle" font-size="13" fill="#7f8c8d">closed-form solution</text>
+
+    <rect x="185" y="465" width="430" height="38" rx="8" fill="#9b59b6"/>
+    <text x="400" y="489" text-anchor="middle" fill="white" font-weight="bold">다음 강의: Neural Network topic</text>
+  </svg>
+  <div class="figure-caption">이번 강의의 모든 수식은 <code>wᵀx</code>를 projection score로 읽는 해석에서 출발한다.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 Linear Models의 기하학 + FDA 핵심 정리</h3>
+
+  <h4>1. Inner product의 의미</h4>
+  <ul>
+    <li><code>wᵀx = ‖w‖‖x‖cosθ</code>이므로 내적은 두 벡터의 길이와 각도 정보를 담는다.</li>
+    <li><code>‖w‖=1</code>이면 <code>wᵀx</code>는 x를 w 방향으로 projection한 길이로 읽힌다.</li>
+  </ul>
+
+  <h4>2. Linear classifier의 geometry</h4>
+  <ul>
+    <li><code>f(x)=wᵀx+b</code>에서 <code>f(x)=0</code>은 decision boundary다.</li>
+    <li><code>w</code>는 boundary의 normal vector이며, 좋은 w는 projected class가 섞이지 않게 만든다.</li>
+  </ul>
+
+  <h4>3. Logistic regression</h4>
+  <ul>
+    <li><code>σ(wᵀx+b)</code>는 projection score를 probability처럼 해석하도록 바꾼다.</li>
+    <li>Likelihood가 표준 objective지만, 같은 model에 MSE를 적용하는 것도 가능하다.</li>
+  </ul>
+
+  <h4>4. Objective function 설계</h4>
+  <ul>
+    <li>Performance measure와 objective function은 밀접하지만 완전히 같은 말은 아니다.</li>
+    <li>Objective가 바뀌면 gradient landscape가 바뀌고, iterative update 결과도 달라질 수 있다.</li>
+  </ul>
+
+  <h4>5. Fisher Discriminant Analysis</h4>
+  <ul>
+    <li>Projection 뒤 같은 class의 variance는 작게, 전체 또는 class 사이 variance는 크게 만드는 방향 w를 찾는다.</li>
+    <li>Projected variance는 <code>wᵀΣw</code> 형태로 계산된다.</li>
+  </ul>
+
+  <h4>6. FDA 해법</h4>
+  <ul>
+    <li>Weighted within-class covariance를 <code>Σ₁₂=(N₁/N)Σ₁+(N₂/N)Σ₂</code>로 묶는다.</li>
+    <li>Fisher objective <code>J(w)=wᵀΣw / wᵀΣ₁₂w</code>를 미분하면 <code>Σw=λΣ₁₂w</code> 형태가 된다.</li>
+    <li>따라서 FDA의 solution은 generalized eigenvector problem으로 구할 수 있다.</li>
+  </ul>
+</div>
+
+<div class="key">이 강의의 한 문장 요약: Linear model은 데이터를 <code>w</code> 방향으로 projection해서 판단하고, FDA는 그 projection 뒤 class structure가 가장 또렷해지는 <code>w</code>를 variance ratio로 찾는다.</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 4_2 인공지능 | 강의자: 김은솔 교수님 | 강의일: 2026.04.02</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (Clova Note). 동봉 PDF 없음.</p>
+  <p>💡 이 노트는 강의 녹음 기반 정리. 교수님 직접 발언 인용 박스 19개 + 인라인 SVG 도식 17개 포함.</p>
+</footer>
+
+</body>
+</html>

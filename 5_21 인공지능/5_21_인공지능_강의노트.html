@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>21</text></svg>">
+<title>5_21 인공지능 — 다변량 Gaussian Distribution / Conditional·Marginal 보존성</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — 다변량 Gaussian Distribution / Conditional·Marginal 보존성</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.21 (목) 오전 10:35
+    | <strong>교수:</strong> 김은솔
+    | <strong>강의 시간:</strong> 약 68분<br>
+    <strong>학생:</strong> 조지훈<br>
+    <strong>주제:</strong> Inverse Transform Sampling 복습 → Multivariate Gaussian의 정의·성질 → Covariance Matrix·Independence → Quadratic Form 판별 → Conditional/Marginal도 Gaussian이라는 "수학적 편리성"<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript<br>
+    <strong>📊 다이어그램 15종 포함</strong> — CDF 역함수 샘플링 흐름, 균등→Gaussian 매핑, 중심극한정리 수렴, Univariate/Multivariate Gaussian PDF, Covariance Matrix 구조, Isotropic vs Anisotropic 등고선, 독립일 때 Joint PDF 분해, Quadratic Form 판별 흐름, Perfect Square 분해, Conditional PDF 단면, Marginal PDF 적분 시각화, Joint→Conditional/Marginal 흐름 정리, 다음 강의 예고
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">지난 강의 복습 — Inverse Transform Sampling이란 [00:12]</a></li>
+    <li><a href="#sec2">CDF 역함수 샘플링의 원리 [03:10]</a></li>
+    <li><a href="#sec3">한국어 인터루드 + 오늘의 주제 [08:11]</a></li>
+    <li><a href="#sec4">Generative Method — 왜 확률 분포 함수를 모델로 쓰나 [09:45]</a></li>
+    <li><a href="#sec5">중심 극한 정리 — Gaussian이 "기본값"인 이유 [11:25]</a></li>
+    <li><a href="#sec6">Gaussian의 진짜 무기 — Conditional·Marginal 보존성 [13:52]</a></li>
+    <li><a href="#sec7">Univariate Gaussian PDF [16:39]</a></li>
+    <li><a href="#sec8">Multivariate Gaussian PDF [19:35]</a></li>
+    <li><a href="#sec9">Covariance Matrix — 분산과 상관관계의 정리 [20:50]</a></li>
+    <li><a href="#sec10">Isotropic Gaussian [24:00]</a></li>
+    <li><a href="#sec11">Independence와 Covariance — Off-diagonal = 0의 의미 [26:12]</a></li>
+    <li><a href="#sec12">독립 가정으로 Joint PDF 유도 [28:51]</a></li>
+    <li><a href="#sec13">어떤 식이 Gaussian인지 알아보는 법 — Quadratic Form 판별 [33:52]</a></li>
+    <li><a href="#sec14">Perfect Square Form으로 μ, Σ 추출 [39:06]</a></li>
+    <li><a href="#sec15">Conditional Distribution도 Gaussian [47:12]</a></li>
+    <li><a href="#sec16">Marginal Distribution도 Gaussian — 적분 우회의 기적 [59:52]</a></li>
+    <li><a href="#summary">최종 요약 + 다음 강의 예고</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 지난 강의 복습 — Inverse Transform Sampling이란 <span class="timestamp">00:12</span></h2>
+
+<p>오늘 강의의 시작은 지난주(5_19)에서 끝맺지 못한 채로 넘어왔던 <strong>"어떻게 복잡한 분포에서 새로운 데이터를 생성할 것인가"</strong>라는 질문이다. 교수님은 이 질문을 "MN(머신러닝)에서 가장 어려운 문제"라고 표현하면서 시작한다. 오늘은 같은 이야기를 한 번 더 정리하고, 그 도구로 다변량 Gaussian으로 본격 진입한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:12]</span>
+  <div class="english">"I will give you that explanation in a minute, but we call this process 'sampling a new data point' or 'generating new data points'. If we call this process inference or sample, so the news, or simply what I want to do is, I want to generate a new sample. So you can assume this very simple Gaussian distribution and you can assume that this is the underlying distribution generating our training data."</div>
+  <div class="korean">"잠시 후에 설명할 텐데, 우리는 이 과정을 '새로운 데이터 점을 sampling 한다' 또는 'generate(생성) 한다'고 부르죠. 이 과정을 inference라고 부르든 sampling이라고 부르든, 간단히 말해서 내가 하고 싶은 건 새 sample을 만들어내는 거예요. 그러니까 아주 단순한 Gaussian distribution을 가정해보고, 그게 우리 training data를 만들어낸 underlying distribution이라고 생각해봅시다."</div>
+  <span class="interpret">💬 풀어쓰면: generative method의 목표는 단순하다. "주어진 데이터의 분포를 알아낸 다음, 그 분포에서 새 점을 뽑아내자"는 것. 'sampling = generation' — 같은 의미다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[01:06]</span>
+  <div class="english">"We have very good probability distribution functions to represent our training data. And how can you sample or generate new data points following this distribution? That was the main question of the previous lecture, and I told you that's the most difficult problem in ML."</div>
+  <div class="korean">"우리는 training data를 표현하는 아주 좋은 probability distribution function을 갖고 있어요. 그런데 그 분포를 따르는 새 데이터 점을 어떻게 sampling/generate 할 수 있을까요? 그게 지난 강의의 핵심 질문이었고, 제가 그게 머신러닝에서 가장 어려운 문제라고 말씀드렸죠."</div>
+  <span class="interpret">💬 풀어쓰면: 분포의 모양을 식으로 적는 것(modeling)과, 그 분포에서 실제 점을 뽑는 것(sampling)은 전혀 다른 문제다. 후자가 훨씬 어렵다.</span>
+</div>
+
+<div class="key">
+"분포를 안다 ≠ 분포에서 sample 할 수 있다." Modern generative method(GAN, VAE, Diffusion)가 풀려고 하는 핵심 문제가 바로 이 sampling의 효율성이다. Diffusion의 본질도 결국 "복잡한 분포에서 효율적으로 sample 하는 방법" 한 가지.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:52]</span>
+  <div class="english">"The main topic — what's remaining — problem questions related to the diffusion process is to make very efficient sampling methods, because the sampling itself is very very difficult, as we discussed in the previous lecture. So with the computer, we cannot generate some data points following this complex distribution, even though this is a very simple Gaussian distribution. With our modern computer, we can sample the randomness — we can sample a value following the uniform distribution."</div>
+  <div class="korean">"diffusion process에 남아 있는 핵심 주제는 아주 효율적인 sampling 방법을 만드는 거예요. 왜냐하면 sampling 자체가 너무 어렵거든요, 지난 강의에서 얘기했듯이. 그래서 컴퓨터로는 이 복잡한 분포를 따르는 데이터 점을 생성할 수 없어요. 비록 이게 아주 단순한 Gaussian distribution이라 해도요. 현대 컴퓨터로 우리가 sample 할 수 있는 건 randomness — uniform distribution을 따르는 값 뿐이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 컴퓨터는 "무작위 값을 0과 1 사이에서 균등하게 뽑는다(uniform sampling)" 한 가지만 할 수 있다. 가우시안조차도 이 균등 분포에서 변환해서 만들어야 한다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 컴퓨터가 직접 sample 할 수 있는 분포는 Uniform뿐</div>
+  <svg viewBox="0 0 800 240">
+    <defs>
+      <marker id="arrSamp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- Uniform 가능 -->
+    <rect x="40" y="40" width="240" height="160" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="6"/>
+    <text x="160" y="65" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">✓ 가능: Uniform[0,1]</text>
+    <!-- Uniform PDF -->
+    <line x1="70" y1="170" x2="250" y2="170" stroke="#2c3e50" stroke-width="1.5"/>
+    <rect x="90" y="110" width="140" height="60" fill="#3498db" opacity="0.5" stroke="#2980b9"/>
+    <text x="160" y="190" text-anchor="middle" font-size="11" fill="#7f8c8d">u ~ U[0,1]</text>
+    <text x="90" y="195" font-size="10" fill="#7f8c8d">0</text>
+    <text x="230" y="195" font-size="10" fill="#7f8c8d">1</text>
+    <!-- 변환 화살표 -->
+    <line x1="290" y1="120" x2="350" y2="120" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrSamp)"/>
+    <text x="320" y="110" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">변환 필요!</text>
+    <text x="320" y="140" text-anchor="middle" font-size="10" fill="#7f8c8d">(CDF 역함수 등)</text>
+    <!-- Gaussian 불가능 (직접) -->
+    <rect x="360" y="40" width="240" height="160" fill="#fdedec" stroke="#e74c3c" stroke-width="2" rx="6"/>
+    <text x="480" y="65" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">✗ 직접 sampling 불가: Gaussian</text>
+    <path d="M 380 170 Q 430 168 460 140 Q 480 90 480 90 Q 480 90 500 140 Q 530 168 580 170" stroke="#e74c3c" stroke-width="2" fill="rgba(231,76,60,0.2)"/>
+    <line x1="370" y1="170" x2="590" y2="170" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="480" y="190" text-anchor="middle" font-size="11" fill="#7f8c8d">x ~ 𝒩(μ, σ²)</text>
+    <!-- 결과 화살표 -->
+    <line x1="620" y1="120" x2="675" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSamp)"/>
+    <text x="700" y="115" font-size="11" fill="#2c3e50" font-weight="bold">x = F⁻¹(u)</text>
+    <text x="700" y="135" font-size="10" fill="#7f8c8d">→ 가우시안 sample</text>
+  </svg>
+  <div class="figure-caption">컴퓨터의 "randomness"는 사실 Uniform[0,1] 뿐. <em>다른 모든 분포는 이 균등분포에서 변환해서 얻는다.</em></div>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. CDF 역함수 샘플링의 원리 <span class="timestamp">03:10</span></h2>
+
+<p>지난 강의에서 끝맺음이 약간 어수선했던 <strong>Inverse Transform Sampling(역변환 샘플링)</strong>을 교수님이 명료하게 다시 정리해주는 부분. 핵심 도구는 CDF(누적 분포 함수)다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[03:10]</span>
+  <div class="english">"So we cannot generate some data points following the Gaussian distribution. So that's why here is the explanation about the cumulative distribution, because what is the cumulative distribution? So usually we use the F to represent the cumulative value."</div>
+  <div class="korean">"그래서 우리는 Gaussian distribution을 따르는 데이터 점을 직접 생성할 수가 없어요. 그래서 cumulative distribution(누적 분포 함수)에 대한 설명이 필요한 거예요. cumulative distribution이 뭐죠? 보통 누적값을 표현할 때 F를 씁니다."</div>
+  <span class="interpret">💬 풀어쓰면: PDF를 적분한 것이 CDF. <code>F(x) = ∫₋∞ˣ p(t) dt</code>. F가 sampling의 다리(bridge) 역할을 한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[03:49]</span>
+  <div class="english">"An important property of the CDF is that it monotonically increases from zero to one. All right? So that's the important property, and that's why we will use the CDF for the sampling process. So this is very interesting because uniform random numbers are also distributed between zero to one."</div>
+  <div class="korean">"CDF의 중요한 성질은 0에서 1까지 monotonically(단조) 증가한다는 거예요. 이게 중요한 성질이고, 그래서 sampling 과정에 CDF를 쓰는 거예요. 흥미롭게도 uniform random number도 0과 1 사이에 분포해 있죠."</div>
+  <span class="interpret">💬 풀어쓰면: CDF의 치역(range)도 [0,1], Uniform의 치역도 [0,1]. 둘이 "같은 구간"이라는 게 sampling의 다리가 되는 결정적 우연(아니, 우연이 아닌 수학적 필연).</span>
+</div>
+
+<div class="formula-block">
+  CDF 정의: F(x) = ∫₋∞ˣ p(t) dt &nbsp;&nbsp;|&nbsp;&nbsp; 성질: 0 ≤ F(x) ≤ 1, &nbsp; F가 단조증가
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[04:21]</span>
+  <div class="english">"Instead of sampling directly from a complicated probability distribution — for example, from the Gaussian we cannot directly sample — we first sample a value uniformly between 0 to 1, and then map the value through the inverse. So here, as you can see, at the second step a uniform random number can be generated because this is uniform distribution, we can sample from that uniform distribution, and you can take the inverse of this value, then we can generate a new data point x, and we can say that the x follows the Gaussian distribution."</div>
+  <div class="korean">"복잡한 분포(예: Gaussian)에서 직접 sample 하는 게 아니라, 먼저 0과 1 사이에서 균등하게 한 값을 뽑고(uniform random number), 그 다음에 inverse(역함수)를 통해서 매핑하는 거예요. 두 번째 단계에서 uniform random number는 컴퓨터가 만들 수 있고, 그 값을 inverse 시키면 새로운 점 x를 얻고, 그 x가 Gaussian distribution을 따른다고 말할 수 있죠."</div>
+  <span class="interpret">💬 풀어쓰면: 3단계 — (1) u ~ Uniform[0,1] 뽑기, (2) x = F⁻¹(u) 계산, (3) 이 x가 원하는 분포를 따른다. 끝.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: CDF 역함수 샘플링 — Uniform → Gaussian으로의 매핑</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrCDF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 좌측: PDF -->
+    <text x="140" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">① PDF: p(x) — 원하는 분포</text>
+    <rect x="30" y="50" width="220" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="30" y1="220" x2="250" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="250" y="240" font-size="11" fill="#7f8c8d">x</text>
+    <path d="M 40 218 Q 90 218 120 180 Q 140 100 160 100 Q 190 100 220 180 Q 240 218 250 218" stroke="#3498db" stroke-width="2.5" fill="rgba(52,152,219,0.2)"/>
+    <text x="140" y="280" text-anchor="middle" font-size="11" fill="#c0392b">직접 sampling ❌</text>
+
+    <!-- 적분 화살표 -->
+    <line x1="265" y1="140" x2="295" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCDF)"/>
+    <text x="280" y="130" text-anchor="middle" font-size="10" fill="#2c3e50">∫ 적분</text>
+
+    <!-- 중앙: CDF (S자) -->
+    <text x="410" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">② CDF: F(x) — 단조 증가 [0,1]</text>
+    <rect x="305" y="50" width="220" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="305" y1="220" x2="525" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="305" y1="220" x2="305" y2="55" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="298" y="62" text-anchor="end" font-size="11" fill="#7f8c8d">1</text>
+    <text x="298" y="225" text-anchor="end" font-size="11" fill="#7f8c8d">0</text>
+    <text x="525" y="240" font-size="11" fill="#7f8c8d">x</text>
+    <path d="M 310 220 Q 370 218 400 180 Q 420 130 445 90 Q 480 65 525 60" stroke="#16a085" stroke-width="2.5" fill="none"/>
+    <!-- u → x 매핑 점선 -->
+    <line x1="305" y1="120" x2="455" y2="120" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="455" y1="120" x2="455" y2="220" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <circle cx="455" cy="120" r="4" fill="#c0392b"/>
+    <text x="285" y="125" text-anchor="end" font-size="10" fill="#c0392b" font-weight="bold">u</text>
+    <text x="455" y="237" text-anchor="middle" font-size="10" fill="#c0392b" font-weight="bold">x = F⁻¹(u)</text>
+
+    <!-- 화살표 -->
+    <line x1="540" y1="140" x2="570" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCDF)"/>
+    <text x="555" y="130" text-anchor="middle" font-size="10" fill="#2c3e50">F⁻¹</text>
+
+    <!-- 우측: 결과 -->
+    <text x="690" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">③ 결과</text>
+    <rect x="580" y="50" width="220" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="690" y="90" text-anchor="middle" font-size="12" fill="#2c3e50">u ~ Uniform[0,1]</text>
+    <text x="690" y="115" text-anchor="middle" font-size="16" fill="#c0392b">↓</text>
+    <text x="690" y="140" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">x = F⁻¹(u)</text>
+    <text x="690" y="165" text-anchor="middle" font-size="16" fill="#c0392b">↓</text>
+    <rect x="620" y="180" width="140" height="35" fill="#e74c3c" rx="4"/>
+    <text x="690" y="203" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x ~ p(x) ✓</text>
+
+    <!-- 하단 설명 -->
+    <text x="400" y="320" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">PDF에서 직접 못 뽑으니, CDF의 역함수로 우회한다 — Uniform[0,1] → 원하는 x</text>
+  </svg>
+  <div class="figure-caption">교수님이 강의 시작 7분간 가장 공들여 다시 설명한 부분. <em>"Uniform이면 뽑을 수 있다, 그래서 CDF가 다리 역할을 한다"</em>는 한 줄로 압축된다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[05:46 ~ 06:26]</span>
+  <div class="english">"With high probability density [the CDF] becomes stretched up in this region... and the high density is stretched out in this axis and the low density will be in this axis. That is the intuition of using the CDF definition. So according to the density, the region was stretched out right, and we can sample randomly in this axis, and this will follow some ratio of the density."</div>
+  <div class="korean">"확률 밀도(density)가 높은 영역에서는 CDF가 가파르게 올라가요. density가 높은 영역은 y축에서 길게 늘어나고, density가 낮은 영역은 짧게 압축되죠. 그게 CDF를 쓰는 직관이에요. density에 비례해서 영역이 늘어나고, 그래서 y축에서 균등하게 sample 하면 density 비율을 따라 뽑힌 결과가 됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: CDF의 기울기 = PDF. 그러니까 PDF가 높은 곳은 CDF가 가파르게 오른다 → y축에서 동일 간격을 잡으면 x축에서는 PDF가 높은 곳에 더 많이 떨어진다. 자연스럽게 density에 비례한 sampling이 된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[07:08]</span>
+  <div class="english">"Take the inverse and the gradient of the CDF function is representing the density of the probability function. So that is the inverse transform sampling process, and this is the most fundamental sampling method. But as you can expect, this process is quite complex. With the Gaussian distribution we can calculate the CDF, but for the other distribution functions, I think there's no analytical equations."</div>
+  <div class="korean">"역함수를 취하면, CDF의 기울기가 확률 밀도(density)를 표현하게 되죠. 그게 inverse transform sampling이에요. 가장 fundamental한 sampling 방법이죠. 그런데 예상하시겠지만 이 과정이 꽤 복잡해요. Gaussian이라면 CDF를 계산할 수 있지만, 다른 분포함수들에 대해서는 analytical(닫힌 식) equation이 거의 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: 이론적으론 완벽한 방법이지만, CDF를 닫힌 식으로 적분할 수 있는 분포가 거의 없다. 그래서 modern generative method가 다른 우회로(MCMC, GAN, Diffusion)를 찾아낸 것.</span>
+</div>
+
+<div class="warning">
+Inverse transform sampling은 "분포의 CDF를 닫힌 식으로 적분할 수 있을 때만" 쓸 수 있다. 실제 ML에서 마주치는 복잡한 분포들은 CDF의 analytical form이 없는 경우가 대부분 — 그래서 MCMC, Variational Inference, Diffusion 같은 근사 sampling 기법이 필요해진다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[08:11]</span>
+  <div class="english">"That is one of the very popular topics in modern ML. So do you have any questions so far? I just wanted to make some clear discussion about the inverse transform sampling."</div>
+  <div class="korean">"그게 modern ML에서 아주 popular한 토픽 중 하나예요. 여기까지 질문 있나요? Inverse transform sampling에 대해서 분명히 정리하고 싶었어요."</div>
+  <span class="interpret">💬 풀어쓰면: 지난 강의 끝부분 설명이 어수선했던 걸 의식하고 일부러 7분간 정리. 학생들이 다 이해했다고 답함.</span>
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. 한국어 인터루드 + 오늘의 주제 <span class="timestamp">08:11</span></h2>
+
+<p>이 짧은 한국어 발언은 교수님의 강의 운영 스타일이 드러나는 부분이라 그대로 옮긴다. 학생 분위기에 대한 코멘트, 진도 조절에 대한 자기 평가, 그리고 본격적으로 오늘의 주제인 multivariate Gaussian으로 들어가는 전환점.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[08:11]</span>
+  <div class="korean">"질문 있어요? 지난 시간에 조금 설명이 엉클어졌던 것 같아서 다시 설명한 건데 다 잘 이해했어요."</div>
+  <span class="interpret">💬 풀어쓰면: 5_19 강의 마지막 부분(역변환 샘플링)이 깔끔하지 않았던 걸 교수님이 직접 인지하고 보충함. 이런 메타-피드백이 김은솔 교수 스타일의 강점.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[08:49]</span>
+  <div class="korean">"이게 학기 분위기가 좀 다른데, 수업 분위기를 잘 모르겠지만 이번 학기에는 조용하긴 하지만 뭔가 잘 얘기가 되고 있는 느낌이라서, 이것저것 많이 얘기를 하다가 진도가 너무 늦었어요. 틀렸어요. Now today we will cover…"</div>
+  <span class="interpret">💬 풀어쓰면: "학생들 반응이 좋아서 곁가지를 많이 풀다 보니 진도가 늦어졌다"는 자평. 그래서 오늘은 multivariate Gaussian을 빠르게 끝내겠다는 신호.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[09:00]</span>
+  <div class="english">"Now today we will cover the multivariate Gaussian distribution. Can you write down the multivariate distribution function for the multivariate random variables? Okay, so before that — why should we talk about the Gaussian distribution? So for the discriminative parts we basically use the linear functions as our method."</div>
+  <div class="korean">"오늘은 multivariate Gaussian distribution을 다룰 거예요. 다변량 random variable에 대한 distribution function을 쓸 수 있겠어요? 그 전에 — 왜 Gaussian distribution을 얘기해야 할까요? Discriminative 쪽에서는 우리가 기본적으로 linear function을 method로 썼잖아요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 큰 그림 — "Discriminative는 linear function이 기본 도구였다. Generative는? 기본 도구가 Gaussian이다." 그 이유를 앞으로 한 시간 동안 설명한다.</span>
+</div>
+
+<div class="key">
+오늘 강의의 두 축 — <strong>(1) "왜 Gaussian인가"</strong>(중심극한정리 + 수학적 편리성)와 <strong>(2) "Gaussian의 어떤 성질이 그렇게 좋은가"</strong>(Conditional·Marginal이 다시 Gaussian). 이 두 가지가 골격이다.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. Generative Method — 왜 확률 분포 함수를 모델로 쓰나 <span class="timestamp">09:45</span></h2>
+
+<p>이 섹션에서 교수님은 discriminative와 generative의 모델 선택을 평행 비교한다. <strong>"discriminative는 함수 f(x)를 학습, generative는 분포 p(x)를 학습"</strong> — 그 분포의 1순위 후보가 Gaussian이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[09:45]</span>
+  <div class="english">"For the discriminative parts we basically use the linear functions as our method. All right? So the linear functions are our hypothesis, our model that contains some parameters. Right? So the goal is similar with the generative method. We want to use some functions."</div>
+  <div class="korean">"Discriminative 쪽에서는 기본적으로 linear function을 method로 썼어요. linear function이 우리의 hypothesis, 즉 parameter를 가진 model이었죠. Generative method도 목표는 비슷해요. 어떤 function을 쓰고 싶다는 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 둘 다 "parameter를 가진 function을 데이터에서 학습한다"는 점은 같다. 다른 건 그 function의 정체 — discriminative는 분류 함수, generative는 확률 분포 함수.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[10:11]</span>
+  <div class="english">"We will use some functions — specifically, as we focus on the generative methods, the function should be some probability distribution function, and Gaussian is the most popular one. Do you know why the Gaussian is the popular function? Can you guess the reason why Gaussian is the most popular? There are several reasons why we use the Gaussian distribution as our first distribution function. Actually we should think about the random continuous random variable, right?"</div>
+  <div class="korean">"Generative method에 집중하면, 그 function은 probability distribution function이어야 해요. 그리고 Gaussian이 가장 popular한 거예요. 왜 Gaussian이 popular한지 알아요? 추측해볼 수 있어요? Gaussian distribution을 첫 번째 분포함수로 쓰는 데에는 여러 이유가 있어요. 사실 우리는 continuous random variable을 생각하고 있는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Generative method의 model = 확률분포함수. 그 중 Gaussian이 1순위. 이유는 곧 (중심극한정리 + 수학적 편의) 두 가지로 정리될 것.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: Discriminative vs Generative — 같은 학습 구조, 다른 함수 선택</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrModel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- Discriminative -->
+    <rect x="30" y="40" width="350" height="260" fill="#fdedec" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <text x="205" y="65" text-anchor="middle" font-weight="bold" font-size="14" fill="#c0392b">Discriminative</text>
+    <text x="205" y="90" text-anchor="middle" font-size="11" fill="#7f8c8d">"경계를 찾는다"</text>
+    <rect x="60" y="105" width="290" height="55" fill="white" stroke="#e74c3c" rx="6"/>
+    <text x="205" y="130" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Model: linear function</text>
+    <text x="205" y="148" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono">f(x) = wᵀx + b</text>
+    <text x="205" y="180" text-anchor="middle" font-size="11" fill="#2c3e50">Parameter: w, b</text>
+    <text x="205" y="200" text-anchor="middle" font-size="11" fill="#2c3e50">학습 목표: f(x) → y</text>
+    <text x="205" y="230" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">예: KNN, SVM, MLP, Logistic Reg</text>
+    <text x="205" y="270" text-anchor="middle" font-size="11" fill="#16a085">✓ "확률을 몰라도 분류 가능"</text>
+
+    <!-- Generative -->
+    <rect x="420" y="40" width="350" height="260" fill="#eafaf1" stroke="#27ae60" stroke-width="2" rx="8"/>
+    <text x="595" y="65" text-anchor="middle" font-weight="bold" font-size="14" fill="#196f3d">Generative</text>
+    <text x="595" y="90" text-anchor="middle" font-size="11" fill="#7f8c8d">"분포를 학습한다"</text>
+    <rect x="450" y="105" width="290" height="55" fill="white" stroke="#27ae60" rx="6"/>
+    <text x="595" y="130" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Model: probability distribution</text>
+    <text x="595" y="148" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono">p(x) = 𝒩(x; μ, Σ)</text>
+    <text x="595" y="180" text-anchor="middle" font-size="11" fill="#2c3e50">Parameter: μ, Σ</text>
+    <text x="595" y="200" text-anchor="middle" font-size="11" fill="#2c3e50">학습 목표: 데이터 분포 p(x) 추정</text>
+    <text x="595" y="230" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">예: Gaussian, GMM, VAE, GAN, Diffusion</text>
+    <text x="595" y="270" text-anchor="middle" font-size="11" fill="#16a085">✓ "분포를 알아야 새 sample 생성 가능"</text>
+  </svg>
+  <div class="figure-caption">왼쪽은 "x를 y에 매핑하는 함수 학습", 오른쪽은 "x의 분포 자체 학습". 두 방법론의 모델 선택지가 출발부터 다르다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[10:50]</span>
+  <div class="english">"For the discrete random variable we cannot use the PDF function. So in the next Tuesday lecture we will talk about the binomial or the multinomial distribution function, right? So for the continuous random variable x, we will use the Gaussian distribution. And that is the most popular."</div>
+  <div class="korean">"Discrete random variable에서는 PDF function을 못 써요. 다음 주 화요일 강의에서는 binomial이나 multinomial distribution function을 얘기할 거예요. Continuous random variable x에 대해서는 Gaussian distribution을 쓸 거고요. 이게 가장 popular하죠."</div>
+  <span class="interpret">💬 풀어쓰면: 연속형 데이터 → Gaussian, 이산형 데이터 → Binomial/Multinomial. 오늘은 연속형(Gaussian)에 집중. 이산형은 다음 강의 예고.</span>
+</div>
+
+<div class="example">
+연속형 데이터 예시: 키, 몸무게, 픽셀 밝기, 음성 신호의 진폭 — 모두 실수 값. 이런 데이터의 분포를 모델링할 때 첫 번째 후보가 Gaussian. 반면 이산형(동전 던지기 결과, 주사위 눈)에는 Binomial/Multinomial을 쓴다.
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. 중심 극한 정리 — Gaussian이 "기본값"인 이유 <span class="timestamp">11:25</span></h2>
+
+<p>왜 하필 Gaussian인가에 대한 첫 번째 답 — <strong>중심 극한 정리(Central Limit Theorem, CLT)</strong>. 교수님이 한국어로 살짝 운을 떼고 영어로 본격 설명에 들어간다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[11:25]</span>
+  <div class="korean">"limit 정리 — 중심 극한 정리 이렇게 sample 로 했을 때 limit가 어때? center로 모이는…"</div>
+  <span class="interpret">💬 풀어쓰면: 한국어로 "중심 극한 정리"를 운떼며 그 직관(많은 sample의 평균이 어떤 중심으로 모인다)을 학생들에게 환기.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[11:43 ~ 12:25]</span>
+  <div class="english">"The continuous random variables — if we collect the independently generated samples, I think you need to know about the meaning of this IID setting: independently identically distributed. So that is a very strong assumption but this is a very basic assumption in ML. To give you the robust definition related to the central limit theorem I should explain the IID definition, but you don't need to know about this in detail."</div>
+  <div class="korean">"continuous random variable들이 있고, 우리가 independently generated된 sample들을 모은다고 해봐요. IID(독립항등분포) 가정의 의미를 알아둘 필요가 있어요. 아주 강한 가정이지만 ML에서는 기본 가정이에요. 중심극한정리의 robust한 정의를 위해서 IID 정의를 설명해야 하지만, 세부 정의까지 알 필요는 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: 중심극한정리의 전제는 "IID — 독립이고 같은 분포에서 뽑힘". ML에서 거의 자동으로 가정하는 매우 기본적인(그러나 강한) 가정.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[12:52 ~ 13:09]</span>
+  <div class="english">"When many small and independent random variables — there are some — tend to follow a Gaussian distribution. We collect a bunch of data points, right? We collect a huge number of data points so as those are randomly generated and randomly sampled, so if we sum these independently sampled values, then we can expect that the sum of those random effects will follow the Gaussian distribution. So if you collect a huge number of data points then the Gaussian distribution might be the most reasonable choice."</div>
+  <div class="korean">"많은 작고 독립적인 random variable들이 있을 때, 이것들의 합은 Gaussian distribution을 따르는 경향이 있어요. 데이터 점을 huge number(많이) 모으잖아요. 그것들이 randomly generated, randomly sampled됐다면, 그 random effect들의 sum은 Gaussian distribution을 따를 거라고 기대할 수 있어요. 그래서 데이터를 많이 모을수록 Gaussian distribution이 가장 reasonable한 선택이 됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: 중심극한정리 한 줄 요약 — "어떤 분포에서 뽑든, 많이 모으면 그 합/평균은 Gaussian이 된다." 그래서 정체불명의 데이터를 마주쳤을 때 "일단 Gaussian으로 가정"하는 게 가장 안전한 첫 수.</span>
+</div>
+
+<div class="formula-block">
+  중심 극한 정리: Xᵢ ~ IID, 평균 μ, 분산 σ² &nbsp;⟹&nbsp; (X̄ − μ) / (σ/√n) &nbsp;⟶&nbsp; 𝒩(0, 1) &nbsp;(n → ∞)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 중심극한정리 — 어떤 분포든, 합하면 Gaussian으로 수렴</div>
+  <svg viewBox="0 0 800 260">
+    <defs>
+      <marker id="arrCLT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- n=1 (Uniform 같은 비-정규) -->
+    <rect x="30" y="40" width="160" height="160" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="110" y="30" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">n=1 (원 분포)</text>
+    <line x1="40" y1="180" x2="180" y2="180" stroke="#2c3e50" stroke-width="1.5"/>
+    <rect x="55" y="100" width="110" height="80" fill="#3498db" opacity="0.5"/>
+    <text x="110" y="220" text-anchor="middle" font-size="10" fill="#7f8c8d">Uniform</text>
+
+    <!-- 화살표 -->
+    <line x1="200" y1="120" x2="225" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCLT)"/>
+    <text x="212" y="110" text-anchor="middle" font-size="10" fill="#2c3e50">Σ</text>
+
+    <!-- n=2 -->
+    <rect x="235" y="40" width="160" height="160" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="315" y="30" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">n=2 합</text>
+    <line x1="245" y1="180" x2="385" y2="180" stroke="#2c3e50" stroke-width="1.5"/>
+    <polygon points="245,180 315,90 385,180" fill="#3498db" opacity="0.55"/>
+    <text x="315" y="220" text-anchor="middle" font-size="10" fill="#7f8c8d">삼각형 모양</text>
+
+    <!-- 화살표 -->
+    <line x1="405" y1="120" x2="430" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCLT)"/>
+    <text x="417" y="110" text-anchor="middle" font-size="10" fill="#2c3e50">Σ</text>
+
+    <!-- n=10 -->
+    <rect x="440" y="40" width="160" height="160" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="520" y="30" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">n=10 합</text>
+    <line x1="450" y1="180" x2="590" y2="180" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M 450 178 Q 480 175 500 150 Q 510 100 520 100 Q 530 100 540 150 Q 560 175 590 178" fill="#3498db" opacity="0.55" stroke="#2980b9"/>
+    <text x="520" y="220" text-anchor="middle" font-size="10" fill="#7f8c8d">종 모양 비슷</text>
+
+    <!-- 화살표 -->
+    <line x1="610" y1="120" x2="635" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCLT)"/>
+    <text x="622" y="110" text-anchor="middle" font-size="10" fill="#2c3e50">Σ</text>
+
+    <!-- n=∞ -->
+    <rect x="645" y="40" width="140" height="160" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="715" y="30" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">n→∞</text>
+    <line x1="655" y1="180" x2="775" y2="180" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M 655 178 Q 685 175 700 140 Q 712 80 715 80 Q 718 80 730 140 Q 745 175 775 178" fill="#e74c3c" opacity="0.55" stroke="#c0392b" stroke-width="2"/>
+    <text x="715" y="220" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">𝒩(μ, σ²) ✓</text>
+  </svg>
+  <div class="figure-caption">시작이 균등분포여도, 합을 늘릴수록 분포 모양이 Gaussian으로 빨려 들어간다. <em>"많이 모으면 Gaussian"</em>이 CLT의 마법.</div>
+</div>
+
+<div class="key">
+중심극한정리(CLT)가 말하는 것 — "데이터 생성 과정이 정확히 뭔지 몰라도, 충분히 많은 독립적 요인의 합/평균이면 결과 분포는 Gaussian이다." 그래서 <strong>모르는 데이터 → 일단 Gaussian으로 모델링</strong>이 거의 항상 합리적 첫 수.
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. Gaussian의 진짜 무기 — Conditional·Marginal 보존성 <span class="timestamp">13:52</span></h2>
+
+<p>두 번째 답이자, 오늘 강의 후반의 50%를 차지할 핵심 — <strong>"Gaussian이 좋은 진짜 이유는 conditional과 marginal이 다시 Gaussian이라는 점"</strong>. 다른 어떤 분포도 이걸 보장하지 않는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[13:52]</span>
+  <div class="english">"If you use the Gaussian distribution then we can expect very good mathematical convenience. So today's lecture we will talk about that. The most important property of the Gaussian distribution is — the conditional distribution is also Gaussian. The marginal distribution is also Gaussian. That is the most important property. There's no other distribution function that has those kinds of properties."</div>
+  <div class="korean">"Gaussian distribution을 쓰면 아주 좋은 mathematical convenience(수학적 편리성)를 기대할 수 있어요. 오늘은 그 얘기를 할 거예요. Gaussian distribution의 가장 중요한 성질은 — conditional distribution도 Gaussian이라는 것. Marginal distribution도 Gaussian이고요. 그게 가장 중요한 성질이에요. 이런 성질을 가진 다른 distribution function은 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: "Joint가 Gaussian이면 → conditional도 Gaussian, marginal도 Gaussian." 다른 모든 분포는 이 보존성이 깨진다. 오직 Gaussian만 가진 magic.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[14:59]</span>
+  <div class="english">"Very interestingly, if our model the joint distribution is the Gaussian, then conditional distribution is also Gaussian and marginal is also Gaussian. That is very very important. So that's very convenient — that gives us very huge mathematical convenience. And there might be another reason of using the Gaussian distribution because from the information theory the Gaussian distribution guarantees the maximum entropy principle."</div>
+  <div class="korean">"아주 흥미롭게도, 우리 model의 joint distribution이 Gaussian이라면, conditional distribution도 Gaussian이고 marginal도 Gaussian이에요. 그게 아주 아주 중요해요. 굉장히 편리하고, 큰 mathematical convenience를 줘요. 또 다른 이유로는, information theory에서 Gaussian distribution은 maximum entropy principle을 보장한다는 게 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: Gaussian의 매력 (1) 보존성, (2) 정보이론 측면 — 평균과 분산이 정해진 분포 중 entropy가 가장 큰(가정이 가장 약한) 분포가 Gaussian. 두 가지가 합쳐져 ML의 디폴트가 됨.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: Gaussian의 보존성 — 다른 분포에는 없는 magic</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrPres" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- Joint Gaussian -->
+    <rect x="320" y="30" width="160" height="80" fill="#e67e22" rx="8"/>
+    <text x="400" y="60" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Joint Gaussian</text>
+    <text x="400" y="82" text-anchor="middle" fill="#fdebd0" font-size="12" font-family="SF Mono">p(x₁, x₂) = 𝒩(μ, Σ)</text>
+
+    <!-- 두 갈래 -->
+    <line x1="380" y1="115" x2="200" y2="180" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrPres)"/>
+    <text x="260" y="155" font-size="11" fill="#2c3e50" font-style="italic">조건 부여</text>
+
+    <line x1="420" y1="115" x2="600" y2="180" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrPres)"/>
+    <text x="540" y="155" font-size="11" fill="#2c3e50" font-style="italic">x₂ 적분 제거</text>
+
+    <!-- Conditional Gaussian -->
+    <rect x="40" y="190" width="320" height="70" fill="#3498db" rx="8"/>
+    <text x="200" y="218" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Conditional도 Gaussian ✓</text>
+    <text x="200" y="240" text-anchor="middle" fill="#eaf2f8" font-size="12" font-family="SF Mono">p(x₁ | x₂) = 𝒩(μ₁|₂, Σ₁|₂)</text>
+
+    <!-- Marginal Gaussian -->
+    <rect x="440" y="190" width="320" height="70" fill="#16a085" rx="8"/>
+    <text x="600" y="218" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Marginal도 Gaussian ✓</text>
+    <text x="600" y="240" text-anchor="middle" fill="#d1f2eb" font-size="12" font-family="SF Mono">p(x₁) = 𝒩(μ₁, Σ₁₁)</text>
+  </svg>
+  <div class="figure-caption">Joint가 Gaussian이면 conditional과 marginal이 모두 Gaussian으로 닫힌다. <em>"calculus 우회"가 가능해지는 결정적 성질.</em></div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[15:37 ~ 16:39]</span>
+  <div class="english">"So there are some other reasons but today's lecture we will focus on the mathematical convenience aspect from the Gaussian distribution. So the Gaussian distribution is everywhere — very very important. Most of the generative methods, conventional methods, are based on the Gaussian distribution. So you should know about it. Let's start with the univariate Gaussian distribution."</div>
+  <div class="korean">"다른 이유들도 있지만 오늘은 Gaussian distribution의 mathematical convenience 측면에 집중할 거예요. Gaussian distribution은 모든 곳에 있어요 — 아주 아주 중요해요. 대부분의 generative method, conventional method가 Gaussian distribution에 기반해 있어요. 그래서 꼭 알아야 해요. 자, univariate Gaussian distribution부터 시작합시다."</div>
+  <span class="interpret">💬 풀어쓰면: 본격 진입 신호. 1차원(univariate) → 다차원(multivariate) 순서로 정의를 쌓아 올린다.</span>
+</div>
+
+<details class="toggle-section">
+  <summary>📖 [심화] Maximum Entropy Principle — "평균·분산이 정해졌을 때 Gaussian이 가장 무지(無知)한 분포" <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>정보이론에서 entropy는 "분포의 불확실성/무지의 양"을 측정한다. <strong>평균 μ와 분산 σ²가 정해진 연속 분포 중에서 entropy가 가장 큰 분포가 Gaussian</strong>이라는 정리가 있다.</p>
+    <div class="formula-block">
+      H(p) = −∫ p(x) log p(x) dx &nbsp;→&nbsp; max,&nbsp;&nbsp; subject to &nbsp; E[X] = μ, &nbsp; Var(X) = σ²
+    </div>
+    <p>이 최적화의 답이 바로 Gaussian. 의미는 "평균·분산 외에는 아무 추가 가정을 안 한 가장 보수적 선택"이라는 것. ML에서 prior로 Gaussian을 쓰는 베이지안 동기와도 이어진다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Univariate Gaussian PDF <span class="timestamp">16:39</span></h2>
+
+<p>1차원 가우시안. 모양은 종 모양(bell curve), 파라미터는 두 개(μ, σ²). 익숙한 식이지만 다변량으로 가기 전 공통의 출발선.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[16:39 ~ 16:58]</span>
+  <div class="english">"Let's start with the univariate Gaussian distribution. Probability density function — because we consider the random variable, so probability density function. For the discrete random variable we should think about the probability mass function, right? Anyway. So what is the Gaussian PDF for the univariate random variable?"</div>
+  <div class="korean">"Univariate Gaussian distribution부터 시작합시다. PDF — random variable을 다루니까 probability density function이죠. Discrete random variable이면 probability mass function을 생각해야 하고요. 어쨌든, univariate random variable의 Gaussian PDF가 뭘까요?"</div>
+  <span class="interpret">💬 풀어쓰면: 연속 ⟹ PDF, 이산 ⟹ PMF. 오늘은 연속이라 PDF만 다룬다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[17:30 ~ 18:11]</span>
+  <div class="english">"So the shape — there will be only one maximum value, right? In the Gaussian distribution there's one maximum, and this is a symmetric function. That is the basic property of the Gaussian distribution. So the maximum value will be... So the formula is 1 over root 2 pi sigma square."</div>
+  <div class="korean">"모양은 — maximum value가 단 하나 있어요. Gaussian distribution에는 maximum이 하나, 그리고 symmetric(대칭) 함수예요. 그게 Gaussian distribution의 basic property죠. maximum 값은… 식은 1 over √(2π σ²)이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 단봉(unimodal) + 좌우대칭 → 시각적으로 종 모양. 정규화 상수가 1/√(2πσ²).</span>
+</div>
+
+<div class="formula-block">
+  Univariate Gaussian: &nbsp; p(x) = 𝒩(x; μ, σ²) = (1 / √(2π σ²)) · exp( − (x − μ)² / (2σ²) )
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[18:28 ~ 18:55]</span>
+  <div class="english">"The μ is the mean parameter and sigma square is the variance. We use this notation — X follows the normal distribution. And as there are two different parameters we should denote those two: μ and σ². How about the multivariate random variable?"</div>
+  <div class="korean">"μ는 mean(평균) 파라미터, σ²는 variance(분산)예요. 표기는 X ~ 𝒩(μ, σ²)로 쓰고요. 두 개의 다른 파라미터가 있으니 둘 다 표시해야 해요. 자 그럼 multivariate random variable은요?"</div>
+  <span class="interpret">💬 풀어쓰면: 1차원 Gaussian = (μ, σ²) 2개 숫자로 완전히 결정. 그 다음은 자연스럽게 d차원으로 확장.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: Univariate Gaussian — 종 모양과 두 파라미터</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrUG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 축 -->
+    <line x1="80" y1="220" x2="720" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="730" y="225" font-size="11" fill="#7f8c8d">x</text>
+    <line x1="80" y1="220" x2="80" y2="50" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="70" y="55" text-anchor="end" font-size="11" fill="#7f8c8d">p(x)</text>
+
+    <!-- Gaussian curve -->
+    <path d="M 100 220 Q 200 218 280 195 Q 360 130 400 80 Q 440 130 520 195 Q 600 218 700 220" stroke="#3498db" stroke-width="2.5" fill="rgba(52,152,219,0.15)"/>
+
+    <!-- 평균 표시 -->
+    <line x1="400" y1="80" x2="400" y2="225" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="400" y="245" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">μ</text>
+    <text x="400" y="70" text-anchor="middle" font-size="10" fill="#c0392b">최대값</text>
+
+    <!-- 표준편차 표시 -->
+    <line x1="340" y1="155" x2="460" y2="155" stroke="#16a085" stroke-width="1.5" marker-end="url(#arrUG)"/>
+    <line x1="340" y1="155" x2="220" y2="155" stroke="#16a085" stroke-width="1.5" marker-end="url(#arrUG)"/>
+    <text x="280" y="148" text-anchor="middle" font-size="11" fill="#16a085">σ</text>
+    <text x="500" y="148" text-anchor="middle" font-size="11" fill="#16a085">σ</text>
+
+    <!-- 대칭 화살표 -->
+    <text x="200" y="100" font-size="11" fill="#9b59b6" font-weight="bold">좌우 대칭</text>
+    <path d="M 280 110 Q 400 95 520 110" stroke="#9b59b6" stroke-width="1.5" fill="none" stroke-dasharray="3,3"/>
+
+    <!-- 식 -->
+    <text x="400" y="270" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">p(x) = (1/√(2πσ²)) · exp(−(x−μ)²/(2σ²))</text>
+  </svg>
+  <div class="figure-caption">단 두 개 파라미터 <em>(μ, σ²)</em>로 완전히 정의되는 종 모양. μ가 중심, σ가 폭을 결정.</div>
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Multivariate Gaussian PDF <span class="timestamp">19:35</span></h2>
+
+<p>이제 d차원으로 확장. 식의 모양은 본질적으로 univariate와 같다. 단지 스칼라가 벡터로, 분산이 covariance matrix(공분산 행렬)로 바뀔 뿐.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[19:35 ~ 20:12]</span>
+  <div class="english">"x minus mu transpose sigma inverse x minus mu. 오케이. So this is a multivariate Gaussian PDF, and again the parameters — so the sigma, the covariance matrix. So this is the matrix, the shape will be D by D. And what is the characteristics of the covariance matrix sigma?"</div>
+  <div class="korean">"(xᵀ−μᵀ) Σ⁻¹ (x−μ) 형태죠. 자, 이게 multivariate Gaussian PDF예요. 파라미터는 다시 μ와 Σ(공분산 행렬). Σ는 D × D 행렬이에요. 이 covariance matrix의 특징이 뭘까요?"</div>
+  <span class="interpret">💬 풀어쓰면: univariate의 <code>(x − μ)² / σ²</code>가 다변량에서는 <code>(x − μ)ᵀ Σ⁻¹ (x − μ)</code>로 바뀐다. 이게 "Mahalanobis distance²".</span>
+</div>
+
+<div class="formula-block">
+  Multivariate Gaussian: &nbsp; p(x) = 𝒩(x; μ, Σ) = (1 / ((2π)^{D/2} |Σ|^{1/2})) · exp( − ½ (x − μ)ᵀ Σ⁻¹ (x − μ) )
+</div>
+
+<div class="key">
+1차원과 d차원의 식이 거의 평행 구조. (x−μ)² ↔ (x−μ)ᵀΣ⁻¹(x−μ), σ² ↔ Σ. 분산이 행렬로 격상되면서 차원 사이의 <strong>상관관계 정보</strong>까지 담게 된 것.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Multivariate Gaussian (2D) — 등고선 표현</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrMG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 좌측: 등고선 -->
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">2D Gaussian 등고선</text>
+    <rect x="40" y="50" width="320" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <!-- 축 -->
+    <line x1="60" y1="270" x2="340" y2="270" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="270" x2="60" y2="60" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="345" y="275" font-size="11" fill="#7f8c8d">x₁</text>
+    <text x="55" y="55" font-size="11" fill="#7f8c8d">x₂</text>
+    <!-- 동심 타원 -->
+    <ellipse cx="200" cy="170" rx="120" ry="80" fill="rgba(52,152,219,0.1)" stroke="#3498db" stroke-dasharray="4,2"/>
+    <ellipse cx="200" cy="170" rx="90" ry="60" fill="rgba(52,152,219,0.18)" stroke="#3498db" stroke-dasharray="4,2"/>
+    <ellipse cx="200" cy="170" rx="60" ry="40" fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-dasharray="4,2"/>
+    <ellipse cx="200" cy="170" rx="30" ry="20" fill="rgba(52,152,219,0.5)" stroke="#2980b9"/>
+    <circle cx="200" cy="170" r="3" fill="#c0392b"/>
+    <text x="210" y="165" font-size="11" fill="#c0392b" font-weight="bold">μ</text>
+    <text x="200" y="300" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">등고선 = 같은 확률 밀도</text>
+
+    <!-- 우측: 3D 종 모양 -->
+    <text x="580" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">3D 단면 (종 모양 표면)</text>
+    <rect x="420" y="50" width="320" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <!-- 격자 라인 (간단히 표현) -->
+    <path d="M 450 260 L 580 130 L 710 260" stroke="#3498db" stroke-width="2.5" fill="rgba(52,152,219,0.15)"/>
+    <path d="M 470 270 Q 480 220 510 180 Q 540 140 580 130 Q 620 140 650 180 Q 680 220 690 270" stroke="#3498db" stroke-width="2" fill="rgba(52,152,219,0.2)"/>
+    <path d="M 490 260 Q 520 230 550 200 Q 580 175 610 200 Q 640 230 670 260" stroke="#5dade2" stroke-width="1.5" fill="none"/>
+    <circle cx="580" cy="130" r="3" fill="#c0392b"/>
+    <text x="600" y="125" font-size="11" fill="#c0392b" font-weight="bold">p(μ) = max</text>
+    <line x1="580" y1="265" x2="580" y2="135" stroke="#c0392b" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="580" y="290" text-anchor="middle" font-size="11" fill="#7f8c8d">x₁, x₂ 평면 위 종 모양</text>
+  </svg>
+  <div class="figure-caption">왼쪽 등고선의 <em>각 타원</em>이 오른쪽 종 모양 표면의 수평 절단. Σ가 타원의 모양/기울기를 결정한다.</div>
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. Covariance Matrix — 분산과 상관관계의 정리 <span class="timestamp">20:50</span></h2>
+
+<p>Σ가 갖는 두 가지 핵심 성질 — <strong>(1) 대칭(symmetric), (2) 양정치(positive definite, PD)</strong>. 그리고 대각 원소는 각 축의 분산, 비대각 원소는 두 축 사이의 상관관계.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[20:12 ~ 20:50]</span>
+  <div class="english">"The sigma — covariance matrix — this is the matrix. The shape will be D by D. And what is the characteristics of the covariance matrix sigma? This is a symmetric matrix, but also this is a PD — positive definite — matrix. In the SVM lecture we discussed about the positive definiteness of the matrix right, and I told that you should remember the definition of the positive definiteness of the matrix."</div>
+  <div class="korean">"Σ — covariance matrix — D × D 행렬이에요. 이 행렬의 특징이 뭘까요? Symmetric matrix이면서 PD(positive definite, 양정치) matrix예요. SVM 강의에서 양정치성 얘기 했었고, 양정치 정의를 기억해야 한다고 강조했었죠."</div>
+  <span class="interpret">💬 풀어쓰면: Σ가 그냥 행렬이 아니라 (대칭 + 양정치) 제약을 만족해야 한다. 양정치성 정의: 모든 0 아닌 벡터 v에 대해 vᵀΣv > 0.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[20:50 ~ 21:48]</span>
+  <div class="english">"All of the eigenvalues of the matrix should be greater than zero. That is the necessary condition for the PD matrix. And with that condition we can define the PD positive definiteness of the function. We discussed about that so you should remember that concept. Anyway, the covariance matrix of the Gaussian distribution is the symmetric matrix and also the PD matrix. So that might be one interesting property of the Gaussian distribution — symmetric PD matrix."</div>
+  <div class="korean">"모든 eigenvalue가 0보다 커야 해요. 그게 PD matrix의 필요조건이에요. 그 조건이 있어야 함수의 양정치성을 정의할 수 있죠. SVM에서 다뤘으니 기억해야 해요. 어쨌든 Gaussian distribution의 covariance matrix는 symmetric이고 PD matrix. 그게 Gaussian의 한 가지 흥미로운 성질이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 양정치 ⇔ 모든 eigenvalue > 0. SVM에서 kernel matrix가 PD여야 했던 것과 같은 맥락. 시험에 나올 가능성 높음.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[22:33 ~ 23:02]</span>
+  <div class="english">"The first element will be the covariance of the first axis, and the second element represents the correlation between the first variable and the second variable, and the third one is the correlation between first and third elements features, something like this. So the diagonal items represent the covariance (variance) of each axis."</div>
+  <div class="korean">"첫 번째 element는 첫 번째 축의 covariance(분산), 두 번째 element는 첫 번째 변수와 두 번째 변수 사이의 correlation, 세 번째는 첫 번째와 세 번째 사이… 이런 식이에요. 그러니까 diagonal 원소들은 각 축의 covariance(=variance)를 나타내요."</div>
+  <span class="interpret">💬 풀어쓰면: 대각 = 자기 자신과의 covariance = 분산. 비대각 = 다른 축과의 covariance = 상관 정도.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[23:02 ~ 24:00]</span>
+  <div class="english">"So in a D dimensional vector there are D elements, right? So we can calculate the D-combination-2 kinds of correlations. So in the off-diagonal term the correlations are represented, and the diagonal term represents the variance of itself. So there is the meaning of the covariance matrix, and as this is a symmetric matrix, you find no about this..."</div>
+  <div class="korean">"D차원 벡터에는 D개 element가 있고, 우리는 <sub>D</sub>C<sub>2</sub> = D(D−1)/2 개의 correlation을 계산할 수 있어요. off-diagonal 항에 correlation들이, diagonal 항에 자기 자신의 variance가 들어 있죠. 그게 covariance matrix의 의미예요. 그리고 symmetric matrix이니까 위·아래 삼각이 같아요."</div>
+  <span class="interpret">💬 풀어쓰면: D차원이면 서로 다른 두 변수 쌍이 D(D−1)/2개. 그 모든 상관관계가 Σ의 비대각에 (대칭으로) 들어 있다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Covariance Matrix Σ의 구조 (3차원 예시)</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 행렬 그리드 -->
+    <text x="180" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Σ (3×3 covariance matrix)</text>
+    <g transform="translate(60, 50)">
+      <!-- 3x3 grid -->
+      <rect x="0" y="0" width="80" height="70" fill="#fff3cd" stroke="#b8860b" stroke-width="2"/>
+      <text x="40" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b">σ₁²</text>
+      <text x="40" y="60" text-anchor="middle" font-size="9" fill="#7f8c8d">Var(x₁)</text>
+
+      <rect x="80" y="0" width="80" height="70" fill="#d1ecf1" stroke="#0c5460"/>
+      <text x="120" y="38" text-anchor="middle" font-size="13" fill="#0c5460">σ₁₂</text>
+      <text x="120" y="60" text-anchor="middle" font-size="9" fill="#7f8c8d">Cov(x₁,x₂)</text>
+
+      <rect x="160" y="0" width="80" height="70" fill="#d1ecf1" stroke="#0c5460"/>
+      <text x="200" y="38" text-anchor="middle" font-size="13" fill="#0c5460">σ₁₃</text>
+      <text x="200" y="60" text-anchor="middle" font-size="9" fill="#7f8c8d">Cov(x₁,x₃)</text>
+
+      <rect x="0" y="70" width="80" height="70" fill="#d1ecf1" stroke="#0c5460"/>
+      <text x="40" y="108" text-anchor="middle" font-size="13" fill="#0c5460">σ₂₁</text>
+      <text x="40" y="130" text-anchor="middle" font-size="9" fill="#7f8c8d">= σ₁₂</text>
+
+      <rect x="80" y="70" width="80" height="70" fill="#fff3cd" stroke="#b8860b" stroke-width="2"/>
+      <text x="120" y="108" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b">σ₂²</text>
+      <text x="120" y="130" text-anchor="middle" font-size="9" fill="#7f8c8d">Var(x₂)</text>
+
+      <rect x="160" y="70" width="80" height="70" fill="#d1ecf1" stroke="#0c5460"/>
+      <text x="200" y="108" text-anchor="middle" font-size="13" fill="#0c5460">σ₂₃</text>
+      <text x="200" y="130" text-anchor="middle" font-size="9" fill="#7f8c8d">Cov(x₂,x₃)</text>
+
+      <rect x="0" y="140" width="80" height="70" fill="#d1ecf1" stroke="#0c5460"/>
+      <text x="40" y="178" text-anchor="middle" font-size="13" fill="#0c5460">σ₃₁</text>
+      <text x="40" y="200" text-anchor="middle" font-size="9" fill="#7f8c8d">= σ₁₃</text>
+
+      <rect x="80" y="140" width="80" height="70" fill="#d1ecf1" stroke="#0c5460"/>
+      <text x="120" y="178" text-anchor="middle" font-size="13" fill="#0c5460">σ₃₂</text>
+      <text x="120" y="200" text-anchor="middle" font-size="9" fill="#7f8c8d">= σ₂₃</text>
+
+      <rect x="160" y="140" width="80" height="70" fill="#fff3cd" stroke="#b8860b" stroke-width="2"/>
+      <text x="200" y="178" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b">σ₃²</text>
+      <text x="200" y="200" text-anchor="middle" font-size="9" fill="#7f8c8d">Var(x₃)</text>
+    </g>
+
+    <!-- 범례 -->
+    <g transform="translate(400, 50)">
+      <rect x="0" y="0" width="22" height="22" fill="#fff3cd" stroke="#b8860b" stroke-width="2"/>
+      <text x="32" y="16" font-size="13" fill="#2c3e50"><tspan font-weight="bold">대각 (diagonal)</tspan>: 각 축의 <tspan font-style="italic">분산</tspan></text>
+
+      <rect x="0" y="40" width="22" height="22" fill="#d1ecf1" stroke="#0c5460"/>
+      <text x="32" y="56" font-size="13" fill="#2c3e50"><tspan font-weight="bold">비대각 (off-diagonal)</tspan>: 축 사이의 <tspan font-style="italic">공분산</tspan></text>
+
+      <text x="0" y="100" font-size="13" fill="#2c3e50" font-weight="bold">조건:</text>
+      <text x="0" y="125" font-size="12" fill="#2c3e50">① <tspan font-weight="bold">대칭</tspan> &nbsp;&nbsp; Σᵢⱼ = Σⱼᵢ</text>
+      <text x="0" y="150" font-size="12" fill="#2c3e50">② <tspan font-weight="bold">양정치</tspan> &nbsp; 모든 eigenvalue &gt; 0</text>
+
+      <text x="0" y="200" font-size="12" fill="#7f8c8d" font-style="italic">→ D차원이면 자유 파라미터:</text>
+      <text x="0" y="222" font-size="12" fill="#7f8c8d" font-style="italic">&nbsp;&nbsp;&nbsp; D개 분산 + D(D−1)/2개 공분산</text>
+      <text x="0" y="244" font-size="12" fill="#c0392b" font-style="italic">&nbsp;&nbsp;&nbsp; = D(D+1)/2 개</text>
+    </g>
+  </svg>
+  <div class="figure-caption">Σ는 대각에 분산을, 비대각에 공분산을 담는 <em>대칭·양정치</em> 행렬. 모든 두-변수 상관관계가 단 하나의 행렬에 정리된다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[25:50]</span>
+  <div class="english">"So I just want to give you some intuition related to the covariance matrix. So the covariance matrix contains the variance of each axis and correlation between two axes."</div>
+  <div class="korean">"covariance matrix에 대한 직관을 좀 드리고 싶었어요. covariance matrix는 각 축의 variance + 두 축 사이의 correlation을 담고 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 한 줄 요약 — Σ = (각 축의 흩어진 정도) + (축 사이의 함께 움직이는 정도).</span>
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Isotropic Gaussian <span class="timestamp">24:00</span></h2>
+
+<p>가장 단순한 형태의 다변량 Gaussian — <strong>isotropic Gaussian</strong>. Σ = σ²I 형태로, 모든 축이 같은 분산을 가지고 서로 상관관계가 없다. 등고선이 완벽한 원이 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[24:00]</span>
+  <div class="english">"We can think of a very simple Gaussian distribution which is the isotropic Gaussian. What's the meaning of the isotropic Gaussian? 이거 다 배우잖아, 배우겠지, 이런 말 너무 폭력적이라 어… What is the definition of the isotropic Gaussian? If the covariance matrix is identity matrix then the Gaussian is isotropic Gaussian."</div>
+  <div class="korean">"가장 단순한 Gaussian으로 isotropic Gaussian이 있어요. isotropic Gaussian이 뭘까요? '이거 다 배우잖아, 배우겠지' 이런 말은 너무 폭력적이라… isotropic Gaussian의 정의는? Covariance matrix가 identity matrix면 그 Gaussian이 isotropic이에요."</div>
+  <span class="interpret">💬 풀어쓰면: Σ = I (또는 σ²I)인 Gaussian. "iso"(같은) + "tropic"(방향) — 모든 방향에서 같은 분산. 등고선이 원.</span>
+</div>
+
+<div class="formula-block">
+  Isotropic Gaussian: &nbsp; Σ = σ² I &nbsp;⟹&nbsp; p(x) ∝ exp( − ‖x − μ‖² / (2σ²) )
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[24:55 ~ 25:41]</span>
+  <div class="english">"In middle school, if there is some positive correlation between the two features, for example between x and y, if there's a positive correlation you know there is some kind of the contour right? But for the isotropic Gaussian there's no off-diagonal term, and I told you that the off-diagonal elements represent the correlation right, and there's no correlation right? So if we consider two-dimensional Gaussian distribution as there's no correlation between those two elements, the contour will be just a circle."</div>
+  <div class="korean">"중학교 때, 두 feature 사이에 positive correlation이 있으면 어떤 contour(등고선) 모양이 나오죠? 그런데 isotropic Gaussian은 off-diagonal term이 없어요. 그리고 off-diagonal element가 correlation을 나타낸다고 했죠. 그러니까 correlation이 없는 거예요. 2차원 Gaussian에서 두 원소 사이에 correlation이 없으면, contour는 그냥 원이 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: off-diagonal = 0 ⇔ 상관관계 = 0 ⇔ 등고선이 축 정렬된 원. 비대각이 0이 아니면 타원이 기울어진다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Isotropic vs Anisotropic Gaussian — Σ가 결정하는 등고선 모양</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 1) Isotropic (Σ = σ²I) -->
+    <text x="135" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#16a085">① Isotropic: Σ = σ²I</text>
+    <rect x="30" y="50" width="210" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="50" y1="270" x2="220" y2="270" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="135" y1="280" x2="135" y2="60" stroke="#2c3e50" stroke-width="1"/>
+    <circle cx="135" cy="170" r="80" fill="rgba(22,160,133,0.1)" stroke="#16a085" stroke-dasharray="3,2"/>
+    <circle cx="135" cy="170" r="55" fill="rgba(22,160,133,0.18)" stroke="#16a085" stroke-dasharray="3,2"/>
+    <circle cx="135" cy="170" r="30" fill="rgba(22,160,133,0.32)" stroke="#16a085"/>
+    <circle cx="135" cy="170" r="3" fill="#c0392b"/>
+    <text x="135" y="305" text-anchor="middle" font-size="11" fill="#7f8c8d">원 (축 정렬, 같은 폭)</text>
+
+    <!-- 2) Axis-aligned (Σ diagonal but σ₁≠σ₂) -->
+    <text x="400" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#e67e22">② Diagonal Σ (σ₁≠σ₂)</text>
+    <rect x="290" y="50" width="220" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="310" y1="270" x2="500" y2="270" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="400" y1="280" x2="400" y2="60" stroke="#2c3e50" stroke-width="1"/>
+    <ellipse cx="400" cy="170" rx="90" ry="50" fill="rgba(230,126,34,0.12)" stroke="#e67e22" stroke-dasharray="3,2"/>
+    <ellipse cx="400" cy="170" rx="65" ry="35" fill="rgba(230,126,34,0.2)" stroke="#e67e22" stroke-dasharray="3,2"/>
+    <ellipse cx="400" cy="170" rx="40" ry="20" fill="rgba(230,126,34,0.35)" stroke="#e67e22"/>
+    <circle cx="400" cy="170" r="3" fill="#c0392b"/>
+    <text x="400" y="305" text-anchor="middle" font-size="11" fill="#7f8c8d">타원 (축 정렬, σ₁ ≠ σ₂)</text>
+
+    <!-- 3) Full Σ (off-diagonal ≠ 0) -->
+    <text x="665" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#9b59b6">③ Full Σ (off-diag ≠ 0)</text>
+    <rect x="555" y="50" width="220" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="575" y1="270" x2="765" y2="270" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="665" y1="280" x2="665" y2="60" stroke="#2c3e50" stroke-width="1"/>
+    <g transform="translate(665, 170) rotate(-30)">
+      <ellipse cx="0" cy="0" rx="90" ry="45" fill="rgba(155,89,182,0.12)" stroke="#9b59b6" stroke-dasharray="3,2"/>
+      <ellipse cx="0" cy="0" rx="65" ry="30" fill="rgba(155,89,182,0.2)" stroke="#9b59b6" stroke-dasharray="3,2"/>
+      <ellipse cx="0" cy="0" rx="40" ry="18" fill="rgba(155,89,182,0.35)" stroke="#9b59b6"/>
+    </g>
+    <circle cx="665" cy="170" r="3" fill="#c0392b"/>
+    <text x="665" y="305" text-anchor="middle" font-size="11" fill="#7f8c8d">기울어진 타원 (상관 있음)</text>
+  </svg>
+  <div class="figure-caption">왼쪽 → 오른쪽으로 Σ가 단순한 형태에서 일반적 형태로 갈수록 등고선이 <em>원 → 축정렬 타원 → 기울어진 타원</em>으로 진화한다.</div>
+</div>
+
+<div class="example">
+isotropic Gaussian의 활용: VAE의 prior <code>p(z) = 𝒩(0, I)</code>가 대표적. Diffusion model의 noise <code>ε ~ 𝒩(0, I)</code>도 같은 형태. "방향 무차별"이 필요할 때 쓰는 가장 깔끔한 분포.
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Independence와 Covariance — Off-Diagonal = 0의 의미 <span class="timestamp">26:12</span></h2>
+
+<p>여기서 교수님은 두 random variable의 <strong>독립(independence)</strong> 정의를 환기하고, 그것이 covariance matrix의 비대각 = 0과 어떻게 연결되는지 짚는다. (Gaussian에 한해서!)</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[26:12]</span>
+  <div class="english">"The next topic — I think this is very very important and interesting. Do you remember the definition of the independence of two random variables? If X₁ and X₂ are independent, what is the definition of the independence of the random variable?"</div>
+  <div class="korean">"다음 토픽은 — 진짜 아주 중요하고 흥미로워요. 두 random variable의 independence(독립) 정의 기억해요? X₁과 X₂가 independent이면, 두 random variable이 독립이라는 게 어떻게 정의되죠?"</div>
+  <span class="interpret">💬 풀어쓰면: 독립의 정의는 학부 확률통계 1주차 — 그런데 막상 답을 정확히 못하는 학생이 많다. 면접 질문으로도 자주 나옴.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[26:12 ~ 27:11]</span>
+  <div class="korean">"면접 잘 보시는 분들, 이렇게 random variable 두 개가 독립인 거 정의가 뭐야? The definition of the independence of two random variables — 알아야지! 두 random variable이 독립이라는 게 그럼 뭐가 성립해? You should know about the definition. 알아야지 어떻게 해?"</div>
+  <span class="interpret">💬 풀어쓰면: 한국어로 학생들을 콕 찍어 압박. 교수님이 답답해하는 톤이 그대로 살아 있다 — 이런 기본 정의는 외워서 즉답 가능해야 한다는 신호.</span>
+</div>
+
+<div class="formula-block">
+  독립의 정의: X₁ ⫫ X₂ &nbsp;⟺&nbsp; p(x₁, x₂) = p(x₁) · p(x₂)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[27:33 ~ 27:53]</span>
+  <div class="english">"So that's the definition of the independence of two random variables, right? And we can derive this property from the Gaussian distribution PDF function. The meaning of independence is there is no correlation between those two — there's no correlation."</div>
+  <div class="korean">"그게 두 random variable의 독립 정의예요. 그리고 이 성질을 Gaussian distribution PDF에서 유도할 수 있어요. independence의 의미는 두 변수 사이에 correlation이 없다는 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 일반적으로는 "독립 ⟹ 상관 0"이고 역은 성립 안 함. 그런데 <strong>Gaussian이면 "독립 ⟺ 상관 0"</strong>이 된다 — 이게 다음 섹션의 핵심.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[27:53 ~ 28:37]</span>
+  <div class="english">"So we can think about this property with the covariance matrix. So if we think about two-dimensional Gaussian distribution with x₁, x₂, and as those two are independent random variables, then the off-diagonal entry will be zero — there will be variables for its random variables."</div>
+  <div class="korean">"그래서 covariance matrix로 이 성질을 생각할 수 있어요. 2차원 Gaussian distribution에서 x₁, x₂가 독립이면 off-diagonal entry가 0이 돼요. 자기 자신의 variance만 대각에 남고요."</div>
+  <span class="interpret">💬 풀어쓰면: 독립 → off-diagonal = 0 → Σ는 diagonal matrix. (역은 일반적으로 거짓이지만 Gaussian이면 성립.)</span>
+</div>
+
+<div class="warning">
+"상관 0 ⟹ 독립"은 <strong>일반적으로 거짓</strong>이다. (반례: x ~ U[−1,1], y = x² ⟹ Cov(x,y) = 0인데 종속). 그런데 두 변수가 <strong>Gaussian이면</strong> "상관 0 ⟺ 독립"이 진실. 이게 Gaussian의 또 다른 magic 중 하나.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: 독립과 Off-Diagonal — Σ에서 직접 읽힌다</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrInd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 독립 -->
+    <rect x="40" y="40" width="340" height="200" fill="#eafaf1" stroke="#16a085" stroke-width="2" rx="6"/>
+    <text x="210" y="65" text-anchor="middle" font-weight="bold" font-size="13" fill="#16a085">X₁ ⫫ X₂ (독립)</text>
+    <!-- 행렬 표현 -->
+    <text x="100" y="115" font-size="14" fill="#2c3e50">Σ =</text>
+    <line x1="130" y1="100" x2="135" y2="100" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="130" y1="100" x2="130" y2="180" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="130" y1="180" x2="135" y2="180" stroke="#2c3e50" stroke-width="2"/>
+    <text x="160" y="135" font-size="14" fill="#b8860b" font-weight="bold">σ₁²</text>
+    <text x="220" y="135" font-size="14" fill="#c0392b" font-weight="bold">0</text>
+    <text x="160" y="170" font-size="14" fill="#c0392b" font-weight="bold">0</text>
+    <text x="220" y="170" font-size="14" fill="#b8860b" font-weight="bold">σ₂²</text>
+    <line x1="260" y1="100" x2="255" y2="100" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="260" y1="100" x2="260" y2="180" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="260" y1="180" x2="255" y2="180" stroke="#2c3e50" stroke-width="2"/>
+    <!-- 등고선 -->
+    <ellipse cx="330" cy="140" rx="30" ry="15" fill="rgba(22,160,133,0.3)" stroke="#16a085"/>
+    <ellipse cx="330" cy="140" rx="20" ry="10" fill="rgba(22,160,133,0.5)" stroke="#16a085"/>
+    <text x="330" y="220" text-anchor="middle" font-size="10" fill="#7f8c8d">축 정렬 타원</text>
+
+    <!-- 종속 -->
+    <rect x="420" y="40" width="340" height="200" fill="#fdedec" stroke="#c0392b" stroke-width="2" rx="6"/>
+    <text x="590" y="65" text-anchor="middle" font-weight="bold" font-size="13" fill="#c0392b">X₁ 〜 X₂ (상관 있음)</text>
+    <text x="480" y="115" font-size="14" fill="#2c3e50">Σ =</text>
+    <line x1="510" y1="100" x2="515" y2="100" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="510" y1="100" x2="510" y2="180" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="510" y1="180" x2="515" y2="180" stroke="#2c3e50" stroke-width="2"/>
+    <text x="540" y="135" font-size="14" fill="#b8860b" font-weight="bold">σ₁²</text>
+    <text x="600" y="135" font-size="14" fill="#9b59b6" font-weight="bold">σ₁₂</text>
+    <text x="540" y="170" font-size="14" fill="#9b59b6" font-weight="bold">σ₁₂</text>
+    <text x="600" y="170" font-size="14" fill="#b8860b" font-weight="bold">σ₂²</text>
+    <line x1="640" y1="100" x2="635" y2="100" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="640" y1="100" x2="640" y2="180" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="640" y1="180" x2="635" y2="180" stroke="#2c3e50" stroke-width="2"/>
+    <g transform="translate(710, 140) rotate(-30)">
+      <ellipse cx="0" cy="0" rx="32" ry="14" fill="rgba(155,89,182,0.3)" stroke="#9b59b6"/>
+      <ellipse cx="0" cy="0" rx="22" ry="9" fill="rgba(155,89,182,0.5)" stroke="#9b59b6"/>
+    </g>
+    <text x="710" y="220" text-anchor="middle" font-size="10" fill="#7f8c8d">기울어진 타원</text>
+
+    <text x="400" y="265" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">Gaussian이면: 독립 ⟺ off-diagonal = 0 ⟺ 등고선이 축 정렬</text>
+  </svg>
+  <div class="figure-caption">독립인 두 Gaussian 변수의 Σ는 대각 행렬. <em>등고선이 기울어졌다면 두 축은 상관관계가 있다는 뜻.</em></div>
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. 독립 가정으로 Joint PDF 유도 <span class="timestamp">28:51</span></h2>
+
+<p>"Σ가 diagonal이면 joint PDF가 각 marginal의 곱으로 분해된다"는 사실을 식으로 직접 유도하는 짧지만 중요한 부분. 2차원 isotropic-like Gaussian을 예로 든다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[28:51 ~ 29:32]</span>
+  <div class="english">"So starting from this definition of a covariance matrix we can derive this couple of equations — that would be very interesting. Joint probability. So the one assumption is x₁ and x₂ follow Gaussian distribution — multivariate Gaussian distribution — and the covariance matrix will be like this. So we want to derive this equation."</div>
+  <div class="korean">"covariance matrix의 정의에서 출발해 흥미로운 식들을 유도할 수 있어요. Joint probability. 가정은 x₁, x₂가 multivariate Gaussian distribution을 따르고, covariance matrix가 이런 모양이라는 거예요. 우리는 이 식을 유도하고 싶어요."</div>
+  <span class="interpret">💬 풀어쓰면: Σ = diag(σ₁², σ₂²) 가정으로 출발 → p(x₁, x₂)가 p(x₁)·p(x₂)로 분해됨을 보임.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[29:32]</span>
+  <div class="english">"The sigma inverse can be easily calculated because the sigma has just diagonal elements right, so sigma inverse is just 1 over σ₁ — oh, 1 over σ₁², 0, 0, 1 over σ₂². 오케이. So this is the joint probability — joint PDF for this condition for this study. Then we can expand this equation very easily. This is just a scalar value right, so actually we don't need to calculate this value exactly, but inside the exponential function there are two terms."</div>
+  <div class="korean">"Sigma inverse 계산이 쉬워요. Σ가 diagonal이니까 Σ⁻¹는 [[1/σ₁², 0], [0, 1/σ₂²]] 형태. 오케이. 그게 이 가정 하의 joint PDF예요. 이 식을 쉽게 전개할 수 있어요. 이건 그냥 scalar라서 정확히 계산할 필요는 없고, exponential 함수 안에 항이 두 개 있다는 게 핵심이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 대각 행렬의 역행렬은 각 대각 원소의 역수. 그래서 quadratic form이 (x₁−μ₁)²/σ₁² + (x₂−μ₂)²/σ₂² 두 항의 합으로 깔끔히 갈라진다.</span>
+</div>
+
+<div class="formula-block">
+  Σ = diag(σ₁², σ₂²) &nbsp;⟹&nbsp; (x − μ)ᵀ Σ⁻¹ (x − μ) = (x₁−μ₁)²/σ₁² + (x₂−μ₂)²/σ₂²
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[30:40 ~ 32:20]</span>
+  <div class="english">"So this is the x₁ minus mu one right, x₂ minus mu two — those are also x − μ₁, x − μ₂ 케이. So those are two-dimensional column vector and row vector, and we can multiply those two terms very easily, but then we will get two terms. ... So this is the marginal distribution Gaussian PDF, and Gaussian PDF for the next two. Okay so we derived some independence-related properties starting from just the Gaussian."</div>
+  <div class="korean">"x₁ − μ₁, x₂ − μ₂ — 2차원 column vector와 row vector로 곱하면 두 항이 나와요. ... 결과적으로 이건 x₁의 marginal Gaussian PDF와 x₂의 marginal Gaussian PDF의 곱이에요. 우리가 Gaussian에서 출발해 independence 성질을 유도한 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: exp(A + B) = exp(A)·exp(B). 그래서 quadratic form이 합으로 갈라지면 joint PDF도 자동으로 두 marginal의 곱으로 분해된다. 이게 "Σ diagonal ⟺ 독립"의 식적 증명.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: 독립 가정 하의 Joint PDF 분해 — exp의 마법</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrJD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 가정 -->
+    <rect x="60" y="30" width="680" height="50" fill="#fff3cd" stroke="#b8860b" rx="6"/>
+    <text x="400" y="62" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">가정: Σ = diag(σ₁², σ₂²) &nbsp;&nbsp; (즉 off-diagonal = 0)</text>
+
+    <!-- Joint -->
+    <rect x="60" y="110" width="680" height="60" fill="#3498db" rx="6"/>
+    <text x="400" y="145" text-anchor="middle" fill="white" font-family="SF Mono" font-size="13">p(x₁,x₂) ∝ exp(−½ · [(x₁−μ₁)²/σ₁² + (x₂−μ₂)²/σ₂²])</text>
+
+    <!-- 화살표 -->
+    <line x1="400" y1="180" x2="400" y2="210" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrJD)"/>
+    <text x="430" y="200" font-size="12" fill="#c0392b">exp(A+B) = exp(A)·exp(B)</text>
+
+    <!-- 분해 -->
+    <rect x="60" y="220" width="320" height="60" fill="#16a085" rx="6"/>
+    <text x="220" y="255" text-anchor="middle" fill="white" font-family="SF Mono" font-size="13">∝ exp(−½ (x₁−μ₁)²/σ₁²)</text>
+
+    <text x="400" y="255" text-anchor="middle" font-size="22" fill="#2c3e50" font-weight="bold">×</text>
+
+    <rect x="420" y="220" width="320" height="60" fill="#16a085" rx="6"/>
+    <text x="580" y="255" text-anchor="middle" fill="white" font-family="SF Mono" font-size="13">exp(−½ (x₂−μ₂)²/σ₂²)</text>
+
+    <text x="400" y="305" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold" font-style="italic">= p(x₁) · p(x₂) &nbsp;&nbsp; ⟹ &nbsp;&nbsp; X₁ ⫫ X₂</text>
+  </svg>
+  <div class="figure-caption">Σ가 diagonal이면 exp 안이 두 항의 합 → exp의 곱셈성으로 joint PDF가 두 marginal의 곱으로 깔끔히 분해된다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[32:48 ~ 33:52]</span>
+  <div class="english">"Even though you don't know about that relationship, p(x₁, x₂) is equal to that — you don't remember that one, but you can derive that decision from this. So if X₁ minus two are dependent then the covariance matrix will be something like this. And by plugging this sigma into the determination, you can rewrite this one and we can find this relationship."</div>
+  <div class="korean">"그 관계를 외우고 있지 않더라도, p(x₁, x₂) = p(x₁) · p(x₂)인 거를 이 식에서 직접 유도할 수 있어요. 그리고 X₁, X₂가 dependent이면 covariance matrix가 이런 모양이 되고, 그 Σ를 식에 plug-in 해서 다시 쓰면 그 관계를 찾을 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 정의를 외우는 게 아니라 식에서 직접 끌어낼 수 있어야 한다는 강조. ML 면접에서 자주 요구되는 종류의 유도.</span>
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. 어떤 식이 Gaussian인지 알아보는 법 — Quadratic Form 판별 <span class="timestamp">33:52</span></h2>
+
+<p>이제 강의의 가장 실용적 부분 중 하나로 진입. <strong>"어떤 복잡한 식이 주어졌을 때, 이게 Gaussian인지 어떻게 알아볼까?"</strong> 답: exp 안에 quadratic form(2차 함수)만 있는지 보라.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[33:52 ~ 34:32]</span>
+  <div class="english">"I told you that there are many properties from the Gaussian distribution. There is only one maximum value and the Gaussian PDF is symmetric function, and the covariance matrix is the symmetric and PD matrix. Those are all of the properties related to the Gaussian PDF. And for the equation perspective the most important point is — the Gaussian PDF contains one exponential term — exponential function — and actually this is just a scalar."</div>
+  <div class="korean">"Gaussian distribution의 여러 성질을 얘기했죠. maximum이 하나, PDF가 symmetric, covariance matrix가 symmetric+PD. 식의 관점에서 가장 중요한 건 — Gaussian PDF가 exponential 항 하나를 갖고 있고, 그 앞 상수는 그냥 scalar라는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Gaussian의 본질 = exp(...) 한 덩어리 + 정규화 상수. 식이 Gaussian인지 판별할 때는 그 'exp 안'을 본다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[34:32 ~ 35:09]</span>
+  <div class="english">"This is not complex or difficult — this is just a scaling to satisfy the normalization constraint, right? Because this is a PDF function. By definition, to satisfy the PDF function constraint, underneath the integral there should be one, right? So with this constant you can satisfy this constraint. So you should focus on this part — this is just scaling. So the main part of the Gaussian PDF function is the exponential function."</div>
+  <div class="korean">"이건 복잡할 게 없어요. 그냥 normalization constraint(∫p(x)dx=1)를 만족시키기 위한 scaling일 뿐이에요. PDF니까 적분 1이 되어야 하고, 그 상수가 그 조건을 맞춰주는 거죠. 그래서 그 부분에 집중할 필요 없어요. Gaussian PDF의 main part는 exponential function이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 1/√(2π|Σ|) 같은 상수는 "잘 맞춰서 적분 1 만들기"용 액세서리. Gaussian의 정체성은 오직 exp 안에 있다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[35:09 ~ 35:49]</span>
+  <div class="english">"And inside of the exponential function — what is the property of this function? This is the quadratic function. ... If you can think about this as the quadratic function with the exponential function, then you can guess that okay, this might be the normal distribution right? ... Once again, this is just a scalar value."</div>
+  <div class="korean">"exp 함수 안에는 무슨 성질이 있죠? Quadratic function(2차 함수)이에요. exponential 안에 quadratic이 들어 있다면, '아 이건 normal distribution이구나' 추측할 수 있어요. 다시 한 번, 앞 상수는 그냥 scalar예요."</div>
+  <span class="interpret">💬 풀어쓰면: Gaussian의 판별 공식: <code>exp(quadratic in x)</code> 형태인가? 그렇다면 Gaussian. 이 단순한 판별이 후속의 모든 유도(conditional, marginal)를 가능하게 한다.</span>
+</div>
+
+<div class="key">
+Gaussian 판별 규칙 — <strong>"식 안에 exponential이 있는가? exp 안이 x에 대한 quadratic function(2차)인가? Yes → Gaussian."</strong> 그 다음엔 mu와 Σ만 찾으면 분포 전체가 결정된다.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: Gaussian 판별 알고리즘 — 두 조건만 보면 끝</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrQF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 입력 -->
+    <rect x="250" y="20" width="300" height="50" fill="#9b59b6" rx="6"/>
+    <text x="400" y="50" text-anchor="middle" fill="white" font-weight="bold" font-size="13">복잡한 식 f(x)가 주어졌다</text>
+
+    <!-- 화살표 -->
+    <line x1="400" y1="75" x2="400" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrQF)"/>
+
+    <!-- 조건 1 -->
+    <rect x="200" y="105" width="400" height="55" fill="#fff3cd" stroke="#b8860b" rx="6"/>
+    <text x="400" y="130" text-anchor="middle" font-weight="bold" font-size="13" fill="#b8860b">① exponential 함수가 들어 있는가?</text>
+    <text x="400" y="150" text-anchor="middle" font-size="11" fill="#7f8c8d">f(x) = (something) · exp(g(x))</text>
+
+    <!-- 화살표 -->
+    <line x1="400" y1="165" x2="400" y2="185" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrQF)"/>
+
+    <!-- 조건 2 -->
+    <rect x="200" y="195" width="400" height="55" fill="#fff3cd" stroke="#b8860b" rx="6"/>
+    <text x="400" y="220" text-anchor="middle" font-weight="bold" font-size="13" fill="#b8860b">② exp 안 g(x)가 x에 대한 quadratic 인가?</text>
+    <text x="400" y="240" text-anchor="middle" font-size="11" fill="#7f8c8d">g(x) = − ½ xᵀ A x + bᵀx + c</text>
+
+    <!-- 결과 -->
+    <line x1="320" y1="255" x2="220" y2="295" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrQF)"/>
+    <text x="220" y="285" text-anchor="middle" font-size="11" fill="#16a085">Yes (둘 다)</text>
+    <line x1="480" y1="255" x2="580" y2="295" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrQF)"/>
+    <text x="580" y="285" text-anchor="middle" font-size="11" fill="#c0392b">No</text>
+
+    <rect x="60" y="300" width="320" height="50" fill="#16a085" rx="6"/>
+    <text x="220" y="332" text-anchor="middle" fill="white" font-weight="bold" font-size="13">✓ Gaussian → μ, Σ만 찾으면 끝</text>
+
+    <rect x="430" y="300" width="320" height="50" fill="#e74c3c" rx="6"/>
+    <text x="590" y="332" text-anchor="middle" fill="white" font-weight="bold" font-size="13">✗ Gaussian 아님 → 다른 분포 시도</text>
+  </svg>
+  <div class="figure-caption">두 조건(exp + quadratic) <em>둘 다</em> 만족하면 그 식은 Gaussian. 정규화 상수는 신경 쓸 필요 없다 — 결국 자동으로 맞춰진다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[38:44 ~ 39:06]</span>
+  <div class="english">"So this is the meaning of the quadratic function, right? So we can expect that this is the Gaussian distribution — this represents the Gaussian distribution."</div>
+  <div class="korean">"그게 quadratic function의 의미예요. 그래서 우리는 이게 Gaussian distribution이라고 기대할 수 있죠. 이 식은 Gaussian distribution을 나타내는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 판별 끝. 이제 다음 단계는 그 식에서 μ와 Σ를 어떻게 뽑아내는가 — perfect square form.</span>
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. Perfect Square Form으로 μ, Σ 추출 <span class="timestamp">39:06</span></h2>
+
+<p>식이 Gaussian이라고 판별됐으면, 그 다음은 단순하다 — <strong>μ와 Σ만 찾으면 끝</strong>. 도구는 중학교 때 배운 <em>완전제곱식</em>(perfect square form).</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[39:06 ~ 39:40]</span>
+  <div class="english">"To train our model, to train our Gaussian distribution, to train our generative methods with the Gaussian distribution — what are the parameters for the Gaussian distribution? Mu and sigma. So from that equation what I want to know is just mu and sigma — extract some information related to the mu and sigma."</div>
+  <div class="korean">"우리 model을 학습하려면, Gaussian distribution으로 generative method를 학습하려면 — Gaussian distribution의 파라미터가 뭐죠? μ와 Σ. 그 식에서 내가 알고 싶은 건 단지 μ와 Σ뿐이에요. 그 두 정보만 뽑아내면 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 학습 = parameter 추정. Gaussian의 파라미터는 (μ, Σ) 단 두 개. 그래서 식이 Gaussian이라고 인정된 순간, 남은 일은 그 두 값을 식에서 끌어내는 것뿐.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[39:40 ~ 40:58]</span>
+  <div class="korean">"지금 뭔 말 하는지 알겠어요? 제가 이거를 왜 얘기하려고 하냐면 — 보통 저렇게 깔끔하게 (xᵀ−μᵀ)Σ⁻¹(x−μ) 형태로 정리된 식이 주어지지 않죠. 보통 여러분이 얻게 되는 식은 이런 식인데, 어떤 식이 주어졌을 때 이게 Gaussian일지 아니면 chi-square distribution일지 뭐 이상한 distribution일지를 먼저 판단해야 되는데, 그걸 guess하는 priority가 '익스포넨셜 함수가 있는가? 그다음에 지수 함수 안에 x에 대한 quadratic 항들만 있는가?' 그 조건을 만족하면 Gaussian이라는 거예요. 일단 거기까지 판단되고 나면 그다음부터 해야 되는 일은 명확해요. 가오시안이라고 가정하는 순간 우리가 알아내야 되는 정보는 오직 μ와 Σ죠. μ와 Σ만 알아내면 다 알아낸 거예요. 그래서 이렇게 복잡한 식이 있을 때 내가 μ랑 Σ만 끄집어낼 수 있으면 그런 복잡한 적분도 필요가 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: 한국어로 한 번 더 강조 — 핵심 메시지는 "Gaussian이라고 결론났으면 μ, Σ만 찾으면 모든 게 끝난다". 적분이 필요 없다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">학생 발언</span>
+  <span class="timestamp-inline">[39:54]</span>
+  <div class="korean">"보통 저렇게 깔끔하게…"</div>
+  <span class="interpret">💬 풀어쓰면: 학생이 교수님 말을 받아 "보통은 깔끔하지 않다"는 흐름을 함께 이어감.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[41:21 ~ 42:07]</span>
+  <div class="english">"Based on some criteria to determine the Gaussian distribution right — so what is the criteria? There is exponential function. Inside of the exponential function there should be only quadratic functions related to the x. So if you are satisfying that criteria then we can think about this Gaussian distribution. And after that process what I have to do is — let me extract some information related to the mu and sigma. So let's think about the mu and sigma for this Gaussian. Do you have any idea? Calculate the mu and sigma from this very complex equation."</div>
+  <div class="korean">"Gaussian distribution을 판별하는 criteria가 뭐죠? exponential function이 있다, 그 안에 x에 대한 quadratic function만 있다. 이 조건을 만족하면 Gaussian이라고 생각할 수 있어요. 그 다음에 해야 할 일은 — μ와 Σ 관련 정보를 추출하는 것. 자, 이 Gaussian의 μ와 Σ를 생각해봅시다. 이 복잡한 식에서 μ와 Σ를 어떻게 계산하죠?"</div>
+  <span class="interpret">💬 풀어쓰면: 판별 → 추출. 이 두 단계로 구성된 표준 절차.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[42:07 ~ 43:15]</span>
+  <div class="english">"So the idea is — perfect square form. 완전 제로. From middle school. What is the perfect square form? So A..."</div>
+  <div class="korean">"아이디어는 — perfect square form (완전 제곱식). 중학교 때 배웠죠. 완전 제곱식이 뭐였죠?"</div>
+  <span class="interpret">💬 풀어쓰면: 도구는 의외로 단순 — ax² + bx + c를 a(x − h)² + k로 정리하는 그 완전 제곱식. 다변량 버전도 본질은 같다.</span>
+</div>
+
+<div class="formula-block">
+  완전 제곱식 (1D): &nbsp; ax² + bx + c = a(x + b/(2a))² + (c − b²/(4a)) &nbsp;⟹&nbsp; μ = −b/(2a), &nbsp; σ² = 1/(2a)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[43:15 ~ 44:53]</span>
+  <div class="english">"The meaning is the equation should be transformed into this structure, and actually those are scalar constants right, so we can ignore those. So despite the exponential function there is (x − μ)². If you think about the sigma inverse as the constant, then there is only (x − μ)². The distribution and the sigma can be represented with some constant — that's the main idea. So if you are given some equations and those are quadratic functions in the exponential function, by applying the perfect square form, then you can find the mu and sigma related function."</div>
+  <div class="korean">"식을 (x−μ)²/σ² 구조로 변환하는 게 핵심이에요. 앞의 scalar 상수는 무시하고요. exp 안에 (x − μ)²만 있고, Σ⁻¹은 상수로 본다는 거죠. Σ와 분포는 어떤 상수로 표현될 수 있다는 게 main idea. 그래서 어떤 식이 exp 안에 quadratic function 형태로 주어졌을 때, perfect square form을 적용하면 μ와 Σ 관련 함수를 찾을 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 식을 (x − μ)ᵀ Σ⁻¹ (x − μ) 형태로 "강제로" 정리하면, 거기서 직접 μ와 Σ⁻¹가 읽힌다. 적분도, 미분도 필요 없음.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: Perfect Square Form — exp 안을 (x−μ)²/(2σ²)로 강제 정리</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrPS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 입력 식 -->
+    <rect x="80" y="30" width="640" height="60" fill="#9b59b6" rx="6"/>
+    <text x="400" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="13">주어진 식 (지저분한 quadratic)</text>
+    <text x="400" y="78" text-anchor="middle" fill="white" font-family="SF Mono" font-size="13">f(x) = C · exp(−½ · (a·x² − 2b·x + c))</text>
+
+    <line x1="400" y1="95" x2="400" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrPS)"/>
+    <text x="500" y="113" font-size="11" fill="#c0392b">완전 제곱식 적용</text>
+
+    <!-- 변형 -->
+    <rect x="80" y="130" width="640" height="60" fill="#e67e22" rx="6"/>
+    <text x="400" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="13">표준형으로 정리</text>
+    <text x="400" y="178" text-anchor="middle" fill="white" font-family="SF Mono" font-size="13">= C' · exp(−½ · a · (x − b/a)²)</text>
+
+    <line x1="400" y1="195" x2="400" y2="220" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrPS)"/>
+    <text x="500" y="213" font-size="11" fill="#16a085">계수 매칭</text>
+
+    <!-- 추출 -->
+    <rect x="80" y="230" width="310" height="80" fill="#16a085" rx="6"/>
+    <text x="235" y="260" text-anchor="middle" fill="white" font-weight="bold" font-size="14">μ = b / a</text>
+    <text x="235" y="285" text-anchor="middle" fill="#d1f2eb" font-size="11">(1차 항 ÷ 2차 항 계수)</text>
+
+    <rect x="410" y="230" width="310" height="80" fill="#16a085" rx="6"/>
+    <text x="565" y="260" text-anchor="middle" fill="white" font-weight="bold" font-size="14">σ² = 1 / a</text>
+    <text x="565" y="285" text-anchor="middle" fill="#d1f2eb" font-size="11">(2차 항 계수의 역수)</text>
+  </svg>
+  <div class="figure-caption">중학교 완전 제곱식 트릭이 그대로 적용된다. <em>"적분 없이 μ, σ를 식에서 읽어낸다"</em>는 게 generative 학습의 출발점.</div>
+</div>
+
+<div class="example">
+구체 예: exp(−½(3x² − 12x + 5))가 주어졌다.<br>
+3차 항 = 3 → 1/σ² = 3 → σ² = 1/3.<br>
+1차 항 계수 = −12, 2차 항 = 3 → μ = 12/(2·3) = 2.<br>
+즉 이 식은 평균 2, 분산 1/3인 Gaussian (×정규화 상수).
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[44:53 ~ 46:35]</span>
+  <div class="english">"For the previous example I can give you one exercise to find a mu value. So what I want to do is, I want to change this part into the perfect square. ... 혹시 내가 틀리게 말해줘야"</div>
+  <div class="korean">"이전 예시로 한 가지 exercise를 줄게요 — μ 값을 찾는 거. 내가 하고 싶은 건 이 부분을 perfect square로 바꾸는 거예요. ... 혹시 내가 틀리게 말해줘야 [학생들이 잡아주려나]"</div>
+  <span class="interpret">💬 풀어쓰면: 학생들이 따라오는지 확인하는 농담. 이 방법론은 실제로 PRML 2장의 conditional/marginal 유도에서 핵심 도구로 쓰인다.</span>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 다변량 버전의 perfect square form <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>다변량으로 가도 본질은 동일하다. <strong>식이 −½ xᵀ A x + xᵀ b + c 형태라면</strong>:</p>
+    <div class="formula-block">
+      −½ xᵀ A x + xᵀ b + c &nbsp;=&nbsp; −½ (x − A⁻¹b)ᵀ A (x − A⁻¹b) + (c + ½ bᵀ A⁻¹ b)
+    </div>
+    <p>그래서 <code>Σ⁻¹ = A</code>, &nbsp;<code>μ = A⁻¹ b</code>. 1차원 트릭의 자연스러운 행렬 일반화.</p>
+    <p>이 방법이 PRML(Bishop 2장)에서 conditional·marginal Gaussian의 표준 유도 도구다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. Conditional Distribution도 Gaussian <span class="timestamp">47:12</span></h2>
+
+<p>오늘 강의의 절정. <strong>"joint가 Gaussian이면 conditional도 Gaussian이다"</strong>. 그리고 그 conditional의 μ, Σ를 계산하는 닫힌 식까지 이미 책에 다 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[47:12]</span>
+  <div class="english">"I should mention about the conditional distribution and the marginal distribution of the Gaussian distribution. Okay, so I told you that one of the advantages of using the Gaussian distribution is the mathematical convenience."</div>
+  <div class="korean">"이제 Gaussian distribution의 conditional distribution과 marginal distribution을 얘기해야 해요. Gaussian을 쓰는 가장 큰 장점 중 하나가 mathematical convenience라고 말씀드렸죠."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의 시작에서 예고했던 "Gaussian의 진짜 무기" 본 회전 시작.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[47:37 ~ 48:15]</span>
+  <div class="english">"If x follows Gaussian distribution and x is the multivariate random variable, then we can divide this d-dimensional vector into two parts which are x₁ and x₂. The first parts might be x₁ and the second part might be X₂, so both X₁ and X₂ are also column vectors — the d₁ and d₂ elements divided into two parts. Then the original mu is also the d-dimensional vector and also the mu can be divided into two parts. And then the sigma is d by d matrix right, that we can make about four small parts."</div>
+  <div class="korean">"x가 multivariate Gaussian이고 d차원이면, 이 d차원 벡터를 두 부분 — x₁, x₂로 나눌 수 있어요. 둘 다 column vector이고, d₁과 d₂ element로 나뉘죠. μ도 d차원 vector니까 두 부분 [μ₁, μ₂]로 나뉘고, Σ는 d×d matrix니까 네 개 블록 [[Σ₁₁, Σ₁₂], [Σ₂₁, Σ₂₂]]로 나뉘어요."</div>
+  <span class="interpret">💬 풀어쓰면: 벡터·행렬을 블록으로 자르는 표준 준비. 이렇게 잘라야 conditional·marginal 식을 쓸 수 있다.</span>
+</div>
+
+<div class="formula-block">
+  x = [x₁; x₂],&nbsp;&nbsp; μ = [μ₁; μ₂],&nbsp;&nbsp; Σ = [[Σ₁₁, Σ₁₂], [Σ₂₁, Σ₂₂]]
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[49:25 ~ 50:18]</span>
+  <div class="english">"If the joint distribution x is the Gaussian distribution, then the conditional distribution is also a Gaussian distribution. So that is the most most important point of today's lecture. If the joint is Gaussian then the conditional is also Gaussian. And as this conditional distribution is also the Gaussian distribution, then if I know only two pieces of information — just mu — this represents one given two for the conditional distribution."</div>
+  <div class="korean">"x의 joint distribution이 Gaussian이면, conditional distribution도 Gaussian이에요. 그게 오늘 강의의 가장 중요한 포인트예요. Joint가 Gaussian이면 conditional도 Gaussian이고, conditional도 Gaussian이니까 우리가 알아야 할 정보는 단 두 개 — μ_{1|2}와 Σ_{1|2}, 'x₂가 주어졌을 때의 x₁'에 대한 μ와 Σ."</div>
+  <span class="interpret">💬 풀어쓰면: 보존성의 직접 결과 — 새 분포도 Gaussian이니, 또 다시 (μ, Σ) 단 두 정보로 모든 게 끝난다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[50:18 ~ 51:44]</span>
+  <div class="english">"And if I can calculate those two information then we can determine every information related to that conditional probability. But also more interestingly, there is already calculated equation to calculate this. This is just a very simple calculus. So the point is, if x follows the Gaussian distribution then the conditional distribution also follows the Gaussian distribution. That means if we can calculate the mu and sigma for the conditional PDF then we can [characterize the whole distribution]. The remaining step is we have to calculate the mu and sigma for the conditional distribution."</div>
+  <div class="korean">"두 정보만 계산할 수 있으면 그 conditional probability에 관한 모든 걸 결정할 수 있어요. 더 흥미롭게도, 이미 사람들이 conditional의 μ와 Σ를 계산하는 식을 다 정리해놨어요. 그냥 매우 단순한 계산이에요. 핵심은 — joint가 Gaussian이면 conditional도 Gaussian, 그 conditional의 μ와 Σ만 계산하면 끝. 남은 단계는 그 conditional의 μ, Σ를 계산하는 것뿐이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 닫힌 식이 이미 존재 (PRML 2.81~2.82). 새로 유도할 필요 없이 "공식 ⓘ에 대입"만 하면 된다.</span>
+</div>
+
+<div class="formula-block">
+  Conditional Gaussian (공식): <br>
+  μ_{1|2} = μ₁ + Σ₁₂ Σ₂₂⁻¹ (x₂ − μ₂) <br>
+  Σ_{1|2} = Σ₁₁ − Σ₁₂ Σ₂₂⁻¹ Σ₂₁ &nbsp; (Schur complement)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[53:33 ~ 53:58]</span>
+  <div class="english">"If your assumption is not the Gaussian distribution, for example the chi-square distribution, then the conditional distribution for that distribution is not a Gaussian distribution. There's another pair distribution to define this. But for the Gaussian distribution, if your joint is Gaussian then the conditional is also Gaussian. That means more interestingly we know the relationship to characterize the new mu and sigma."</div>
+  <div class="korean">"만약 가정이 Gaussian이 아니라 chi-square distribution이면, 그 conditional은 Gaussian이 아니에요. 다른 분포로 정의해야 하죠. 하지만 Gaussian이면 joint가 Gaussian → conditional도 Gaussian이고, 더 흥미로운 건 새 μ, Σ를 특성화하는 관계까지 다 알려져 있다는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 다시 강조 — Gaussian이 아니면 conditional의 분포 형태가 달라져 닫힌 식이 안 나온다. Gaussian만이 가진 닫힘성.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[54:15 ~ 55:26]</span>
+  <div class="korean">"이게 전달이 아주 잘 됐으면 좋겠는데 — 영어로도 얘기했던 것처럼 Gaussian이 아니고서는 joint랑 conditional이 같은 게 없어요. Gaussian은 근데 joint가 Gaussian이면 conditional도 Gaussian이에요. 조건부 확률도 Gaussian이에요. 그게 시사하는 것 다가 뭐냐면 — 제가 오늘 하는 얘기에서 이 부분만 여러분들이 캐치를 해도 앞으로 공부할 때 도움이 많이 될 텐데. 어쨌든 내가 모델을 가오시안으로 세운다 하면 그냥 μ랑 Σ만 알면 돼. μ와 Σ만 알면 가오시안에 대해서 모든 걸 정의를 한 거. 그래서 만약에 joint가 Gaussian이다 그러면 conditional도 가오시안이어야 돼. 그러면 μ랑 Σ만 알면 돼. 근데 진짜 thank you하게 conditional CDF에 대한 μ랑 Σ를 계산하는 방법까지 사람들이 다 알아놨어요. 이거 계산 그냥 — 왜냐하면 내가 저 위에 이미 joint를 다 안다는 거는 x, μ를 다 안다는 거고, μ가 d차원 벡터인데 그 벡터를 그냥 파트로 그냥 자른 거고, 그러니까 μ₁이 아닌 거고 μ₂도 아는 거고 Σ도 다 아는 건데 그냥 이렇게 네 개로 자른 거니까 각각 이렇게 가져오면 되는 거거든요."</div>
+  <span class="interpret">💬 풀어쓰면: 영어로 한 얘기를 한국어로 한 번 더. "joint가 Gaussian → conditional도 Gaussian → μ, Σ만 알면 끝 → 그 계산도 이미 식이 있다 → 그러니까 정말 편리하다"는 인과 사슬을 절절하게 강조.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: Conditional Distribution — 2D Gaussian의 단면</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrCondF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 좌측: 2D Joint -->
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">① Joint p(x₁, x₂)</text>
+    <rect x="50" y="50" width="300" height="260" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="70" y1="290" x2="330" y2="290" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="70" y1="290" x2="70" y2="65" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="335" y="295" font-size="11" fill="#7f8c8d">x₁</text>
+    <text x="65" y="60" font-size="11" fill="#7f8c8d">x₂</text>
+    <!-- 등고선 -->
+    <g transform="translate(190, 180) rotate(-30)">
+      <ellipse cx="0" cy="0" rx="110" ry="55" fill="rgba(52,152,219,0.1)" stroke="#3498db" stroke-dasharray="3,2"/>
+      <ellipse cx="0" cy="0" rx="80" ry="40" fill="rgba(52,152,219,0.2)" stroke="#3498db" stroke-dasharray="3,2"/>
+      <ellipse cx="0" cy="0" rx="50" ry="25" fill="rgba(52,152,219,0.35)" stroke="#3498db"/>
+    </g>
+    <circle cx="190" cy="180" r="3" fill="#c0392b"/>
+    <!-- x₂ = a (조건) 가로선 -->
+    <line x1="70" y1="130" x2="330" y2="130" stroke="#e74c3c" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="335" y="135" font-size="11" fill="#c0392b" font-weight="bold">x₂ = a (고정)</text>
+
+    <!-- 화살표 -->
+    <line x1="365" y1="180" x2="405" y2="180" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrCondF)"/>
+    <text x="385" y="170" text-anchor="middle" font-size="11" fill="#2c3e50">단면</text>
+
+    <!-- 우측: Conditional 단면 -->
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#c0392b">② Conditional p(x₁ | x₂=a)</text>
+    <rect x="420" y="50" width="340" height="260" fill="#fff8f5" stroke="#e74c3c"/>
+    <line x1="440" y1="270" x2="740" y2="270" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="440" y1="270" x2="440" y2="65" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="745" y="275" font-size="11" fill="#7f8c8d">x₁</text>
+    <text x="435" y="60" font-size="11" fill="#7f8c8d">p(x₁|a)</text>
+    <!-- 새 Gaussian (1D) -->
+    <path d="M 450 268 Q 510 265 550 230 Q 580 130 600 130 Q 620 130 650 230 Q 690 265 740 268" stroke="#e74c3c" stroke-width="2.5" fill="rgba(231,76,60,0.2)"/>
+    <line x1="600" y1="130" x2="600" y2="270" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="600" y="290" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">μ₁|₂</text>
+    <text x="590" y="120" text-anchor="end" font-size="11" fill="#c0392b">또 Gaussian!</text>
+
+    <text x="400" y="340" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">μ_{1|2} = μ₁ + Σ₁₂ Σ₂₂⁻¹ (a − μ₂),&nbsp;&nbsp; Σ_{1|2} = Σ₁₁ − Σ₁₂ Σ₂₂⁻¹ Σ₂₁</text>
+  </svg>
+  <div class="figure-caption">2D Gaussian에서 x₂ = a로 자른 단면도 <em>다시 1D Gaussian</em>. 새 평균은 a에 따라 선형적으로 이동, 새 분산은 a와 무관.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[56:27]</span>
+  <div class="english">"If you're interested in the derivation parts to get this equation, then in our textbook Bishop textbook there are some derivation parts — if you are interested in this part, you can read the second chapter, chapter two of PRML. But it is enough to know about this relationship."</div>
+  <div class="korean">"이 식의 derivation에 관심 있으면 Bishop 교재(PRML) 2장에 유도 과정이 있어요. 관심 있으면 읽어보세요. 하지만 이 관계만 알아도 충분해요."</div>
+  <span class="interpret">💬 풀어쓰면: 유도 자체는 perfect square form의 다변량 버전 — 길고 지저분하다. 그래서 "결과만 외우고 쓰자"는 권장.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[57:00 ~ 58:32]</span>
+  <div class="english">"In the previous lecture I told you that we drew some intriguing visualizations of contour functions, and we will discuss about the meaning of conditional distribution. So we're thinking about two-dimensional Gaussian distribution PDF, and what is the meaning of the conditional PDF? The maximum value will be over there, and now we know that the conditional of the Gaussian PDF is also Gaussian, so you can draw this red color. The conditional is also Gaussian right, so we can draw this red Gaussian function. This is the conditional PDF — and what is the input of this function? What is the variable of this PDF? Actually this is only the x₁ related function because x₂ is now fixed — x₂ is not a variable now right, x₂ is fixed to a (some constant)."</div>
+  <div class="korean">"지난 강의에서 contour 시각화를 그렸죠. conditional distribution의 의미를 얘기해봅시다. 2차원 Gaussian PDF가 있고 conditional PDF의 의미는 — maximum이 어딘가에 있고, conditional도 Gaussian이니까 빨간 색으로 그려요. 빨간 Gaussian 곡선이 conditional PDF. 이 함수의 변수가 뭐죠? x₁ 뿐이에요. x₂는 이제 고정값(a)이라서 변수가 아니에요."</div>
+  <span class="interpret">💬 풀어쓰면: 2D에서 한 축(x₂)을 고정하면 남은 한 축(x₁)에 대한 1D Gaussian이 나타난다. 그 1D Gaussian의 평균이 x₂ 값에 따라 움직이는 게 conditional의 본질.</span>
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. Marginal Distribution도 Gaussian — 적분 우회의 기적 <span class="timestamp">59:52</span></h2>
+
+<p>오늘의 마지막이자 가장 우아한 결과 — <strong>marginal도 Gaussian</strong>. 그리고 conditional보다 훨씬 더 깔끔하다. 적분 계산이 필요 없다. 교수님이 "재밌지 않아요? 멋있지 않아요? 아름답지 않아요?"라며 흥분하는 부분.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[59:52 ~ 1:00:06]</span>
+  <div class="english">"The last part of this lecture will be the marginal distribution. I think you cannot expect about the results of this marginal yet. If the joint is Gaussian then the marginal distribution will be also Gaussian. What is the marginal distribution? So we are thinking about some joint PDF and the joint distribution — this is our assumption."</div>
+  <div class="korean">"이 강의의 마지막 파트는 marginal distribution이에요. 결과를 아직 예측 못 하실 거예요. joint가 Gaussian이면 marginal distribution도 Gaussian이에요. marginal distribution이 뭐죠? 어떤 joint PDF를 생각하고 — 그게 가정이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 또 다시 보존성. Joint가 Gaussian이면 한 변수를 "적분으로 지워버린" marginal도 다시 Gaussian이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[1:00:38 ~ 1:00:58]</span>
+  <div class="english">"I want to calculate this marginal PDF — the x₂ is marginalized out. Usually calculating the marginal PDF includes the integration part. So to calculate the marginal PDF process is usually very complex because you should think about the integral calculation. But if our joint distribution is the Gaussian, okay, the marginal will be also Gaussian. That means as the marginalist Gaussian, we just should know about the mu and sigma for the Gaussian distribution — we don't need to calculate the integral calculus right?"</div>
+  <div class="korean">"이 marginal PDF를 계산하고 싶어요 — x₂가 marginalized out 되는 거죠. 보통 marginal PDF 계산은 integration(적분)이 들어가요. 그래서 marginal PDF 계산 과정은 보통 매우 복잡해요. 적분 계산을 해야 하니까. 그런데 우리 joint가 Gaussian이면, 오케이, marginal도 Gaussian이에요. 그 말은 marginal이 Gaussian이니까 그 μ와 Σ만 알면 된다는 거예요. 적분 계산이 필요 없어요!"</div>
+  <span class="interpret">💬 풀어쓰면: marginalization = 한 변수를 적분으로 지우는 것. 보통 적분이라 어려운데, Gaussian이면 결과가 다시 Gaussian이라 적분을 "건너뛸 수" 있다. 이게 진정한 무기.</span>
+</div>
+
+<div class="formula-block">
+  Marginal 정의: &nbsp; p(x₁) = ∫ p(x₁, x₂) dx₂ &nbsp;&nbsp;←&nbsp; 보통 어려운 적분<br><br>
+  Marginal Gaussian (공식): &nbsp; μ_{marg} = μ₁,&nbsp;&nbsp; Σ_{marg} = Σ₁₁ &nbsp;&nbsp;←&nbsp; 그냥 "잘라서 가져오기"!
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[1:02:23 ~ 1:03:08]</span>
+  <div class="english">"The p(x₁) is another Gaussian distribution and the result is very very interesting. So mu is just mu one and sigma will be just sigma [eleven]. Compared to the conditional one — to calculate the mu for the conditional we calculate the [Σ₁₂Σ₂₂⁻¹(x₂−μ₂) correction] but for the marginal distribution there's no additional calculus, just thinking about the first part of the mu."</div>
+  <div class="korean">"p(x₁)은 또 다른 Gaussian인데 결과가 진짜 놀라워요 — μ는 그냥 μ₁, Σ는 그냥 Σ₁₁이에요. Conditional과 비교하면 — conditional의 μ를 계산할 때는 [Σ₁₂Σ₂₂⁻¹(x₂−μ₂) 보정 항]을 더했죠. 그런데 marginal에는 그런 추가 계산이 전혀 없어요. 그냥 μ의 첫 part를 가져오기만 하면 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 충격적으로 단순한 결과. <strong>Marginal Gaussian의 (μ, Σ) = Joint Gaussian의 (μ, Σ)에서 해당 블록을 "잘라서" 가져온 것 그대로.</strong> 적분 계산도, 보정도 없다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:03:08 ~ 1:04:13]</span>
+  <div class="korean">"진짜 interesting하지 않아요? 재밌지 않아요, 재밌다고 해주세요. 너무 너무 멋있지 않아요? 내가 멋있는데 너무 아름답지 않아요? 어떻게 이럴 수 있지? marginal을 계산하는 게 사실은 제일 어려운 거예요. conditional보다도. 직관적으로 marginal은 모든 x₂에 대한 영향력을 없애는 거니까 수식적으로 표현하면 적분이고, 적분은 보통 어렵잖아요. 모든 조합을 다 알아야 되니까. 사실 marginal 계산은 일이 많아요. 여러분이 나중에 딥러닝이나 컴퓨터 비전 같은 어드벤스드 토픽을 들으면, 그쪽 method의 가장 큰 고질적인 문제가 저 marginalization 항 계산하는 게 어렵기 때문이에요. 그걸 이제 approximation이 되게 많은 거고, 그걸 diffusion이 엄청 잘했기 때문에 요즘은 잘 되는 거예요. marginalization은 항상 골치예요 — integral이 들어가니까."</div>
+  <span class="interpret">💬 풀어쓰면: 교수님이 진심으로 흥분하는 부분. ML 전체의 가장 어려운 문제(marginalization)가 Gaussian 안에서는 마법처럼 쉬워진다. Diffusion model이 ML을 바꾼 핵심도 결국 이 marginalization 문제를 잘 풀었기 때문.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:04:13 ~ 1:05:17]</span>
+  <div class="korean">"오히려 미분하는 건 쉽죠. 요즘에 그냥 autograd 쓰면 되니까. 근데 marginal라이제이션 integral은 trivial하지 않잖아요. 그래서 어쨌든 integral이 항상 어려워. 고등학교 때 배웠잖아요. 근데 marginalization은 integral을 포함한단 말이에요. 근데 이제 Gaussian은 marginal이 그냥 Gaussian이라고 알 수 있어요. 진도가 늦어가지고 오늘 수업에서는 굳이 derivation을 안 하고, 책을 보거나 제가 derivation 해놓은 거를 슬라이드 노트로 만들어서 올릴게요. 어쨌든 logic을 유도하는 방법이 있는데 — joint가 Gaussian이면 marginal도 Gaussian, 심지어 그 Gaussian의 μ, Σ를 계산해봤더니 그냥 원래 있던 joint μ의 첫 part랑 원래 있던 joint covariance의 첫 ace를 가져오면 marginal의 μ, Σ가 된다. 엄청나게 간단하고 아름답죠. integral 할 필요가 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: 미분은 autograd로 자동화됐지만, 적분은 여전히 어렵다. ML의 큰 난제. Gaussian은 그 적분을 "결과를 미리 알고 있다"는 방식으로 우회한다. 유도 과정은 강의 시간상 생략하고 슬라이드로 제공 약속.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: Marginal Distribution — 적분이 "잘라 오기"로 변신</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrMarg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 좌측: 2D Joint -->
+    <text x="180" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">① Joint p(x₁, x₂)</text>
+    <rect x="50" y="50" width="260" height="260" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="70" y1="290" x2="290" y2="290" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="70" y1="290" x2="70" y2="65" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="295" y="295" font-size="11" fill="#7f8c8d">x₁</text>
+    <text x="65" y="60" font-size="11" fill="#7f8c8d">x₂</text>
+    <g transform="translate(180, 180) rotate(-25)">
+      <ellipse cx="0" cy="0" rx="90" ry="48" fill="rgba(52,152,219,0.1)" stroke="#3498db" stroke-dasharray="3,2"/>
+      <ellipse cx="0" cy="0" rx="65" ry="34" fill="rgba(52,152,219,0.2)" stroke="#3498db" stroke-dasharray="3,2"/>
+      <ellipse cx="0" cy="0" rx="40" ry="22" fill="rgba(52,152,219,0.35)" stroke="#3498db"/>
+    </g>
+    <circle cx="180" cy="180" r="3" fill="#c0392b"/>
+    <!-- 적분 화살표 (x₂ 방향) -->
+    <line x1="220" y1="280" x2="220" y2="80" stroke="#9b59b6" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrMarg)"/>
+    <text x="240" y="180" font-size="11" fill="#9b59b6" font-weight="bold">∫ dx₂</text>
+
+    <!-- 화살표 -->
+    <line x1="325" y1="180" x2="365" y2="180" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrMarg)"/>
+    <text x="345" y="170" text-anchor="middle" font-size="11" fill="#2c3e50">marginal</text>
+
+    <!-- 우측: 1D Marginal -->
+    <text x="555" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#16a085">② Marginal p(x₁) = ∫ p(x₁,x₂) dx₂</text>
+    <rect x="380" y="50" width="350" height="260" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="400" y1="270" x2="710" y2="270" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="400" y1="270" x2="400" y2="65" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="715" y="275" font-size="11" fill="#7f8c8d">x₁</text>
+    <text x="395" y="60" font-size="11" fill="#7f8c8d">p(x₁)</text>
+    <!-- 새 Gaussian -->
+    <path d="M 410 268 Q 480 265 530 230 Q 565 130 580 130 Q 595 130 630 230 Q 680 265 710 268" stroke="#16a085" stroke-width="2.5" fill="rgba(22,160,133,0.2)"/>
+    <line x1="580" y1="130" x2="580" y2="270" stroke="#16a085" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="580" y="290" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">μ₁</text>
+    <text x="600" y="120" font-size="11" fill="#16a085">또 Gaussian!</text>
+
+    <text x="400" y="340" text-anchor="middle" font-size="13" fill="#c0392b" font-style="italic" font-weight="bold">μ_marg = μ₁ (그대로),&nbsp;&nbsp; Σ_marg = Σ₁₁ (그대로) — 적분 우회 ✓</text>
+  </svg>
+  <div class="figure-caption">Marginal은 본래 "x₂ 모든 값에 대해 적분으로 더하기"인데, Gaussian에서는 <em>joint 파라미터의 해당 블록을 잘라 오는 것</em>으로 끝난다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:05:17 ~ 1:06:03]</span>
+  <div class="korean">"그냥 이 단계만 알면 — 내가 joint에서 알고 있었던 정보를 그냥 원하는 part만 빼서 여기다 넣어 — 이게 trivial 하잖아요. 그러니까 우리가 처음부터 시작하기 때문에 그냥 원래 그런가 보다 할 수 있지만, 이게 trivial하지 않아요. 다른 distribution에서 적용되는 게 아니고, 특히 marginal은 marginal 계산하는 게 항상 어려운 건데 그걸 저렇게 그냥 first estimation을 저만큼만 가지고 할 수 있다는 게 아주 중요한 사실이죠."</div>
+  <span class="interpret">💬 풀어쓰면: "처음 배우면 당연해 보이지만, 사실 trivial하지 않다"는 점을 강조. 다른 분포에서는 결코 이렇게 안 된다. Gaussian만의 특권.</span>
+</div>
+
+<div class="key">
+오늘의 최종 정리 한 줄 — <strong>"Joint Gaussian이면, conditional도 Gaussian, marginal도 Gaussian. 그리고 두 경우 모두 (μ, Σ)만 계산하면 끝나며, 그 식이 이미 닫힌 형태로 다 알려져 있다."</strong>
+</div>
+
+<table>
+  <tr><th>구분</th><th>Conditional p(x₁ | x₂=a)</th><th>Marginal p(x₁) = ∫ p(x₁,x₂)dx₂</th></tr>
+  <tr><td><strong>본래 어려움</strong></td><td>새 분포 형태가 일반적으로 미지</td><td>적분 계산이 일반적으로 매우 어려움</td></tr>
+  <tr><td><strong>Gaussian에서</strong></td><td>다시 Gaussian ✓</td><td>다시 Gaussian ✓</td></tr>
+  <tr><td><strong>새 μ</strong></td><td>μ₁ + Σ₁₂Σ₂₂⁻¹(a − μ₂)</td><td>μ₁ (그대로)</td></tr>
+  <tr><td><strong>새 Σ</strong></td><td>Σ₁₁ − Σ₁₂Σ₂₂⁻¹Σ₂₁ (Schur)</td><td>Σ₁₁ (그대로)</td></tr>
+  <tr><td><strong>계산 난이도</strong></td><td>행렬 곱 + 역행렬</td><td>그냥 블록 꺼내기</td></tr>
+</table>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 다른 분포에서는 왜 안 되는가 — 닫힌 식의 부재 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>예를 들어 두 변수가 joint χ² distribution을 따른다고 가정하자. 한 변수의 marginal을 계산하려면:</p>
+    <div class="formula-block">
+      p(x₁) = ∫ p(x₁, x₂) dx₂
+    </div>
+    <p>그런데 χ²의 joint form은 적분이 닫힌 식으로 안 풀린다. 결과 분포가 단순한 형태가 아니어서 "마진얼이 χ²이다"라고 깔끔하게 말할 수 없다. 그래서 numerical하게 적분하거나 sampling으로 근사해야 한다.</p>
+    <p>현대 ML에서 <strong>variational inference, MCMC, 그리고 diffusion model</strong>이 다 이 marginalization 문제를 푸는 다른 전략들이다. 교수님이 강의 끝에서 "diffusion이 엄청 잘 했다"고 한 이유.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 + 다음 강의 예고 <span class="timestamp">1:06:03</span></h2>
+
+<p>교수님이 강의 끝에 영어로 정리한 한 문단으로 오늘 강의의 큰 그림을 한 번 더 본다. 그리고 다음 강의에서 다룰 "Gaussian 파라미터의 학습" 예고.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:06:03 ~ 1:06:38]</span>
+  <div class="english">"So today's lecture we discussed about the Gaussian distribution. I tried to introduce some properties related to the Gaussian distribution because Gaussian function is one of the popular functions used in the probability or generating methods in ML, and maybe there are so many interesting properties related to the Gaussian distribution. One might be the covariance matrix is the symmetric and PD matrix, and another important point might be the conditional PDF of the Gaussian is also Gaussian and marginal PDF — the Gaussian joint distribution will be also the marginal Gaussian distribution. And already there are very clear derivations to formulate the parameters for the conditional PDF and marginal PDF."</div>
+  <div class="korean">"오늘 강의는 Gaussian distribution을 다뤘어요. Gaussian이 ML의 probability나 generating method에서 가장 popular한 함수 중 하나이고, 관련 성질이 매우 많아서 그 일부를 소개했어요. 하나는 covariance matrix가 symmetric이면서 PD라는 점, 또 하나는 — joint Gaussian의 conditional도 Gaussian이고 marginal도 Gaussian, 그리고 그 파라미터를 구하는 식까지 이미 깔끔하게 알려져 있다는 점이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 두 핵심 — (1) Σ의 구조(symmetric + PD), (2) 보존성(conditional/marginal 둘 다 Gaussian) + 그 닫힌 식.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 오늘 강의 한 페이지 정리 — Joint → Conditional/Marginal 흐름</div>
+  <svg viewBox="0 0 800 480">
+    <defs>
+      <marker id="arrFin" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 출발 -->
+    <rect x="30" y="20" width="740" height="50" fill="#3498db" rx="8"/>
+    <text x="400" y="50" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Generative Method: 데이터의 분포 p(x)를 모델링</text>
+
+    <line x1="400" y1="75" x2="400" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+
+    <!-- Gaussian 선택 이유 -->
+    <rect x="30" y="105" width="740" height="80" fill="#9b59b6" rx="8"/>
+    <text x="400" y="135" text-anchor="middle" fill="white" font-weight="bold" font-size="13">왜 Gaussian인가? — 두 가지 이유</text>
+    <text x="200" y="160" text-anchor="middle" fill="#f4ecf7" font-size="12">① 중심극한정리</text>
+    <text x="200" y="178" text-anchor="middle" fill="#f4ecf7" font-size="11">("많이 모으면 Gaussian")</text>
+    <text x="600" y="160" text-anchor="middle" fill="#f4ecf7" font-size="12">② 수학적 편리성 (보존성)</text>
+    <text x="600" y="178" text-anchor="middle" fill="#f4ecf7" font-size="11">("conditional·marginal도 Gaussian")</text>
+
+    <line x1="400" y1="190" x2="400" y2="215" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+
+    <!-- 도구 -->
+    <rect x="30" y="220" width="360" height="80" fill="#e67e22" rx="8"/>
+    <text x="210" y="248" text-anchor="middle" fill="white" font-weight="bold" font-size="13">판별 규칙</text>
+    <text x="210" y="270" text-anchor="middle" fill="#fdebd0" font-size="11">exp(...) 안에 quadratic만 있으면</text>
+    <text x="210" y="288" text-anchor="middle" fill="#fdebd0" font-size="11">→ Gaussian, 끝.</text>
+
+    <rect x="410" y="220" width="360" height="80" fill="#e67e22" rx="8"/>
+    <text x="590" y="248" text-anchor="middle" fill="white" font-weight="bold" font-size="13">추출 규칙</text>
+    <text x="590" y="270" text-anchor="middle" fill="#fdebd0" font-size="11">perfect square form으로</text>
+    <text x="590" y="288" text-anchor="middle" fill="#fdebd0" font-size="11">μ, Σ만 찾으면 끝.</text>
+
+    <line x1="400" y1="305" x2="400" y2="325" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+
+    <!-- Joint Gaussian -->
+    <rect x="250" y="330" width="300" height="50" fill="#16a085" rx="8"/>
+    <text x="400" y="362" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Joint Gaussian 𝒩(μ, Σ)</text>
+
+    <!-- 두 갈래 -->
+    <line x1="320" y1="385" x2="180" y2="410" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+    <line x1="480" y1="385" x2="620" y2="410" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+
+    <rect x="30" y="415" width="320" height="50" fill="#3498db" rx="8"/>
+    <text x="190" y="440" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Conditional도 Gaussian</text>
+    <text x="190" y="458" text-anchor="middle" fill="#eaf2f8" font-size="10" font-family="SF Mono">μ_{1|2} = μ₁ + Σ₁₂Σ₂₂⁻¹(x₂−μ₂)</text>
+
+    <rect x="450" y="415" width="320" height="50" fill="#27ae60" rx="8"/>
+    <text x="610" y="440" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Marginal도 Gaussian</text>
+    <text x="610" y="458" text-anchor="middle" fill="#d1f2eb" font-size="10" font-family="SF Mono">μ_marg = μ₁, Σ_marg = Σ₁₁</text>
+  </svg>
+  <div class="figure-caption">오늘 강의의 한 페이지 정리 — <em>Gaussian을 쓰면 generative method의 모든 어려운 계산이 "두 파라미터 가져오기"로 환원된다.</em></div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 5_21 강의 핵심 정리</h3>
+
+  <h4>1. Inverse Transform Sampling (지난 강의 복습)</h4>
+  <ul>
+    <li>컴퓨터는 Uniform[0,1]만 직접 sample 가능 → 다른 분포는 CDF 역함수로 변환.</li>
+    <li>3단계: (1) u ~ U[0,1] (2) x = F⁻¹(u) (3) x가 원하는 분포를 따름.</li>
+    <li>CDF의 closed form이 있는 분포(Gaussian 등)에만 직접 적용 가능. 그래서 modern ML에선 MCMC·Diffusion 같은 우회법이 필요.</li>
+  </ul>
+
+  <h4>2. 왜 Gaussian인가</h4>
+  <ul>
+    <li><strong>중심극한정리</strong>: 어떤 분포에서 뽑든 많이 모으면 합은 Gaussian으로 수렴.</li>
+    <li><strong>수학적 편리성</strong>: conditional·marginal이 다시 Gaussian (다른 분포엔 없는 magic).</li>
+    <li>(추가) Maximum entropy principle — 평균·분산만 주어졌을 때 가장 보수적 분포.</li>
+  </ul>
+
+  <h4>3. Multivariate Gaussian의 구조</h4>
+  <ul>
+    <li>식: p(x) ∝ exp(−½ (x−μ)ᵀ Σ⁻¹ (x−μ)).</li>
+    <li>파라미터: 평균 벡터 μ (D차원) + 공분산 행렬 Σ (D×D).</li>
+    <li>Σ는 <strong>symmetric + positive definite</strong>. 대각=분산, 비대각=공분산.</li>
+    <li>특수 케이스: Σ = σ²I → isotropic Gaussian (등고선이 원).</li>
+  </ul>
+
+  <h4>4. Independence와 Covariance</h4>
+  <ul>
+    <li>두 random variable의 독립 정의: p(x₁, x₂) = p(x₁) · p(x₂).</li>
+    <li>일반적으로 "상관 0 ≠ 독립". 하지만 <strong>Gaussian에서는 "상관 0 ⟺ 독립"</strong>.</li>
+    <li>독립이면 Σ의 off-diagonal = 0 → exp 안이 두 항의 합으로 갈라짐 → joint PDF가 두 marginal의 곱으로 분해.</li>
+  </ul>
+
+  <h4>5. Gaussian 판별 + 파라미터 추출의 표준 절차</h4>
+  <ul>
+    <li>① 식 안에 exponential이 있는가?</li>
+    <li>② exp 안이 x의 quadratic function인가?</li>
+    <li>둘 다 Yes → Gaussian. 정규화 상수는 자동.</li>
+    <li>μ, Σ는 <strong>perfect square form</strong>으로 식에서 직접 읽어냄. 적분·미분 불필요.</li>
+  </ul>
+
+  <h4>6. Conditional Distribution도 Gaussian</h4>
+  <ul>
+    <li>joint Gaussian의 한 변수를 고정 → 남은 변수의 conditional도 Gaussian.</li>
+    <li>닫힌 식: μ_{1|2} = μ₁ + Σ₁₂Σ₂₂⁻¹(x₂−μ₂), &nbsp; Σ_{1|2} = Σ₁₁ − Σ₁₂Σ₂₂⁻¹Σ₂₁ (Schur complement).</li>
+  </ul>
+
+  <h4>7. Marginal Distribution도 Gaussian — 가장 우아한 결과</h4>
+  <ul>
+    <li>본래 marginal은 적분 계산이 필요 → 일반적으로 어려움.</li>
+    <li>Gaussian이면 결과: μ_marg = μ₁, Σ_marg = Σ₁₁. <strong>"해당 블록을 잘라 오기"</strong>로 끝.</li>
+    <li>이게 ML의 가장 어려운 문제(marginalization)를 Gaussian이 우회하는 방식. Diffusion model이 이걸 일반 분포에서도 잘 한 게 핵심 기여.</li>
+  </ul>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:07:24 ~ 1:08:06]</span>
+  <div class="english">"We can bypass the integration calculus to get the marginal PDF if you are starting from a Gaussian. So we discuss about this part — and the next, generative method using the Gaussian distribution. We will discuss about the training process of the Gaussian phase. What is the training process? Estimating parameters. And what are the parameters of the Gaussian distribution? Those are μ and Σ right? So we will estimate the sigma and mu from our data points. Okay, so this part will be discussed in the next week."</div>
+  <div class="korean">"Gaussian으로 시작하면 marginal PDF의 적분 계산을 우회할 수 있어요. 이 부분을 오늘 다뤘고, 다음은 — Gaussian distribution을 사용한 generative method예요. Gaussian phase의 training process를 얘기할 거예요. Training process가 뭐죠? Parameter 추정. Gaussian의 파라미터는 μ와 Σ죠. 데이터에서 Σ와 μ를 추정할 거예요. 다음 주에 다루겠습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 다음 강의는 "MLE/MAP로 Gaussian의 μ, Σ를 추정"하는 부분. 즉 generative 학습의 실제 첫 알고리즘.</span>
+</div>
+
+<div class="quote">
+다음 강의(다음 주 화요일): <strong>Gaussian-based generative method의 training</strong> — MLE/MAP로 데이터에서 μ, Σ 추정. 그리고 <strong>discrete random variable</strong>로 가서 binomial / multinomial distribution도. 결국 Bayesian network로 자연스럽게 이어진다.
+</div>
+
+<p style="color:#7f8c8d; font-style:italic; text-align:center; margin-top: 30px;">
+다음 강의: Gaussian Parameter Estimation (MLE) + Discrete Distributions →
+</p>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 5_21 인공지능 | 강의자: 김은솔 교수님 | 학생: 조지훈 | 강의일: 2026.05.21</p>
+  <p>📜 자료 출처: 강의 녹음 transcript</p>
+  <p>💡 이 노트는 강의 녹음 transcript 기반 자동 정리 노트. 교수님 직접 발언 인용 박스 30+개 + 인라인 SVG 다이어그램 16개 포함.</p>
+</footer>
+
+</body>
+</html>

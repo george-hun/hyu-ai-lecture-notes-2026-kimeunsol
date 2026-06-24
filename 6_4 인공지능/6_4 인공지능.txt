@@ -1,0 +1,423 @@
+6_4 인공지능
+2026.06.04 목 오전 10:34 ・ 69분 14초
+조지훈
+
+
+참석자 1 00:54
+Directive BF Model and non directive BRAF Model as both methods each of them the generative methods contegory the goal is same right so open goal for directive version Model and undirected version Model the same We just want to know about this joint distribution right
+
+참석자 1 01:30
+or if the axis is discontinuous or the variable you can apply or you can utilize certain functions.
+
+참석자 1 01:49
+The main goal of the under the Beijang network and the American network are there is still some prior knowledge or background knowledge related to my problem.
+I want to reduce the number of parameters and basically my crimal is usually we are presented with some
+
+참석자 1 02:29
+and if we can reduce the number of parameters then our training method will be more powerful because usually if your Model contains more parameters then more data.
+So there are some proportional relationship between the number of computers and the number of data.
+So always if we can reduce the number of commuters then
+
+참석자 1 02:58
+and the goal ultimate goal is also say for the return and the earth album okay estimate we want to estimate the JINT probability I have some prior knowledge in the prior knowledge can be presented you somewhere and if I know some C relationship between the input features that means I can draw some direction between the nodes right
+
+참석자 1 03:29
+directing the prior to the graph and I can apply the base and algorithm and if I don't have any CER relationship between the features but I know some relationship or correlation between features that means I can do some undirected graph to explain about the relationship between equal features that I can apply.
+Some
+
+참석자 1 04:01
+distribution and inference solves some problem Okay so there is the whole sting
+
+참석자 1 04:27
+using very basic probability characteristics you can decompose the SGENT distribution into the conditional independent conditional PDS.
+
+참석자 1 04:39
+Unfortunately for the undirected graphical Model you can decompose the strength distribution into
+
+참석자 1 05:46
+so first of all if the x is binary random variable it's nice x can take two values zero or 1 or excess either 0 or 1 that means access discretize or variable and you don't have any prige then how many parameters should be estimated?
+
+참석자 1 06:33
+Let's assume that you don't have any prior knowledge among the fiber variables then what is the role of the duging method?
+How many parameters should we estimate?
+
+참석자 1 07:03
+So this is the these pretext remember right so the probability misfunction
+
+참석자 1 07:19
+and we have five random variables five feature in pictures.
+
+참석자 1 08:01
+With this other rose we can construct the probability table and this is the probability density probability mass quantity ER.
+So the goal of ducking methods for this case is to construct this probability tip and what are the parameters so this is my function so this is the joint distribution itself right
+
+참석자 1 08:45
+so in the last column will be the probability right so the last colum the boost box should be estimated from our data.
+
+참석자 1 09:23
+We will have some triples right so first triple will be o zeros again a zozzo one something like this.
+So you can assume that I have one thousand number of data points so that is a whole my training data points or data set.
+So always we assume that I have some data set and those are my data set from these data points What I want to do is I want to know about some dru probability density drint probability functional during PDF or pet
+
+참석자 1 10:08
+all right as this is the discretion convertable and I have some data points with 1 thousand data
+
+참석자 1 10:22
+I want to construct some probability table because this is the probability due to probability representing the dinter probability dity for this 5 dimensional input 5 dimensional eber.
+So based on these data points we will construct this table.
+So the 32 in the last color will be the parameters you should estimate or calculate some probability.
+
+참석자 1 11:03
+Just count the data points correspond to the each place right so among the 1 thousand data points if I have 30 data points 30 if I have ety number of z z z z 이라 게 then the probability will be thirty over one thousand so just count the data points through each case and if I have no I want for second row then the second probability will be 1 over 100 Okay just count the data points then for expence and divided by the count to the full data points
+
+참석자 1 11:55
+This is the pan estimation process which means this is the training process
+
+참석자 1 12:05
+then how many parameters we have maybe you can say 32 parameters but we know that element all elements should be the sum of the all elements should be equal to one right so we can reduce the 1 parameters so strictly you can say that we have 31 parameters.
+If I have more about 31
+
+참석자 1 12:41
+you understand so again I think this is the you should understand about this follow.
+So basically from the merchant leaning perspective we have some data points I have some dervations so in this example I have 11 thousand observations in my data set.
+
+참석자 1 13:14
+So the underlying probability or underlying generating function underlying patterns the relationship we will be represented with some function if I just assume the discript team method but as we assume the general team method perspective so a naive internative method will be to estimate these proper table
+
+참석자 1 13:52
+and this will be my probability table and this is the T distribution itself right to construct this pro table we should estimate 41 parameters.
+A very naive approach to estimate this probability will be just count the VA points.
+
+참석자 1 14:24
+Do you have any questions?
+이게 너무 쉬워서 오히려 설명 안 하는 수업들도 많고 그냥 넘어갈 수도 있는데 네 오히려 만약에 여러분들이 회사를 가는데 가진 데이터들이 이런 이상 병실 확률이 훨씬 많고 데 이제 저희도 지금 학생들이랑 어떤 매디컬 프로젝트를 하고 있는데 그냥 일반적으로 학생들이 가장 익숙한 이미지 데이터나 아니면 텍스트 데이터는 그냥 항상 컨티뉴어스한 배려이기 때문에 그냥 아스 쓰고 바우샤 쓰고 이게 너무 루틴화 되어 있지만 생각보다 여러분들이 실제 세계에서 만나는 데이터는 그렇게 이미지나 텍스트 같지 않은 경우가 훨씬 많아요.
+내 데이터가 뭔지를 잘 알아야 되는데 이제 만약에 내가 가지고 있는 데이터가 어떤 이상한 변수인데 그러면 뭘 써야 되지 하고 당황하는 경우가 많아요.
+아니면은 어떤 좋은 어떤 이해 없이 그냥 그냥 대충 수수로 바꿔가지고 로멀라이즈 해가지고 그냥 바로처럼 써야지 하는 경우가 많은데 이제 어떠한 뭔가의 백그라운드
+
+참석자 1 15:37
+지식 없이 그냥 막 갖다 쓰게 되면 틀리는 게 많죠. 그래서 제대로 알고 있어야 돼요.
+근데 오히려 이게 너무 쉬워가지고 이 케이스가 너무 쉬워서 그냥 넘어가는 경우가 많은데 실제 문제에서는 만날 수 있는 확률이 훨씬 높고 왜냐하면 내가 5개의 인풋 피처를 가지고 있고 그리고 5개 인풋 피처는 쉽게 일단 0원이면 1을 가지는 바이너리 랜덤 베리어블이라고 가정을 했을 때 내가 머신러닝 관점에서 가정하는 거는 요 5차원으로 이루어진 데이터가 일단 내가 엄청 많이 있는 거예요.
+이 5천 원짜리 데이터를 내가 다 모았어요. 그전에 우리가 제일 첫 수업에서 하우스 프라이스 프라이스 목표했던 것처럼 어떤 내가 테이블을 막 그냥 만드는 거 서울 집값을 다 예측하기 위해서 어떤 피처들을 정의하고 모든 집마다 그 피처들의 값을 제가 조사를 해가지고 테이블을 쫙 쳐요.
+그러면 그 테이블이 이제 내 데이터 셋이
+
+참석자 1 16:38
+근데 이거는 제티 메소드니까 일단 레이블이 없어도 되는 과정이고 어떤 피처들 사이의 관계를 내가 알고 싶은 게 내 목표예요.
+그래서 내가 죄를 하고 왔어요. 그러면 그 100 개의 데이터를 모았는데 1000개 중에는 00명 겹치는 애들도 있을 수 있고 영영명 1인 애들이 있을 수 있고 어떤 조합에 따라서 이제 넷 테이블이 막 채워졌겠죠 이걸 가지고 드런트 메소드가 궁극적으로 하려는 건 뭐냐면 이 5개 피처들 사이의 관계를 표현하는 결합 분포를 알고 싶은 우리가 그동안 가오샷을 많이 얘기해서 이제 가오샤의 결합 분포를 어떻게 우리가 학습하냐 물론 시그만 알면 된다라고 얘기하지만 이삼변 씨일 때 결합 상품은 가장 뭔가 일단 뭔가 함수 같은 걸 도입하지 않고 이상변 씨의 결합 공포는 무엇인가도 생각해 보면 사실 모르는 경우가 많고 물어봤어요.
+학생들한테 물어봤을 때 대학원생들은 모르는 경우가 많고 이상 변수의 결합 형 토는 그냥 요 확률 케이블을 알아요
+
+참석자 1 17:40
+요 확률 테이블 자체가 저렇해. 내가 요거를 알 수 있으면 이3 변수에 대한 모든 정보를 알고 있다고 얘기할 수 있는 이상 현수의 조인트 프버 런트는 한결 테이블을 테이블이다 이 자체가 결합 된 거다라는 걸 알고 있는 게 중요합니다.
+네 그랬을 때 이제 그러면 계속 똑같은 플로우를 계속 적용하고 있는 건데 그게 제발 잘 전달이 됐으면 좋겠는데 제가 한 학기 동안의 목표가 은 거기 때문에 그러면 하는 건 여태까지 우리가 했던 거랑 다 똑같아요.
+데이터가 있고 목표가 세워졌어요. 우리는 일단 분류기 만들려고 하는 게 아니라 어떤 분포를 하려고 하는 거기 때문에 조인트를 안 하게 될 목표예요.
+근데 이 개인 변수를 어떻게 표현하냐면 이상 변수에 대해서는 이 환율 분포로 표현하는 그러면 우리가 알고 있는 거는 보통 모델은 어떤 파라미터를 표현하고 가지고 있고 그 파라미터를 데이터로 보통 학습하면 그럼 이 결합 공포의 파라미터는 무엇인가가 넥스트 캐지션인데 이제 그것도 헷갈릴 수 있지만
+
+참석자 1 18:44
+결합 분포와 파라미터는 그냥 각각의 경우에 해당하는 확률이야.
+각각의 경우의 확률을 내가 데이터로 부터 알아내는 게 목표고 그래서 내가 이 테이블을 같이 할 수 있으면 나는 모든 걸 다 할 수 있어.
+그냐면 조인트를 알고 조인트를 알면은 모든 걸 다 할 수 있으니까 조인트가 오라클 그래서 이 환율 자체가 파라미터다 라는 거고 그럼 이제 파라미터도 정의가 됐으니까 이 파라미터를 어떻게 에스티메이션을 하는가 다 문제이고 우리가 지난 시간에 과인 노미얼이나 멀티노미얼 경우에 옵시멀 라이플리 에스티메이션 방법을 쓰면 그냥 각각의 경우에 해당하는 데이터를 세고 걔를 전체로 나눠주는 방식으로 하면 옵티멀 파라미터를 우리가 얻을 수 있다고 얘기를 했고요.
+그래서 멀티로미어를 가져왔을 때 m 방식으로 에스티메이션을 하게 되면 우리가 이 합류 분포표를 완성할 수가 있어요.
+그럼 다 이게 어떻게 보면은 그동안 우리가 해왔던 탐수에 포함되어 있는 파라미터를 넣기 위해서 뭔가 오젝티브 펑션을 이분하고
+
+참석자 1 19:54
+프로드 솔루션을 찾거나 이터ct티브하게 업데이트하거나 그런 일련의 과정들이 있었고 그거는 물론 다른 거라고 생각할 수 있지만 사실 같은 그런 관점에서 모든 걸 이해할 수 있게 된다면 제가 한 학기 동안 달성하고 싶었던 목표를 다 달성하는 여러분들이 마주하게 되는 모든 알버리즘은 그 플로우로 다 설명을 할 수가 있습니다.
+물론 이제 넌 커트 베이지 안을 하게 된다라고 하면은 전혀 다른 필목이라서 어쩔 수 없지만 이름에서 알 수 있는 것처럼 넌 프라미트릭은 파라미터가 없는 거거든요.
+데 이제 보통 99 8%는 이제 파라미터 모델이고 그거는 저희가 제가 한 학기 동안 얘기했던 그 플로우를 다 설명할 수가 있습니다.
+
+참석자 1 20:51
+This this probability table just represents very night original setting probability belonging s
+
+참석자 1 21:11
+parameters right so you should know about the parameters for the nag or grotes.
+So this probability table requires any other parameters right so this is the native solution to estimate the joint distribution for my five dimensional mor discretizer 거이라고.
+So this is the night of and in the next slide now we will use this prior nodes okay
+
+참석자 1 21:51
+so let's think about the Bijan network case.
+The Bijan network case the motivation was we want to decompose the direct the distribution into sol modul or condition.
+So the similar motivation will be applied to
+
+참석자 1 22:19
+you. Compose the whole on directed graph with the maximum plakes
+
+참석자 1 22:41
+so with the three number on click you can reconstruct the original and the definition of the click was the completed work and you know the complete the meaning of the completed work right whole nodes should be connected and those three subgraphs are all clicks complicated graphs the three subwbs we can reconstruct those some and this will be the smallest number of for each subgress.
+For each click we will assign a positive function
+
+참석자 1 23:28
+and the name of the positive function is potential function.
+Usually we use the side so three different positive functions will be assigned so I just want to use the subscribe to as the name of the site function.
+So for the second subcrip site or three is assigned and 345 is assigned and I told you that this is the functions so we should define the input of the function and inputs are just
+
+참석자 1 24:17
+and I think you can guess the reason why we should define the positive function right because we just want to decompose the joint probability density function right so this should be similar to the probability density function right and should represent the probability.
+That's why we should assign the positive function.
+So are those three ti functions are non negative functions
+
+참석자 1 25:22
+okay so again the goal is ultimate goal is I want to decompose
+
+참석자 1 25:52
+and here very very important point over here is you should you should know about the differences between
+
+참석자 1 26:23
+then you can decompose the same during the distribution with
+
+참석자 1 26:58
+then you can decompose this into this.
+And here I use the P notation.
+
+참석자 1 27:19
+For the undirected Model there is no decomposition rule based on the probability density you can assign some positive function.
+This function cannot satisfy the condition to be a positive clear function which means to function we should satisfy the integral constraint right so with this positive function we cannot satisfy that integral condition.
+So that's why
+
+참석자 1 28:17
+여러분들은 잘 예쁘게 쓰세요. 이 자식이. So z is the every possible combination
+
+참석자 1 28:47
+so this is the nobalization if I introduce the z in front of this.
+
+참석자 1 29:07
+So this is some kind of some POW to cost a during the P during the distribution with just very simple positive actions.
+Fortunately for the Bijang network case the composition guarantees that it compose elements satisfy the integral constraints.
+
+참석자 1 29:43
+Usually we cannot guarantee the media constraint for each decomposed components.
+So this is very typical tree to construct the joint distribution with just a simple.
+
+참석자 1 30:09
+잘 이해를 했어요. 사실 이게 특별한 케이스예요.
+조인트를 나눴을 때 각각이 PDF라고 PDF들로 쪼매지는 게 스페셜한 케이스예요.
+저희가 사실 이런 게 등 그래서 이게 스페셜한 케이스 보통은 우리가 리얼티 메소드를 써서 거치구하고 싶은 궁극의 목표는 얘를 한 번에 하면 너무 복잡하니까 어떤 작은 함수들로 쪼개는데 이제 이 쪼개 함수들이 PDF가 된다는 보장이 없고 일단 이 쪼개진 함수들을 그냥 양의 함수로 바로 해.
+양의 함수는 일단 함수 화물 같은 니까 일단 양의 함수 양의 함수라는 퍼센트를 벌고 얘네들이 가질 수 있는 모든 조합에 대한 탑을 앞에다가 나눠주면 얘네가 을 해줄게.
+1 35였는데 9로 나누면 9분의 1 9분의 4 9분의 5가 되면 다가 1이 되잖아요.
+그냥 틀리죠 이런 노멀라이제이션 팩터를 앞에다가 넣어주면 좀 인테그럴 컨스트레인트를 많이 시킬 수가 있어요.
+제가 보통 쓰는 트릭 데런트 메서드에서 약간 PDF를 모델링을 할
+
+참석자 1 31:28
+각각이 다 PDF가 될 거라고 가정하는 거는 사실 어렵고 그냥 각각의 파세대 펌션으로만 만들고 걔네들이 가지고 있는 모든 조합에 대해서 다 더기에서 앞에서 나눠주면 다 더하는 일이 되는 거를 느끼실 수도 있어요.
+
+참석자 1 32:36
+Simple problem with two bimary discrete types random vers.
+
+참석자 1 32:50
+I want to know about the joint distribution and you can solve.
+You can find the joint distribution from using two different ways right without any assumption without any prior knowledge and with the prior knowledge.
+And if I want to use this prior knowledge what should I do?
+First of all we should find the click maximum click to recover their graps said
+
+참석자 1 33:49
+so for each click will i will assign a positive function SSI one two three.
+
+참석자 1 34:30
+For the first side function as there are three input features there will be eight different cases.
+And for the second design function the inputs are 3 and 4 that means
+
+참석자 1 35:26
+pay for the first table and fool for the second table and actually you can reduce one with one number because if
+
+참석자 1 35:44
+so with this culture some major culture we can reduce the vol pure but that is not the anyway can strictly you can reduce one or more pctures
+
+참석자 1 35:59
+if I don't use the prior Model said hey parameters as there are four random variables
+
+참석자 1 36:40
+you might say that eal difference that is a very small difference but you can also say if I have one hundred monal features or 10 thousand migonal features again we will be more larger right?
+
+참석자 1 37:03
+If you have a specific PARM you should apply the PARM so the last CLS will be the cors and those parts will be estimated based on our data.
+So maybe we can construct some training data table having old verticolums so x1 might be the number of rooms and X2 might be the size of the room some like this.
+If we ass the house price reduction problem right we define some cable or stable schema and we can collect this information from ivation
+
+참석자 1 38:10
+setting data points then using this data information we can estimate the final bullops that will be the training parts constructing the probabilit.
+Anyway but in this example I just want to assume but I know the probability table will be I will give you some best inference.
+
+참석자 1 39:25
+I just want to explain about the normalization function the normalization factor z.
+So what was the definition of the z?
+
+참석자 1 39:54
+Using these two probability tables it can calculate the z
+
+참석자 1 40:10
+as the x3 is one so x3 will be x2 1 and the possible cases are
+
+참석자 1 40:41
+the third x3 is sticked to 0 right that means there are two possible cases
+
+참석자 1 42:44
+the blue drop so hopefully you don't need to careful this term but the same process will lar so f3 is zero right so the below two rows will be considered so zero plus 3
+
+참석자 1 43:28
+so we calculated z and we do this z calculation you can calculate any probability.
+So for example if I want to calculate this probability then by definition in the previous slides we can decompose this gut distribution into two products
+
+참석자 1 44:07
+and the z 10 and as I know about the joint distribution you can calculate any
+
+참석자 1 44:29
+and the third second side function the ly will be three so that probably I want to know it will be three or
+
+참석자 1 45:01
+if we can use the BJO method we will need to calculate this z price right it decomposed one will be probability density function itself right so we don't need to think about the normalization constraint but for the undirected graph we cannot guarantee the integration constraint all right so we will introduce a z normalization that to guarantee the integration construct
+
+참석자 1 45:42
+using this undirected graph prior knowledge the drink to distribution can be decomposed into two parts two side function and we assume that those two side functions 이 be the negative functions
+
+참석자 1 46:08
+zero are very good than zero so the output of the side functions greater than zero so the side is the non letter function but those values are not normalized just positive function.
+Same for the second positive function output every column last columns for the second table are greater than zero but those values aren't normalized.
+If we add every values in the second table then the value will be fall that is one right so this table cannot satisfy does not satisfy the integration constraint
+
+참석자 1 46:59
+but the role is we want to estimate the drink probability right So if I want to know about the drink probability drink mass function we should satisfy the integration constraint.
+To satisfy that constraint you should calculate the z and this process explained how can you calculate the z
+
+참석자 1 47:30
+basically time consuming products because we should consider every possible combinations It's usually this calculation requires F computational cost so
+
+참석자 1 47:48
+so if you have any idea which can bypass this step then that would be a very good idea.
+So I think you can if you are familiar with the modern AI applications and if you heard about the diffusion models very famous recent Jery method algorithm the basic idea of the diffusion Model is if we use the diffusion Model we can bypass this system you don't need to calculate the z evently for the diffusion Model you can bypass this that's why the usual difficult models are very popular ivis
+
+참석자 1 48:34
+so actually the zi is very hardest part but theoretically we can calculate c by considering every possible combinations so the value
+
+참석자 1 48:56
+then the whole subure will be 1 so we can satisfy the integrn stream and then I want to give you one specific example to calculate one possible one joint probability example.
+
+참석자 1 49:20
+If you know the value of those two functions are 1 and 3 application is greater than 1 so without this part this is that the probability right by applying the z the value of so we can say that this is the probability and if we collect every possible
+
+참석자 1 49:54
+잘 이해가 되네요. 잘 이해가 가고 있어요. 혹시 지금 데어베이 가서 찾아봐
+
+참석자 1 50:16
+and then you can check the number of prophers if you don't have any prior knowledge right So if I if I'm gonna have this kind of the probability under the direct graph then the probability table will consist of 16 different rows right then we should estimate 16 parameters so there is a very clear gap difference between this case and the original case.
+
+참석자 1 51:11
+The ultimate goal is to know about the JIM probably okay So this is the ultimate goal for the heavy heavy journed method.
+
+참석자 1 51:28
+From the graphical Model perspective you can think about two different types of the graphs to represent our primaries.
+So if there are a con relationship then my current will be represented with endic structure and if I you have only correlator related to parnolge and my parnolge will represent the undirected.
+
+참석자 1 52:16
+The ultimate goal is to know about the drink to P function and with the DEG structure the joint PDF will be decomposed with PDF small PDFs
+
+참석자 1 52:36
+so here PA represent means the parents parents order right for each assignment we can think about we can check the parent note from the XI that will be the condition.
+
+참석자 1 53:07
+For each click a positive function potential function will be assigned.
+
+참석자 1 53:46
+So for the data interprogression you should just apply the probability rule
+
+참석자 1 54:03
+all right so we just applied the chain rule and conditional analysis
+
+참석자 1 54:21
+to are the theoretical basis for this decomposition part.
+And for this directed decomposition
+
+참석자 1 55:07
+apply the maximum likelihood estimation method to estimate the parameters included in the parameters the probability graphs or some motions
+
+참석자 1 55:46
+are estimated locally. Can you guess the meaning of the locally estimation local estimation?
+
+참석자 1 56:14
+So let's think about the Gaussian Beian network with Gaussian methods.
+So the full Gaussian graphs Gaussian probability margions are decomposed with the condition conditional function or modinal function.
+And as the basic assumption for the joint the van we can say that the marginal work condition LO also follows the van and for each van we estimate the pers
+
+참석자 1 56:55
+between the gan and the marginal and conditions right so can you remember the locations music for the conditional distribution has some two parts and covariance for the conditional can estimate calculated from the information from the Dr distribution right so the parameters are locally estimated in other words each conditional PDFs and marinal PDFs are estimated
+
+참석자 1 57:36
+and Z requires considering the every pole possible combinations for
+
+참석자 1 57:49
+so we should consider these partit means we should know about the possible conditions combinations.
+Still we estimate contest globally
+
+참석자 1 58:19
+but for the umpire photographs it was a side function sign of PGPS.
+
+참석자 1 58:34
+So there are another difference between from this M estimation perspective.
+
+참석자 1 59:02
+이게 잘 전달이 됐으면 좋겠는데 혹시 질문 없어요?
+당연 했어요. 나는 이거 잘 했었는데 오늘 똑똑한데 아 빨리 질문하세요.
+뭔가 이상한 거 없어 really I'm sure I made a question please.
+아니면 그냥 전반적인 거라도 다른 거에 대해서도 질문 없어요 아 진짜 질문 많이 하면 좋은데 뭐 이상한 거 없어요?
+내가 질문한다고 구박하지 않잖아. 뭘 그런 걸 질문하냐고 말하지 않잖아.
+
+참석자 1 59:49
+한번만 한번만 정리하면은. 그러니까 왜 로컬 뭐가 글로벌이고 뭐가 로컬을 하는 거보다 그냥 그 차이를 그냥 알면 다른 데로 중요한 것 같아.
+이 빨간색 글씨로 이 케이 메이자 네트워크는 디컴포지션 해서 나오는 이 파트들 자체가 PDF잖아요.
+그러니까 이거 자체가 확률은 함수잖아요. 이가 그냥 다웃이야.
+얘만 따로 떼서 에스티메이션 하면 돼. 이거 자체가 PDF.
+그래서 내가 얘를 다섯 개로 디컨퍼지션을 했으면 그냥 5개 각각을 따로 선택하면 돼요.
+왜냐하면 우리가 도이터를 가우시안이라고 하면 얘네들 다 가우시안인 걸 아니까.
+각각의 가우시안에 뮤식은 어떻게 계산되는지 우리가 알잖아.
+얘를 알 때 얘를 알아야 되고 이런 게 상관 없잖아. 그냥 다 떼서 그 에스티메이션 하면 돼.
+굳이 얘기하자면 혈마을 하게 그냥 계산하면 되겠지.
+근데 얘는 그게 안 얘는 크 사이를 내가 세 개로 만들기는 하지만 뭐가 엮여 있냐면 이거 지가 엮여 있어요.
+이 지가
+
+참석자 1 1:01:07
+이 세 개의 새 함수의 컴비네이션으로 가질 수 있는 모든 경우의 수에 대해서 따져야 되는 파트가 있기 때문에 이프 사이 세 개가 엮여 있어.
+그래서 처음에 아 그 장표를 보면 이 그래프 보면 첫 번째 프사이 펀션이 가질 수 있는 경우의 수가 8 가지가 있고 그다음에 네 가지가 있으니까 요거의 조합을 우리가 다 생각하잖아요.
+데 84,372가 되는 건 아니고 x3가 겹쳐 있으니까 x 3 값에 따라서 각각의 로고가 가질 수 있는 경력 수가 두 가지씩 있으니까 하신일 16가지를 계산을 해야 되는데 이 16가지를 다 봐야 되잖아요.
+그러니까 그 사이들이 떼서 생각할 수가 없어요. 투사이 첫 번째 코 사이에 대해서 에스티메이션을 할 때 그래도 쿠사이 두 번째 거에 대해서도 알아야죠.
+그래서 다 알아요. 근데 일자 네트워크는 그럴 필요가 없어.
+애가 그냥 포디셔널 라우시아이면 요 PDF 그냥 CDF 그냥 계산하는 에스티메이션 하면
+
+참석자 1 1:02:12
+그냥 x1 마지막이면은 걔는 그냥 전체에서 조인트에서 첫 번째 로만 가지고 오면 그 마지막에 다 나오잖아요.
+그러니까 서로 상관이 없어요. 그래서 고거가 사실 제일 중요해.
+예전 네트워크는 쪼개고 나면은 각각의 분야를 다 PGF고 얘네들은 각각의 PDF 자체가 안 되고 또 전체 프레드가 PDF가 되도록 하는 커뮤니션인지를 고를 해야 되고 얘가 모든 조합을 다 포함하고 있기 때문에 잘 이 있어요.
+그리고 아까 제가 얘기하려고 했던 거는 일단 요게 지만 인트로듀스를 하면 조이트를 그냥 쉽게 컴포즈를 할 수 있다라고 오해를 하게 될까 봐 사실 이 지 계산하는 게 너무 힘들어요.
+그럼 제가 지금 16개의 경우는 다 봐야 되잖아요.
+그리고 요게 문제 따라서 훨씬 많은 조합이 가능하고 이게 만약에 컨트러스 면 어떻게 되겠어요 인테그라면 맞죠 근데 컴퓨터에서 이 태그를 접고는 너무 힘들어 이죠 근데 차원이 30차이 30차원 공간 어떻게 사실 지 계산이 제일 바틀리.
+그래서 아까도 얘기했지만
+
+참석자 1 1:03:29
+요즘에 가장 유행하는 전체 메소드가 디퓨전 모델인데 대표전 모델의 장점 중에 하나가 지를 조직에서 안 해도 지 계산하는 프로 파트를 우회할 수 있는 아이디어가 있으면 지를 계산 안 해도 조인트를 정확하게 에스티메이션 할 수 있는 아이디어가 있으면 세계 택이 될 수 있습니다.
+그래서 이 지가 g가 없으면은 프로버블리티가 사실 엄격하게 아니잖아요.
+비율은 맞을 수 있겠지 3이고 4면은 3보다 4의 파워빌리티가 크다라고
+
+참석자 2 1:04:04
+지만 그 자체가
+
+참석자 1 1:04:19
+그쵸 지난 시간에 뭘 하기로 했냐면 최대한 적은 수의 클릭으로 얘를 하는 게 제일 좋아서 맥시멈 클릭을 찾는 거예요.
+그래서 사실 나눌 수 있죠. 근데 거기 되면 개수가 오히려 더 늘어.
+최대한 큰 클릭 제일 적은 수의 클릭으로 컨설팅 할 수 있는 방식이고 그렇다는 파인트 수가 제일 좋은
+
+참석자 1 1:05:35
+재밌었으면 좋겠다. 재미있었었기 바라고 제가 여러 번 얘기하긴 했지만 요즘 같은 시대 AI 시대에 여러분들이 어떻게 공부하는지도 알고 내가 학생이어도 그럴 것 같아.
+근데 학생 때 수업을 잘 안 들었기 때문에 내가 교수 될 줄 몰랐기 때문에 수업을 잘 안 들었는데 왜 그거를 그냥 사실 배추 피티한테 물어보면 나보다 설명을 잘해 주잖아요.
+그 학생들 내가 녹음하지 말라고 했지만 다 녹음해서 올리는 거야.
+근데 그걸 그렇게 하지 말라고는 못하죠. 사실 안 하면 바보잖아.
+그걸 하지 말아야 말라고는 못하는데 그래도 그래서 제가 고민 진짜 많았어요.
+내가 이아이를 하는 사람이지만 한 학기 동안 뭘 가르쳐야 될까 다 이 아이를 그 할 텐데 제가 가르쳐주고 싶었던 건 딱 그거예요.
+그 플로우가 있어요. 제가 생각했을 때 모든 머신러닝 알고리즘이 가지는 그 틀이 있거든요.
+그거가 한 학기 동안 전달이 됐으면 저는 성공이라고 생각해요.
+그걸 알면 다른 걸 다 이해를 할 수 있을 거고
+
+참석자 1 1:06:41
+이제 몇 가지 이제 보틀에서 나오는 변수들 그다음에 제일 제가 헷갈렸던 건 라이클로이드 펑션을 왜 에스티메이션 하는 건가 저는 그게 제일 헷갈렸습니다.
+제가 근무하는 기간 물론 이제 학부 수준이기 때문에 제가 말할 수 있는 게 이만큼이고 만약에 이제 우리가 대학원에서 만난다고 하면 좀 더 어드벤스 된 카팩에서 제가 공부했을 때 힘들었던 것들을 많이 알려주고 싶은데 어쨌든 제가 이번 한 학기 동안에 그 플로우만 간방에도 그것만 잘 전달하자가 목표였고 그래서 지난 학기까지는 안 했던 러인건데 단체도 처음으로 시도하고 했었어요.
+그게 그냥 AI를 그냥 AI로 배우는 학생들이 놓칠 수 있는 부분 그런 게 잘 전달이 됐으면 좋겠고 요즘 학생들이 많은 어려움이 있다는 걸 익히 잘 알고 있어요.
+
+참석자 1 1:08:55
+If you have any questions related to this course or related to other topics in the mchion learning or the AI part and pase.
+
+
+clovanote.naver.com

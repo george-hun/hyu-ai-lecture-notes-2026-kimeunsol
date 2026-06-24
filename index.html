@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인공지능 강의 노트 — 김은솔 교수님</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif;
+      background: #f5f6fa;
+      color: #1c1c2e;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: white;
+      padding: 52px 32px 44px;
+      text-align: center;
+    }
+    header h1 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.5px; }
+    header p  { margin-top: 8px; font-size: 0.9rem; opacity: 0.6; letter-spacing: 0.4px; }
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 20px 60px;
+    }
+
+    /* ── month block ── */
+    .month-block { margin-bottom: 44px; }
+
+    .month-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .month-heading span {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #0f3460;
+    }
+    .month-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #dde0ea;
+    }
+
+    /* ── lecture list ── */
+    .lecture-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .lecture-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      background: white;
+      border-radius: 10px;
+      padding: 14px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: box-shadow 0.15s, transform 0.12s;
+    }
+    .lecture-row:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      transform: translateX(3px);
+    }
+    .lecture-row.no-note { opacity: 0.55; }
+    .lecture-row.no-note:hover { transform: none; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+
+    .col-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f3460;
+      white-space: nowrap;
+    }
+
+    .col-info { min-width: 0; }
+    .col-info .topic {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1c1c2e;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .col-info .keywords {
+      font-size: 0.75rem;
+      color: #888;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-links {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.12s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.82; transform: scale(0.97); }
+
+    .btn-note { background: #0f3460; color: white; }
+    .btn-note2 { background: #533483; color: white; }
+    .btn-pdf  { background: #c0392b; color: white; }
+
+    .no-note-label {
+      font-size: 0.72rem;
+      color: #bbb;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      font-size: 0.77rem;
+      color: #bbb;
+    }
+
+    @media (max-width: 600px) {
+      .lecture-row { grid-template-columns: 56px 1fr; }
+      .col-links { grid-column: 1 / -1; }
+      .col-info .topic, .col-info .keywords { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>인공지능 강의 노트</h1>
+  <p>김은솔 교수님 · 한양대학교</p>
+  <div class="badge">2026년 1학기</div>
+</header>
+
+<main>
+
+  <!-- ── 3월 ── -->
+  <div class="month-block">
+    <div class="month-heading"><span>3월 &nbsp;March</span></div>
+    <div class="lecture-list">
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 12</div>
+        <div class="col-info">
+          <div class="topic">머신러닝 개요</div>
+          <div class="keywords">규칙 기반 AI vs 데이터 학습 · 머신러닝의 동기 · 학습 패러다임</div>
+        </div>
+        <div class="col-links"><span class="no-note-label">강의노트 없음</span></div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 17</div>
+        <div class="col-info">
+          <div class="topic">머신러닝 프레임워크</div>
+          <div class="keywords">가설 집합(Hypothesis Set) · 함수 근사 · 파라미터 학습 구조</div>
+        </div>
+        <div class="col-links"><span class="no-note-label">강의노트 없음</span></div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 19</div>
+        <div class="col-info">
+          <div class="topic">학습 유형 & 일반화 이론 도입</div>
+          <div class="keywords">지도·비지도·강화학습 · 일반화(Generalization) · VC 이론 도입</div>
+        </div>
+        <div class="col-links"><span class="no-note-label">강의노트 없음</span></div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 24</div>
+        <div class="col-info">
+          <div class="topic">선형 분류기 기초</div>
+          <div class="keywords">선형 결정 경계 · 성능 측정(Error Measure) · 분류 정확도</div>
+        </div>
+        <div class="col-links"><span class="no-note-label">강의노트 없음</span></div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 26</div>
+        <div class="col-info">
+          <div class="topic">최적화 & Gradient Descent</div>
+          <div class="keywords">경사하강법 · 수치 최적화 · Regression vs Classification 문제 정의</div>
+        </div>
+        <div class="col-links"><span class="no-note-label">강의노트 없음</span></div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 31</div>
+        <div class="col-info">
+          <div class="topic">Logistic Regression</div>
+          <div class="keywords">시그모이드 함수 · 이진 분류 · Cross-Entropy Loss · MLE 연결</div>
+        </div>
+        <div class="col-links"><span class="no-note-label">강의노트 없음</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 4월 ── -->
+  <div class="month-block">
+    <div class="month-heading"><span>4월 &nbsp;April</span></div>
+    <div class="lecture-list">
+
+      <div class="lecture-row">
+        <div class="col-date">4 / 2</div>
+        <div class="col-info">
+          <div class="topic">Linear Models 기하학 & Fisher Discriminant Analysis</div>
+          <div class="keywords">내적 · Projection · Law of Cosines · FDA · 결정 경계의 기하학적 해석</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="4_2_인공지능/4_2_인공지능_강의노트(codex).html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">4 / 7</div>
+        <div class="col-info">
+          <div class="topic">Perceptron & MLP 도입</div>
+          <div class="keywords">생물학적 뉴런 모델 · Perceptron Learning Algorithm · Hidden Layer · MLP 구조</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="4_7 인공지능/4_7_인공지능_강의노트(codex).html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">4 / 9</div>
+        <div class="col-info">
+          <div class="topic">MLP Forward Propagation & Backpropagation</div>
+          <div class="keywords">Forward Pass · Chain Rule · Weight/Bias 행렬 · 역전파 알고리즘</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="4_9 인공지능/4_9_인공지능_강의노트(codex).html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">4 / 14</div>
+        <div class="col-info">
+          <div class="topic">MLP 출력층 설계 & Backpropagation 심화</div>
+          <div class="keywords">문제 유형별 출력 설계 · Softmax · MSE vs Cross-Entropy · Backprop 상세 계산</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="4_14 인공지능/4_14_인공지능_강의노트(codex).html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">4 / 16</div>
+        <div class="col-info">
+          <div class="topic">CNN — 합성곱 신경망 원리</div>
+          <div class="keywords">Feature Vector · Convolution 연산 · Pooling · 이미지 분류 파이프라인</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="4_16 인공지능/4_16_인공지능_강의노트(claude).html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">4 / 28</div>
+        <div class="col-info">
+          <div class="topic">KNN 알고리즘</div>
+          <div class="keywords">K-Nearest Neighbor · 거리 함수 · Non-parametric 분류 · K 선택 문제</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note"  href="4_28/4_28_인공지능_강의노트.html" target="_blank">📝 강의노트</a>
+          <a class="btn btn-note2" href="4_28 인지/4_28_인공지능_강의노트(claude).html" target="_blank">📝 v2</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">4 / 30</div>
+        <div class="col-info">
+          <div class="topic">Large Margin Classifier (SVM 도입)</div>
+          <div class="keywords">결정 경계의 Robustness · Margin 최대화 · Support Vector 개념</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="4_30/4_30_인공지능_강의노트.html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 5월 ── -->
+  <div class="month-block">
+    <div class="month-heading"><span>5월 &nbsp;May</span></div>
+    <div class="lecture-list">
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 7</div>
+        <div class="col-info">
+          <div class="topic">SVM & Dual Problem</div>
+          <div class="keywords">Lagrangian Dual · Primal-Dual 관계 · KKT 조건 · Hard Margin SVM</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="5_7/5_7_인공지능_강의노트.html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 12</div>
+        <div class="col-info">
+          <div class="topic">SVM Kernel Trick & Cover's Theorem</div>
+          <div class="keywords">Cover's Theorem · 비선형 분류 · 커널 함수 · Feature Map · Soft Margin</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="5_12 인공지능/5_12_인공지능_강의노트.html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 14</div>
+        <div class="col-info">
+          <div class="topic">Generative Methods 도입 & 확률 복습</div>
+          <div class="keywords">Discriminative vs Generative · 조건부 확률 · 베이즈 정리 · 결합 분포</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="5_14 인공지능/5_14_인공지능_강의노트.html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 19</div>
+        <div class="col-info">
+          <div class="topic">Generative Method — 역사 · 샘플링</div>
+          <div class="keywords">생성 모델 역사 · Inverse Transform Sampling · 분포로부터 샘플 생성</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="5_19 인공지능/5_19_인공지능_강의노트.html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 21</div>
+        <div class="col-info">
+          <div class="topic">다변량 Gaussian Distribution</div>
+          <div class="keywords">다변량 정규분포 · Conditional / Marginal 보존성 · 공분산 행렬</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="5_21 인공지능/5_21_인공지능_강의노트.html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 26</div>
+        <div class="col-info">
+          <div class="topic">Generative Model 학습 — MLE</div>
+          <div class="keywords">Maximum Likelihood Estimation · 로그 가능도 · Gaussian 파라미터 추정</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note"  href="5_26 인공지능/5_26_인공지능_강의노트.html" target="_blank">📝 강의노트</a>
+          <a class="btn btn-note2" href="5_26 인공지능/5_26_인공지능_전체강의노트(claude).html" target="_blank">📝 전체</a>
+          <a class="btn btn-pdf"   href="5_26 인공지능/5_26.pdf" target="_blank">📕 PDF</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 28</div>
+        <div class="col-info">
+          <div class="topic">파라미터 감소 & Directed Graphical Model</div>
+          <div class="keywords">Bayesian Network · 조건부 독립 · 파라미터 수 줄이기 · 방향성 그래프</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="5_28 인공지능/5_28_인공지능_강의노트(claude).html" target="_blank">📝 강의노트</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 6월 ── -->
+  <div class="month-block">
+    <div class="month-heading"><span>6월 &nbsp;June</span></div>
+    <div class="lecture-list">
+
+      <div class="lecture-row">
+        <div class="col-date">6 / 2</div>
+        <div class="col-info">
+          <div class="topic">Undirected Graphical Model & Multinomial MLE</div>
+          <div class="keywords">Markov Random Field · Multinomial 분포 · 무방향 그래프 · MLE 적용</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="6_2 인공지능/6_2_인공지능_강의노트(claude).html" target="_blank">📝 강의노트</a>
+          <a class="btn btn-pdf"  href="6_2 인공지능/6_2.pdf" target="_blank">📕 PDF</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">6 / 4</div>
+        <div class="col-info">
+          <div class="topic">Graphical Models 총정리 — Bayesian Network vs MRF</div>
+          <div class="keywords">방향성 vs 무방향 그래프 · D-separation · 독립성 구조 비교 · 학기 마무리</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-note" href="6_4 인공지능/6_4_인공지능_강의노트(claude).html" target="_blank">📝 강의노트</a>
+          <a class="btn btn-pdf"  href="6_4 인공지능/6_4.pdf" target="_blank">📕 PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  한양대학교 · 인공지능 강의 · 김은솔 교수님 · 2026년 1학기
+</footer>
+
+</body>
+</html>

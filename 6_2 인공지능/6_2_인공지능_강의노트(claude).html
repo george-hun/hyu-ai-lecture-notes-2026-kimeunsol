@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23faeddf' stroke='%237e490f' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23d97e1a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>6</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%237e490f' text-anchor='middle'>2</text></svg>">
+<title>6_2 인공지능 강의 노트 — Undirected Graphical Model & Multinomial MLE</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; line-height: 1.9; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — Undirected Graphical Model 도입 · Multinomial Distribution과 MLE</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.06.02 (화) 오후 2:34 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 69분 (68분 50초)<br>
+    <strong>주제:</strong> 학기 마지막 주제인 <strong>Undirected Graphical Model(= Markov Random Field)</strong> 도입 — 이산 변수를 위한 <strong>Multinomial Distribution</strong>과 그 <strong>MLE 유도</strong>(μ̂ₖ = mₖ/N), 그리고 <strong>Clique 분해</strong>까지<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript + 교수님이 <strong>강의 중 태블릿에 실시간으로 그리신 손글씨 판서 3페이지</strong>. 부록으로 빼지 않고 본문의 해당 시간대 직후에 노란 점선 박스로 인라인 삽입(음성 트랙 ↔ 시각 트랙 동시 진행):<br>
+    &nbsp;&nbsp;&nbsp;• 📜 1페이지 완성 시점 [≈ 30:00] → §9 직후 — Graphical Model 분류(BN↔MRF) · BN chain rule 분해 · Undirected 분해 · Multinomial/Binomial 도입 · 동전 예시 · Multinomial PMF<br>
+    &nbsp;&nbsp;&nbsp;• 📜 2페이지 완성 시점 [≈ 51:00] → §12 직후 — 불공정 주사위 확률 테이블 · 시퀀스 확률 · 연속분포 대비 · MLE 유도(argmax + Lagrange → μ̂ₖ = mₖ/N)<br>
+    &nbsp;&nbsp;&nbsp;• 📜 3페이지 완성 시점 [≈ 1:06:00] → §16 직후 — Multinomial MLE 요약 · MRF 독립성 규칙 · Clique 분해<br>
+    <strong>📊 다이어그램 21종 포함</strong> — Graphical Model 분류 트리, Discriminative vs Generative, BN 방향 그래프, 파라미터 폭증, Chain Rule 분해, PDF 조건, 방향 vs 무방향, ψ 함수, Gaussian vs Multinomial, 동전→다항, PMF 구조, 두 관점, MLE 파이프라인, 확률 테이블=모델, MRF 그래프, 엣지 규칙, Clique 분해, BN(PDF) vs MRF(ψ), 시간축 매핑, 한 장 요약 + 📜 손글씨 판서 재현 3종
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">학기 마지막 주제 — Undirected Graphical Model 예고</a></li>
+    <li><a href="#sec2">큰 그림 복습 — Discriminative vs Generative, 그리고 Graphical Model</a></li>
+    <li><a href="#sec3">Bayesian Network 복습 — Directed Acyclic Graph와 인과</a></li>
+    <li><a href="#sec4">왜 분해하는가 — 파라미터 수를 줄이는 게 전부</a></li>
+    <li><a href="#sec5">Chain Rule + Conditional Independence — 그리고 분해된 함수가 PDF인 이유</a></li>
+    <li><a href="#sec6">Undirected Graph의 등장 — 인과 대신 상관</a></li>
+    <li><a href="#sec7">Undirected의 난점 — 분해해도 PDF가 아니다 (ψ 예고)</a></li>
+    <li><a href="#sec8">Multinomial Distribution 도입 — 이산 변수의 분포</a></li>
+    <li><a href="#sec9">동전 던지기 — Binomial에서 Multinomial PMF로</a></li>
+    <li><a href="#sec10">두 관점 — 확률 계산(고교) vs 파라미터 추정(ML)</a></li>
+    <li><a href="#sec11">데이터에서 파라미터 추정 — MLE 셋업</a></li>
+    <li><a href="#sec12">Likelihood + Log + Lagrange — 그리고 닫힌 해 μ̂ₖ = mₖ/N</a></li>
+    <li><a href="#sec13">★ 핵심 직관 — 확률 테이블 자체가 이산 변수의 모델</a></li>
+    <li><a href="#sec14">Markov Random Field — Undirected Graphical Model</a></li>
+    <li><a href="#sec15">독립성 규칙 — 엣지가 곧 의존성</a></li>
+    <li><a href="#sec16">Clique 분해 — Maximal Clique</a></li>
+    <li><a href="#sec17">마무리 — ψ 함수로 PDF 흉내내기 (다음 강의 예고)</a></li>
+    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 학기 마지막 주제 — Undirected Graphical Model 예고 <span class="timestamp">00:05</span></h2>
+
+<p>이번 강의는 한 학기를 마무리하는 자리다. 교수님은 첫 마디부터 "이제 강의가 거의 끝났다"는 점을 짚는다. 남은 강의는 오늘(화)과 이번 목요일 단 두 번. 그래서 오늘은 이번 학기의 <strong>마지막 큰 주제</strong>인 <strong>undirected graphical model(무방향 그래프 모델)</strong>로 진입하는 문을 연다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:05]</span>
+  <div class="english">"This Thursday class will be the last class of our semester, so there will be no class until next Tuesday. So we have only two more lectures... for this week."</div>
+  <div class="korean">"이번 목요일 수업이 우리 학기의 마지막 수업이에요. 그래서 다음 주 화요일까지는 수업이 없고, 결국 이번 주에 딱 두 번의 강의만 남은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 학기가 끝나간다. 오늘(화)과 목요일, 두 번의 강의에서 마지막 주제인 무방향 그래프 모델을 시작하고 마무리한다. 그래서 오늘 노트는 "도입 + 절반의 유도", 목요일이 "완성".</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[00:35]</span>
+  <div class="english">"Okay, then in the final topic of our semester... you will get the undirected graphical model."</div>
+  <div class="korean">"자, 그러면 이번 학기 마지막 주제로 여러분은 undirected graphical model(무방향 그래프 모델)을 배우게 될 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 주인공은 "방향(화살표)이 없는" 그래프 모델. 곧 이름이 나오지만, 이게 바로 <strong>Markov Random Field(MRF)</strong>다.</span>
+</div>
+
+<div class="key">
+오늘 강의는 두 줄기로 흐른다. ① 지난 시간까지의 <strong>Bayesian Network(방향 그래프)</strong>를 복습하고 그 반대편인 <strong>무방향 그래프</strong>의 문제를 제기 → ② 그 도중에 이산 변수용 분포인 <strong>Multinomial Distribution</strong>과 그 MLE를 끝까지 유도 → ③ 다시 무방향 그래프(MRF)로 돌아와 <strong>Clique</strong> 분해까지. 두 줄기가 §8에서 한 번 갈라졌다가 §14에서 다시 합쳐진다.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 오늘 강의의 두 줄기 — 무방향 그래프와 이산 분포가 만나는 흐름</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrFlow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 줄기 A: 그래프 모델 -->
+    <rect x="30" y="40" width="220" height="55" fill="#3498db" rx="8"/>
+    <text x="140" y="63" text-anchor="middle" fill="white" font-weight="bold" font-size="13">줄기 A · 그래프 모델</text>
+    <text x="140" y="83" text-anchor="middle" fill="#eaf2f8" font-size="11">BN 복습 → 무방향(MRF) 문제 제기</text>
+    <!-- detour -->
+    <line x1="140" y1="95" x2="140" y2="125" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow1)"/>
+    <rect x="30" y="130" width="220" height="55" fill="#e67e22" rx="8"/>
+    <text x="140" y="153" text-anchor="middle" fill="white" font-weight="bold" font-size="13">줄기 B · 이산 분포 (detour)</text>
+    <text x="140" y="173" text-anchor="middle" fill="#fdebd0" font-size="11">Multinomial 도입 → MLE 유도</text>
+    <!-- 합류 -->
+    <line x1="250" y1="157" x2="320" y2="157" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrFlow1)"/>
+    <rect x="330" y="120" width="220" height="75" fill="#16a085" rx="8"/>
+    <text x="440" y="148" text-anchor="middle" fill="white" font-weight="bold" font-size="13">다시 줄기 A로 합류</text>
+    <text x="440" y="168" text-anchor="middle" fill="#d1f2eb" font-size="11">MRF 독립성 규칙</text>
+    <text x="440" y="184" text-anchor="middle" fill="#d1f2eb" font-size="11">→ Clique 분해</text>
+    <!-- 다음 강의 -->
+    <line x1="550" y1="157" x2="615" y2="157" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6,3" marker-end="url(#arrFlow1)"/>
+    <rect x="620" y="120" width="155" height="75" fill="#c0392b" rx="8"/>
+    <text x="697" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="13">목요일(마지막)</text>
+    <text x="697" y="170" text-anchor="middle" fill="#fadbd8" font-size="11">ψ 함수 + 정규화 Z</text>
+    <text x="697" y="186" text-anchor="middle" fill="#fadbd8" font-size="11">로 PDF 완성</text>
+    <text x="400" y="250" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">두 줄기가 합쳐지면 무방향 그래프를 "쪼개는" 규칙(clique)이 보이고, 마지막 한 조각(ψ·Z)만 목요일로 남는다.</text>
+  </svg>
+  <div class="figure-caption">오늘 강의의 전체 지도. 무방향 그래프 이야기 도중 이산 분포로 잠시 새어 나갔다가, 다시 돌아와 합류한다.</div>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. 큰 그림 복습 — Discriminative vs Generative, 그리고 Graphical Model <span class="timestamp">01:17</span></h2>
+
+<p>새 주제로 뛰어들기 전에 교수님은 한 학기 전체를 한 장으로 압축한다. 우리가 배운 모든 방법은 결국 두 가문 — <strong>discriminative method(판별 방법)</strong>와 <strong>generative method(생성 방법)</strong> — 으로 나뉜다. 이 구분을 다시 떠올리는 이유는, 오늘의 무방향 그래프가 "generative 가문"의 마지막 식구이기 때문이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[01:17 ~ 01:49]</span>
+  <div class="english">"We talk about the classification methods or the regression methods. So to discuss about the discriminative methods we should know about the label information. Usually we use the y variable... if the y is the categorical variable then we can define the classification problem, and if it's a real value variable then we can define the regression problem, right? So if our goal is to model about the underlying distribution with the probability functions then you can use the generative method, right? So basically there are two big categories, discriminative method and generative method."</div>
+  <div class="korean">"우리는 분류(classification) 방법이나 회귀(regression) 방법을 얘기하죠. discriminative 방법을 논하려면 라벨 정보를 알아야 해요. 보통 y 변수를 쓰는데, y가 범주형(categorical)이면 분류 문제, 실수값(real value)이면 회귀 문제예요. 반대로 목표가 데이터의 내재 분포를 확률 함수로 모델링하는 거라면 generative 방법을 쓰는 거죠. 그래서 크게 두 범주, discriminative와 generative가 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 라벨 y가 출발점이면 discriminative(나누기). 데이터 자체의 분포 p(x)를 그리는 게 목표면 generative(만들기). y가 카테고리면 분류, 실수면 회귀 — 이 갈래는 discriminative 안에서의 세분이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[01:49 ~ 02:39]</span>
+  <div class="english">"...for the discriminative methods we talked about multiple linear methods, right, and we talked about the neural network... for the generative methods part we talked about the directed acyclic graph. And there are other kinds of methods included in the generative methods, for example the diffusion models or the GAN-based models like this. But in this semester we focused on the graphical models to discuss about the generative method."</div>
+  <div class="korean">"discriminative 방법으로는 여러 선형 방법(linear methods)과 neural network를 배웠고, generative 방법 쪽에서는 directed acyclic graph(방향 비순환 그래프)를 배웠어요. generative에는 diffusion model이나 GAN 같은 다른 종류도 많지만, 이번 학기엔 generative를 논할 때 graphical model에 집중했어요."</div>
+  <span class="interpret">💬 풀어쓰면: generative라고 하면 요즘은 GAN·Diffusion이 유명하지만, 이 수업의 generative는 "그래프 모델"로 다뤘다. 그 그래프 모델이 방향 있는 것(BN)과 없는 것(MRF)으로 갈리고, 오늘은 후자.</span>
+</div>
+
+<table>
+  <tr><th>관점</th><th>Discriminative Method</th><th>Generative Method</th></tr>
+  <tr><td><strong>목표</strong></td><td>라벨 <code>y</code> 예측: <code>P(y|x)</code> 또는 함수 <code>f(x)→y</code></td><td>데이터 분포 자체 <code>P(x)</code> (또는 <code>P(x,y)</code>) 모델링</td></tr>
+  <tr><td><strong>필요 정보</strong></td><td>라벨 <code>y</code>가 있어야 함</td><td>라벨 없이 <code>x</code>만으로도 가능</td></tr>
+  <tr><td><strong>이 수업의 대표</strong></td><td>linear methods, neural network</td><td><strong>graphical model</strong> (BN, MRF)</td></tr>
+  <tr><td><strong>세상의 다른 예</strong></td><td>SVM, logistic regression</td><td>GAN, VAE, Diffusion</td></tr>
+  <tr><td><strong>오늘의 위치</strong></td><td>—</td><td>graphical model의 마지막: <strong>무방향(MRF)</strong></td></tr>
+</table>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: Graphical Model의 분류 — BN(방향) ↔ MRF(무방향)</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrTax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 루트 -->
+    <rect x="300" y="20" width="200" height="50" fill="#2c3e50" rx="8"/>
+    <text x="400" y="42" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Generative Method</text>
+    <text x="400" y="60" text-anchor="middle" fill="#bdc3c7" font-size="11">데이터 분포 P(x)를 모델링</text>
+    <!-- 분기: graphical model -->
+    <line x1="400" y1="70" x2="400" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrTax)"/>
+    <rect x="300" y="105" width="200" height="48" fill="#9b59b6" rx="8"/>
+    <text x="400" y="127" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Graphical Model</text>
+    <text x="400" y="145" text-anchor="middle" fill="#f4ecf7" font-size="10.5">이번 학기 집중 대상</text>
+    <!-- 두 갈래 -->
+    <line x1="400" y1="153" x2="220" y2="195" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrTax)"/>
+    <line x1="400" y1="153" x2="580" y2="195" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrTax)"/>
+    <!-- BN -->
+    <rect x="70" y="200" width="300" height="95" fill="#3498db" rx="8"/>
+    <text x="220" y="226" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Bayesian Network (BN)</text>
+    <text x="220" y="248" text-anchor="middle" fill="#eaf2f8" font-size="11">Directed Acyclic Graph (방향 비순환)</text>
+    <text x="220" y="267" text-anchor="middle" fill="#eaf2f8" font-size="11">엣지 = 인과(causality)</text>
+    <text x="220" y="286" text-anchor="middle" fill="#fff3cd" font-size="11">✔ 지난 시간까지 완료</text>
+    <!-- MRF -->
+    <rect x="430" y="200" width="300" height="95" fill="#16a085" rx="8"/>
+    <text x="580" y="226" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Markov Random Field (MRF)</text>
+    <text x="580" y="248" text-anchor="middle" fill="#d1f2eb" font-size="11">Undirected Graph (무방향)</text>
+    <text x="580" y="267" text-anchor="middle" fill="#d1f2eb" font-size="11">엣지 = 상관(correlation)</text>
+    <text x="580" y="286" text-anchor="middle" fill="#fff3cd" font-size="11">★ 오늘부터 (학기 마지막)</text>
+  </svg>
+  <div class="figure-caption">같은 generative 그래프 모델이지만, 화살표(방향)가 있으면 <em>인과</em>를 주장하는 BN, 없으면 <em>상관</em>만 말하는 MRF. 오늘은 오른쪽 가지.</div>
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. Bayesian Network 복습 — Directed Acyclic Graph와 인과 <span class="timestamp">03:10</span></h2>
+
+<p>무방향 그래프를 제대로 이해하려면, 그 거울상인 <strong>Bayesian Network(BN)</strong>를 먼저 또렷이 떠올려야 한다. BN은 <strong>directed acyclic graph(DAG, 방향 비순환 그래프)</strong> 위에 세워진 모델이다. 여기서 "방향"은 단순한 화살표 장식이 아니라 <strong>인과(causality)</strong>를 선언한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[03:10 ~ 04:14]</span>
+  <div class="english">"In the previous lecture we talked about the directed acyclic graph, where we call that method Bayesian network. So Bayesian network is based on the directed acyclic graph. So those are the names of the methods — Bayesian Networks and Markov Random Field. Bayesian Network is based on [the directed graph]... that is the most [important] difference between those two methods."</div>
+  <div class="korean">"지난 강의에서 directed acyclic graph(방향 비순환 그래프)를 얘기했고, 그 방법을 Bayesian network라고 불렀어요. 그러니까 Bayesian network는 directed acyclic graph 위에 세워진 거예요. 두 방법의 이름이 Bayesian Network와 Markov Random Field인데, 어디에 기반하느냐(방향 그래프냐 무방향 그래프냐)가 둘의 가장 큰 차이예요."</div>
+  <span class="interpret">💬 풀어쓰면: BN ↔ 방향 그래프, MRF ↔ 무방향 그래프. 이 "그래프의 종류"가 두 모델을 가르는 결정적 한 끗. 나머지(목표·전략)는 거의 똑같다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[04:39 ~ 05:11]</span>
+  <div class="english">"So let's review about the previous lecture. To discuss about the Bayesian network we assume that I have some prior knowledge for my problem. So the prior knowledge explains about some independences, conditional independences among variables or among features, right? ...I can construct a directed graph for the conditional independences among the [variables], then we can apply the BN models."</div>
+  <div class="korean">"지난 강의를 복습해 봅시다. Bayesian network를 논할 때 우리는 내 문제에 대한 <strong>사전 지식(prior knowledge)</strong>이 있다고 가정해요. 그 사전 지식은 변수들·특징들 사이의 어떤 <strong>독립성, 조건부 독립성(conditional independence)</strong>을 설명해 주죠. 변수들 사이의 조건부 독립을 방향 그래프로 그리면, 거기에 BN 모델을 적용할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 그래프는 "내가 이미 아는 것(사전 지식)"을 그림으로 적어 둔 것. 그 사전 지식의 정체는 <strong>"어떤 변수와 어떤 변수가 (조건부로) 독립이다"</strong>라는 정보. 이 독립 정보가 곧 파라미터를 줄이는 열쇠다(§4~5).</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: Bayesian Network — 방향 엣지가 곧 "원인 → 결과"</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrBN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 노드들 (지난 강의 BN 예시: 5개 노드 트리) -->
+    <circle cx="400" cy="50" r="26" fill="#3498db"/>
+    <text x="400" y="56" text-anchor="middle" fill="white" font-weight="bold" font-size="15">x₁</text>
+    <circle cx="280" cy="150" r="26" fill="#3498db"/>
+    <text x="280" y="156" text-anchor="middle" fill="white" font-weight="bold" font-size="15">x₂</text>
+    <circle cx="500" cy="150" r="26" fill="#3498db"/>
+    <text x="500" y="156" text-anchor="middle" fill="white" font-weight="bold" font-size="15">x₃</text>
+    <circle cx="430" cy="250" r="26" fill="#3498db"/>
+    <text x="430" y="256" text-anchor="middle" fill="white" font-weight="bold" font-size="15">x₄</text>
+    <circle cx="580" cy="250" r="26" fill="#3498db"/>
+    <text x="580" y="256" text-anchor="middle" fill="white" font-weight="bold" font-size="15">x₅</text>
+    <!-- 방향 엣지 -->
+    <line x1="382" y1="68" x2="298" y2="132" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arrBN)"/>
+    <line x1="418" y1="68" x2="482" y2="132" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arrBN)"/>
+    <line x1="495" y1="174" x2="445" y2="226" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arrBN)"/>
+    <line x1="515" y1="172" x2="565" y2="227" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arrBN)"/>
+    <!-- 설명 -->
+    <text x="120" y="150" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">화살표 =</text>
+    <text x="120" y="172" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">"원인 → 결과"</text>
+    <text x="120" y="200" text-anchor="middle" font-size="11" fill="#7f8c8d">x₁이 x₂를 일으킴</text>
+    <text x="660" y="120" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">P(x) = ∏ P(자식|부모)</text>
+    <text x="660" y="142" text-anchor="middle" font-size="11" fill="#7f8c8d">각 노드를</text>
+    <text x="660" y="160" text-anchor="middle" font-size="11" fill="#7f8c8d">부모로 조건부화</text>
+  </svg>
+  <div class="figure-caption">방향 비순환 그래프. 각 노드는 자기 <em>부모</em>로만 조건부화되고, 그래프의 모양이 곧 "무엇이 무엇과 (조건부) 독립인가"를 말해 준다.</div>
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 왜 분해하는가 — 파라미터 수를 줄이는 게 전부 <span class="timestamp">05:35</span></h2>
+
+<p>graphical model의 모든 동작에는 단 하나의 동기가 있다: <strong>추정해야 할 파라미터의 개수를 줄이는 것</strong>. 이 절은 "왜 그렇게까지 줄이고 싶은가"를 숫자로 보여 준다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[05:35 ~ 06:12]</span>
+  <div class="english">"Basically what I want to do is I want to know more about this joint distribution. So as there are five input features in the variables, from the generative perspective what I want to know is this joint distribution. To know about this joint distribution we should introduce some hypothesis or a model, right? And usually the Gaussian distribution will be used if the variables are continuous random variables. So this probability will be modeled with a Gaussian distribution, and the goal of the training process will be to estimate the parameters in the Gaussian distribution, which are the μ and σ."</div>
+  <div class="korean">"기본적으로 내가 하고 싶은 건 이 <strong>결합 분포(joint distribution)</strong>를 아는 거예요. 입력 특징이 다섯 개 있다고 하면, generative 관점에서 내가 알고 싶은 건 이 다섯 변수의 결합 분포죠. 그걸 알려면 어떤 가설이나 모델을 도입해야 하는데, 변수들이 연속(continuous)이면 보통 Gaussian 분포를 써요. 그러면 이 확률을 Gaussian으로 모델링하고, 학습(training)의 목표는 Gaussian의 파라미터 — 즉 μ와 σ — 를 추정하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: generative의 목표 = "다섯 변수가 함께 어떻게 분포하는가" 알기. 연속이면 그 분포를 Gaussian으로 가정 → 남는 일은 μ(평균)와 Σ(공분산)를 데이터에서 추정하는 것뿐.</span>
+</div>
+
+<div class="formula-block">
+  목표: &nbsp; P(x₁, x₂, x₃, x₄, x₅) &nbsp; (5차원 결합 분포)<br>
+  가정: &nbsp; x ~ 𝒩(μ, Σ) &nbsp;⟶&nbsp; 추정 대상 = μ, Σ
+</div>
+
+<p>그런데 5차원 Gaussian 하나를 통째로 추정하려면 파라미터가 몇 개나 필요할까? 교수님이 직접 센다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[06:47 ~ 07:21]</span>
+  <div class="english">"If I don't have any prior knowledge related to the input variables, to estimate the parameters included in this five dimensional Gaussian distribution, then there might be five parameters for the μ vector, and five times six over two, so fifteen number of parameters [for the covariance], so totally twenty parameters should be estimated."</div>
+  <div class="korean">"입력 변수에 대한 사전 지식이 전혀 없으면, 이 5차원 Gaussian의 파라미터를 추정해야 하는데 — μ 벡터에 5개, 공분산에 5×6/2 = 15개, 그래서 총 20개의 파라미터를 추정해야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 공분산 행렬은 대칭이라 위(또는 아래) 삼각만 세면 D(D+1)/2개. D=5면 15개. 여기에 평균 5개 → 20개. 차원 D가 커지면 공분산이 <strong>D²에 비례</strong>해 폭증한다 — 이게 "줄이고 싶다"의 진짜 이유.</span>
+</div>
+
+<div class="formula-block">
+  μ 벡터: D개 &nbsp;=&nbsp; 5<br>
+  공분산 Σ: D(D+1)/2개 &nbsp;=&nbsp; 5·6/2 &nbsp;=&nbsp; 15<br>
+  ───────────────<br>
+  합계: &nbsp; 5 + 15 &nbsp;=&nbsp; <strong>20개 파라미터</strong>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 차원이 커지면 공분산 파라미터가 폭증한다</div>
+  <svg viewBox="0 0 800 280">
+    <!-- 막대 그래프: 차원별 파라미터 수 -->
+    <line x1="70" y1="230" x2="760" y2="230" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="70" y1="230" x2="70" y2="30" stroke="#2c3e50" stroke-width="2"/>
+    <text x="40" y="40" font-size="11" fill="#7f8c8d">개수</text>
+    <!-- D=2 -->
+    <rect x="110" y="205" width="50" height="25" fill="#aed6f1"/>
+    <rect x="110" y="195" width="50" height="10" fill="#3498db"/>
+    <text x="135" y="248" text-anchor="middle" font-size="11" fill="#2c3e50">D=2</text>
+    <text x="135" y="188" text-anchor="middle" font-size="10" fill="#2c3e50">5</text>
+    <!-- D=5 -->
+    <rect x="230" y="180" width="50" height="50" fill="#aed6f1"/>
+    <rect x="230" y="120" width="50" height="60" fill="#3498db"/>
+    <text x="255" y="248" text-anchor="middle" font-size="11" fill="#2c3e50">D=5</text>
+    <text x="255" y="113" text-anchor="middle" font-size="10" fill="#2c3e50" font-weight="bold">20</text>
+    <!-- D=10 -->
+    <rect x="350" y="180" width="50" height="50" fill="#aed6f1"/>
+    <rect x="350" y="70" width="50" height="110" fill="#3498db"/>
+    <text x="375" y="248" text-anchor="middle" font-size="11" fill="#2c3e50">D=10</text>
+    <text x="375" y="63" text-anchor="middle" font-size="10" fill="#2c3e50">65</text>
+    <!-- D=20 -->
+    <rect x="470" y="180" width="50" height="50" fill="#aed6f1"/>
+    <rect x="470" y="48" width="50" height="132" fill="#e74c3c"/>
+    <text x="495" y="248" text-anchor="middle" font-size="11" fill="#2c3e50">D=20</text>
+    <text x="495" y="41" text-anchor="middle" font-size="10" fill="#c0392b" font-weight="bold">230</text>
+    <!-- 범례 -->
+    <rect x="600" y="60" width="16" height="16" fill="#3498db"/>
+    <text x="622" y="73" font-size="11" fill="#2c3e50">공분산 Σ: D(D+1)/2 ∝ D²</text>
+    <rect x="600" y="85" width="16" height="16" fill="#aed6f1"/>
+    <text x="622" y="98" font-size="11" fill="#2c3e50">평균 μ: D (선형)</text>
+    <text x="680" y="135" text-anchor="middle" font-size="11" fill="#c0392b" font-style="italic">파랑(공분산)이</text>
+    <text x="680" y="153" text-anchor="middle" font-size="11" fill="#c0392b" font-style="italic">제곱으로 치솟는다</text>
+  </svg>
+  <div class="figure-caption">공분산은 차원의 <em>제곱</em>으로 늘어난다. 그래서 "사전 지식으로 파라미터를 줄이자"가 graphical model의 존재 이유가 된다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[07:37 ~ 08:00]</span>
+  <div class="english">"So how can you reduce the parameters for this PDF? The main idea is you can decompose the complex joint distribution into small probability functions. Okay, that was the main idea. We want to decompose the joint distribution into smaller ones."</div>
+  <div class="korean">"그럼 이 PDF의 파라미터를 어떻게 줄일까요? 핵심 아이디어는, 복잡한 결합 분포를 <strong>작은 확률 함수들로 분해(decompose)</strong>하는 거예요. 그게 핵심이었어요. 결합 분포를 더 작은 것들로 쪼개고 싶은 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 큰 결합 분포 하나(파라미터 20개) → 작은 조각 여러 개(각 조각은 파라미터 몇 개)로 쪼개면 전체 파라미터가 확 준다. "쪼개기(decomposition)"가 오늘 강의를 관통하는 한 단어다.</span>
+</div>
+
+<div class="key">
+graphical model의 전부: <strong>"결합 분포를 작은 확률 함수들의 곱으로 쪼개서 파라미터 수를 줄인다."</strong> 이 한 문장이 BN에서도, 오늘의 MRF에서도 똑같이 반복된다. 다른 점은 <em>쪼개는 방법</em>과 <em>쪼갠 조각이 PDF인지 아닌지</em>뿐이다(§7).
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. Chain Rule + Conditional Independence — 그리고 분해된 함수가 PDF인 이유 <span class="timestamp">08:22</span></h2>
+
+<p>쪼개는 도구는 두 가지다. ① 언제나 쓸 수 있는 <strong>chain rule(연쇄 법칙)</strong>, ② 그래프에서 읽어내는 <strong>conditional independence(조건부 독립)</strong>. 첫째만으로는 파라미터가 줄지 않고, 둘째가 더해져야 비로소 줄어든다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[08:22 ~ 08:58]</span>
+  <div class="english">"So if we talk about the probability PDF, we can always apply the chain rule, right? There's no any conditions to apply the chain rule — always you can apply the chain rule, because this is the probability function. So we can derive any combination of the decomposition. So always the step from this one to the decomposed one will be always satisfied."</div>
+  <div class="korean">"확률 PDF를 다룰 때, chain rule(연쇄 법칙)은 <strong>언제나</strong> 적용할 수 있어요. chain rule을 쓰는 데에는 아무런 조건이 없어요 — 확률 함수이기만 하면 항상 쓸 수 있죠. 그래서 어떤 조합으로든 분해를 끌어낼 수 있고, 원래 결합 분포에서 분해된 형태로 가는 단계는 항상 성립해요."</div>
+  <span class="interpret">💬 풀어쓰면: chain rule은 "공짜"다. 조건 없이 P(x₁,…,x₅) = P(x₁)P(x₂|x₁)P(x₃|x₁,x₂)… 로 항상 풀어쓸 수 있다. 단, 이건 아직 파라미터를 줄이지 못한다 — 그냥 똑같은 걸 다르게 적은 것.</span>
+</div>
+
+<div class="formula-block">
+  <strong>① Chain rule (항상 성립, 파라미터 그대로):</strong><br>
+  P(x₁,x₂,x₃,x₄,x₅) = P(x₁)·P(x₂|x₁)·P(x₃|x₁,x₂)·P(x₄|x₁,x₂,x₃)·P(x₅|x₁,x₂,x₃,x₄)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[09:48 ~ 10:35]</span>
+  <div class="english">"From line 1 to line 2 I just apply the chain rule, and with this decomposition maybe we cannot reduce the number of parameters, because for this conditional PDF the same number of parameters is required. But from the second equation to the last one, if I apply some knowledge from this graphical model — that means from this graph we can extract some conditional independences between some variables — and we can reduce the number of parameters."</div>
+  <div class="korean">"1번 줄에서 2번 줄로는 그냥 chain rule을 적용한 거예요. 이 분해만으로는 파라미터를 줄일 수 없어요. 조건부 PDF에 똑같은 수의 파라미터가 필요하니까요. 그런데 2번 식에서 마지막 식으로 갈 때, 이 graphical model의 지식을 적용하면 — 즉 그래프에서 변수들 사이의 <strong>조건부 독립</strong>을 뽑아내면 — 파라미터를 줄일 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 핵심은 두 번째 단계. 그래프가 "x₃은 x₂를 알면 x₁과는 무관하다" 같은 조건부 독립을 알려주면, P(x₃|x₁,x₂)를 P(x₃|x₁)로 줄일 수 있다 → 조건이 짧아지니 파라미터도 준다.</span>
+</div>
+
+<div class="formula-block">
+  <strong>② Conditional independence 적용 (조건이 짧아짐 → 파라미터 ↓):</strong><br>
+  P(x₁,…,x₅) = P(x₁)·P(x₂|x₁)·P(x₃|x₁)·P(x₄|x₃)·P(x₅|x₃)<br>
+  <span style="color:#f39c12; font-size:0.85em;">(긴 조건 P(x₅|x₁,x₂,x₃,x₄) → 짧은 조건 P(x₅|x₃) 로 단축)</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: Chain Rule(공짜) → Conditional Independence(절약)의 2단 분해</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arrChain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 1단계 -->
+    <rect x="30" y="40" width="220" height="80" fill="#ecf0f1" stroke="#bdc3c7" rx="8"/>
+    <text x="140" y="62" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">결합 분포 P(x₁,…,x₅)</text>
+    <text x="140" y="85" text-anchor="middle" font-size="11" fill="#7f8c8d">파라미터 20개</text>
+    <text x="140" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">(통째로)</text>
+    <!-- 화살표1 -->
+    <line x1="255" y1="80" x2="305" y2="80" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrChain)"/>
+    <text x="280" y="68" text-anchor="middle" font-size="10" fill="#3498db" font-weight="bold">chain</text>
+    <text x="280" y="100" text-anchor="middle" font-size="9" fill="#7f8c8d">조건 없음</text>
+    <!-- 2단계 -->
+    <rect x="310" y="40" width="220" height="80" fill="#d6eaf8" stroke="#3498db" rx="8"/>
+    <text x="420" y="62" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">∏ P(자식|모든 이전)</text>
+    <text x="420" y="85" text-anchor="middle" font-size="11" fill="#7f8c8d">파라미터 여전히 20개</text>
+    <text x="420" y="105" text-anchor="middle" font-size="10" fill="#c0392b">아직 절약 없음</text>
+    <!-- 화살표2 -->
+    <line x1="535" y1="80" x2="585" y2="80" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrChain)"/>
+    <text x="560" y="68" text-anchor="middle" font-size="10" fill="#16a085" font-weight="bold">CI</text>
+    <text x="560" y="100" text-anchor="middle" font-size="9" fill="#7f8c8d">그래프에서</text>
+    <!-- 3단계 -->
+    <rect x="590" y="40" width="190" height="80" fill="#d1f2eb" stroke="#16a085" rx="8"/>
+    <text x="685" y="62" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">∏ P(자식|부모만)</text>
+    <text x="685" y="85" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">파라미터 ↓↓</text>
+    <text x="685" y="105" text-anchor="middle" font-size="10" fill="#16a085">절약 완료 ✓</text>
+    <!-- 하단 메시지 -->
+    <text x="400" y="170" text-anchor="middle" font-size="13" fill="#2c3e50">chain rule은 <tspan fill="#3498db" font-weight="bold">아무 조건 없이</tspan> 항상 쪼갠다 — 하지만 파라미터는 그대로.</text>
+    <text x="400" y="195" text-anchor="middle" font-size="13" fill="#2c3e50"><tspan fill="#16a085" font-weight="bold">조건부 독립(그래프 지식)</tspan>이 더해져야 비로소 조건이 짧아지고 파라미터가 준다.</text>
+    <text x="400" y="222" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">지난 강의의 D-separation(부모·자식 규칙)이 바로 이 "조건부 독립 읽기"의 도구였다.</text>
+  </svg>
+  <div class="figure-caption">분해는 2단 로켓. 1단(chain rule)은 공짜지만 추진력 없음, 2단(조건부 독립)에서 실제 절약이 일어난다.</div>
+</div>
+
+<p>지난 강의에서 배운 <strong>D-separation</strong>(세 종류의 조건부 의존 패턴)이 바로 이 "그래프에서 조건부 독립 읽어내기"의 규칙이었다. 교수님은 그 규칙을 한 줄로 요약한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[10:35 ~ 11:45]</span>
+  <div class="english">"In the previous lecture I introduced three types of the conditional dependencies which can be extracted from the directed graph — I call them D-separation. So we derived a very simple rule to reduce the number of parameters. The rule was very simple: just think about the density function for each node, and if there is no parent then we can just think about the marginal distribution. And for the second node, if there's one parent, we should add one condition."</div>
+  <div class="korean">"지난 강의에서 방향 그래프로부터 뽑아낼 수 있는 조건부 의존의 세 가지 유형 — D-separation — 을 소개했어요. 거기서 파라미터를 줄이는 아주 간단한 규칙을 끌어냈죠. 규칙은 단순해요: 각 노드의 밀도 함수를 생각하되, <strong>부모가 없으면 그냥 주변 분포(marginal)</strong>로, <strong>부모가 하나 있으면 조건 하나를 붙여서</strong> 생각하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 그래프만 보면 각 노드의 항을 기계적으로 적을 수 있다. 부모 없음 → P(xᵢ), 부모 하나 → P(xᵢ|부모). 부모가 적을수록 조건이 짧고 파라미터가 적다.</span>
+</div>
+
+<h3>5-1. 분해된 작은 함수가 "PDF 그 자체"인 이유</h3>
+
+<p>여기서 BN의 <strong>숨은 행운</strong>이 등장한다. chain rule로 쪼갠 작은 조각 <code>P(x₃|x₁)</code> 같은 것들이 — 놀랍게도 — 각자 <strong>그 자체로 완전한 PDF</strong>다. 이게 왜 중요한지는 §7의 무방향 그래프와 대조될 때 비로소 빛난다. 먼저 PDF의 정의를 다시 못박자.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[13:02 ~ 14:46]</span>
+  <div class="english">"In the probability review lecture I told you the definition of the PDF function. So for every input domain the probability value should be greater than zero, right? And to be a PDF function you should check the integral constraint. So to be the PDF this integral condition should be satisfied. From the first equation to the second we apply the chain rule, and the chain rule means the decomposed function is a PDF itself — that's why we can use the small p over here. So this is the marginal density function for x₁, and this is the conditional one, and so on like this."</div>
+  <div class="korean">"확률 복습 강의에서 PDF의 정의를 말했죠. 모든 입력 영역에서 확률 값은 0보다 커야 하고(p(x) ≥ 0), PDF가 되려면 <strong>적분 조건</strong>도 확인해야 해요. 즉 PDF가 되려면 ∫p(x)dx = 1 이 만족돼야 하죠. 첫 식에서 둘째 식으로 chain rule을 적용하는데, chain rule이 적용된다는 건 <strong>분해된 함수가 그 자체로 PDF</strong>라는 뜻이에요. 그래서 여기서 소문자 p를 쓸 수 있는 거예요. 이건 x₁의 주변 밀도 함수, 저건 조건부 밀도 함수, 이런 식으로요."</div>
+  <span class="interpret">💬 풀어쓰면: PDF의 두 조건 — (1) 항상 0 이상, (2) 전체 적분 = 1. BN에서 쪼갠 조각 P(x₁), P(x₃|x₁)… 은 전부 이 두 조건을 만족하는 "진짜 확률 함수". 그래서 소문자 p로 적어도 떳떳하다.</span>
+</div>
+
+<div class="formula-block">
+  <strong>PDF가 되기 위한 두 조건</strong><br>
+  ① &nbsp; ∀x : &nbsp; p(x) ≥ 0 &nbsp;&nbsp;(양의 함수)<br>
+  ② &nbsp; ∫ p(x) dx = 1 &nbsp;&nbsp;(적분 조건)<br>
+  <span style="color:#f39c12; font-size:0.85em;">BN의 분해 조각들은 ①·② 모두 자동 만족 → 각각이 그냥 PDF</span>
+</div>
+
+<div class="key">
+지금 종이 위(📜 1페이지)에는 이 적분 조건 <strong>∫p(x)dx = 1</strong> 이 <strong>빨간 펜</strong>으로 큼직하게 적혀 있다. 교수님이 이 한 줄을 빨간색으로 강조한 이유는, §7에서 무방향 그래프가 바로 이 조건을 <em>못 지켜서</em> 새 함수(ψ)가 필요해지기 때문이다. 이 빨간 식을 기억해 두자.
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. Undirected Graph의 등장 — 인과 대신 상관 <span class="timestamp">14:46</span></h2>
+
+<p>이제 오늘의 주인공. 방향 그래프(BN)는 화살표로 <strong>인과(causality)</strong>를 주장했다. 하지만 현실에서 우리는 "둘이 관련 있다"는 것은 알아도 "누가 원인이고 누가 결과인지"는 모를 때가 많다. 그럴 때 쓰는 게 <strong>무방향 그래프(undirected graph)</strong>다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[14:46 ~ 15:45]</span>
+  <div class="english">"So this direction, this edge represents x₁ causes x₂, so you can think about x₁ as the cause and x₂ as the effect. So there is some causal relationship, causal link — we call this graph a causality graph, right? But [if] I know some relationship or correlation between input features, but I don't know about the causality among them, then you can draw an undirected graph in that sense. So you can think about this graph as a more general case."</div>
+  <div class="korean">"방향이 있는 이 엣지는 'x₁이 x₂를 일으킨다(cause)'는 뜻이에요. x₁이 원인, x₂가 결과죠. 인과 관계, 인과 링크가 있는 거고 — 이런 그래프를 causality graph(인과 그래프)라고 불러요. 그런데 입력 특징들 사이의 관계나 <strong>상관(correlation)</strong>은 알지만 그들 사이의 인과는 모를 때, 그럴 땐 무방향 그래프를 그릴 수 있어요. 그래서 이 그래프를 <strong>더 일반적인 경우</strong>로 생각할 수 있죠."</div>
+  <span class="interpret">💬 풀어쓰면: 화살표(방향)는 "내가 인과까지 안다"는 강한 선언. 인과는 모르고 "관련 있다"만 알 때는 무방향 선을 긋는다. 인과 ⊂ 상관이므로, 무방향 그래프가 방향 그래프보다 <strong>더 넓은(일반적인) 틀</strong>이다.</span>
+</div>
+
+<table>
+  <tr><th>관점</th><th>Directed Graph (BN)</th><th>Undirected Graph (MRF)</th></tr>
+  <tr><td><strong>엣지의 의미</strong></td><td>인과 (x₁ → x₂, 원인→결과)</td><td>상관 (x₁ — x₂, 그냥 관련)</td></tr>
+  <tr><td><strong>필요한 사전 지식</strong></td><td>인과 방향까지 앎</td><td>상관만 앎 (인과는 모름)</td></tr>
+  <tr><td><strong>일반성</strong></td><td>특수한 경우 (인과를 아는)</td><td><strong>더 일반적</strong> (인과를 몰라도 됨)</td></tr>
+  <tr><td><strong>이름</strong></td><td>Bayesian Network</td><td>Markov Random Field</td></tr>
+  <tr><td><strong>쪼갠 조각</strong></td><td>각각이 PDF ✓ (행운)</td><td>PDF 아님 ✗ → ψ 필요 (§7)</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[16:35 ~ 17:43]</span>
+  <div class="english">"But the ultimate goal with this undirected graph is the same. Basically this is the general method — the ultimate goal is again I'm going to estimate this joint probability, right? And according to the types of the random variables, if x is discrete then you can apply the multinomial distribution, and if these are continuous then we will again apply the Gaussian distribution. So the ultimate goal is the same: I want to know about the joint distribution with my model. Then again what I want to do is I want to reduce the number of parameters based on some priors related to the input features."</div>
+  <div class="korean">"하지만 이 무방향 그래프로 하려는 <strong>궁극적 목표는 똑같아요</strong>. 이건 일반적인 방법이고 — 목표는 또다시 이 결합 확률(joint probability)을 추정하는 거예요. 그리고 랜덤 변수의 종류에 따라, x가 이산(discrete)이면 multinomial 분포를, 연속(continuous)이면 다시 Gaussian 분포를 적용해요. 그러니까 궁극적 목표는 같아요: 내 모델로 결합 분포를 알고 싶다. 그다음 또 하고 싶은 건, 입력 특징에 대한 사전 지식으로 파라미터 수를 줄이는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 무방향이라고 목표가 달라지는 게 아니다. "결합 분포 추정 → 사전 지식으로 파라미터 절약"이라는 줄거리는 BN과 글자 그대로 똑같다. 여기서 교수님이 <strong>이산이면 multinomial</strong>을 슬쩍 언급 — 이게 §8 detour의 씨앗이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 방향(인과) vs 무방향(상관) — 같은 목표, 다른 엣지</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrDir6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 왼쪽: 방향 -->
+    <rect x="30" y="30" width="340" height="220" fill="#eaf2f8" stroke="#3498db" rx="8"/>
+    <text x="200" y="58" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">방향 그래프 — 인과</text>
+    <circle cx="130" cy="110" r="24" fill="#3498db"/>
+    <text x="130" y="116" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₁</text>
+    <circle cx="270" cy="110" r="24" fill="#3498db"/>
+    <text x="270" y="116" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₂</text>
+    <line x1="155" y1="110" x2="244" y2="110" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrDir6)"/>
+    <text x="200" y="100" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">cause</text>
+    <text x="200" y="170" text-anchor="middle" font-size="12" fill="#2c3e50">"x₁이 x₂를 일으킨다"</text>
+    <text x="200" y="195" text-anchor="middle" font-size="11" fill="#7f8c8d">원인과 결과를 안다</text>
+    <text x="200" y="228" text-anchor="middle" font-size="11" fill="#3498db" font-style="italic">특수한 경우 (인과를 앎)</text>
+    <!-- 오른쪽: 무방향 -->
+    <rect x="430" y="30" width="340" height="220" fill="#eafaf1" stroke="#16a085" rx="8"/>
+    <text x="600" y="58" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">무방향 그래프 — 상관</text>
+    <circle cx="530" cy="110" r="24" fill="#16a085"/>
+    <text x="530" y="116" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₁</text>
+    <circle cx="670" cy="110" r="24" fill="#16a085"/>
+    <text x="670" y="116" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₂</text>
+    <line x1="555" y1="110" x2="645" y2="110" stroke="#2c3e50" stroke-width="2.5"/>
+    <text x="600" y="100" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">correlation</text>
+    <text x="600" y="170" text-anchor="middle" font-size="12" fill="#2c3e50">"x₁과 x₂는 관련 있다"</text>
+    <text x="600" y="195" text-anchor="middle" font-size="11" fill="#7f8c8d">방향(인과)은 모른다</text>
+    <text x="600" y="228" text-anchor="middle" font-size="11" fill="#16a085" font-style="italic">더 일반적 (인과를 몰라도 됨)</text>
+  </svg>
+  <div class="figure-caption">유일한 차이는 화살표의 유무. 하지만 그 화살표 하나가 "인과를 안다 vs 모른다"라는 큰 가정 차이를 만든다.</div>
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Undirected의 난점 — 분해해도 PDF가 아니다 (ψ 예고) <span class="timestamp">17:43</span></h2>
+
+<p>목표도 같고 전략(쪼개기)도 같다면, 무방향 그래프는 그냥 BN의 복사판일까? 아니다. 여기서 <strong>오늘 강의에서 가장 중요한 한 끗</strong>이 나온다. 무방향 그래프도 쪼갤 수는 있는데, <strong>쪼갠 조각이 더 이상 PDF가 아니다.</strong></p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[18:31 ~ 19:47]</span>
+  <div class="english">"Unfortunately, we can decompose this one, but the decomposed function — it's not the probability density function itself. So we should introduce another notation. The function ψ is similar to the probability function, but this is not a PDF function. So the chain rule — if we can apply the chain rule, the decomposed one is the PDF function itself. But for the undirected graph we can decompose this into smaller ones, but the decomposed one is not the P function, because it cannot satisfy the integral condition. So this is similar to the probability, but not the [PDF]."</div>
+  <div class="korean">"안타깝게도, 무방향 그래프도 분해는 할 수 있는데 — 그 분해된 함수가 <strong>확률 밀도 함수(PDF)가 아니에요</strong>. 그래서 다른 표기를 도입해야 해요. 함수 <strong>ψ(프사이)</strong>는 확률 함수와 비슷하지만 PDF는 아니에요. chain rule을 적용할 수 있으면 분해된 게 그 자체로 PDF인데, 무방향 그래프는 더 작은 것으로 쪼갤 순 있어도 그 조각이 P 함수가 아니에요. 왜냐하면 <strong>적분 조건을 만족시킬 수 없거든요</strong>. 그래서 확률과 비슷하지만 (PDF는) 아닌 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: BN은 chain rule이라는 '합법적 통로'가 있어서 조각마다 PDF가 보장됐다. 무방향은 그 통로가 없다 → 쪼갠 조각이 ∫=1을 못 지킨다 → "PDF는 아니지만 PDF 비슷한" 새 함수 ψ를 만들어 쓴다. 이 ψ를 PDF처럼 만드는 게 목요일(마지막) 강의.</span>
+</div>
+
+<div class="warning">
+무방향 그래프에서 쪼갠 조각은 <strong>적분 조건 ∫ = 1을 만족하지 못한다.</strong> 그래서 소문자 p(PDF)로 못 쓰고, "양의 함수이긴 한데 합이 1은 아닌" <strong>ψ(potential function, 퍼텐셜 함수)</strong>로 표기한다. BN과 MRF를 가르는 가장 큰 차이가 바로 이 한 줄이다.
+</div>
+
+<div class="formula-block">
+  <strong>BN:</strong> &nbsp; P(x) = ∏ p(자식|부모) &nbsp;&nbsp; <span style="color:#2ecc71;">각 p는 PDF ✓ (∫=1 자동)</span><br><br>
+  <strong>MRF:</strong> &nbsp; P(x) = (1/Z) ∏ ψ(클릭) &nbsp;&nbsp; <span style="color:#e74c3c;">각 ψ는 PDF 아님 ✗</span><br>
+  <span style="color:#f39c12; font-size:0.85em;">→ 전체를 1로 맞추는 정규화 상수 Z가 따로 필요 (목요일 주제)</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: 쪼갠 조각의 운명 — BN은 PDF, MRF는 ψ</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrPsi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- BN 경로 -->
+    <rect x="40" y="40" width="160" height="50" fill="#3498db" rx="8"/>
+    <text x="120" y="62" text-anchor="middle" fill="white" font-weight="bold" font-size="13">BN 결합분포</text>
+    <text x="120" y="80" text-anchor="middle" fill="#eaf2f8" font-size="10">chain rule 가능</text>
+    <line x1="205" y1="65" x2="255" y2="65" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPsi)"/>
+    <rect x="260" y="40" width="180" height="50" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="350" y="62" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">조각 = p(·) PDF ✓</text>
+    <text x="350" y="80" text-anchor="middle" fill="#16a085" font-size="10">∫ p dx = 1 자동</text>
+    <text x="560" y="55" font-size="12" fill="#16a085" font-weight="bold">😊 적분 걱정 없음</text>
+    <text x="560" y="75" font-size="11" fill="#7f8c8d">바로 확률로 사용</text>
+    <!-- 구분선 -->
+    <line x1="40" y1="125" x2="760" y2="125" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="5,4"/>
+    <!-- MRF 경로 -->
+    <rect x="40" y="160" width="160" height="50" fill="#16a085" rx="8"/>
+    <text x="120" y="182" text-anchor="middle" fill="white" font-weight="bold" font-size="13">MRF 결합분포</text>
+    <text x="120" y="200" text-anchor="middle" fill="#d1f2eb" font-size="10">chain rule 통로 없음</text>
+    <line x1="205" y1="185" x2="255" y2="185" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPsi)"/>
+    <rect x="260" y="160" width="180" height="50" fill="#fdecea" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <text x="350" y="182" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">조각 = ψ(·) PDF 아님 ✗</text>
+    <text x="350" y="200" text-anchor="middle" fill="#e74c3c" font-size="10">∫ ψ dx ≠ 1</text>
+    <line x1="445" y1="185" x2="495" y2="185" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPsi)"/>
+    <rect x="500" y="155" width="270" height="60" fill="#fff3cd" stroke="#b8860b" stroke-width="2" rx="8"/>
+    <text x="635" y="180" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">정규화 Z로 강제로 1 맞춤</text>
+    <text x="635" y="200" text-anchor="middle" fill="#b8860b" font-size="11">P(x) = (1/Z) ∏ ψ &nbsp;— 목요일</text>
+    <text x="400" y="265" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">BN은 운 좋게 조각이 PDF. MRF는 ψ로 쪼갠 뒤 Z로 정규화해야 비로소 확률이 된다.</text>
+  </svg>
+  <div class="figure-caption">오늘 강의의 가장 큰 대비. 이 차이 때문에 무방향 그래프는 한 단계(ψ → Z 정규화)를 더 거쳐야 한다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[20:11 ~ 21:10]</span>
+  <div class="english">"So the prior knowledge will be used to reduce the number of parameters. If I have some prior knowledge we can decompose the joint distribution into smaller ones. But for the directed graphs the decomposition is very easy, because by the chain rule and by applying the conditional independence I can decompose this into small PDF functions — multiplication of smaller small PDFs. But for the undirected graphs we should define another [potential] function, because this function cannot satisfy the integral constraint. So that will be the main discussion of this week."</div>
+  <div class="korean">"사전 지식은 파라미터 수를 줄이는 데 쓰여요. 사전 지식이 있으면 결합 분포를 더 작은 것들로 분해할 수 있죠. 그런데 방향 그래프에서는 분해가 아주 쉬워요. chain rule과 조건부 독립을 적용하면 작은 PDF 함수들의 곱으로 쪼갤 수 있으니까요. 하지만 무방향 그래프에서는 다른 (퍼텐셜) 함수를 정의해야 해요. 이 함수가 적분 조건을 만족 못 하니까요. 그게 이번 주의 핵심 논의가 될 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 이번 주(오늘+목요일) 전체의 미션 문장. "무방향 그래프를 어떻게 쪼개고, 그 조각(ψ)을 어떻게 다시 확률로 만들까." 오늘은 쪼개는 법(clique)까지, 확률로 만드는 법(Z)은 목요일.</span>
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Multinomial Distribution 도입 — 이산 변수의 분포 <span class="timestamp">21:10</span></h2>
+
+<p>여기서 강의가 잠시 옆길로 샌다(detour). 무방향 그래프의 ψ 함수를 본격적으로 다루기 전에, 교수님은 "분포 도구함"을 하나 더 채워야 한다고 한다. 지금까지 generative에서 쓴 분포는 연속 변수용 <strong>Gaussian</strong> 하나뿐이었다. 이산(discrete) 변수를 만나면 Gaussian을 못 쓴다 — 그때 쓰는 게 <strong>multinomial distribution(다항 분포)</strong>다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[21:10 ~ 21:50]</span>
+  <div class="english">"Before we discuss about the ψ function, I want to introduce another distribution function. So for the generative methods we discussed about the Gaussian distribution only, right? But I think we should know about another PDF function. So if your random variables are continuous, then usually you use a Gaussian distribution. But if [they] are discrete type random variables, then we cannot use the Gaussian distribution, right? For the discrete random variable, the multinomial distribution is the most popular [one] to be used."</div>
+  <div class="korean">"ψ 함수를 논하기 전에, 다른 분포 함수를 하나 소개하고 싶어요. generative 방법에서 우리는 Gaussian 분포만 다뤘잖아요? 다른 분포도 알아야 한다고 생각해요. 랜덤 변수가 연속(continuous)이면 보통 Gaussian을 쓰지만, <strong>이산(discrete) 타입</strong>이면 Gaussian을 못 써요. 이산 변수엔 <strong>multinomial 분포</strong>가 가장 많이 쓰이는 분포예요."</div>
+  <span class="interpret">💬 풀어쓰면: 연속 ↔ Gaussian, 이산 ↔ Multinomial. 이 한 쌍이 핵심. 주사위 눈(1~6), 동전(앞/뒤), 카테고리 라벨처럼 "값이 딱딱 떨어지는" 변수는 Gaussian으로 못 그리니 multinomial이 등판한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[22:19 ~ 23:31]</span>
+  <div class="english">"We should know what are the parameters included in the multinomial distribution, and how can you estimate the parameters from data. So this is the same flow [as] the Gaussian. For the Gaussian function I introduced the function, and I told you the parameters are μ and σ, and we can estimate those two from the data. To estimate the parameters we constructed an objective function, which is the likelihood function, and we construct an optimization problem — we want to maximize that likelihood function to estimate the μ and σ. And there was a closed-form solution to estimate the μ and σ from data — the empirical mean and empirical covariance."</div>
+  <div class="korean">"multinomial 분포에 어떤 파라미터가 들어 있고, 그 파라미터를 데이터에서 어떻게 추정하는지 알아야 해요. 이건 Gaussian과 <strong>똑같은 흐름</strong>이에요. Gaussian 함수를 소개할 때 파라미터가 μ와 σ라고 했고, 그 둘을 데이터에서 추정한다고 했죠. 추정하려고 목적 함수(objective function) — likelihood 함수 — 를 세우고, 그걸 최대화하는 최적화 문제를 만들었어요. 그리고 데이터로부터 μ와 σ를 추정하는 <strong>닫힌 해(closed-form solution)</strong>가 있었죠 — 경험적 평균(empirical mean)과 경험적 공분산이요."</div>
+  <span class="interpret">💬 풀어쓰면: multinomial이라고 겁먹을 것 없다. Gaussian에서 했던 "① 함수 정의 → ② likelihood 세우기 → ③ 최대화 → ④ 닫힌 해"의 4단계를 그대로 반복하면 된다. 결과(μ̂ₖ = mₖ/N)도 Gaussian의 경험 평균만큼이나 직관적이다.</span>
+</div>
+
+<table>
+  <tr><th>축</th><th>Gaussian (연속 변수)</th><th>Multinomial (이산 변수)</th></tr>
+  <tr><td><strong>변수 타입</strong></td><td>continuous (실수)</td><td>discrete (카테고리/정수)</td></tr>
+  <tr><td><strong>함수 종류</strong></td><td>PDF (밀도)</td><td>PMF (질량)</td></tr>
+  <tr><td><strong>파라미터</strong></td><td>μ, σ² (평균·분산)</td><td>μ₁, …, μₖ (각 사건 확률)</td></tr>
+  <tr><td><strong>"모델"의 실체</strong></td><td>가우시안 곡선</td><td><strong>확률 테이블</strong> (§13)</td></tr>
+  <tr><td><strong>추정 방법</strong></td><td>MLE → 경험 평균·공분산</td><td>MLE → μ̂ₖ = mₖ/N</td></tr>
+</table>
+
+<div class="key">
+multinomial 학습의 전체 흐름은 Gaussian의 복사판: <strong>① 함수(PMF) 정의 → ② likelihood 구성 → ③ log + 제약(Lagrange) → ④ 편미분 → ⑤ 닫힌 해.</strong> 결과는 놀랍도록 단순한 "빈도 = 개수/전체"다.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: 연속 ↔ Gaussian, 이산 ↔ Multinomial</div>
+  <svg viewBox="0 0 800 280">
+    <!-- 왼쪽: 연속 Gaussian -->
+    <rect x="30" y="30" width="340" height="220" fill="#eaf2f8" stroke="#3498db" rx="8"/>
+    <text x="200" y="56" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">연속 변수 → Gaussian (PDF)</text>
+    <line x1="70" y1="200" x2="330" y2="200" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="70" y1="200" x2="70" y2="80" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M 80 198 Q 140 198 175 130 Q 200 75 225 130 Q 260 198 320 198" stroke="#3498db" stroke-width="2.5" fill="none"/>
+    <path d="M 80 198 Q 140 198 175 130 Q 200 75 225 130 Q 260 198 320 198 L 320 200 L 80 200 Z" fill="rgba(52,152,219,0.18)"/>
+    <text x="200" y="225" text-anchor="middle" font-size="11" fill="#7f8c8d">매끈한 곡선 — 파라미터 μ, σ²</text>
+    <!-- 오른쪽: 이산 Multinomial -->
+    <rect x="430" y="30" width="340" height="220" fill="#eafaf1" stroke="#16a085" rx="8"/>
+    <text x="600" y="56" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">이산 변수 → Multinomial (PMF)</text>
+    <line x1="470" y1="200" x2="730" y2="200" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="470" y1="200" x2="470" y2="80" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- 막대들 -->
+    <rect x="490" y="150" width="30" height="50" fill="#16a085"/>
+    <rect x="530" y="120" width="30" height="80" fill="#16a085"/>
+    <rect x="570" y="100" width="30" height="100" fill="#16a085"/>
+    <rect x="610" y="160" width="30" height="40" fill="#16a085"/>
+    <rect x="650" y="135" width="30" height="65" fill="#16a085"/>
+    <rect x="690" y="155" width="30" height="45" fill="#16a085"/>
+    <text x="505" y="215" text-anchor="middle" font-size="10" fill="#7f8c8d">1</text>
+    <text x="545" y="215" text-anchor="middle" font-size="10" fill="#7f8c8d">2</text>
+    <text x="585" y="215" text-anchor="middle" font-size="10" fill="#7f8c8d">3</text>
+    <text x="625" y="215" text-anchor="middle" font-size="10" fill="#7f8c8d">4</text>
+    <text x="665" y="215" text-anchor="middle" font-size="10" fill="#7f8c8d">5</text>
+    <text x="705" y="215" text-anchor="middle" font-size="10" fill="#7f8c8d">6</text>
+    <text x="600" y="240" text-anchor="middle" font-size="11" fill="#7f8c8d">막대(테이블) — 파라미터 μ₁…μₖ</text>
+  </svg>
+  <div class="figure-caption">연속은 곡선 하나(μ, σ²)로, 이산은 막대 여러 개(각 칸의 확률 μₖ)로 분포를 표현한다. 이 막대 묶음이 곧 §13의 "확률 테이블".</div>
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. 동전 던지기 — Binomial에서 Multinomial PMF로 <span class="timestamp">24:40</span></h2>
+
+<p>multinomial을 가장 쉽게 만나는 길은 동전이다. 동전은 사건이 둘(앞 H, 뒤 T)뿐인 <strong>binomial(이항)</strong>이고, 사건을 K개로 늘리면 <strong>multinomial(다항)</strong>이 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[24:40 ~ 25:54]</span>
+  <div class="english">"You already know the relationship between the binomial distribution and the multinomial distribution, right? Usually to discuss the multinomial distribution we think about a coin tossing problem. If there's a fair coin, we can define two events — head or tail. And the random variables defined with this coin tossing problem: I'm going to use m₁ and m₂ as our random variables. So the number of head events will be the m₁ random variable, and the number of tail events will be the m₂ random variable."</div>
+  <div class="korean">"binomial과 multinomial의 관계는 이미 알죠? 보통 multinomial을 얘기할 때 동전 던지기 문제를 생각해요. 공정한 동전(fair coin)이면 두 사건 — 앞면(head) 또는 뒷면(tail) — 을 정의할 수 있어요. 이 동전 던지기로 정의한 랜덤 변수로 <strong>m₁, m₂</strong>를 쓸게요. <strong>앞면이 나온 횟수가 m₁</strong>, <strong>뒷면이 나온 횟수가 m₂</strong>예요."</div>
+  <span class="interpret">💬 풀어쓰면: 랜덤 변수 mₖ는 "k번째 사건이 몇 번 일어났나"를 세는 카운터. 동전이면 m₁(앞 개수), m₂(뒤 개수). 주사위면 m₁~m₆. 이 "개수 세기"가 multinomial의 핵심 관점.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[26:18 ~ 27:29]</span>
+  <div class="english">"More generally, if you consider the multinomial distribution, the random variables are m₁ to mₖ. And what are the parameters? There are some probabilities related to each event, right? For the coin tossing problem we usually define [an example like] N₁ = 3 and N₂ = 4, which means the coin was tossed 7 times — among the 7 trials we observe three heads and four tails — and we can calculate the probability for this trial."</div>
+  <div class="korean">"더 일반적으로 multinomial을 생각하면 랜덤 변수는 m₁부터 mₖ까지예요. 그럼 파라미터는 뭘까요? 각 사건에 연관된 <strong>확률들</strong>이죠. 동전 문제로 예를 들면 m₁ = 3, m₂ = 4 — 즉 동전을 7번 던져 그중 앞면 3번, 뒷면 4번이 나온 거고, 이 시행의 확률을 계산할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 랜덤 변수 = 개수(m₁…mₖ), 파라미터 = 각 사건의 확률(μ₁…μₖ). "7번 중 앞 3·뒤 4"의 확률을 어떻게 구하나? → 조합 계수 × 각 확률의 거듭제곱.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[27:29 ~ 29:55]</span>
+  <div class="english">"If we assume the fair coin, which means the probability for the head event is one over two, and the probability for the tail event is also one over two — if I have those two probabilities P(H) = 1/2 and P(T) = 1/2, then we can compute this probability. For each event there should be a corresponding probability, and those will be the parameters. So if the parameters are μ₁ to μₖ, you want to calculate the probability for this event — the probability is a combination, μ₁ to the m₁ times ... times μₖ to the mₖ."</div>
+  <div class="korean">"공정한 동전이라 가정하면 앞면 확률이 1/2, 뒷면 확률도 1/2이에요. P(H) = 1/2, P(T) = 1/2 이 두 확률이 있으면 이 확률을 계산할 수 있죠. <strong>각 사건마다 대응되는 확률이 있고, 그게 파라미터</strong>예요. 파라미터가 μ₁부터 μₖ라면, 이 사건의 확률은 조합(combination)에 μ₁의 m₁승 × … × μₖ의 mₖ승을 곱한 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: multinomial PMF의 정체 = (몇 가지 순서로 나올 수 있나: 조합 계수) × (각 사건이 그만큼 나올 확률: ∏μₖ^mₖ). 동전 7번·앞3뒤4면 ₇C₃ × (½)³ × (½)⁴.</span>
+</div>
+
+<div class="formula-block">
+  <strong>Multinomial PMF (일반형)</strong><br>
+  P(m₁, m₂, …, mₖ | μ₁, …, μₖ) = ( N! / (m₁! m₂! ⋯ mₖ!) ) · ∏ₖ₌₁ᴷ μₖ^(mₖ)<br>
+  <span style="color:#f39c12; font-size:0.82em;">N = Σmₖ (전체 시행), 조합 계수 = 그 개수 조합이 나오는 경우의 수</span><br><br>
+  <strong>동전 예시 (7번 중 앞3·뒤4)</strong><br>
+  P(m₁=3, m₂=4) = ₇C₃ · P(H)³ · P(T)⁴ = (7! / (3!4!)) · (½)³ · (½)⁴
+</div>
+
+<details class="toggle-section">
+  <summary>❓ [의문] 일반화된 Multinomial PMF가 잘 이해가 안 돼요. 각 항은 무슨 뜻인가요? <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>이 식은 <strong>정확한 순서 하나</strong>의 확률이 아니라, 순서를 무시하고 <strong>각 결과가 몇 번씩 나왔는가</strong>의 확률을 구한다. 주사위를 4번 던져 결과가 다음과 같았다고 해보자.</p>
+
+    <div class="formula-block">
+      관측된 순서: (1, 1, 2, 6)<br>
+      전체 시행: N = 4<br>
+      나온 횟수: m₁ = 2, m₂ = 1, m₃ = m₄ = m₅ = 0, m₆ = 1
+    </div>
+
+    <table>
+      <tr><th>기호</th><th>이 예시에서의 값</th><th>뜻</th></tr>
+      <tr><td><strong>K</strong></td><td>6</td><td>가능한 결과의 종류 수</td></tr>
+      <tr><td><strong>N</strong></td><td>4</td><td>주사위를 던진 전체 횟수</td></tr>
+      <tr><td><strong>mₖ</strong></td><td>m₁=2, m₂=1, m₆=1</td><td>결과 k가 실제로 나온 횟수</td></tr>
+      <tr><td><strong>μₖ</strong></td><td>μ₁, …, μ₆</td><td>한 번 던졌을 때 결과 k가 나올 확률</td></tr>
+    </table>
+
+    <h4>① 뒤쪽 항: 특정한 순서 하나가 나올 확률</h4>
+    <p>정확히 <strong>(1, 1, 2, 6)</strong> 순서로 나올 확률은 독립 시행의 확률을 차례로 곱해서 구한다.</p>
+    <div class="formula-block">
+      P(1, 1, 2, 6) = μ₁ · μ₁ · μ₂ · μ₆ = μ₁²μ₂μ₆<br><br>
+      일반형: ∏ₖ₌₁ᴷ μₖ^(mₖ)
+    </div>
+    <p>1이 두 번 나왔으므로 μ₁², 2와 6은 한 번씩 나왔으므로 μ₂와 μ₆이 붙는다. 나오지 않은 3·4·5는 μ₃⁰=μ₄⁰=μ₅⁰=1이므로 식에서 보이지 않을 뿐이다.</p>
+
+    <h4>② 앞쪽 항: 같은 횟수를 만드는 순서의 수</h4>
+    <p>하지만 “1이 두 번, 2와 6이 한 번씩” 나오는 순서는 (1,1,2,6) 하나뿐이 아니다. (1,2,1,6), (6,1,2,1) 등 여러 순서가 모두 같은 횟수 결과에 포함된다.</p>
+    <div class="formula-block">
+      가능한 순서의 수 = 4! / (2!1!1!) = 12
+    </div>
+    <p>우선 네 자리를 배열하면 4!가지인데, 숫자 1 두 개는 서로 자리를 바꿔도 같은 순서이므로 중복된 2!만큼 나눈다. 이것이 일반식의 <strong>N!/(m₁!⋯mₖ!)</strong>이다.</p>
+
+    <h4>③ 두 값을 곱하면 원하는 확률</h4>
+    <div class="formula-block">
+      P(1이 2번, 2가 1번, 6이 1번)<br>
+      = (가능한 순서 12개) × (순서 하나의 확률 μ₁²μ₂μ₆)<br>
+      = 12μ₁²μ₂μ₆
+    </div>
+    <p>공정한 주사위라면 모든 μₖ=1/6이므로 결과는 <strong>12×(1/6)⁴ = 1/108</strong>이다.</p>
+
+    <div class="key">
+      Multinomial PMF는 결국 <strong>“같은 횟수를 만드는 순서의 수 × 그중 특정 순서 하나의 확률”</strong>이다. 앞의 팩토리얼 항은 순서를 세고, 뒤의 거듭제곱 항은 그 순서의 확률을 계산한다.
+    </div>
+
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="example">
+동전 7번 던져 앞 3·뒤 4가 나올 확률: 조합 ₇C₃ = 35가지 순서가 있고, 각 순서의 확률은 (½)³(½)⁴ = (½)⁷ = 1/128. 따라서 35/128 ≈ 0.273. 여기서 P(H), P(T)를 <strong>"이미 안다(½)"</strong>고 가정한 게 핵심 — §10에서 이 가정이 뒤집힌다.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: 동전(2사건) → 주사위(K사건), 그리고 PMF의 두 조각</div>
+  <svg viewBox="0 0 800 290">
+    <defs>
+      <marker id="arrCoin" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- Binomial -->
+    <circle cx="100" cy="70" r="30" fill="#f9e79f" stroke="#b8860b" stroke-width="2"/>
+    <text x="100" y="76" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">동전</text>
+    <text x="100" y="120" text-anchor="middle" font-size="11" fill="#2c3e50">2 사건: H, T</text>
+    <text x="100" y="138" text-anchor="middle" font-size="11" fill="#7f8c8d">m₁, m₂</text>
+    <text x="100" y="158" text-anchor="middle" font-size="10" fill="#16a085">Binomial</text>
+    <!-- 화살표 -->
+    <line x1="150" y1="90" x2="210" y2="90" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCoin)"/>
+    <text x="180" y="80" text-anchor="middle" font-size="10" fill="#7f8c8d">사건 K개로</text>
+    <!-- Multinomial die -->
+    <rect x="230" y="48" width="48" height="44" fill="#aed6f1" stroke="#2c3e50" stroke-width="2"/>
+    <text x="254" y="76" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">주사위</text>
+    <text x="254" y="120" text-anchor="middle" font-size="11" fill="#2c3e50">K 사건: 1~6</text>
+    <text x="254" y="138" text-anchor="middle" font-size="11" fill="#7f8c8d">m₁, …, mₖ</text>
+    <text x="254" y="158" text-anchor="middle" font-size="10" fill="#16a085">Multinomial</text>
+    <!-- PMF 분해 박스 -->
+    <rect x="340" y="40" width="430" height="130" fill="#fdfdfd" stroke="#bdc3c7" rx="8"/>
+    <text x="555" y="65" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">PMF = (순서의 수) × (그 순서의 확률)</text>
+    <rect x="360" y="85" width="180" height="60" fill="#fff3cd" stroke="#b8860b" rx="6"/>
+    <text x="450" y="110" text-anchor="middle" font-size="13" fill="#2c3e50">N! / (m₁!⋯mₖ!)</text>
+    <text x="450" y="132" text-anchor="middle" font-size="10" fill="#7f8c8d">조합 계수 (경우의 수)</text>
+    <text x="555" y="120" text-anchor="middle" font-size="20" fill="#2c3e50">×</text>
+    <rect x="575" y="85" width="175" height="60" fill="#d1f2eb" stroke="#16a085" rx="6"/>
+    <text x="662" y="110" text-anchor="middle" font-size="13" fill="#2c3e50">∏ μₖ^(mₖ)</text>
+    <text x="662" y="132" text-anchor="middle" font-size="10" fill="#7f8c8d">각 사건 확률의 곱</text>
+    <text x="400" y="210" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">동전은 K=2인 multinomial의 특수 경우(=binomial). 일반 multinomial로 가면 사건만 K개로 늘 뿐 구조는 똑같다.</text>
+    <text x="400" y="232" text-anchor="middle" font-size="11" fill="#c0392b">파라미터 = 각 사건의 확률 μ₁…μₖ &nbsp;|&nbsp; 랜덤변수 = 각 사건의 개수 m₁…mₖ</text>
+  </svg>
+  <div class="figure-caption">multinomial PMF는 늘 두 조각의 곱: "몇 가지 순서로 나오나(조합)" × "그 한 순서가 나올 확률(∏μₖ^mₖ)".</div>
+</div>
+
+<!-- ===== 📜 PAGE 1 HANDWRITING BOX (after §9, ≈30:00) ===== -->
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 30:00 시점] 종이 위에 남은 모습 — 손글씨 1페이지 완성본 재현</div>
+  <svg viewBox="0 0 800 940">
+    <defs>
+      <pattern id="gridP1" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+      <marker id="arrP1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect width="800" height="940" fill="#fdfdfa"/>
+    <rect width="800" height="940" fill="url(#gridP1)"/>
+
+    <!-- 상단: Graphical Model 분류 -->
+    <text x="40" y="48" font-family="Cambria, serif" font-style="italic" font-size="24" fill="#2c3e50">Graphical Model</text>
+    <!-- 큰 중괄호 -->
+    <path d="M 285 30 Q 300 75 300 105 Q 300 135 315 180" stroke="#2c3e50" stroke-width="1.6" fill="none"/>
+    <text x="330" y="48" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">BN</text>
+    <line x1="385" y1="42" x2="470" y2="42" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrP1)"/>
+    <text x="485" y="48" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">D·A·CT</text>
+    <text x="330" y="150" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">MRF (Markov Random Field)</text>
+    <path d="M 470 165 Q 470 185 490 195" stroke="#2c3e50" stroke-width="1.4" fill="none"/>
+    <text x="500" y="200" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">Undirected Graph</text>
+    <!-- 빨간 펜: 적분 조건 -->
+    <text x="40" y="195" font-family="Caveat, cursive" font-style="italic" font-size="26" fill="#e74c3c">∫ p(x) dx = 1</text>
+    <!-- 구분선 -->
+    <line x1="40" y1="225" x2="760" y2="223" stroke="#2c3e50" stroke-width="2"/>
+
+    <!-- BN 트리 그래프 -->
+    <circle cx="150" cy="290" r="22" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <circle cx="100" cy="370" r="20" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <circle cx="210" cy="370" r="20" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <circle cx="170" cy="450" r="20" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <circle cx="255" cy="450" r="20" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <line x1="138" y1="308" x2="110" y2="352" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrP1)"/>
+    <line x1="165" y1="308" x2="200" y2="352" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrP1)"/>
+    <line x1="205" y1="388" x2="178" y2="432" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrP1)"/>
+    <line x1="222" y1="386" x2="248" y2="432" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrP1)"/>
+    <!-- BN 식들 -->
+    <text x="400" y="300" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">P(x) = P(x₁, x₂, x₃, x₄, x₅)</text>
+    <text x="430" y="345" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">= P(x₁) P(x₂|x₁) P(x₃|x₂,x₁)</text>
+    <text x="470" y="378" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">P(x₄|x₁…x₃) P(x₅|x₁…x₄)</text>
+    <text x="420" y="448" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">= P(x₁) P(x₂|x₁) P(x₃|x₁) P(x₄|x₃) P(x₅|x₃)</text>
+
+    <!-- 무방향 삼각 그래프 -->
+    <circle cx="80" cy="540" r="16" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <text x="55" y="535" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">x₁</text>
+    <circle cx="190" cy="540" r="16" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <text x="210" y="535" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">x₂</text>
+    <circle cx="110" cy="615" r="16" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <text x="80" y="635" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">x₃</text>
+    <circle cx="210" cy="615" r="16" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <line x1="96" y1="540" x2="174" y2="540" stroke="#2c3e50" stroke-width="1.6"/>
+    <line x1="184" y1="553" x2="120" y2="603" stroke="#2c3e50" stroke-width="1.6"/>
+    <line x1="184" y1="551" x2="204" y2="601" stroke="#2c3e50" stroke-width="1.6"/>
+    <line x1="126" y1="615" x2="194" y2="615" stroke="#2c3e50" stroke-width="1.6"/>
+    <!-- 무방향 식 -->
+    <text x="370" y="555" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">P(x) = P(x₁, x₂, x₃, x₄)</text>
+    <text x="400" y="600" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">→ = P(x₁, x₂) P(x₂, x₃, x₄)</text>
+
+    <!-- 점선 구분 -->
+    <line x1="40" y1="660" x2="760" y2="658" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="10,8"/>
+
+    <!-- Multinomial 섹션 -->
+    <text x="40" y="700" font-family="Cambria, serif" font-style="italic" font-size="24" fill="#2c3e50">Multinomial Distribution &nbsp;(Binomial)</text>
+    <!-- 주사위 + 동전 스케치 -->
+    <path d="M 70 745 l 36 0 l 0 30 l -36 0 z M 70 745 l 12 -12 l 36 0 l -12 12 M 106 745 l 12 -12 l 0 30 l -12 12" fill="none" stroke="#2c3e50" stroke-width="1.6"/>
+    <ellipse cx="155" cy="760" rx="22" ry="9" fill="none" stroke="#2c3e50" stroke-width="1.6"/>
+    <path d="M 185 760 q 20 -14 40 0" stroke="#2c3e50" stroke-width="1.4" fill="none" marker-end="url(#arrP1)"/>
+    <!-- 우측 중괄호 + 설명 -->
+    <path d="M 245 735 Q 230 775 245 815" stroke="#2c3e50" stroke-width="1.6" fill="none"/>
+    <text x="260" y="748" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">two events / H.T</text>
+    <text x="260" y="778" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">R.V. &nbsp; m₁, m₂</text>
+    <text x="380" y="772" font-family="Caveat, cursive" font-style="italic" font-size="15" fill="#2c3e50">← # of T events</text>
+    <text x="300" y="812" font-family="Caveat, cursive" font-style="italic" font-size="15" fill="#2c3e50">↑ # of H events</text>
+
+    <!-- PMF 식 (좌) -->
+    <text x="40" y="858" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">P(m₁, m₂, …, mₖ | μ₁, …, μₖ)</text>
+    <text x="55" y="892" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">= ( N ; m₁,…,mₖ ) ∏ₖ₌₁ᴷ μₖ^(mₖ)</text>
+    <text x="55" y="925" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">= N! / (m₁! m₂! ⋯ mₖ!) · ∏ₖ₌₁ᴷ μₖ^(mₖ)</text>
+    <!-- 동전 예시 (우) -->
+    <text x="470" y="858" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">P(m₁=3, m₂=4)</text>
+    <text x="490" y="888" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">= ₇C₃ P(H)³ P(T)⁴</text>
+    <text x="470" y="922" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">· P(H) = ½ , &nbsp; P(T) = ½</text>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">
+    강의 00:35에 "Graphical Model" 분류(BN ← D.A.CT, MRF → Undirected Graph)로 페이지를 열고 → 13:00경 <strong>빨간 펜으로 ∫p(x)dx=1</strong>(PDF 조건)을 강조 → 05:35~14:46 동안 BN 트리 그래프와 chain rule 분해(긴 조건 → 부모만 남는 짧은 조건)를 적고 → 14:46~20:42 무방향 삼각 그래프와 P(x₁,x₂)P(x₂,x₃,x₄) 분해 → 21:10부터 점선 아래로 "Multinomial Distribution" 섹션을 시작해 주사위·동전 스케치, m₁·m₂ 정의, PMF 일반형과 7번 중 앞3뒤4 예시(28:00경)까지. 이 한 페이지가 약 30분에 걸쳐 채워졌고, 다음 페이지(불공정 주사위 테이블)로 넘어간다.
+  </div>
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. 두 관점 — 확률 계산(고교) vs 파라미터 추정(ML) <span class="timestamp">30:48</span></h2>
+
+<p>이 절이 오늘 강의의 <strong>철학적 전환점</strong>이다. 고등학교 확률에서는 확률 테이블을 <strong>이미 안다</strong>고 가정하고 특정 사건의 확률을 계산했다. 머신러닝은 그 화살표를 <strong>거꾸로</strong> 돌린다 — 데이터만 있고, 확률 테이블을 <strong>추정</strong>한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[30:48 ~ 31:50]</span>
+  <div class="english">"In the high school probability class, usually we assume that I have some probability — we define P(H) and P(T) with specific numbers in advance, right? And after assuming this probability we just calculated the probability for specific events. But in the generative method setting, those are the parameters — that means we want to estimate μ₁ to μₖ from the data."</div>
+  <div class="korean">"고등학교 확률 시간엔 보통 어떤 확률을 이미 가지고 있다고 가정해요 — P(H), P(T)를 구체적 숫자로 <strong>미리 정해</strong> 두죠. 그 확률을 가정한 다음, 특정 사건의 확률을 그냥 계산했어요. 그런데 generative 방법 세팅에서는 그것들이 <strong>파라미터</strong>예요. 즉 우리는 μ₁부터 μₖ까지를 <strong>데이터로부터 추정</strong>하고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 고교 = "확률을 알고 → 사건 확률 계산"(순방향). ML = "사건(데이터)을 보고 → 확률을 추정"(역방향). 같은 multinomial 식을 쓰지만 무엇이 주어지고 무엇을 구하는지가 정반대다.</span>
+</div>
+
+<p>교수님은 <strong>불공정한 주사위(unfair die)</strong>로 고교식 계산을 먼저 보여 준다. 종이 위(📜 2페이지)에 확률 테이블을 그린다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[32:25 ~ 34:15]</span>
+  <div class="english">"Usually we assume I have some information related to this probability table. For example, if I have an unfair die, the probability will not be [uniform]. So maybe P(x=1) is 1/12, and 1/6, 1/12, 1/3, 1/6, 1/6 — the summation should be equal to 1. If we assume I have this probability table, then we can calculate some probabilities. For example, if I observe this sequence (1,1,2,2,4,4,4), the probability will be 7! / (2!2!3!) times P-values..."</div>
+  <div class="korean">"보통 이 확률 테이블에 대한 정보를 가지고 있다고 가정해요. 예를 들어 불공정한 주사위라면 확률이 균등하지 않겠죠. P(x=1) = 1/12, 그다음 1/6, 1/12, 1/3, 1/6, 1/6 — 다 더하면 1이 돼야 해요. 이 확률 테이블을 안다고 가정하면 어떤 확률을 계산할 수 있어요. 예를 들어 (1,1,2,2,4,4,4) 시퀀스를 관측하면, 그 확률은 7! / (2!2!3!) 에 각 확률을 곱한 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 불공정 주사위 테이블(합=1)을 "안다"고 치고, 특정 7개 시퀀스의 확률을 multinomial 식으로 계산. 1이 2번·2가 2번·4가 3번이니 조합은 7!/(2!2!3!), 확률은 (1/12)²(1/6)²(1/3)³. 이게 순방향(고교) 계산.</span>
+</div>
+
+<div class="formula-block">
+  <strong>불공정 주사위 테이블</strong> (합 = 1)<br>
+  P(1)=1/12, P(2)=1/6, P(3)=1/12, P(4)=1/3, P(5)=1/6, P(6)=1/6<br><br>
+  <strong>시퀀스 (1,1,2,2,4,4,4) 의 확률</strong><br>
+  = 7! / (2! 2! 3!) · (1/12)² · (1/6)² · (1/3)³
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[34:15 ~ 35:33]</span>
+  <div class="english">"From the generative method perspective, we have only this kind of event — so I toss the dice multiple times, first trial I observed 1, 1, 2, 2, 4, 5, something like this. So I have a bunch of observations, and from this observation I want to estimate this probability table. So the goal is different. From the machine learning perspective we observed a bunch of events, a bunch of trials. What I want to estimate is the probability consisting of μ₁, μ₂, ... μₖ. The most important point here is that μ₁ to μₖ are unknown — those are the unknown information we should estimate from the data."</div>
+  <div class="korean">"generative 방법 관점에서는 우리에게 이런 사건들만 있어요 — 주사위를 여러 번 던져서 첫 시행에 1, 1, 2, 2, 4, 5 이런 식으로 관측한 거죠. 관측값 한 무더기가 있고, 이 관측으로부터 확률 테이블을 <strong>추정</strong>하고 싶어요. 그래서 목표가 달라요. 머신러닝 관점에서 우리는 사건 한 무더기, 시행 한 무더기를 관측했고, 추정하고 싶은 건 μ₁, μ₂, …, μₖ로 이루어진 확률이에요. <strong>가장 중요한 건 μ₁부터 μₖ가 미지수(unknown)</strong>라는 거예요 — 데이터에서 추정해야 할 모르는 정보죠."</div>
+  <span class="interpret">💬 풀어쓰면: 머신러닝에서 μₖ는 "주어진 값"이 아니라 "구해야 할 미지수". 데이터(관측한 눈들)만 손에 쥐고, 그 뒤에 숨은 확률 테이블을 역추적한다. 이게 §11~12 MLE의 출발점.</span>
+</div>
+
+<table>
+  <tr><th>관점</th><th>고등학교 확률 (순방향)</th><th>머신러닝 / Generative (역방향)</th></tr>
+  <tr><td><strong>주어진 것</strong></td><td>확률 테이블 μ₁…μₖ (이미 앎)</td><td>데이터(관측한 사건들) m₁…mₖ</td></tr>
+  <tr><td><strong>구하는 것</strong></td><td>특정 시퀀스의 확률</td><td><strong>확률 테이블 μ₁…μₖ (추정)</strong></td></tr>
+  <tr><td><strong>μₖ의 정체</strong></td><td>알려진 상수</td><td>미지수 (unknown)</td></tr>
+  <tr><td><strong>방향</strong></td><td>확률 → 사건 확률</td><td>사건(데이터) → 확률</td></tr>
+  <tr><td><strong>도구</strong></td><td>multinomial 대입 계산</td><td>MLE (최대우도추정)</td></tr>
+</table>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: 화살표를 거꾸로 — 같은 식, 정반대 방향</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arrPersp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+      <marker id="arrPerspR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#c0392b"/>
+      </marker>
+    </defs>
+    <!-- 고교 -->
+    <text x="200" y="40" text-anchor="middle" font-size="13" fill="#3498db" font-weight="bold">고등학교 (순방향)</text>
+    <rect x="60" y="55" width="130" height="55" fill="#d6eaf8" stroke="#3498db" rx="6"/>
+    <text x="125" y="80" text-anchor="middle" font-size="12" fill="#2c3e50">확률 테이블</text>
+    <text x="125" y="98" text-anchor="middle" font-size="11" fill="#7f8c8d">μ₁…μₖ 안다</text>
+    <line x1="195" y1="82" x2="265" y2="82" stroke="#3498db" stroke-width="2.5" marker-end="url(#arrPersp)"/>
+    <rect x="270" y="55" width="130" height="55" fill="#eaf2f8" stroke="#3498db" rx="6"/>
+    <text x="335" y="80" text-anchor="middle" font-size="12" fill="#2c3e50">사건 확률</text>
+    <text x="335" y="98" text-anchor="middle" font-size="11" fill="#7f8c8d">계산</text>
+    <!-- ML -->
+    <text x="200" y="160" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">머신러닝 (역방향)</text>
+    <rect x="270" y="175" width="130" height="55" fill="#fdecea" stroke="#c0392b" rx="6"/>
+    <text x="335" y="200" text-anchor="middle" font-size="12" fill="#2c3e50">데이터(사건들)</text>
+    <text x="335" y="218" text-anchor="middle" font-size="11" fill="#7f8c8d">m₁…mₖ 관측</text>
+    <line x1="265" y1="202" x2="195" y2="202" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrPerspR)"/>
+    <rect x="60" y="175" width="130" height="55" fill="#fadbd8" stroke="#c0392b" rx="6"/>
+    <text x="125" y="200" text-anchor="middle" font-size="12" fill="#2c3e50">확률 테이블</text>
+    <text x="125" y="218" text-anchor="middle" font-size="11" fill="#7f8c8d">μ̂₁…μ̂ₖ 추정</text>
+    <!-- 오른쪽 요약 -->
+    <rect x="470" y="70" width="290" height="140" fill="#fffbf0" stroke="#e67e22" rx="8"/>
+    <text x="615" y="100" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">같은 multinomial 식</text>
+    <text x="615" y="125" text-anchor="middle" font-size="12" fill="#7f8c8d">단지 "무엇이 주어지고</text>
+    <text x="615" y="145" text-anchor="middle" font-size="12" fill="#7f8c8d">무엇을 구하느냐"가 뒤집힘</text>
+    <text x="615" y="178" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">ML: 데이터 → 확률 테이블</text>
+    <text x="615" y="198" text-anchor="middle" font-size="11" fill="#7f8c8d">이 역방향이 "학습(learning)"</text>
+  </svg>
+  <div class="figure-caption">고교는 확률을 알고 사건 확률을 구한다. ML은 사건(데이터)을 보고 확률을 거꾸로 추정한다 — 이 역방향이 곧 "학습".</div>
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. 데이터에서 파라미터 추정 — MLE 셋업 <span class="timestamp">36:18</span></h2>
+
+<p>이제 역방향(추정)을 실제로 어떻게 하는지로 들어간다. Gaussian과 똑같은 방식이다: 데이터 점들을 모으고, 그로부터 파라미터를 추정한다. multinomial에서 "데이터 점"은 곧 <strong>시행으로 관측한 사건들</strong>이고, 추정 대상은 <strong>확률 테이블 자체</strong>다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[36:18 ~ 37:29]</span>
+  <div class="english">"If we assume continuous random variables, we can assume a Gaussian distribution — each point represents the data, right? So we have a bunch of data points, and from these data points we should estimate the μ and covariance parameters. Similar to this, for the multinomial distribution estimation process we should also have some data points — a series of event trials. So that will be our data set: from the series of trial events we should estimate the probabilities. More specifically, you should estimate the probability table itself."</div>
+  <div class="korean">"연속 랜덤 변수를 가정하면 Gaussian 분포를 가정할 수 있고, 각 점이 데이터를 나타내죠. 데이터 점이 한 무더기 있고, 그 점들로부터 μ와 공분산 파라미터를 추정해요. 이와 비슷하게, multinomial 분포 추정 과정에서도 데이터 점 — 즉 <strong>일련의 시행 사건들(series of event trials)</strong> — 이 있어야 해요. 그게 우리 데이터셋이고, 그 시행 사건들로부터 확률을 추정해야 해요. 더 구체적으로는 <strong>확률 테이블 자체를 추정</strong>하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Gaussian에서 "데이터 점 → μ, Σ"였듯이, multinomial에서는 "시행 사건들 → 확률 테이블". 추정의 결과물이 매끈한 곡선이 아니라 칸칸이 채워진 테이블이라는 점만 다르다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[37:29 ~ 38:47]</span>
+  <div class="english">"I have totally N number of data points. Among any events, I can count the number of events corresponding to each event — maybe m₁ number of head events can be observed, m₂ number of [tail] events, something like this. So m₁, m₂, ..., mₖ represent the number of events for the data set. And that's the whole information I have — from these data points I want to estimate [the parameters]. So we should construct our hypothesis: usually we can assume the multinomial distribution. There are K number of parameters and I want to estimate those parameters. Similar to the Gaussian, we should define the objective function, which will be the likelihood function."</div>
+  <div class="korean">"총 N개의 데이터 점이 있어요. 사건들 중에서 각 사건에 해당하는 개수를 셀 수 있죠 — 앞면 사건 m₁개, 뒷면 사건 m₂개, 이런 식으로요. 그래서 m₁, m₂, …, mₖ가 데이터셋의 사건 개수를 나타내요. 그게 내가 가진 정보의 전부예요 — 이 데이터 점들로부터 (파라미터를) 추정하고 싶어요. 그래서 가설(hypothesis)을 세워야 하는데, 보통 multinomial 분포를 가정해요. 파라미터가 K개 있고, 그 파라미터를 추정하고 싶어요. Gaussian과 비슷하게, 목적 함수 — likelihood 함수 — 를 정의해야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 내 손에 있는 정보 = 각 사건의 개수 m₁…mₖ (총합 N). 모델 = multinomial(파라미터 μ₁…μₖ). 다음 할 일 = likelihood라는 목적 함수를 세워 최대화. 정확히 Gaussian MLE와 같은 레일.</span>
+</div>
+
+<div class="key">
+multinomial MLE의 재료: <strong>데이터 = 각 사건의 개수 (m₁, …, mₖ), 총 N = Σmₖ</strong> / <strong>모델 = multinomial(파라미터 μ₁, …, μₖ)</strong> / <strong>목표 = likelihood 최대화로 μ̂ₖ 찾기.</strong> Gaussian에서 데이터가 "점"이었다면 여기선 "개수"다.
+</div>
+
+<details class="toggle-section">
+  <summary>❓ [의문] 데이터가 왜 m₁,…,mₖ라는 “개수”가 되고, 거기서 μ₁,…,μₖ를 어떻게 추정하나요? <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>교수님 설명의 핵심은 <strong>관측한 결과를 종류별로 세어서, 각 결과의 실제 확률을 추정한다</strong>는 것이다. 주사위를 10번 던져 다음과 같은 원시 데이터를 얻었다고 해보자.</p>
+
+    <div class="formula-block">
+      관측 순서: 1, 2, 1, 3, 2, 1, 6, 2, 1, 4<br>
+      전체 데이터 수: N = 10
+    </div>
+
+    <p>데이터 점 하나는 주사위를 <strong>한 번 던져 관측한 결과 하나</strong>다. 따라서 위에는 총 10개의 데이터 점이 있다. 이제 결과별로 몇 번 나왔는지 세면 다음과 같다.</p>
+
+    <table>
+      <tr><th>주사위 결과 k</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+      <tr><td><strong>관측 개수 mₖ</strong></td><td>4</td><td>3</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+    </table>
+
+    <div class="formula-block">
+      (m₁, m₂, m₃, m₄, m₅, m₆) = (4, 3, 1, 1, 0, 1)<br>
+      N = m₁ + m₂ + m₃ + m₄ + m₅ + m₆ = 10
+    </div>
+
+    <h4>① 우리가 알고 있는 것: 관측 개수 mₖ</h4>
+    <p><strong>mₖ</strong>는 결과 k가 데이터에서 실제로 관측된 횟수다. 예를 들어 1이 네 번 나왔으므로 m₁=4이고, 5는 한 번도 나오지 않았으므로 m₅=0이다. 이것은 데이터를 세기만 하면 바로 알 수 있는 값이다.</p>
+
+    <h4>② 우리가 모르는 것: 실제 확률 μₖ</h4>
+    <p><strong>μₖ</strong>는 이 주사위를 한 번 던졌을 때 결과 k가 나올 실제 확률이다. 예를 들어 μ₁은 1이 나올 확률이다. 주사위가 공정한지 불공정한지 모르므로 이 확률들은 처음에는 알 수 없다.</p>
+
+    <table>
+      <tr><th>구분</th><th>기호</th><th>예시</th><th>역할</th></tr>
+      <tr><td><strong>관측 데이터</strong></td><td>m₁,…,m₆</td><td>(4,3,1,1,0,1)</td><td>이미 알고 있는 개수</td></tr>
+      <tr><td><strong>모델 파라미터</strong></td><td>μ₁,…,μ₆</td><td>처음에는 모름</td><td>데이터로 추정할 확률</td></tr>
+    </table>
+
+    <h4>③ MLE로 μₖ를 추정</h4>
+    <p>multinomial 분포를 모델로 가정하고, 관측된 개수가 가장 그럴듯하게 나오는 확률표를 찾는다. likelihood를 최대화하면 다음 결과를 얻는다.</p>
+
+    <div class="formula-block">
+      μ̂ₖ = mₖ / N<br><br>
+      (μ̂₁, μ̂₂, μ̂₃, μ̂₄, μ̂₅, μ̂₆)<br>
+      = (4/10, 3/10, 1/10, 1/10, 0/10, 1/10)<br>
+      = (0.4, 0.3, 0.1, 0.1, 0, 0.1)
+    </div>
+
+    <p>즉, 10번 중 1이 네 번 관측됐으므로 1이 나올 확률을 0.4로 추정한다. 이는 <strong>관측 비율을 실제 확률의 추정값으로 사용하는 것</strong>이다.</p>
+
+    <h4>④ 왜 관측 순서가 아니라 개수만 사용하는가?</h4>
+    <p>multinomial 모델이 묻는 것은 “어떤 순서로 나왔는가?”가 아니라 <strong>“각 결과가 총 몇 번 나왔는가?”</strong>이다. 다음 두 데이터는 순서는 다르지만 개수는 같다.</p>
+
+    <div class="formula-block">
+      A: 1, 1, 2, 1, 2<br>
+      B: 2, 1, 1, 2, 1<br><br>
+      둘 다 (m₁, m₂) = (3, 2)
+    </div>
+
+    <p>독립적으로 같은 조건에서 반복 시행했다고 가정하면 순서를 바꿔도 μ₁³μ₂²라는 확률 곱은 같다. 따라서 파라미터 μ를 추정할 때는 결과별 총개수만 있으면 된다. 교수님의 <strong>“그게 내가 가진 정보의 전부”</strong>라는 말은 이 모델에서 개수만으로 필요한 정보를 요약할 수 있다는 뜻이다.</p>
+
+    <div class="key">
+      전체 흐름은 <strong>관측 순서 → 결과별 개수 mₖ → 각 결과의 확률 μₖ 추정</strong>이다. Gaussian에서는 데이터 점으로 평균·공분산을 찾고, multinomial에서는 관측 개수로 확률 테이블을 찾는다.
+    </div>
+
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. Likelihood + Log + Lagrange — 그리고 닫힌 해 μ̂ₖ = mₖ/N <span class="timestamp">38:47</span></h2>
+
+<p>이제 오늘의 수학적 클라이맥스. likelihood를 세우고 → log를 씌워 곱을 합으로 풀고 → 제약(Σμₖ=1)을 Lagrange 승수로 묶고 → 편미분해서 닫힌 해를 뽑는다. 결과는 거짓말처럼 단순하다.</p>
+
+<h3>12-1. Likelihood = PMF 자체, 그리고 log</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[39:37 ~ 41:16]</span>
+  <div class="english">"We will use the maximum likelihood estimation method, so we can use the same function. This will be the likelihood function itself — the PMF (probability mass function) for this distribution will be the likelihood function itself. The same as for the Gaussian distribution. So the PMF function will be the likelihood function. And the role is: I want to find the arguments which make this probability the maximum value. We know that inside this PMF function there is a very complex multiplication term, so the log function can be used — the log-likelihood function can be optimized to solve this problem. The solution will be the same as applying the log function to the original function. So I want to maximize this log-likelihood function."</div>
+  <div class="korean">"우리는 최대우도추정(MLE) 방법을 쓸 거예요. 그래서 같은 함수를 쓸 수 있어요. 이게 곧 likelihood 함수 그 자체예요 — 이 분포의 <strong>PMF(확률 질량 함수)가 곧 likelihood 함수</strong>죠. Gaussian과 똑같아요. PMF 함수가 likelihood 함수가 되는 거예요. 역할은: 이 확률을 <strong>최대로</strong> 만드는 인자(argument)를 찾고 싶은 거예요. 이 PMF 안에는 아주 복잡한 곱셈 항이 있으니까 <strong>log 함수</strong>를 쓸 수 있어요 — log-likelihood를 최적화해서 이 문제를 풀죠. 해(solution)는 원래 함수에 log를 씌운 것과 같아요. 그래서 이 log-likelihood를 최대화하고 싶어요."</div>
+  <span class="interpret">💬 풀어쓰면: likelihood = 데이터를 PMF에 그대로 넣은 값. 곱(∏)이 잔뜩이라 미분이 지옥이니, log를 씌워 곱을 합(Σ)으로 바꾼다. log는 단조증가라 최댓값 위치(argmax)는 안 변한다 — 공짜로 미분이 쉬워진다.</span>
+</div>
+
+<div class="formula-block">
+  <strong>Likelihood (= PMF 자체):</strong><br>
+  L(μ) = P(m₁,…,mₖ | μ₁,…,μₖ) = ( N! / (m₁!⋯mₖ!) ) ∏ₖ μₖ^(mₖ)<br><br>
+  <strong>Log-likelihood (곱 → 합):</strong><br>
+  ln L = ln( N! / (m₁!⋯mₖ!) ) + Σₖ mₖ ln μₖ<br>
+  <span style="color:#f39c12; font-size:0.82em;">앞 항은 μ와 무관한 상수 → argmax에 영향 없음. 핵심은 Σₖ mₖ ln μₖ</span>
+</div>
+
+<h3>12-2. 제약 Σμₖ = 1 → Lagrange 승수</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[41:16 ~ 42:30]</span>
+  <div class="english">"Actually there's one more constraint related to the multinomial distribution. Can you guess the constraint? There is a constraint for the μₖ. So we have one constraint, which means we should think about a constrained optimization problem. If we have some constraint, then we can apply the Lagrange multiplier, right? So the constraint equation can be added or subtracted with the original objective function."</div>
+  <div class="korean">"사실 multinomial에는 제약(constraint)이 하나 더 있어요. 뭔지 추측할 수 있나요? μₖ에 대한 제약이에요. 제약이 하나 있으니 <strong>제약 최적화(constrained optimization)</strong> 문제로 생각해야 해요. 제약이 있으면 <strong>Lagrange 승수(Lagrange multiplier)</strong>를 적용할 수 있죠. 제약 식을 원래 목적 함수에 더하거나 빼는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 확률이니까 다 더하면 1 — Σμₖ = 1 이라는 제약이 숨어 있다. 그냥 최대화하면 μₖ를 무한히 키우려 들 테니, Lagrange 승수 λ로 "합=1" 조건을 목적 함수에 묶어 넣는다.</span>
+</div>
+
+<div class="formula-block">
+  <strong>제약:</strong> &nbsp; Σₖ₌₁ᴷ μₖ = 1<br><br>
+  <strong>Lagrangian (제약을 λ로 묶음):</strong><br>
+  L = ln P(m₁,…,mₖ | μ) + λ ( Σₖ₌₁ᴷ μₖ − 1 )<br>
+  &nbsp;&nbsp;&nbsp;= Σₖ mₖ ln μₖ + λ ( Σₖ μₖ − 1 ) &nbsp; <span style="color:#f39c12; font-size:0.82em;">(상수항 생략)</span>
+</div>
+
+<h3>12-3. 편미분 → 닫힌 해</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[43:23 ~ 45:19]</span>
+  <div class="english">"This is my objective function and I have K number of parameters. The next step is the partial derivative. Take the derivative of this equation with respect to each parameter, and we can check the closed-form solution for each partial derivative — if we can derive the equation, that will be a very good solution. Even though there are so many terms inside the objective function, the partial derivatives will be very simple. If we apply the log function to the [multinomial], we will have only a very simple summation term."</div>
+  <div class="korean">"이게 내 목적 함수이고 파라미터가 K개 있어요. 다음 단계는 <strong>편미분(partial derivative)</strong>이에요. 각 파라미터에 대해 이 식을 미분하고, 각 편미분에 대한 <strong>닫힌 해(closed-form solution)</strong>를 확인할 수 있어요 — 식을 끌어낼 수 있으면 아주 좋은 해죠. 목적 함수 안에 항이 아무리 많아도 편미분은 아주 단순해요. multinomial에 log를 씌우면 아주 단순한 합(summation) 항만 남으니까요."</div>
+  <span class="interpret">💬 풀어쓰면: log 덕분에 목적 함수가 Σmₖ ln μₖ + λ(Σμₖ−1)로 단순해졌다. μₖ로 편미분하면 mₖ/μₖ + λ만 남는다. 항이 K개여도 각각 똑같은 꼴이라 한 번에 푼다.</span>
+</div>
+
+<div class="formula-block">
+  <strong>① μₖ로 편미분 → 0:</strong><br>
+  ∂L/∂μₖ = mₖ · (1/μₖ) + λ = 0 &nbsp;⟹&nbsp; <span style="background:#34495e; color:#f1c40f; padding:1px 6px;">μₖ = − mₖ / λ</span><br><br>
+  <strong>② 제약 Σμₖ = 1 대입 → λ 결정:</strong><br>
+  Σₖ μₖ = − (1/λ) Σₖ mₖ = 1 &nbsp;⟹&nbsp; λ = − Σₖ mₖ = − N<br><br>
+  <strong>③ λ = −N 다시 대입 → 최종 닫힌 해:</strong><br>
+  <span style="background:#16a085; color:white; padding:2px 10px; border-radius:4px; font-size:1.1em;">μ̂ₖ = mₖ / N</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[45:57 ~ 47:17]</span>
+  <div class="english">"The μₖ summation should be equal to 1, and I know μₖ is minus mₖ over λ. So from those two equations we can calculate the optimal solution — the optimal parameter μₖ hat is just nₖ over N. Interestingly, λ is just the total number of events, which is N. So the meaning is also very interesting: μₖ hat is the number of events for each case over the total events. So very similar to the mean or average."</div>
+  <div class="korean">"μₖ의 합이 1이어야 하고, μₖ = −mₖ/λ 인 걸 알아요. 이 두 식으로부터 최적해를 계산할 수 있어요 — 최적 파라미터 <strong>μ̂ₖ는 그냥 mₖ/N</strong>이에요. 흥미롭게도 λ는 그냥 전체 사건 수, 즉 N이에요. 의미도 아주 흥미로워요: <strong>μ̂ₖ는 각 경우의 사건 수를 전체 사건 수로 나눈 것</strong> — 평균(mean/average)과 아주 비슷하죠."</div>
+  <span class="interpret">💬 풀어쓰면: 복잡한 유도 끝에 나온 답이 "그 눈이 나온 횟수 ÷ 전체 횟수" — 그냥 <strong>상대 빈도</strong>다. 주사위 6000번에 1이 1000번이면 μ̂₁ = 1000/6000 = 1/6. 우리가 직관적으로 "이렇게 추정하면 되겠지" 하던 게 MLE의 정답임이 증명된 셈.</span>
+</div>
+
+<div class="key">
+multinomial MLE의 최종 결론: <strong>μ̂ₖ = mₖ / N (그 사건이 나온 개수 ÷ 전체 개수 = 상대 빈도).</strong> Gaussian에서 μ̂ = 경험 평균이었던 것과 똑같이, 여기서도 답은 "데이터가 직접 말해 주는 빈도". 복잡한 Lagrange·편미분은 이 직관을 <em>증명</em>하는 과정이었을 뿐.</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: Multinomial MLE 파이프라인 — 5단계로 μ̂ₖ = mₖ/N</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="arrMLE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 5 단계 박스 세로 -->
+    <rect x="40" y="30" width="720" height="44" fill="#3498db" rx="8"/>
+    <text x="60" y="52" fill="white" font-weight="bold" font-size="13">① Likelihood = PMF 자체</text>
+    <text x="60" y="68" fill="#eaf2f8" font-size="11">L(μ) = (N!/∏mₖ!) ∏ μₖ^(mₖ)</text>
+    <line x1="400" y1="74" x2="400" y2="90" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMLE)"/>
+    <rect x="40" y="92" width="720" height="44" fill="#9b59b6" rx="8"/>
+    <text x="60" y="114" fill="white" font-weight="bold" font-size="13">② log 씌우기 (곱 → 합)</text>
+    <text x="60" y="130" fill="#f4ecf7" font-size="11">ln L = Σ mₖ ln μₖ + (상수)</text>
+    <line x1="400" y1="136" x2="400" y2="152" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMLE)"/>
+    <rect x="40" y="154" width="720" height="44" fill="#e67e22" rx="8"/>
+    <text x="60" y="176" fill="white" font-weight="bold" font-size="13">③ 제약 Σμₖ=1 → Lagrange λ</text>
+    <text x="60" y="192" fill="#fdebd0" font-size="11">L = Σ mₖ ln μₖ + λ(Σμₖ − 1)</text>
+    <line x1="400" y1="198" x2="400" y2="214" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMLE)"/>
+    <rect x="40" y="216" width="720" height="44" fill="#e74c3c" rx="8"/>
+    <text x="60" y="238" fill="white" font-weight="bold" font-size="13">④ μₖ 편미분 = 0</text>
+    <text x="60" y="254" fill="#fadbd8" font-size="11">mₖ/μₖ + λ = 0 → μₖ = −mₖ/λ, &nbsp;그리고 Σμₖ=1 → λ = −N</text>
+    <line x1="400" y1="260" x2="400" y2="276" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMLE)"/>
+    <rect x="40" y="278" width="720" height="44" fill="#16a085" rx="8"/>
+    <text x="400" y="306" text-anchor="middle" fill="white" font-weight="bold" font-size="16">⑤ 닫힌 해: &nbsp; μ̂ₖ = mₖ / N &nbsp; (상대 빈도)</text>
+  </svg>
+  <div class="figure-caption">Gaussian MLE와 똑같은 5단 레일. 마지막 칸의 답 "개수/전체"는 우리가 평소 직관적으로 쓰던 빈도 그 자체다.</div>
+</div>
+
+<!-- ===== 📜 PAGE 2 HANDWRITING BOX (after §12, ≈51:00) ===== -->
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 51:00 시점] 손글씨 2페이지 완성본 재현 (불공정 주사위 + Multinomial MLE 유도)</div>
+  <svg viewBox="0 0 800 960">
+    <defs>
+      <pattern id="gridP2" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+      <marker id="arrP2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect width="800" height="960" fill="#fdfdfa"/>
+    <rect width="800" height="960" fill="url(#gridP2)"/>
+
+    <!-- 확률 테이블 -->
+    <line x1="55" y1="40" x2="430" y2="40" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="55" y1="80" x2="430" y2="80" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="55" y1="120" x2="430" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="55" y1="40" x2="55" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="115" y1="40" x2="115" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="167" y1="40" x2="167" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="219" y1="40" x2="219" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="271" y1="40" x2="271" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="323" y1="40" x2="323" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="375" y1="40" x2="375" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="430" y1="40" x2="430" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="68" y="66" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">X</text>
+    <text x="138" y="66" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">1</text>
+    <text x="190" y="66" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">2</text>
+    <text x="242" y="66" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">3</text>
+    <text x="294" y="66" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">4</text>
+    <text x="346" y="66" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">5</text>
+    <text x="398" y="66" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">6</text>
+    <text x="62" y="106" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">P(X=x)</text>
+    <text x="128" y="106" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">1/12</text>
+    <text x="184" y="106" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">1/6</text>
+    <text x="232" y="106" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">1/12</text>
+    <text x="290" y="106" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">1/3</text>
+    <text x="340" y="106" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">1/6</text>
+    <text x="392" y="106" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">1/6</text>
+    <text x="450" y="106" font-family="Caveat, cursive" font-style="italic" font-size="20" fill="#2c3e50">1</text>
+
+    <!-- 시퀀스 확률 -->
+    <text x="120" y="175" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">(1,1,2,2,4,4,4)</text>
+    <line x1="290" y1="170" x2="350" y2="170" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrP2)"/>
+    <text x="375" y="160" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">7!</text>
+    <line x1="370" y1="168" x2="470" y2="168" stroke="#2c3e50" stroke-width="1.2"/>
+    <text x="372" y="188" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">2! 2! 3!</text>
+    <text x="490" y="178" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">(1/12)² (1/6)² (1/3)³</text>
+
+    <!-- 연속 분포 스케치 (P축, x축, 점선 구름) -->
+    <line x1="300" y1="240" x2="300" y2="430" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="285" y="250" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">P</text>
+    <line x1="200" y1="370" x2="520" y2="370" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrP2)"/>
+    <text x="530" y="375" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">x</text>
+    <ellipse cx="350" cy="350" rx="80" ry="65" fill="none" stroke="#2c3e50" stroke-width="1.2" stroke-dasharray="4,4"/>
+    <ellipse cx="350" cy="350" rx="50" ry="42" fill="none" stroke="#2c3e50" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="350" cy="350" r="2" fill="#2c3e50"/>
+
+    <!-- 구분선 -->
+    <line x1="40" y1="455" x2="760" y2="453" stroke="#2c3e50" stroke-width="2"/>
+
+    <!-- N events + 화살표 -->
+    <text x="330" y="495" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">m₁, m₂, …, mₖ</text>
+    <text x="520" y="495" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">⟹</text>
+    <text x="555" y="495" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">μ₁, μ₂, …, μₖ</text>
+    <rect x="50" y="478" width="100" height="34" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <text x="62" y="502" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">N events</text>
+
+    <!-- argmax + Lagrange -->
+    <text x="55" y="565" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">argmax</text>
+    <text x="55" y="590" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">μ₁,…,μₖ</text>
+    <path d="M 165 540 L 158 540 L 158 600 L 165 600" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="180" y="572" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">ln P(m₁,…,mₖ | μ₁,…,μₖ) + λ ( Σₖ₌₁ᴷ μₖ − 1 )</text>
+    <path d="M 690 540 L 697 540 L 697 600 L 690 600" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <!-- 제약 동그라미 + 화살표 -->
+    <ellipse cx="540" cy="650" rx="70" ry="22" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="540" y="657" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Σₖ₌₁ᴷ μₖ = 1</text>
+    <path d="M 560 600 Q 600 620 560 628" stroke="#2c3e50" stroke-width="1.2" fill="none" marker-end="url(#arrP2)"/>
+
+    <!-- 펼친 형태 -->
+    <text x="55" y="710" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">= argmax [ ln &nbsp;N!/(m₁!m₂!⋯mₖ!) &nbsp;∏ₖ₌₁ᴷ μₖ^(mₖ) + λ(Σμₖ−1) ]</text>
+
+    <!-- 편미분 -->
+    <text x="55" y="765" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">∂L/∂μₖ = ∂/∂μₖ ( Σₖ mₖ ln μₖ + λ(Σₖ₌₁ᴷ μₖ − 1) )</text>
+    <text x="120" y="805" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">= mₖ · (1/μₖ) + λ = 0</text>
+    <text x="230" y="845" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">μₖ = − mₖ / λ</text>
+    <line x1="225" y1="855" x2="380" y2="855" stroke="#2c3e50" stroke-width="1.4"/>
+
+    <!-- 제약 대입 → λ -->
+    <text x="40" y="900" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">Σₖ₌₁ᴷ μₖ = − Σₖ₌₁ᴷ mₖ/λ = 1 &nbsp; ⟹ &nbsp; λ = − Σₖ₌₁ᴷ mₖ = − N</text>
+    <!-- 최종 결과 (둥근 박스) -->
+    <rect x="430" y="918" width="190" height="38" rx="10" fill="none" stroke="#2c3e50" stroke-width="2.4"/>
+    <text x="525" y="944" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">μ̂ₖ = mₖ / N</text>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">
+    강의 32:00경 불공정 주사위 <strong>확률 테이블</strong>(합=1)로 시작 → 33:00 시퀀스 (1,1,2,2,4,4,4)의 확률을 7!/(2!2!3!)(1/12)²(1/6)²(1/3)³로 계산 → 36:00경 연속분포(점선 구름)를 옆에 그려 "연속은 Gaussian, 이산은 테이블"을 대비 → 구분선 아래로 <strong>N events</strong> 박스와 m→μ 화살표 → 39:00~46:00 동안 <strong>argmax + Lagrange</strong> 식을 세우고(제약 Σμₖ=1을 동그라미로 강조), log로 펼친 뒤 μₖ로 편미분 → μₖ = −mₖ/λ → 제약 대입으로 λ=−N → 마지막에 둥근 박스로 <strong>μ̂ₖ = mₖ/N</strong>을 강조. 이 한 페이지에 오늘 수학의 핵심이 다 들어간다.
+  </div>
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. ★ 핵심 직관 — 확률 테이블 자체가 이산 변수의 모델 <span class="timestamp">51:58</span></h2>
+
+<p>유도가 끝나자 교수님은 영어를 멈추고 한국어로 전환한다. 그리고 오늘 강의에서 <strong>가장 중요한 한 단락</strong>을 천천히, 두세 번 반복해 강조한다. "MLE 식을 푸는 것"보다 "이산 변수일 때 <strong>확률 테이블 그 자체가 모델</strong>"이라는 깨달음이 진짜 핵심이라는 것이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[51:58 ~ 53:11]</span>
+  <div class="korean">"MLE 잘 이해했죠. 제가 이거 지난번에도 한 번 강조했던 건데, 보통 이제 사람들이 <strong>연속 변수에 대한 함수를 모델 가설로 세우고 그 함수에 포함된 파라미터를 estimation 하는 데에는 익숙</strong>한데, 생각보다 우리가 가진 변수 중엔 <strong>이산(discrete) 변수가 많고</strong>, 그 이산 변수를 어떻게 다뤄야 되는지 정확하게 모르는 사람이 되게 많아요. 그게 진짜 이 사람이 제대로 공부를 한 사람인가 아닌가를 판가름하는 하나의 지표가 되는데 — 이산 변수일 때 쓰는 모델이 뭔지 알고, 이산 변수일 때 probability 모델링을 한다는 게 뭔지를 정확히 알아야 돼요. 이산 변수일 때에는 <strong>저 확률 테이블을 채우는 것 자체가 학습하는 거예요.</strong>"</div>
+  <span class="interpret">💬 풀어쓰면: 많은 사람이 "연속 변수 + Gaussian + 파라미터 추정"엔 익숙해도 "이산 변수를 확률로 모델링한다"는 게 뭔지 흐릿하게 안다. 교수님은 이걸 "제대로 공부했는지 가르는 지표"라고까지 말한다. 정답: <strong>이산 변수의 학습 = 확률 테이블 채우기.</strong></span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[53:11 ~ 54:07]</span>
+  <div class="korean">"그러니까 연속 변수일 때에는 내가 가우시안을 가져간다고 하면 그 가우시안 함수를 정확하게 딱 찾으면 다 되는 건데, 이산 변수라고 하면 <strong>확률 테이블을 다 찾을 수 있으면 되는 거예요.</strong> 그 확률 테이블 자체가 이산 변수에 대한 확률 모델이에요. 그걸 이제 정확히 알아야 돼요. 그걸 모르는 사람이 너무 많아요. 확률 테이블이 뭐냐면, 이산 변수가 가질 수 있는 모든 경우의 수를 축으로 나열해서 각각의 경우에 대한 카운트를 세우는 거잖아요. 확률 모델로서 멀티노미얼을 가져간다고 하면, 그 확률 테이블을 이렇게 <strong>평균으로 그냥 estimation 해서 채울 수가 있어요.</strong> 내 모델이 멀티노미얼이다라고 가정을 하면, 그 확률 테이블은 그냥 m₁을 N으로 나누고 m₂를 N으로 나누고…"</div>
+  <span class="interpret">💬 풀어쓰면: 연속 ↔ "가우시안 함수(μ,σ)를 찾으면 끝", 이산 ↔ "확률 테이블을 채우면 끝". 그리고 multinomial을 가정하면 그 테이블 채우기가 바로 mₖ/N(평균/빈도). §12의 수학이 여기서 "그래서 테이블을 이렇게 채우면 된다"로 착지한다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: 이산 변수의 "모델" = 확률 테이블, 그 테이블을 mₖ/N으로 채운다</div>
+  <svg viewBox="0 0 800 290">
+    <defs>
+      <marker id="arrTable" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 데이터 (관측) -->
+    <text x="110" y="40" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">① 데이터 (관측한 눈들)</text>
+    <rect x="30" y="55" width="160" height="100" fill="#fdecea" stroke="#e74c3c" rx="6"/>
+    <text x="110" y="82" text-anchor="middle" font-size="13" fill="#2c3e50">1,1,2,4,4,4,6,…</text>
+    <text x="110" y="108" text-anchor="middle" font-size="11" fill="#7f8c8d">총 N = 6000번 시행</text>
+    <text x="110" y="132" text-anchor="middle" font-size="11" fill="#7f8c8d">각 눈의 개수 mₖ를 셈</text>
+    <!-- 화살표 -->
+    <line x1="195" y1="105" x2="255" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrTable)"/>
+    <text x="225" y="95" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">mₖ/N</text>
+    <!-- 확률 테이블 -->
+    <text x="470" y="40" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">② 확률 테이블 = 이산 변수의 "모델"</text>
+    <g font-family="-apple-system, sans-serif">
+      <rect x="270" y="55" width="400" height="40" fill="#34495e"/>
+      <rect x="270" y="95" width="400" height="40" fill="#eafaf1"/>
+      <line x1="270" y1="55" x2="270" y2="135" stroke="#2c3e50"/>
+      <line x1="336" y1="55" x2="336" y2="135" stroke="#bdc3c7"/>
+      <line x1="402" y1="55" x2="402" y2="135" stroke="#bdc3c7"/>
+      <line x1="468" y1="55" x2="468" y2="135" stroke="#bdc3c7"/>
+      <line x1="534" y1="55" x2="534" y2="135" stroke="#bdc3c7"/>
+      <line x1="600" y1="55" x2="600" y2="135" stroke="#bdc3c7"/>
+      <line x1="670" y1="55" x2="670" y2="135" stroke="#2c3e50"/>
+      <text x="303" y="80" text-anchor="middle" fill="white" font-size="13">1</text>
+      <text x="369" y="80" text-anchor="middle" fill="white" font-size="13">2</text>
+      <text x="435" y="80" text-anchor="middle" fill="white" font-size="13">3</text>
+      <text x="501" y="80" text-anchor="middle" fill="white" font-size="13">4</text>
+      <text x="567" y="80" text-anchor="middle" fill="white" font-size="13">5</text>
+      <text x="635" y="80" text-anchor="middle" fill="white" font-size="13">6</text>
+      <text x="303" y="120" text-anchor="middle" fill="#2c3e50" font-size="12">m₁/N</text>
+      <text x="369" y="120" text-anchor="middle" fill="#2c3e50" font-size="12">m₂/N</text>
+      <text x="435" y="120" text-anchor="middle" fill="#2c3e50" font-size="12">m₃/N</text>
+      <text x="501" y="120" text-anchor="middle" fill="#2c3e50" font-size="12">m₄/N</text>
+      <text x="567" y="120" text-anchor="middle" fill="#2c3e50" font-size="12">m₅/N</text>
+      <text x="635" y="120" text-anchor="middle" fill="#2c3e50" font-size="12">m₆/N</text>
+    </g>
+    <text x="470" y="155" text-anchor="middle" font-size="11" fill="#7f8c8d">각 칸을 "개수/전체"로 채우면 = 이산 변수의 확률 모델 완성</text>
+    <!-- 대비 메시지 -->
+    <rect x="120" y="195" width="560" height="75" fill="#fffbf0" stroke="#e67e22" rx="8"/>
+    <text x="400" y="222" text-anchor="middle" font-size="13" fill="#2c3e50">연속 변수: 가우시안 <tspan font-weight="bold">함수</tspan>(μ, σ²)를 찾으면 끝</text>
+    <text x="400" y="248" text-anchor="middle" font-size="13" fill="#2c3e50">이산 변수: 확률 <tspan font-weight="bold">테이블</tspan>(각 칸 = mₖ/N)을 채우면 끝</text>
+  </svg>
+  <div class="figure-caption">교수님이 두 번 반복한 핵심: 이산 변수에서 "모델"은 함수가 아니라 <em>테이블</em>이고, 그 테이블을 채우는 것이 곧 학습이다.</div>
+</div>
+
+<p>교수님은 이 추상적인 말을 <strong>주사위 6000번</strong>이라는 구체적 숫자로 못박는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[54:07 ~ 54:59]</span>
+  <div class="korean">"예를 들면 내가 주사위를 6천 번 던졌어요. 6천 번 던졌는데 1이 1천 번 나오고, 2가 1천 번, 3이 1천 번… 다 1천 번씩 나오면, 아 각각의 면이 나올 확률이 6분의 1이구나 — 우리가 estimation 하는 거잖아요. 그런 당연한 과정을 멀티노미얼로 계산해 보는 거거든요. 그런데 내 주사위가 페어 주사위인 줄 알았는데, 6천 번을 던졌더니 500번, 1500번, 천 번, 천 번, 천 번, 천 번 이렇게 나왔을 수도 있잖아. 그럼 각각의 면이 나올 확률이 똑같이 페어하게 6분의 1이 아닌 거잖아. 지금 그런 걸 하겠다는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 6000번에 각 눈이 1000번씩이면 μ̂ₖ = 1000/6000 = 1/6 → 공정한 주사위. 그런데 (500, 1500, 1000, 1000, 1000, 1000)이 나오면 μ̂₁ = 1/12, μ̂₂ = 1/4… → 불공정한 주사위. 데이터가 페어/불공정을 스스로 드러낸다. 우리가 "당연히 이렇게 추정하지" 하던 게 바로 multinomial MLE.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[54:59 ~ 56:00]</span>
+  <div class="korean">"이 주사위가 어떤 모양을 가졌는지 나는 모르는데, 그 주사위를 던져서 나오는 observation만 가지고 있어요. 관측된 결과들, 사건에 대한 결과들이 그냥 있는 거고, 그걸 가지고 각각의 면이 나올 확률을 맞추는 게 우리가 하고 싶은 거예요 — 머신러닝 관점에서. 내가 멀티노미얼이라고 내 모델을 세웠다고 하면, 그냥 전체 6천 번 중에 1이 나왔던 개수를 6000으로 나눈 게 첫 번째 면이 나올 확률이 되는 거예요. 만약에 내가 멀티노미얼이 아닌 다른 걸로 가정했으면 확률 테이블이 바뀌겠죠. 그래도 목표는 확률 테이블을 채우는 거예요. <strong>확률 테이블이 이산 변수에 대한 확률 모델이니까,</strong> 가우시안 했을 때 μ, σ 찾는 것처럼 — 이산 변수는 확률 테이블 찾는 거 그 자체."</div>
+  <span class="interpret">💬 풀어쓰면: 한 학기 ML의 본질을 이산 버전으로 압축한 문장. "주사위 속(진짜 확률)은 모르고 관측만 있다 → 관측으로 확률 테이블을 역추적한다." 모델을 multinomial로 잡으면 그 역추적이 mₖ/N. 모델을 바꾸면 테이블 채우는 공식만 바뀔 뿐, "테이블을 채운다"는 목표는 불변.</span>
+</div>
+
+<div class="example">
+주사위 6000번 관측 → 모델별 결과 비교:<br>
+• <strong>(1000,1000,1000,1000,1000,1000)</strong> → μ̂ₖ = 1/6 전부 → "공정한 주사위"라고 데이터가 말함<br>
+• <strong>(500,1500,1000,1000,1000,1000)</strong> → μ̂₁=1/12, μ̂₂=1/4, 나머지 1/6 → "불공정"이라고 데이터가 말함<br>
+어느 쪽이든 우리가 한 일은 똑같다: 관측 개수를 6000으로 나눠 <strong>테이블을 채운 것</strong>.
+</div>
+
+<div class="key">
+오늘 강의에서 <strong>딱 하나만 기억한다면 이것</strong>: 연속 변수의 모델은 "함수(가우시안)"이고 이산 변수의 모델은 "<strong>확률 테이블</strong>"이다. multinomial을 가정하면 그 테이블은 <strong>μ̂ₖ = mₖ/N(빈도)</strong>로 채워진다. "확률 테이블을 채우는 것 = 이산 변수의 학습" — 교수님이 세 번 반복한 문장.
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. Markov Random Field — Undirected Graphical Model <span class="timestamp">56:29</span></h2>
+
+<p>multinomial detour가 끝났다. 도구함에 "이산 변수용 분포(multinomial)"를 채웠으니, 이제 §7에서 멈췄던 무방향 그래프 이야기로 <strong>합류</strong>한다. 무방향 그래프 모델의 정식 이름이 드디어 나온다 — <strong>Markov Random Field(MRF)</strong>.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[56:29 ~ 57:42]</span>
+  <div class="english">"The multinomial is the most popular function used for the discrete random variable, and the Gaussian is the [PDF] for the continuous random variable, right? So for both [cases] we discussed two most popular functions that can be used as your hypothesis or model. And now you are ready to discuss about the undirected graphical model. The graphical model using the undirected graph — usually in this case we call it Markov Random Field."</div>
+  <div class="korean">"multinomial은 이산 랜덤 변수에 가장 많이 쓰이는 함수이고, Gaussian은 연속 랜덤 변수를 위한 (밀도) 함수죠. 그래서 두 경우 모두에 대해, 가설이나 모델로 쓸 수 있는 가장 대표적인 함수 두 개를 다룬 거예요. 이제 여러분은 <strong>무방향 그래프 모델</strong>을 논할 준비가 됐어요. 무방향 그래프를 쓰는 graphical model — 이 경우 보통 <strong>Markov Random Field(MRF)</strong>라고 불러요."</div>
+  <span class="interpret">💬 풀어쓰면: 왜 multinomial을 끼워 넣었나? MRF의 변수가 이산일 수도 있으니, 그때 쓸 분포를 미리 챙겨둔 것. 이제 도구가 다 모였으니 본론(MRF)으로. 무방향 그래프 모델 = MRF, 이 이름을 꼭 기억.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[57:53 ~ 58:52]</span>
+  <div class="english">"Okay, I want to estimate the joint distribution of x. I don't know about the [causal] distribution, and I have some prior knowledge related to my problem, and the priors can be represented with this undirected graph — because there is no causal relationship, but I have only correlation information on my features. Then I can use this undirected graph representation to denote my priors. So what should I do? I want to check some independencies between random variables / input features to reduce the number of parameters."</div>
+  <div class="korean">"자, 나는 x의 <strong>결합 분포를 추정</strong>하고 싶어요. 인과 분포는 모르고, 내 문제에 대한 어떤 사전 지식이 있는데, 그 사전 지식(priors)을 이 <strong>무방향 그래프</strong>로 표현할 수 있어요 — 인과 관계는 없고 특징들 사이의 <strong>상관 정보만</strong> 있으니까요. 그러면 이 무방향 그래프 표현으로 내 사전 지식을 나타낼 수 있죠. 그럼 뭘 해야 할까요? 파라미터 수를 줄이기 위해 랜덤 변수(입력 특징)들 사이의 <strong>독립성(independence)</strong>을 확인하고 싶어요."</div>
+  <span class="interpret">💬 풀어쓰면: MRF의 작업 흐름은 BN과 판박이 — ① 결합 분포 추정이 목표, ② 사전 지식(상관)을 무방향 그래프로 표현, ③ 그래프에서 독립성을 읽어 파라미터를 줄인다. 다음 절(§15)이 바로 "그래프에서 독립성을 어떻게 읽나"이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: MRF의 작업 흐름 — BN과 같은 3단계</div>
+  <svg viewBox="0 0 800 180">
+    <defs>
+      <marker id="arrMRF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="55" width="210" height="75" fill="#16a085" rx="8"/>
+    <text x="135" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① 목표</text>
+    <text x="135" y="108" text-anchor="middle" fill="#d1f2eb" font-size="11">결합 분포 P(x) 추정</text>
+    <line x1="245" y1="92" x2="290" y2="92" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrMRF)"/>
+    <rect x="295" y="55" width="210" height="75" fill="#16a085" rx="8"/>
+    <text x="400" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② 사전 지식 표현</text>
+    <text x="400" y="108" text-anchor="middle" fill="#d1f2eb" font-size="11">상관 → 무방향 그래프</text>
+    <line x1="510" y1="92" x2="555" y2="92" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrMRF)"/>
+    <rect x="560" y="55" width="210" height="75" fill="#16a085" rx="8"/>
+    <text x="665" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ 독립성 읽기</text>
+    <text x="665" y="108" text-anchor="middle" fill="#d1f2eb" font-size="11">엣지 → 파라미터 ↓</text>
+    <text x="400" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">Markov Random Field = 무방향 그래프 위의 generative 모델</text>
+    <text x="400" y="160" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">BN과 글자 그대로 같은 3단계 — 다른 건 ③에서 읽는 독립성 규칙과 ②의 엣지 의미(상관)뿐.</text>
+  </svg>
+  <div class="figure-caption">MRF도 "추정 → 그래프로 표현 → 독립성으로 절약"의 3단계. 무방향이라고 줄거리가 바뀌지 않는다.</div>
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. 독립성 규칙 — 엣지가 곧 의존성 <span class="timestamp">1:00:17</span></h2>
+
+<p>무방향 그래프에서 독립성을 읽는 규칙은 BN의 D-separation보다 훨씬 단순하다. <strong>"엣지가 있으면 의존, 없으면 (조건부) 독립"</strong> — 이 한 줄이 전부다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[1:00:17 ~ 1:01:58]</span>
+  <div class="english">"Just think about a direct edge between some of those — between x₁ and x₂. Those are directly connected with one edge, then those two variables are correlated. Think about x₁ and x₄: there's no direct edge, right? That means there's some conditional independency. And x₁ and x₅: there's no direct edge, so these two are independent. So conditional independence means with some condition there is some independence."</div>
+  <div class="korean">"이것들 사이의 직접 엣지를 생각해 봐요 — x₁과 x₂ 사이요. 이 둘이 엣지 하나로 직접 연결돼 있으면, 두 변수는 <strong>상관(correlated)</strong>이에요. x₁과 x₄를 봐요: 직접 엣지가 없죠? 그건 어떤 <strong>조건부 독립(conditional independency)</strong>이 있다는 뜻이에요. 그리고 x₁과 x₅: 직접 엣지가 없으니 이 둘은 독립이에요. 조건부 독립이란, 어떤 조건 하에서 독립이 성립한다는 뜻이죠."</div>
+  <span class="interpret">💬 풀어쓰면: 무방향 그래프 읽기 = 선이 그어졌나 안 그어졌나만 보면 된다. x₁—x₂ 선 있음 → 의존(상관). x₁⋯x₄ 선 없음 → (나머지를 조건으로) 독립. BN처럼 화살표 방향·충돌 노드를 따질 필요가 없어 훨씬 직관적.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:01:58 ~ 1:02:36]</span>
+  <div class="english">"So from the undirected graph, by checking the direct edge you can capture some conditional independences. If there is a direct edge, then those two are dependent. But if there's no direct edge, then those two are independent. So using this rule we can decompose the joint distribution into smaller functions, and you can reduce the number of parameters."</div>
+  <div class="korean">"그래서 무방향 그래프에서 직접 엣지를 확인하는 것만으로 조건부 독립을 포착할 수 있어요. 직접 엣지가 있으면 두 변수는 <strong>의존(dependent)</strong>, 직접 엣지가 없으면 두 변수는 <strong>독립(independent)</strong>. 이 규칙을 쓰면 결합 분포를 더 작은 함수들로 분해할 수 있고, 파라미터 수를 줄일 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 이 단순한 "엣지 = 의존" 규칙이 곧 파라미터 절약의 엔진. 엣지가 없는 쌍은 (나머지 조건 하에) 독립이라, 그 쌍을 한 항에 묶을 필요가 없어진다 → 결합 분포가 작은 조각들로 쪼개진다. 그 "조각"의 단위가 §16의 clique.</span>
+</div>
+
+<table>
+  <tr><th>두 변수 xᵢ, xⱼ</th><th>직접 엣지</th><th>관계</th><th>독립성 표기</th></tr>
+  <tr><td>연결됨 (예: x₁—x₃)</td><td>있음</td><td>의존 (dependent)</td><td>xᵢ ⊥̸ xⱼ | x∖{i,j}</td></tr>
+  <tr><td>안 연결됨 (예: x₁⋯x₅)</td><td>없음</td><td>조건부 독립</td><td>xᵢ ⊥ xⱼ | x∖{i,j}</td></tr>
+</table>
+
+<div class="formula-block">
+  <strong>무방향 그래프 독립성 규칙</strong><br>
+  직접 엣지 있음 &nbsp;⟹&nbsp; xᵢ ⊥̸ xⱼ | x∖{i,j} &nbsp;<span style="color:#e74c3c;">(의존)</span><br>
+  직접 엣지 없음 &nbsp;⟹&nbsp; xᵢ ⊥ xⱼ | x∖{i,j} &nbsp;<span style="color:#2ecc71;">(조건부 독립)</span><br><br>
+  <span style="color:#f39c12; font-size:0.85em;">예) 종이 위 그래프: &nbsp; x₁ ⊥̸ x₃ | {x₂,x₄,x₅} &nbsp;(연결됨) &nbsp;|&nbsp; x₁ ⊥ x₅ | x₃ &nbsp;(안 연결됨)</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: 엣지 한 줄로 읽는 의존 vs 독립</div>
+  <svg viewBox="0 0 800 280">
+    <!-- 왼쪽: 의존 -->
+    <rect x="30" y="30" width="350" height="220" fill="#fdecea" stroke="#e74c3c" rx="8"/>
+    <text x="205" y="58" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">엣지 있음 → 의존</text>
+    <circle cx="130" cy="130" r="26" fill="#16a085"/>
+    <text x="130" y="136" text-anchor="middle" fill="white" font-weight="bold" font-size="15">x₁</text>
+    <circle cx="280" cy="130" r="26" fill="#16a085"/>
+    <text x="280" y="136" text-anchor="middle" fill="white" font-weight="bold" font-size="15">x₃</text>
+    <line x1="156" y1="130" x2="254" y2="130" stroke="#2c3e50" stroke-width="3"/>
+    <text x="205" y="120" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">직접 연결</text>
+    <text x="205" y="185" text-anchor="middle" font-size="13" fill="#2c3e50">x₁ ⊥̸ x₃ | 나머지</text>
+    <text x="205" y="210" text-anchor="middle" font-size="11" fill="#7f8c8d">서로 (조건부) 의존 — 한 항에 묶임</text>
+    <!-- 오른쪽: 독립 -->
+    <rect x="420" y="30" width="350" height="220" fill="#eafaf1" stroke="#2ecc71" rx="8"/>
+    <text x="595" y="58" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">엣지 없음 → 독립</text>
+    <circle cx="520" cy="130" r="26" fill="#16a085"/>
+    <text x="520" y="136" text-anchor="middle" fill="white" font-weight="bold" font-size="15">x₁</text>
+    <circle cx="670" cy="130" r="26" fill="#16a085"/>
+    <text x="670" y="136" text-anchor="middle" fill="white" font-weight="bold" font-size="15">x₅</text>
+    <line x1="546" y1="130" x2="644" y2="130" stroke="#bdc3c7" stroke-width="2" stroke-dasharray="6,5"/>
+    <text x="595" y="120" text-anchor="middle" font-size="12" fill="#27ae60" font-weight="bold">연결 없음</text>
+    <text x="595" y="185" text-anchor="middle" font-size="13" fill="#2c3e50">x₁ ⊥ x₅ | x₃</text>
+    <text x="595" y="210" text-anchor="middle" font-size="11" fill="#7f8c8d">조건부 독립 — 따로 떼어 절약</text>
+  </svg>
+  <div class="figure-caption">무방향 그래프 독립성은 "선이 있나 없나"가 전부. 선 없는 쌍은 떼어낼 수 있어 결합 분포가 작은 조각으로 분해된다.</div>
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. Clique 분해 — Maximal Clique <span class="timestamp">1:02:36</span></h2>
+
+<p>"엣지가 있으면 한 항에 묶는다"는 규칙을 그래프 전체로 확장하면, 결합 분포를 쪼개는 자연스러운 단위가 나온다 — 바로 <strong>clique(클릭/완전 부분그래프)</strong>다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[1:02:36 ~ 1:03:31]</span>
+  <div class="english">"So actually those two are some criterion or background theory to decompose the undirected graph. And there's a very simple rule to decompose the joint into the smaller ones. So to decompose the complex [joint] into the smaller one — have you heard about the clique? For this graph we can find a clique, which is a subgraph — a complete subgraph, which means all nodes are connected. That is the definition of the clique."</div>
+  <div class="korean">"방금 그 두 규칙(엣지 있음=의존 / 없음=독립)이 무방향 그래프를 분해하는 기준이자 배경 이론이에요. 그리고 결합 분포를 더 작은 것으로 쪼개는 아주 간단한 규칙이 있어요. 복잡한 결합 분포를 작은 것으로 분해하려면 — <strong>clique</strong> 들어봤어요? 이 그래프에서 clique를 찾을 수 있는데, clique는 <strong>부분그래프(subgraph)</strong>예요 — <strong>모든 노드가 서로 연결된</strong> 완전 부분그래프죠. 그게 clique의 정의예요."</div>
+  <span class="interpret">💬 풀어쓰면: clique = "내부의 모든 노드가 서로 빠짐없이 연결된 덩어리". 엣지가 곧 의존이니, clique 안의 노드들은 서로 다 얽혀 있어 한 함수(ψ)로 묶는 게 자연스럽다. 결합 분포를 clique 단위로 쪼갠다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:03:31 ~ 1:04:56]</span>
+  <div class="english">"From the left graph you can find a number of cliques — so this will be one clique. A clique can be extracted from the overall graph, and from these cliques I want to find the maximum clique. So I want to find the minimum number of combinations. To cover the original graph I should add two more smaller cliques. So using those three cliques you can cover the [whole graph] — that's the maximal clique. With those three cliques we can reconstruct the source graph. So based on the maximal clique we will define some probability-related function."</div>
+  <div class="korean">"왼쪽 그래프에서 여러 clique를 찾을 수 있어요 — 이게 하나의 clique죠. clique는 전체 그래프에서 뽑아낼 수 있고, 이 clique들 중에서 나는 <strong>maximal clique(최대 클릭)</strong>를 찾고 싶어요. 즉 <strong>최소 개수의 조합</strong>을 찾고 싶은 거예요. 원래 그래프를 덮으려면 더 작은 clique 두 개를 더해야 해요. 그 세 개의 clique를 쓰면 전체 그래프를 덮을 수 있고, 그게 maximal clique예요. 그 세 clique로 원래 그래프를 재구성할 수 있죠. 그래서 maximal clique를 기준으로 확률 관련 함수(ψ)를 정의할 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: clique는 많지만, 우리는 "가능한 한 큰 덩어리로, 가능한 한 적은 개수로" 전체 그래프를 덮고 싶다 → maximal clique. 이 maximal clique 하나하나에 ψ 함수를 하나씩 붙여서 결합 분포를 ∏ψ로 쓴다. (정규화 Z는 목요일.)</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[1:05:46 ~ 1:06:29]</span>
+  <div class="english">"So if we think about the Bayesian network problem, then the joint distribution will be decomposed into five functions — each is a probability function, and each function is a PDF itself. For the undirected graph we will find a number of cliques, and for each clique we will define some positive function to define the probability-related function. So that will be the next topic of Thursday's lecture."</div>
+  <div class="korean">"Bayesian network 문제를 생각하면, 결합 분포가 다섯 개의 함수로 분해되고 — 각각이 확률 함수이고, 각 함수가 그 자체로 PDF예요. 무방향 그래프에서는 여러 clique를 찾고, 각 clique마다 <strong>양의 함수(positive function)</strong>를 정의해서 확률 관련 함수를 만들 거예요. 그게 목요일 강의의 다음 주제가 될 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: BN = 노드별로 쪼갬 → 각 조각이 PDF (5개 함수, 다 합법). MRF = clique별로 쪼갬 → 각 조각이 "양의 함수"이긴 한데 PDF는 아님(ψ). 이 ψ들을 곱하고 Z로 정규화해 진짜 확률로 만드는 게 목요일.</span>
+</div>
+
+<div class="formula-block">
+  <strong>BN:</strong> &nbsp; P(x) = ∏ᵢ p(xᵢ | 부모ᵢ) &nbsp;&nbsp; <span style="color:#2ecc71;">노드별 · 각 p는 PDF (5개 함수)</span><br><br>
+  <strong>MRF:</strong> &nbsp; P(x) = (1/Z) ∏_c ψ_c(x_c) &nbsp;&nbsp; <span style="color:#e74c3c;">maximal clique별 · 각 ψ는 양의 함수</span><br>
+  <span style="color:#f39c12; font-size:0.82em;">예) clique {x₁,x₂}, {x₁,x₃}, {x₃,x₄,x₅} → P(x) = (1/Z) ψ₁(x₁,x₂) ψ₂(x₁,x₃) ψ₃(x₃,x₄,x₅)</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: Clique 분해 — 작은 덩어리들로 그래프를 덮기 (Maximal Clique)</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 원본 그래프 (왼쪽) -->
+    <text x="150" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">원본 무방향 그래프</text>
+    <rect x="40" y="50" width="220" height="240" fill="#fdfdfd" stroke="#bdc3c7" rx="8"/>
+    <circle cx="120" cy="95" r="20" fill="#16a085"/><text x="120" y="101" text-anchor="middle" fill="white" font-size="13" font-weight="bold">x₁</text>
+    <circle cx="70" cy="165" r="20" fill="#16a085"/><text x="70" y="171" text-anchor="middle" fill="white" font-size="13" font-weight="bold">x₂</text>
+    <circle cx="170" cy="165" r="20" fill="#16a085"/><text x="170" y="171" text-anchor="middle" fill="white" font-size="13" font-weight="bold">x₃</text>
+    <circle cx="110" cy="250" r="20" fill="#16a085"/><text x="110" y="256" text-anchor="middle" fill="white" font-size="13" font-weight="bold">x₄</text>
+    <circle cx="210" cy="250" r="20" fill="#16a085"/><text x="210" y="256" text-anchor="middle" fill="white" font-size="13" font-weight="bold">x₅</text>
+    <line x1="107" y1="111" x2="83" y2="149" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="133" y1="110" x2="157" y2="150" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="165" y1="184" x2="125" y2="232" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="184" y1="180" x2="200" y2="232" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="128" y1="252" x2="192" y2="250" stroke="#2c3e50" stroke-width="2"/>
+    <!-- 화살표 -->
+    <text x="300" y="175" text-anchor="middle" font-size="22" fill="#2c3e50">→</text>
+    <text x="300" y="200" text-anchor="middle" font-size="10" fill="#7f8c8d">maximal</text>
+    <text x="300" y="213" text-anchor="middle" font-size="10" fill="#7f8c8d">clique로</text>
+    <!-- 분해 (오른쪽) -->
+    <text x="560" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">Maximal Clique 3개로 덮기</text>
+    <!-- clique 1: {x1,x2} -->
+    <rect x="360" y="60" width="120" height="70" fill="#fdecea" stroke="#e74c3c" stroke-width="2" rx="30"/>
+    <circle cx="395" cy="95" r="16" fill="#16a085"/><text x="395" y="100" text-anchor="middle" fill="white" font-size="11" font-weight="bold">x₁</text>
+    <circle cx="445" cy="95" r="16" fill="#16a085"/><text x="445" y="100" text-anchor="middle" fill="white" font-size="11" font-weight="bold">x₂</text>
+    <line x1="409" y1="95" x2="431" y2="95" stroke="#2c3e50" stroke-width="2"/>
+    <text x="420" y="148" text-anchor="middle" font-size="11" fill="#c0392b">ψ₁(x₁,x₂)</text>
+    <!-- clique 2: {x1,x3} -->
+    <rect x="510" y="60" width="120" height="70" fill="#fdecea" stroke="#e74c3c" stroke-width="2" rx="30"/>
+    <circle cx="545" cy="95" r="16" fill="#16a085"/><text x="545" y="100" text-anchor="middle" fill="white" font-size="11" font-weight="bold">x₁</text>
+    <circle cx="595" cy="95" r="16" fill="#16a085"/><text x="595" y="100" text-anchor="middle" fill="white" font-size="11" font-weight="bold">x₃</text>
+    <line x1="559" y1="95" x2="581" y2="95" stroke="#2c3e50" stroke-width="2"/>
+    <text x="570" y="148" text-anchor="middle" font-size="11" fill="#c0392b">ψ₂(x₁,x₃)</text>
+    <!-- clique 3: {x3,x4,x5} 삼각형 -->
+    <rect x="430" y="180" width="160" height="115" fill="#fff3cd" stroke="#b8860b" stroke-width="2.5" rx="10"/>
+    <circle cx="510" cy="210" r="16" fill="#16a085"/><text x="510" y="215" text-anchor="middle" fill="white" font-size="11" font-weight="bold">x₃</text>
+    <circle cx="470" cy="265" r="16" fill="#16a085"/><text x="470" y="270" text-anchor="middle" fill="white" font-size="11" font-weight="bold">x₄</text>
+    <circle cx="550" cy="265" r="16" fill="#16a085"/><text x="550" y="270" text-anchor="middle" fill="white" font-size="11" font-weight="bold">x₅</text>
+    <line x1="499" y1="223" x2="481" y2="252" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="521" y1="223" x2="539" y2="252" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="486" y1="265" x2="534" y2="265" stroke="#2c3e50" stroke-width="2"/>
+    <text x="510" y="290" text-anchor="middle" font-size="11" fill="#b8860b" font-weight="bold">ψ₃(x₃,x₄,x₅) — 최대</text>
+    <!-- 결과식 -->
+    <text x="650" y="220" font-size="12" fill="#2c3e50" font-weight="bold">P(x) =</text>
+    <text x="650" y="242" font-size="11" fill="#7f8c8d">(1/Z) ·</text>
+    <text x="650" y="262" font-size="11" fill="#c0392b">ψ₁ · ψ₂ · ψ₃</text>
+    <text x="650" y="285" font-size="10" fill="#b8860b">(Z는 목요일)</text>
+  </svg>
+  <div class="figure-caption">전체 그래프를 "내부가 다 연결된 가장 큰 덩어리(maximal clique)" 몇 개로 덮는다. 각 덩어리에 ψ를 하나씩 붙이면 결합 분포가 ∏ψ로 분해된다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>💭 [직관] 왜 하필 "완전히 연결된 덩어리(clique)"가 분해 단위일까? <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>§15의 규칙을 떠올리자: <strong>엣지가 있으면 의존, 없으면 독립.</strong> 그렇다면 "서로 모두 의존하는 변수 묶음"은 함부로 쪼갤 수 없다 — 떼어내면 그들 사이의 의존(엣지)을 버리는 셈이니까. 반대로 엣지가 <em>없는</em> 쌍은 독립이라 다른 항으로 분리해도 정보 손실이 없다.</p>
+    <p>그래서 "내부의 모든 노드가 서로 연결된 덩어리" = clique가 <strong>더는 쪼갤 수 없는 최소 의존 단위</strong>가 된다. maximal clique를 쓰는 이유는, 가능한 한 큰 덩어리로 묶어 <strong>함수(ψ)의 개수를 줄이기</strong> 위해서다 — 이것 역시 §4의 "파라미터 절약" 정신의 연장이다.</p>
+    <div class="formula-block">엣지 있음 = 의존 = 같은 ψ에 묶임 &nbsp;|&nbsp; 엣지 없음 = 독립 = 다른 ψ로 분리</div>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ===== 📜 PAGE 3 HANDWRITING BOX (after §16, ≈1:06:00) ===== -->
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 1:06:00 시점] 손글씨 3페이지 완성본 재현 (Multinomial 요약 + MRF 독립성 + Clique)</div>
+  <svg viewBox="0 0 800 1000">
+    <defs>
+      <pattern id="gridP3" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+    </defs>
+    <rect width="800" height="1000" fill="#fdfdfa"/>
+    <rect width="800" height="1000" fill="url(#gridP3)"/>
+
+    <!-- In Summary -->
+    <text x="40" y="48" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">In Summary.</text>
+    <text x="80" y="90" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">Multinomial Distribution</text>
+    <text x="80" y="135" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">P(m₁,…,mₖ | μ₁,…,μₖ) = ( N ; m₁,…,mₖ ) ∏ₖ₌₁ᴷ μₖ^(mₖ)</text>
+    <!-- 중괄호로 N 묶기 -->
+    <text x="80" y="185" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">m₁, …, mₖ</text>
+    <path d="M 80 198 Q 150 215 220 198" stroke="#2c3e50" stroke-width="1.3" fill="none"/>
+    <text x="145" y="232" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">N</text>
+    <text x="300" y="185" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">⟹ &nbsp; μ̂₁, …, μ̂ₖ</text>
+    <ellipse cx="320" cy="225" rx="35" ry="17" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="320" y="231" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">MLE</text>
+    <text x="80" y="270" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">( μ̂₁, …, μ̂ₖ ) = ( m₁/N , m₂/N , …, mₖ/N )</text>
+
+    <!-- 구분선 -->
+    <line x1="40" y1="300" x2="760" y2="298" stroke="#2c3e50" stroke-width="2"/>
+
+    <!-- Undirected Graphical Model -->
+    <text x="40" y="340" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">Undirected Graphical Model (⟹ Markov Random Field)</text>
+    <!-- 그래프 -->
+    <circle cx="130" cy="400" r="15" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <text x="148" y="392" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">x₁</text>
+    <circle cx="70" cy="455" r="15" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <text x="42" y="450" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">x₂</text>
+    <circle cx="175" cy="460" r="15" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <text x="195" y="455" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">x₃</text>
+    <circle cx="110" cy="520" r="15" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <text x="78" y="540" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">x₄</text>
+    <circle cx="205" cy="520" r="15" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+    <text x="225" y="525" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">x₅</text>
+    <line x1="122" y1="413" x2="166" y2="448" stroke="#2c3e50" stroke-width="1.6"/>
+    <line x1="168" y1="473" x2="118" y2="507" stroke="#2c3e50" stroke-width="1.6"/>
+    <line x1="183" y1="473" x2="200" y2="507" stroke="#2c3e50" stroke-width="1.6"/>
+    <line x1="125" y1="520" x2="190" y2="520" stroke="#2c3e50" stroke-width="1.6"/>
+    <text x="300" y="400" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">P(X) = P(x₁, x₂, x₃, x₄, x₅)</text>
+    <!-- 규칙 1 -->
+    <text x="300" y="455" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">If there is a direct edge btw xᵢ &amp; xⱼ</text>
+    <text x="340" y="485" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">⟹ &nbsp; xᵢ ⊥̸ xⱼ | x∖ᵢⱼ</text>
+    <!-- 빨간 펜 예시 -->
+    <text x="40" y="575" font-family="Caveat, cursive" font-style="italic" font-size="19" fill="#e74c3c">x₁ ⊥̸ x₃ | x₂, x₄, x₅</text>
+    <text x="40" y="605" font-family="Caveat, cursive" font-style="italic" font-size="19" fill="#e74c3c">x₁ ⊥ x₅ | x₃</text>
+    <!-- 규칙 2 -->
+    <text x="300" y="555" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">If there is no direct edge</text>
+    <text x="370" y="582" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">btw xᵢ &amp; xⱼ</text>
+    <text x="370" y="610" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">⟹ &nbsp; xᵢ ⊥ xⱼ | x∖ᵢⱼ</text>
+
+    <!-- 구분선 -->
+    <line x1="40" y1="650" x2="760" y2="648" stroke="#2c3e50" stroke-width="2"/>
+
+    <!-- Clique -->
+    <text x="40" y="710" font-family="Caveat, cursive" font-style="italic" font-size="30" fill="#2c3e50">Clique</text>
+    <!-- 원본 그래프 박스 (좌하단) -->
+    <rect x="45" y="740" width="130" height="150" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <circle cx="95" cy="775" r="11" fill="none" stroke="#2c3e50" stroke-width="1.6"/><text x="105" y="768" font-family="Cambria, serif" font-size="12" fill="#2c3e50">1</text>
+    <circle cx="70" cy="820" r="11" fill="none" stroke="#2c3e50" stroke-width="1.6"/><text x="48" y="818" font-family="Cambria, serif" font-size="12" fill="#2c3e50">2</text>
+    <circle cx="125" cy="820" r="11" fill="none" stroke="#2c3e50" stroke-width="1.6"/><text x="138" y="818" font-family="Cambria, serif" font-size="12" fill="#2c3e50">3</text>
+    <circle cx="80" cy="865" r="11" fill="none" stroke="#2c3e50" stroke-width="1.6"/>
+    <circle cx="135" cy="865" r="11" fill="none" stroke="#2c3e50" stroke-width="1.6"/>
+    <line x1="89" y1="784" x2="76" y2="811" stroke="#2c3e50" stroke-width="1.4"/>
+    <line x1="101" y1="784" x2="119" y2="811" stroke="#2c3e50" stroke-width="1.4"/>
+    <line x1="119" y1="829" x2="89" y2="856" stroke="#2c3e50" stroke-width="1.4"/>
+    <line x1="131" y1="830" x2="135" y2="854" stroke="#2c3e50" stroke-width="1.4"/>
+    <line x1="91" y1="865" x2="124" y2="865" stroke="#2c3e50" stroke-width="1.4"/>
+    <!-- 후보 clique들 (우측 줄) — 2-clique 빨간 동그라미 -->
+    <ellipse cx="245" cy="800" rx="28" ry="40" fill="none" stroke="#e74c3c" stroke-width="2"/>
+    <circle cx="245" cy="775" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="255" y="770" font-family="Cambria, serif" font-size="11" fill="#2c3e50">1</text>
+    <circle cx="245" cy="825" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="232" y="845" font-family="Cambria, serif" font-size="11" fill="#2c3e50">2</text>
+    <line x1="245" y1="784" x2="245" y2="816" stroke="#2c3e50" stroke-width="1.4"/>
+    <ellipse cx="320" cy="800" rx="30" ry="40" fill="none" stroke="#e74c3c" stroke-width="2"/>
+    <circle cx="312" cy="775" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="300" y="770" font-family="Cambria, serif" font-size="11" fill="#2c3e50">1</text>
+    <circle cx="332" cy="825" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="342" y="830" font-family="Cambria, serif" font-size="11" fill="#2c3e50">3</text>
+    <line x1="317" y1="784" x2="327" y2="816" stroke="#2c3e50" stroke-width="1.4"/>
+    <!-- 3-4 -->
+    <circle cx="400" cy="775" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="410" y="770" font-family="Cambria, serif" font-size="11" fill="#2c3e50">3</text>
+    <circle cx="400" cy="825" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="388" y="845" font-family="Cambria, serif" font-size="11" fill="#2c3e50">4</text>
+    <line x1="400" y1="784" x2="400" y2="816" stroke="#2c3e50" stroke-width="1.4"/>
+    <!-- 4-5 -->
+    <circle cx="470" cy="810" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="455" y="815" font-family="Cambria, serif" font-size="11" fill="#2c3e50">4</text>
+    <circle cx="510" cy="810" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="518" y="815" font-family="Cambria, serif" font-size="11" fill="#2c3e50">5</text>
+    <line x1="479" y1="810" x2="501" y2="810" stroke="#2c3e50" stroke-width="1.4"/>
+    <!-- 3-5 -->
+    <circle cx="575" cy="775" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="558" y="770" font-family="Cambria, serif" font-size="11" fill="#2c3e50">3</text>
+    <circle cx="600" cy="825" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="610" y="830" font-family="Cambria, serif" font-size="11" fill="#2c3e50">5</text>
+    <line x1="580" y1="784" x2="595" y2="816" stroke="#2c3e50" stroke-width="1.4"/>
+    <!-- 3-4-5 삼각형 (빨간 박스 = maximal) -->
+    <rect x="650" y="755" width="105" height="105" fill="none" stroke="#e74c3c" stroke-width="2.2"/>
+    <circle cx="700" cy="775" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="710" y="770" font-family="Cambria, serif" font-size="11" fill="#2c3e50">3</text>
+    <circle cx="672" cy="835" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="658" y="852" font-family="Cambria, serif" font-size="11" fill="#2c3e50">4</text>
+    <circle cx="730" cy="835" r="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="740" y="850" font-family="Cambria, serif" font-size="11" fill="#2c3e50">5</text>
+    <line x1="693" y1="783" x2="679" y2="827" stroke="#2c3e50" stroke-width="1.4"/>
+    <line x1="707" y1="783" x2="723" y2="827" stroke="#2c3e50" stroke-width="1.4"/>
+    <line x1="681" y1="835" x2="721" y2="835" stroke="#2c3e50" stroke-width="1.4"/>
+    <path d="M 640 760 Q 760 755 758 870" stroke="#2c3e50" stroke-width="1.3" fill="none"/>
+    <text x="400" y="930" text-anchor="middle" font-family="Caveat, cursive" font-style="italic" font-size="16" fill="#7f8c8d">↑ 빨간 표시 = maximal clique {1,2}·{1,3}·{3,4,5} 로 전체 그래프를 덮음</text>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">
+    강의 51:00경 "In Summary"로 multinomial MLE 결과(μ̂ₖ = mₖ/N)를 정리 → 57:00경 구분선 아래로 <strong>Undirected Graphical Model (⟹ Markov Random Field)</strong> 제목과 5-노드 그래프 → "엣지 있으면 의존(⊥̸) / 없으면 독립(⊥)" 두 규칙을 적고, <strong>빨간 펜으로 x₁⊥̸x₃|x₂,x₄,x₅ 와 x₁⊥x₅|x₃</strong> 예시 → 1:03:00경 또 구분선 아래로 <strong>Clique</strong>: 원본 그래프(좌)와 후보 부분그래프들을 죽 늘어놓고, 2-clique {1,2}·{1,3}와 3-clique {3,4,5}를 <strong>빨간 동그라미·박스</strong>로 골라 maximal clique를 표시. 이 한 페이지가 오늘 강의 마지막 시각 트랙이고, ψ·Z 정규화만 목요일로 남는다.
+  </div>
+</div>
+
+<!-- ============ SECTION 17 ============ -->
+<h2 id="sec17">17. 마무리 — ψ 함수로 PDF 흉내내기 (다음 강의 예고) <span class="timestamp">1:06:29</span></h2>
+
+<p>강의 막바지, 교수님은 다시 한국어로 전환해 오늘의 핵심 대비(BN의 행운 vs MRF의 숙제)를 한 번 더 정리한다. 이 단락이 곧 <strong>목요일(학기 마지막) 강의의 예고편</strong>이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:06:29 ~ 1:07:34]</span>
+  <div class="korean">"DAG(directed acyclic graph)로 정의가 되는 베이지안 네트워크로 하려는 건, 전체 조인트를 작은 함수들로 나누고 싶은 건데 — 베이지안 네트워크는 <strong>운이 좋아서 조인트도 PDF고, 걔를 쪼개는 애들도 그냥 probability function</strong>이에요. 우리가 스몰 p(small p)를 썼잖아요. 걔네들이 그냥 다 가우시안이라고 가정하고 있었잖아요. 근데 언디렉티드(undirected)도 내가 쪼개고 싶어요. 쪼개면 파라미터를 줄일 수 있으니까. 그래서 쪼개고 싶은데, 이제 쪼개는 거에 대한 룰이 이 <strong>maximal clique를 찾는 거</strong>고, 즉 clique마다 어떤 함수를 정의할 건데 — 얘는 clique마다 <strong>PDF를 정의할 수는 없어요.</strong>"</div>
+  <span class="interpret">💬 풀어쓰면: BN은 "운이 좋은" 케이스 — 쪼갠 조각이 그냥 다 PDF라 소문자 p로 떳떳이 쓴다. MRF도 똑같이 쪼개고 싶지만(파라미터 절약), 쪼개는 단위(clique)마다 붙이는 함수가 PDF가 못 된다. 그래서 §7의 ψ가 필요해진다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:07:34 ~ 1:08:36]</span>
+  <div class="korean">"베이전 네트워크는 운이 좋게 얘를 쪼개도 각각이 다 PDF거든요. 각각이 다 인테그랄(integral)을 취하면 1이 된다는 거예요. 그게 사실 숨겨져 있는 아주 큰 어드밴티지 — 그냥 chain rule을 적용하고 conditional independence를 적용해서 얻으면, 이 decompose된 작은 애들이 그냥 PDF라는 거예요. 그래서 인테그랄 조건을 신경 쓸 필요가 없어요. 근데 언더티드 그래프를 가지고 똑같이 쪼개면, 이 작은 애들은 PDF가 아니에요. 즉 요 조건(∫=1)을 만족시킬 수가 없어요. 그래서 걔를 우회하는 건데 — 얘가 PDF가 되려면 <strong>양의 함수여야 되고, 인테그랄 해서 1이 돼야</strong> 되니까, 그 조건을 만족시키도록 어떤 함수를 정의할 거예요. 아까 잠깐 얘기한 <strong>프사이(ψ)</strong>라고 하는 함수를 정의하고, 그 ψ는 양의 함수이고 걔가 모든 조합에 대해서 1이 된다는 걸 컨스트레인트(constraint)로 걸어서, PDF처럼 우리가 만들어 줄 거예요. 그게 이제 마지막이니까 — okay, then I'll see you on Thursday."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 결론이자 목요일 예고. BN의 숨은 행운 = "쪼갠 조각이 ∫=1을 자동으로 만족". MRF는 그게 안 되니, ψ(양의 함수)를 정의하고 "모든 조합의 합 = 1"이라는 제약(= 정규화 상수 Z)을 강제로 걸어 PDF처럼 만든다. 그 마지막 한 조각이 목요일 강의.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 오늘의 결론 — BN의 행운 vs MRF의 숙제(ψ + Z)</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrBNvsMRF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- BN 행운 -->
+    <rect x="30" y="30" width="350" height="240" fill="#eaf2f8" stroke="#3498db" rx="8"/>
+    <text x="205" y="58" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">BN — 운이 좋은 케이스 😊</text>
+    <text x="205" y="88" text-anchor="middle" font-size="12" fill="#2c3e50">노드별로 쪼갬 (chain rule + CI)</text>
+    <rect x="60" y="105" width="290" height="55" fill="#d1f2eb" stroke="#16a085" rx="6"/>
+    <text x="205" y="128" text-anchor="middle" font-size="12" fill="#2c3e50">각 조각 = p(xᵢ|부모) &nbsp;→&nbsp; ∫ p dx = 1 ✓</text>
+    <text x="205" y="148" text-anchor="middle" font-size="11" fill="#16a085">조각이 그냥 PDF (소문자 p)</text>
+    <text x="205" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">P(x) = ∏ p(xᵢ|부모ᵢ)</text>
+    <text x="205" y="220" text-anchor="middle" font-size="11" fill="#7f8c8d">적분 조건 신경 쓸 필요 없음</text>
+    <text x="205" y="245" text-anchor="middle" font-size="11" fill="#3498db" font-style="italic">→ 지난 시간까지 완료</text>
+    <!-- MRF 숙제 -->
+    <rect x="420" y="30" width="350" height="240" fill="#fdecea" stroke="#e74c3c" rx="8"/>
+    <text x="595" y="58" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">MRF — 한 단계 더 필요 🛠️</text>
+    <text x="595" y="88" text-anchor="middle" font-size="12" fill="#2c3e50">clique별로 쪼갬 (maximal clique)</text>
+    <rect x="450" y="105" width="290" height="55" fill="#fadbd8" stroke="#c0392b" rx="6"/>
+    <text x="595" y="128" text-anchor="middle" font-size="12" fill="#2c3e50">각 조각 = ψ(clique) &nbsp;→&nbsp; ∫ ψ dx ≠ 1 ✗</text>
+    <text x="595" y="148" text-anchor="middle" font-size="11" fill="#c0392b">PDF 아님 (양의 함수일 뿐)</text>
+    <text x="595" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">P(x) = (1/Z) ∏ ψ(clique)</text>
+    <text x="595" y="212" text-anchor="middle" font-size="11" fill="#b8860b">"모든 조합 합 = 1" 제약(Z)을 강제</text>
+    <text x="595" y="245" text-anchor="middle" font-size="11" fill="#c0392b" font-style="italic">→ 목요일(학기 마지막)에 완성</text>
+  </svg>
+  <div class="figure-caption">BN은 쪼갠 조각이 저절로 PDF라 적분 걱정이 없다(행운). MRF는 ψ를 정규화 Z로 묶어 "PDF처럼" 만들어야 한다 — 그 마지막 한 조각이 목요일의 숙제.</div>
+</div>
+
+<div class="key">
+오늘의 한 줄 결론: <strong>"무방향 그래프(MRF)도 결합 분포를 maximal clique 단위로 쪼갤 수 있지만, 쪼갠 조각 ψ는 PDF가 아니다. 그래서 정규화 상수 Z로 '모든 조합의 합 = 1'을 강제해 PDF처럼 만든다."</strong> 쪼개는 법(clique)까지가 오늘, ψ를 확률로 봉합하는 Z가 목요일.
+</div>
+
+<div class="quote">
+다음 강의(목요일, <strong>학기 마지막</strong>): 오늘 정의한 <strong>ψ(potential function)</strong>를 <strong>정규화 상수 Z</strong>로 묶어 무방향 그래프의 결합 분포를 완전한 확률 모델 P(x) = (1/Z)∏ψ(clique)로 완성한다. "Okay, then I'll see you on Thursday."
+</div>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">1:06:29</span></h2>
+
+<p>강의 약 69분 동안 음성 트랙(transcript)과 시각 트랙(태블릿 판서 3페이지)이 동시에 흘러갔다. 본문 곳곳에 각 페이지의 완성본을 끼워 넣었지만, 마지막으로 3페이지가 전체 강의 시간축의 어디에 매핑되는지 한눈에 정리한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 69분 강의 ↔ 판서 3페이지 시간축 매핑</div>
+  <svg viewBox="0 0 800 470">
+    <defs>
+      <marker id="arrMap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 페이지 1 -->
+    <rect x="30" y="20" width="740" height="120" fill="#3498db" rx="8"/>
+    <text x="50" y="48" fill="white" font-weight="bold" font-size="15">📜 1페이지 &nbsp;[≈ 00:35 ~ 30:00]</text>
+    <text x="50" y="72" fill="#eaf2f8" font-size="12">Graphical Model 분류(BN ← DACT, MRF → Undirected) · 빨간 펜 ∫p(x)dx=1</text>
+    <text x="50" y="92" fill="#eaf2f8" font-size="12">BN 트리 + chain rule 분해 · 무방향 삼각 그래프 분해</text>
+    <text x="50" y="112" fill="#eaf2f8" font-size="12">Multinomial(Binomial) 도입 · 동전 m₁,m₂ · PMF + 7번 중 앞3뒤4 예시</text>
+    <text x="50" y="131" fill="#fff3cd" font-size="11">§2~§9 · 본문 §9 직후 노란 박스</text>
+    <line x1="400" y1="140" x2="400" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMap)"/>
+    <!-- 페이지 2 -->
+    <rect x="30" y="162" width="740" height="120" fill="#e67e22" rx="8"/>
+    <text x="50" y="190" fill="white" font-weight="bold" font-size="15">📜 2페이지 &nbsp;[≈ 32:00 ~ 51:00]</text>
+    <text x="50" y="214" fill="#fdebd0" font-size="12">불공정 주사위 확률 테이블(합=1) · 시퀀스 (1,1,2,2,4,4,4) 확률</text>
+    <text x="50" y="234" fill="#fdebd0" font-size="12">연속분포(점선 구름) 대비 · N events · m→μ</text>
+    <text x="50" y="254" fill="#fdebd0" font-size="12">MLE 유도: argmax + Lagrange λ → 편미분 → μₖ=−mₖ/λ → λ=−N → μ̂ₖ=mₖ/N</text>
+    <text x="50" y="273" fill="#fff3cd" font-size="11">§10~§12 · 본문 §12 직후 노란 박스</text>
+    <line x1="400" y1="282" x2="400" y2="302" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMap)"/>
+    <!-- 페이지 3 -->
+    <rect x="30" y="304" width="740" height="120" fill="#16a085" rx="8"/>
+    <text x="50" y="332" fill="white" font-weight="bold" font-size="15">📜 3페이지 &nbsp;[≈ 51:00 ~ 1:06:00]</text>
+    <text x="50" y="356" fill="#d1f2eb" font-size="12">In Summary: Multinomial MLE 요약 (μ̂ₖ = mₖ/N)</text>
+    <text x="50" y="376" fill="#d1f2eb" font-size="12">Undirected Graphical Model(MRF) · 엣지 규칙(⊥̸ / ⊥) · 빨간 펜 예시</text>
+    <text x="50" y="396" fill="#d1f2eb" font-size="12">Clique 후보 나열 · maximal clique {1,2}·{1,3}·{3,4,5} 빨간 표시</text>
+    <text x="50" y="415" fill="#fff3cd" font-size="11">§13~§16 · 본문 §16 직후 노란 박스</text>
+    <line x1="400" y1="424" x2="400" y2="440" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6,3" marker-end="url(#arrMap)"/>
+    <!-- 다음 강의 -->
+    <rect x="30" y="442" width="740" height="26" fill="#c0392b" rx="6"/>
+    <text x="400" y="460" text-anchor="middle" fill="white" font-weight="bold" font-size="13">⇒ 다음 강의(목요일·학기 마지막): ψ 함수 + 정규화 Z 로 MRF 결합분포 P(x)=(1/Z)∏ψ 완성</text>
+  </svg>
+  <div class="figure-caption">3페이지가 강의 69분 진행과 시간축으로 정확히 매핑된다 — transcript의 한 줄이 흘러가는 동안 종이 위에서는 그 줄에 대응되는 식·그림이 동시에 적혔다.</div>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 18: 오늘 강의 한 장 요약 — 두 줄기가 만나 무방향 그래프를 쪼개다</div>
+  <svg viewBox="0 0 800 420">
+    <defs>
+      <marker id="arrSum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 공통 동기 -->
+    <rect x="250" y="20" width="300" height="50" fill="#2c3e50" rx="8"/>
+    <text x="400" y="42" text-anchor="middle" fill="white" font-weight="bold" font-size="14">동기: 결합분포 P(x)를 쪼개</text>
+    <text x="400" y="60" text-anchor="middle" fill="#bdc3c7" font-size="12">파라미터 수를 줄이자 (§4)</text>
+    <line x1="250" y1="55" x2="170" y2="95" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+    <line x1="550" y1="55" x2="630" y2="95" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+    <!-- BN -->
+    <rect x="30" y="100" width="280" height="100" fill="#3498db" rx="8"/>
+    <text x="170" y="125" text-anchor="middle" fill="white" font-weight="bold" font-size="13">BN (방향 · 복습)</text>
+    <text x="170" y="148" text-anchor="middle" fill="#eaf2f8" font-size="11">chain rule + conditional indep</text>
+    <text x="170" y="168" text-anchor="middle" fill="#eaf2f8" font-size="11">조각 = p (PDF) ✓</text>
+    <text x="170" y="188" text-anchor="middle" fill="#fff3cd" font-size="11">∫=1 자동 — 운이 좋음</text>
+    <!-- MRF -->
+    <rect x="490" y="100" width="280" height="100" fill="#16a085" rx="8"/>
+    <text x="630" y="125" text-anchor="middle" fill="white" font-weight="bold" font-size="13">MRF (무방향 · 오늘)</text>
+    <text x="630" y="148" text-anchor="middle" fill="#d1f2eb" font-size="11">엣지 규칙 + maximal clique</text>
+    <text x="630" y="168" text-anchor="middle" fill="#d1f2eb" font-size="11">조각 = ψ (PDF 아님) ✗</text>
+    <text x="630" y="188" text-anchor="middle" fill="#fff3cd" font-size="11">∫≠1 — Z 정규화 필요(목)</text>
+    <!-- detour multinomial -->
+    <rect x="250" y="100" width="300" height="100" fill="#e67e22" rx="8"/>
+    <text x="400" y="125" text-anchor="middle" fill="white" font-weight="bold" font-size="13">detour: Multinomial (이산)</text>
+    <text x="400" y="148" text-anchor="middle" fill="#fdebd0" font-size="11">연속↔Gaussian, 이산↔Multinomial</text>
+    <text x="400" y="168" text-anchor="middle" fill="#fdebd0" font-size="11">MLE → μ̂ₖ = mₖ/N (빈도)</text>
+    <text x="400" y="188" text-anchor="middle" fill="#fff3cd" font-size="11">"확률 테이블 = 이산의 모델"</text>
+    <!-- 합류 화살표 -->
+    <line x1="170" y1="200" x2="350" y2="245" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrSum)"/>
+    <line x1="400" y1="200" x2="400" y2="240" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrSum)"/>
+    <line x1="630" y1="200" x2="450" y2="245" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrSum)"/>
+    <!-- 핵심 결론 -->
+    <rect x="120" y="255" width="560" height="70" fill="#fffbf0" stroke="#e67e22" stroke-width="2" rx="8"/>
+    <text x="400" y="282" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">핵심 1: 이산 변수의 학습 = 확률 테이블 채우기 (μ̂ₖ = mₖ/N)</text>
+    <text x="400" y="308" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">핵심 2: MRF는 clique로 쪼개되 조각(ψ)은 Z로 정규화해야 PDF가 된다</text>
+    <!-- 다음 강의 -->
+    <rect x="200" y="345" width="400" height="45" fill="#c0392b" rx="8"/>
+    <text x="400" y="367" text-anchor="middle" fill="white" font-weight="bold" font-size="13">목요일(학기 마지막)</text>
+    <text x="400" y="385" text-anchor="middle" fill="#fadbd8" font-size="12">ψ + Z → P(x) = (1/Z)∏ψ(clique) 완성</text>
+  </svg>
+  <div class="figure-caption">한 장으로 본 오늘. 같은 "쪼개기" 동기에서 BN(복습)·Multinomial(detour)·MRF(본론)가 갈라졌다가, "테이블 채우기"와 "clique 분해"라는 두 결론으로 합류한다.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 6/2 강의 핵심 정리 — Undirected Graphical Model & Multinomial MLE</h3>
+
+  <h4>1. 큰 그림 — 두 가문, 두 그래프</h4>
+  <ul>
+    <li><strong>Discriminative</strong>(라벨 y 예측) vs <strong>Generative</strong>(분포 P(x) 모델링). 오늘은 generative의 graphical model.</li>
+    <li>graphical model = <strong>BN(방향·인과)</strong> + <strong>MRF(무방향·상관)</strong>. 차이는 "그래프의 종류" 하나.</li>
+    <li>무방향이 <strong>더 일반적</strong>: 인과를 몰라도 상관만 알면 그릴 수 있다.</li>
+  </ul>
+
+  <h4>2. 모든 것의 동기 — 파라미터 절약</h4>
+  <ul>
+    <li>5차원 Gaussian = μ(5) + Σ(15) = <strong>20개 파라미터</strong>. 공분산은 차원의 <strong>제곱</strong>으로 폭증.</li>
+    <li>해법: 결합 분포를 <strong>작은 함수들의 곱으로 분해</strong> → 파라미터 ↓.</li>
+    <li>도구: <strong>chain rule</strong>(공짜·조건 없음) + <strong>conditional independence</strong>(그래프에서 읽음·실제 절약).</li>
+  </ul>
+
+  <h4>3. BN의 숨은 행운 vs MRF의 숙제</h4>
+  <ul>
+    <li><strong>BN:</strong> 쪼갠 조각 p(xᵢ|부모)가 <strong>그 자체로 PDF</strong> (∫=1 자동). 적분 걱정 없음.</li>
+    <li><strong>MRF:</strong> 쪼갠 조각 ψ(clique)는 <strong>PDF 아님</strong> (∫≠1). → 정규화 Z 필요(목요일).</li>
+    <li>PDF의 두 조건: ① p(x) ≥ 0, ② ∫p(x)dx = 1 (📜 1페이지 빨간 펜).</li>
+  </ul>
+
+  <h4>4. Multinomial Distribution (detour) — 이산 변수의 분포</h4>
+  <ul>
+    <li>연속 ↔ <strong>Gaussian(PDF)</strong>, 이산 ↔ <strong>Multinomial(PMF)</strong>.</li>
+    <li>PMF = (조합 계수 N!/∏mₖ!) × ∏μₖ^(mₖ). 랜덤변수 = 개수 mₖ, 파라미터 = 확률 μₖ.</li>
+    <li>동전(2사건·binomial)을 K사건으로 늘리면 multinomial.</li>
+  </ul>
+
+  <h4>5. Multinomial MLE — 닫힌 해</h4>
+  <ul>
+    <li>likelihood = PMF 자체 → <strong>log</strong>로 곱을 합으로 → 제약 Σμₖ=1을 <strong>Lagrange λ</strong>로 묶음.</li>
+    <li>편미분: mₖ/μₖ + λ = 0 → μₖ = −mₖ/λ, 제약 대입 → λ = −N.</li>
+    <li><strong>μ̂ₖ = mₖ / N</strong> (그 사건 개수 ÷ 전체 = 상대 빈도). Gaussian의 경험 평균과 같은 직관.</li>
+  </ul>
+
+  <h4>6. ★ 핵심 직관 — 확률 테이블이 곧 모델</h4>
+  <ul>
+    <li>연속: 가우시안 <strong>함수</strong>(μ, σ²)를 찾으면 끝. 이산: 확률 <strong>테이블</strong>을 채우면 끝.</li>
+    <li><strong>"확률 테이블을 채우는 것 = 이산 변수의 학습"</strong> (교수님 3회 반복). multinomial이면 각 칸 = mₖ/N.</li>
+    <li>주사위 6000번 → 각 눈 개수/6000 = 그 눈 확률. 데이터가 공정/불공정을 스스로 드러낸다.</li>
+  </ul>
+
+  <h4>7. MRF 본론 — 독립성 규칙 & Clique</h4>
+  <ul>
+    <li>독립성 규칙: <strong>엣지 있음 → 의존(⊥̸)</strong>, <strong>엣지 없음 → 조건부 독립(⊥)</strong>. BN의 D-separation보다 단순.</li>
+    <li><strong>Clique</strong> = 내부 모든 노드가 연결된 완전 부분그래프. <strong>Maximal clique</strong>로 최소 개수로 그래프를 덮는다.</li>
+    <li>각 maximal clique마다 양의 함수 ψ를 정의 → P(x) = (1/Z) ∏ ψ(clique).</li>
+  </ul>
+
+  <h4>8. 다음 강의 (목요일·학기 마지막)</h4>
+  <ul>
+    <li>ψ를 <strong>정규화 상수 Z</strong>로 묶어 "모든 조합의 합 = 1"을 강제 → MRF 결합분포를 완전한 확률 P(x) = (1/Z)∏ψ로 완성.</li>
+    <li>오늘은 "쪼개는 법(clique)"까지, 목요일은 "확률로 봉합(Z)".</li>
+  </ul>
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 6_2 인공지능 | 강의자: 김은솔 교수님 | 강의일: 2026.06.02</p>
+  <p>📜 자료 출처: 강의 녹음 transcript + 교수님이 강의 중 태블릿에 실시간으로 그리신 손글씨 판서 3페이지 (음성 트랙 ↔ 시각 트랙 동시 진행)</p>
+  <p>💡 이 노트는 강의 녹음 + 손글씨 PDF 통합 정리. 교수님 직접 발언 인용 박스 44개(영어 원문 38 + 한국어 전용 6) + 손글씨 필기 재현 도식 3개 포함.</p>
+</footer>
+
+</body>
+</html>

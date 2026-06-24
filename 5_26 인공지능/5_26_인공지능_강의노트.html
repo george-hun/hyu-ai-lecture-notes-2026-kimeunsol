@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>26</text></svg>">
+<title>인공지능 강의 노트 — Generative Method의 학습 (MLE) [5_26]</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — Generative Method의 학습 (Maximum Likelihood Estimation)</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.26 (화) 오후 2:36 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 70분<br>
+    <strong>학생:</strong> 조지훈<br>
+    <strong>주제:</strong> Likelihood Function 도입 · Gaussian의 MLE 유도 (μ = empirical mean, Σ = empirical covariance) · Joint→Conditional 회귀 · Marginalization으로 결측값 처리<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript + 교수님이 <strong>강의 중 실시간으로 직접 그리신 태블릿 판서 4페이지</strong>. 부록으로 빼지 않고 본문의 해당 시간대 직후에 <strong>"📜 종이 위에 남은 모습" 노란 박스</strong>로 끼워 넣음 (음성 트랙 ↔ 시각 트랙 동시 진행):<br>
+    &nbsp;&nbsp;&nbsp;• 📜 1페이지 완성 시점 [≈ 14:00] → §6 직후 — Goal·MSE·Red/Blue Gaussian·Z 정의·Joint PDF<br>
+    &nbsp;&nbsp;&nbsp;• 📜 2페이지 완성 시점 [≈ 32:00] → §9 직후 — argmax→log→μ 편미분→Empirical Mean·Σ→Empirical Covariance + 빨간 "(prml 2.3, 93p)" 메모<br>
+    &nbsp;&nbsp;&nbsp;• 📜 3페이지 완성 시점 [≈ 57:18] → §15 직후 — Inference·Conditional Gaussian 공식·Block Σ 4-분할 + 굽은 화살표 4개·Missing variable Z=(X₁,X₂,y) 셋업<br>
+    &nbsp;&nbsp;&nbsp;• 📜 4페이지 완성 시점 [≈ 1:00:30] → §16 직후 — Marginalization 한 줄: P(X₁,X₂,Y) ⇒ P(X₁,Y) ⇒ P(Y|X₁)<br>
+    <strong>📊 다이어그램 16종 포함</strong> — Generative 학습 전체 흐름, MSE vs Likelihood Objective, Red/Blue Gaussian 직관, Z=(x,y) concatenation, 곱셈→log→덧셈 변환, 머신러닝 골격 한 장, Empirical Mean·Covariance 시각화, Sample Generation 흐름, Regression Joint→Conditional, Block Σ 분해도, Generative⊃Discriminative 슈퍼셋, Imputation 병원 데이터, Marginalization 알고리즘, Heuristic vs Theoretical 비교, 📜 손글씨 4페이지 흐름, 강의 전체 한 장 정리
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">시험 안내 + 강의 도입 — 오늘은 Generative의 학습</a></li>
+    <li><a href="#sec2">Generative Method 복습 — Model · Parameter · 학습</a></li>
+    <li><a href="#sec3">Objective Function의 필요 — Discriminative의 MSE 복습</a></li>
+    <li><a href="#sec4">Likelihood Function의 도입 — 새로운 Objective</a></li>
+    <li><a href="#sec5">Likelihood의 직관 — Red vs Blue Gaussian</a></li>
+    <li><a href="#sec6">Joint PDF로 Z 모델링 — Z = (x, y)</a></li>
+    <li><a href="#sec7">MLE 유도 (1) — argmax와 log 변환</a></li>
+    <li><a href="#sec8">MLE 유도 (2) — μ에 대한 편미분</a></li>
+    <li><a href="#sec9">MLE 결과 — μ = Empirical Mean, Σ = Empirical Covariance</a></li>
+    <li><a href="#sec10">머신러닝의 본질 — 교수님 한국어 통합 정리</a></li>
+    <li><a href="#sec11">응용 1 — Sample Generation</a></li>
+    <li><a href="#sec12">응용 2 — Regression (Joint → Conditional)</a></li>
+    <li><a href="#sec13">Conditional Gaussian 공식 — Block Matrix 분해</a></li>
+    <li><a href="#sec14">Generative ⊃ Discriminative — 슈퍼셋 관계</a></li>
+    <li><a href="#sec15">응용 3 — Imputation Problem (결측 변수)</a></li>
+    <li><a href="#sec16">Marginalization으로 결측 해결 — 알고리즘</a></li>
+    <li><a href="#sec17">Heuristic vs Theoretical — 실무의 의미</a></li>
+    <li><a href="#sec18">강의 최종 정리 + 다음 강의 예고</a></li>
+    <li><a href="#summary">📝 최종 요약 + 시각 트랙 한눈에</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 시험 안내 + 강의 도입 — 오늘은 Generative의 학습 <span class="timestamp">00:00</span></h2>
+
+<p>강의 첫 1분은 기말고사 안내. 그다음은 곧바로 오늘 강의의 한 줄 — <strong>generative method를 어떻게 학습시키는가</strong>로 들어간다. 지난 강의(5_19)에서는 generative의 <em>철학</em>을 다뤘다면, 오늘은 그 철학을 실제 알고리즘으로 만드는 첫 단계.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:00]</span>
+  <div class="english">"From our textbook, basically some chapters related to the option distribution. So chapter two and a small chapter related to the LPM how you organize. I will announce the chapters you should read to prepare the final exam. But basically the final will cover the 더픽스 미터 미로산 더픽스에요. 한마디로 전범이에요. So the final exam will be the cumulative type, so we will include the midterm topics as well — so linear method and neural network and SVM and generative method."</div>
+  <div class="korean">"교재에서 distribution 관련 챕터들, chapter 2와 LPM(Linear Predictor Model) 관련 작은 챕터 중심으로. 시험 준비할 챕터는 따로 공지할게요. 근데 한마디로 <strong>전범위</strong>예요. 누적형(cumulative)이라서 중간고사 주제도 다 포함돼요 — Linear method, Neural network, SVM, Generative method까지 다."</div>
+  <span class="interpret">💬 풀어쓰면: 기말은 누적형. 한 학기 내내 배운 다섯 가지 (Linear, Neural, SVM, KNN, Generative) 모두 시험 범위. 새 토픽인 generative는 5_19 이후 강의(오늘 포함)에서 다루는 만큼 비중이 가벼울 수 없다.</span>
+</div>
+
+<div class="key">
+오늘 강의의 한 줄: <strong>Generative method의 학습 과정 = Likelihood function을 objective function으로 두고, Gaussian의 두 parameter (μ, σ)를 MLE로 추정한다.</strong> 그리고 학습된 분포로 무엇을 할 수 있는지 (생성·회귀·결측처리) 세 가지 응용까지.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[03:21 ~ 04:29]</span>
+  <div class="english">"So here today's main topic of today's lecture will be the objective function of the generative method. What was the popular objective function for the classifier classification methods? What was the loss function of the discriminative method?"</div>
+  <div class="korean">"오늘 강의의 메인 토픽은 <strong>generative method의 objective function</strong>이에요. 자 그럼, 분류기·classification 방법들에서 자주 썼던 objective function이 뭐였죠? Discriminative method의 loss function이 뭐였어요?"</div>
+  <span class="interpret">💬 풀어쓰면: 강의 구조는 명확하다 — "Discriminative에서는 MSE/cross-entropy를 썼는데, generative에서는 뭘 쓸까?"가 출발점이고, 답은 <strong>likelihood function</strong>이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 오늘 강의의 한 장 — 학습 파이프라인</div>
+  <svg viewBox="0 0 820 280">
+    <defs>
+      <marker id="arrFlow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="20" y="100" width="130" height="80" fill="#3498db" rx="8"/>
+    <text x="85" y="135" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① Data</text>
+    <text x="85" y="155" text-anchor="middle" fill="#eaf2f8" font-size="11">{xᵢ, yᵢ}ᵢ₌₁ᴺ</text>
+    <line x1="155" y1="140" x2="180" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow1)"/>
+    <rect x="185" y="100" width="130" height="80" fill="#9b59b6" rx="8"/>
+    <text x="250" y="130" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② Model</text>
+    <text x="250" y="150" text-anchor="middle" fill="#f4ecf7" font-size="11">P(z) = N(μ, Σ)</text>
+    <text x="250" y="168" text-anchor="middle" fill="#f4ecf7" font-size="10">parameter μ, Σ</text>
+    <line x1="320" y1="140" x2="345" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow1)"/>
+    <rect x="350" y="100" width="160" height="80" fill="#e67e22" rx="8"/>
+    <text x="430" y="130" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ Objective</text>
+    <text x="430" y="150" text-anchor="middle" fill="#fdebd0" font-size="11">Likelihood</text>
+    <text x="430" y="168" text-anchor="middle" fill="#fdebd0" font-size="10">L(μ, Σ) = ∏ p(zᵢ)</text>
+    <line x1="515" y1="140" x2="540" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow1)"/>
+    <rect x="545" y="100" width="130" height="80" fill="#16a085" rx="8"/>
+    <text x="610" y="130" text-anchor="middle" fill="white" font-weight="bold" font-size="13">④ MLE</text>
+    <text x="610" y="150" text-anchor="middle" fill="#d1f2eb" font-size="11">∂L/∂μ = 0</text>
+    <text x="610" y="168" text-anchor="middle" fill="#d1f2eb" font-size="10">∂L/∂Σ = 0</text>
+    <line x1="680" y1="140" x2="705" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow1)"/>
+    <rect x="710" y="90" width="100" height="100" fill="#c0392b" rx="8"/>
+    <text x="760" y="120" text-anchor="middle" fill="white" font-weight="bold" font-size="13">⑤ 학습된</text>
+    <text x="760" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="13">분포</text>
+    <text x="760" y="160" text-anchor="middle" fill="#fadbd8" font-size="10">μ̂, Σ̂</text>
+    <text x="760" y="175" text-anchor="middle" fill="#fadbd8" font-size="10">→ 생성/회귀/결측</text>
+    <text x="410" y="245" text-anchor="middle" font-size="13" fill="#7f8c8d" font-style="italic">오늘 강의는 ③④를 자세히, 그리고 ⑤의 세 가지 응용을 끝까지 다룬다</text>
+    <text x="410" y="50" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">Generative 학습의 다섯 단계</text>
+  </svg>
+  <div class="figure-caption">데이터 → 모델(분포 가정) → Objective(Likelihood) → MLE → 학습된 분포. 다섯 박스가 오늘 강의의 골격이다.</div>
+</div>
+
+<div class="key" style="background:#fdfdfa; border-left-color:#b8860b;">
+이 노트는 강의 transcript뿐 아니라 <strong>교수님이 강의 중 태블릿에 실시간으로 그리신 손글씨 판서 4페이지</strong>를 함께 정리한다. 각 페이지가 마무리되는 시점에 본문에 노란 점선 박스로 <strong>"📜 [시점] 종이 위에 남은 모습 — 손글씨 N페이지 완성본 재현"</strong>이 끼어 있다. 이 4개 박스가 강의의 <em>시각 트랙</em>이고, 그 사이의 본문이 <em>음성 트랙</em>. 두 트랙을 같이 따라가면 강의실에 앉아 있는 느낌에 가까워진다.
+<ul>
+  <li>📜 1페이지 완성본 → §6 직후 (≈ 14:00 시점)</li>
+  <li>📜 2페이지 완성본 → §9 직후 (≈ 32:00 시점)</li>
+  <li>📜 3페이지 완성본 → §15 직후 (≈ 57:18 시점)</li>
+  <li>📜 4페이지 완성본 → §16 직후 (≈ 1:00:30 시점)</li>
+</ul>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. Generative Method 복습 — Model · Parameter · 학습 <span class="timestamp">01:09</span></h2>
+
+<p>본격 시작 전 지난 강의 핵심 복습. Generative method의 목표는 <strong>데이터의 underlying distribution을 추정하는 것</strong>이다. 이를 위해 (a) 어떤 분포로 모델링할지 결정하고(=Model 선택), (b) 그 분포의 parameter를 데이터로부터 학습한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[01:09]</span>
+  <div class="english">"We previously discussed about the role of the generative models. The goal was: we want to accurately estimate the underlying distribution of the data, right? We believe we have some training data points and we believe that those training data points are generated based on some patterns or underlying functions, based on the underlying distributions, right? And we want to find that underlying distribution."</div>
+  <div class="korean">"지난번에 generative model의 역할을 이야기했죠. 목표는 우리가 가진 데이터의 <strong>underlying distribution</strong>을 정확하게 추정하는 거였어요. 우리는 training data point들이 어떤 패턴이나 underlying function — 즉 underlying distribution으로부터 생성됐다고 믿어요. 그래서 그 분포를 찾고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터는 어떤 "보이지 않는" 확률분포 한 장에서 뽑힌 샘플이라고 가정. Generative의 임무는 그 한 장을 복원하는 것.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:47]</span>
+  <div class="english">"To achieve this we introduce a Model right, we should construct a Model. In the previous lecture we discussed about the Gaussian distribution functions, which is the popular function used to Model as our Model. So the Model contains parameters right, and our goal is to learn those parameters from data. What are the parameters of the Gaussian distribution? μ and σ, right? If we know the μ and σ of the Gaussian distribution, we know all the information related to that distribution."</div>
+  <div class="korean">"이 목표를 달성하려면 Model을 도입해야 해요 — 모델을 만들어야 한다. 지난 강의에서 Gaussian distribution function을 이야기했죠, 우리 모델로 자주 쓰는 함수예요. 모델은 parameter를 포함하고, 우리 목표는 그 parameter를 데이터로부터 학습하는 거예요. Gaussian의 parameter는? <code>μ</code>와 <code>σ</code>, 맞죠? <strong>μ와 σ만 알면 그 Gaussian에 관한 모든 정보를 안다</strong>는 뜻이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 분포를 안다 ≡ μ와 σ를 안다. Gaussian이라는 모델을 선택한 순간, "분포 추정" 문제가 "두 숫자(혹은 벡터·행렬) 추정" 문제로 환원된다.</span>
+</div>
+
+<div class="key">
+머신러닝의 만능 골격: <strong>Model 선택 → Parameter 정의 → Parameter 학습 → 학습된 함수 사용</strong>. Discriminative(KNN, SVM, MLP)도 이 골격이고, 오늘 다룰 generative도 정확히 이 골격을 따른다. 단지 "Model"이 분류 함수 f(x)→y가 아니라 분포 p(x)일 뿐.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: 머신러닝의 공통 학습 골격</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrML" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="400" y="30" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">"이 골격은 모든 ML에 공통이다"</text>
+    <rect x="40" y="60" width="160" height="200" fill="#d1ecf1" stroke="#0c5460" stroke-width="2" rx="8"/>
+    <text x="120" y="85" text-anchor="middle" font-weight="bold" font-size="13" fill="#0c5460">Discriminative</text>
+    <text x="120" y="110" text-anchor="middle" font-size="11" fill="#2c3e50">① Model: f(x) → y</text>
+    <text x="120" y="130" text-anchor="middle" font-size="11" fill="#2c3e50">② Param: W, b</text>
+    <text x="120" y="150" text-anchor="middle" font-size="11" fill="#2c3e50">③ Loss: MSE / CE</text>
+    <text x="120" y="170" text-anchor="middle" font-size="11" fill="#2c3e50">④ ∂Loss/∂W = 0</text>
+    <text x="120" y="195" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">결과: 경계 함수</text>
+    <text x="120" y="220" text-anchor="middle" font-size="10" fill="#7f8c8d">(KNN, SVM, MLP)</text>
+    <text x="120" y="245" text-anchor="middle" font-size="10" fill="#7f8c8d" font-style="italic">"x가 어느 쪽?"</text>
+    <line x1="210" y1="160" x2="250" y2="160" stroke="#2c3e50" stroke-width="2"/>
+    <text x="230" y="150" text-anchor="middle" font-size="11" fill="#2c3e50">같은</text>
+    <text x="230" y="178" text-anchor="middle" font-size="11" fill="#2c3e50">골격</text>
+    <line x1="250" y1="155" x2="250" y2="165" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="250" y1="155" x2="260" y2="155" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="250" y1="165" x2="260" y2="165" stroke="#2c3e50" stroke-width="2"/>
+    <rect x="270" y="60" width="160" height="200" fill="#fdebd0" stroke="#b8860b" stroke-width="2" rx="8"/>
+    <text x="350" y="85" text-anchor="middle" font-weight="bold" font-size="13" fill="#b8860b">Generative</text>
+    <text x="350" y="110" text-anchor="middle" font-size="11" fill="#2c3e50">① Model: p(z) = N(μ,Σ)</text>
+    <text x="350" y="130" text-anchor="middle" font-size="11" fill="#2c3e50">② Param: μ, Σ</text>
+    <text x="350" y="150" text-anchor="middle" font-size="11" fill="#2c3e50">③ Loss: Likelihood</text>
+    <text x="350" y="170" text-anchor="middle" font-size="11" fill="#2c3e50">④ ∂L/∂μ = 0</text>
+    <text x="350" y="195" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">결과: 분포</text>
+    <text x="350" y="220" text-anchor="middle" font-size="10" fill="#7f8c8d">(GMM, BN, GAN/VAE 等)</text>
+    <text x="350" y="245" text-anchor="middle" font-size="10" fill="#7f8c8d" font-style="italic">"x가 어떻게 생겼나?"</text>
+    <line x1="450" y1="160" x2="490" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrML)"/>
+    <rect x="500" y="80" width="280" height="160" fill="#eafaf1" stroke="#27ae60" stroke-width="2" rx="8"/>
+    <text x="640" y="105" text-anchor="middle" font-weight="bold" font-size="13" fill="#27ae60">오늘 강의의 4개 step</text>
+    <text x="515" y="130" font-size="11" fill="#2c3e50">① Model = Gaussian (가정)</text>
+    <text x="515" y="150" font-size="11" fill="#2c3e50">② parameter = (μ, Σ)</text>
+    <text x="515" y="170" font-size="11" fill="#2c3e50">③ Objective = Likelihood</text>
+    <text x="515" y="190" font-size="11" fill="#2c3e50">④ Closed-form solution exists!</text>
+    <text x="640" y="220" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">→ μ̂ = data mean, Σ̂ = data cov</text>
+  </svg>
+  <div class="figure-caption">두 패러다임이 정확히 같은 4-step 골격을 공유한다. 다른 건 ①Model의 형태 — 함수 vs 분포 — 뿐.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[15:16]</span>
+  <div class="english">"Define your task — discriminative model a task or the daring methods related tasks. So first of all you should define your task, and collect your data, and make your hypothesis or define your Model with parameters, and we will train you어 which means we will find very good parameter values for using our training data points. And for that training step we should define objective function. That's the whole process can be applied to every machine learning."</div>
+  <div class="korean">"먼저 task를 정의해요 — discriminative model task인지 generative method 관련 task인지. 데이터를 모으고, 가설(hypothesis)을 세우거나 parameter를 가진 Model을 정의하고, 그러고 나서 '학습'을 하는데 그게 무슨 말이냐면 training data를 가지고 가장 좋은 parameter 값을 찾는 거예요. 학습을 하려면 objective function을 정의해야 해요. 이 process가 <strong>모든 머신러닝에 적용</strong>돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 머신러닝 = (1) task 정의 → (2) 데이터 수집 → (3) parameter 포함된 model 가정 → (4) objective 정의 → (5) training. 다섯 단계는 한 학기 내내 변하지 않은 뼈대다.</span>
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. Objective Function의 필요 — Discriminative의 MSE 복습 <span class="timestamp">03:21</span></h2>
+
+<p>"학습(training)을 한다"는 말은 결국 "gradient를 계산해서 parameter를 업데이트한다"는 뜻. 그렇다면 그 gradient는 <em>무엇에 대한</em> gradient인가? 답이 곧 <strong>objective function</strong>이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[03:21]</span>
+  <div class="english">"Okay, so let's think about the classifier — the neural network algorithm. How can we calculate the derivative or gradient? 베리버트보다 브레디언트가 뭐에 대한 브레디언트예요? 퍼포먼스네죠. 퍼포먼스, more specific — yes, objective function. We should define the objective function right. So we will take the derivative of that objective function to update the W."</div>
+  <div class="korean">"자, classifier — neural network algorithm을 생각해봐요. derivative나 gradient를 어떻게 계산하죠? 그 derivative보다는 gradient가 — <strong>뭐에 대한 gradient예요? performance죠</strong>. performance, 좀 더 구체적으로 — 네 맞아요, objective function이에요. Objective function을 먼저 정의해야 해요. 그 objective function의 derivative를 가지고 W를 업데이트하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: "gradient 계산"이라는 말이 익숙하지만, 정확히는 "objective function의 gradient"다. Objective가 없으면 무엇을 미분해야 할지조차 정의되지 않는다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[04:29]</span>
+  <div class="english">"What was the popular objective function for the classification methods? What was the loss function of the discriminative method? What is the MSE function, mean square error function? Can you remember what's the definition of MSE? We compare the output of our Model with the ground truth label right, so if my output and the corresponding ground truth label — we compare those two values, and collect those values summary, and we define the value as the error, and we summarize those errors for the entire data points, and that will be our objective function. And we take the derivative of this L function with respect to our parameters."</div>
+  <div class="korean">"Classification 방법에서 자주 쓰던 objective function이 뭐였죠? Discriminative method의 loss function이 뭐였어요? <strong>MSE function (mean square error)</strong> 기억나죠? 정의가 뭐였더라 — 우리 모델의 output을 ground truth label과 비교해요. 모델 output과 ground truth label, 두 값을 비교해서 그 차이를 모아 error로 정의하고, 전체 data point에 대해서 합산해요. 그게 우리 objective function L이 되고, 이 L을 parameter로 미분해요."</div>
+  <span class="interpret">💬 풀어쓰면: Discriminative = "예측이 얼마나 틀렸나"를 합산한 L = Σ ‖f̂ᵢ − yᵢ‖². 정답 라벨 y가 존재한다는 게 핵심 전제.</span>
+</div>
+
+<div class="formula-block">
+  L(W) = Σᵢ₌₁ᴺ ‖f̂ᵢ − yᵢ‖²<br><br>
+  ∂L/∂W = 0 → W*
+</div>
+
+<div class="example">
+이 식이 적힌 시점 → 📜 <strong>1페이지 상단</strong>. 교수님이 "<em>What was the loss function of the discriminative method?</em>" 물으시며 그 자리에서 <code>L = Σᵢ₌₁ᴺ ‖f̂ᵢ − yᵢ‖²</code>을 적으셨다. 그 바로 위에는 박스로 묶인 "<em>goal Gaussian distribution: μ, σ &nbsp;/&nbsp; Objective func & derivative</em>"가 — 오늘 강의의 목표선언이 그대로 손글씨로 남아 있다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[05:54]</span>
+  <div class="english">"So we should define the objective function of our Model right, so that will be our today's topic. What kind of function can be used to define the objective function of the generative method, because there are might be no class labels right? Because the fundamental goal of generative method is, we just want to know about the data distribution itself, so there might be no class labels."</div>
+  <div class="korean">"그래서 우리 모델의 objective function을 정의해야 해요 — 그게 오늘의 주제예요. 그럼 <strong>generative method의 objective function은 어떤 함수를 쓰지?</strong> 왜냐하면 class label이 없을 수도 있잖아요. Generative method의 근본적인 목표는 <em>데이터 분포 그 자체</em>를 알고 싶은 거니까, class label이 없을 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 여기서 강의의 분기점. Discriminative에서 MSE가 작동한 이유는 "정답 y"가 있어서다. Generative는 정답 라벨이 없는(혹은 라벨 자체도 분포의 일부로 다루는) 세계 — 그러니 새로운 objective가 필요하다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: Objective Function의 두 패러다임</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrObj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="40" width="340" height="240" fill="#d1ecf1" stroke="#0c5460" stroke-width="2" rx="8"/>
+    <text x="200" y="68" text-anchor="middle" font-weight="bold" font-size="14" fill="#0c5460">Discriminative — MSE Loss</text>
+    <text x="200" y="92" text-anchor="middle" font-size="11" fill="#2c3e50">"예측과 정답의 차이"</text>
+    <circle cx="100" cy="160" r="8" fill="#3498db"/>
+    <text x="100" y="186" text-anchor="middle" font-size="10" fill="#2c3e50">f̂ᵢ (예측)</text>
+    <line x1="115" y1="160" x2="175" y2="160" stroke="#c0392b" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="145" y="155" text-anchor="middle" font-size="11" fill="#c0392b">‖·‖²</text>
+    <text x="145" y="178" text-anchor="middle" font-size="10" fill="#7f8c8d">차이</text>
+    <text x="190" y="166" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="200" y="195" text-anchor="middle" font-size="10" fill="#2c3e50">yᵢ (정답)</text>
+    <rect x="60" y="220" width="280" height="45" fill="#2c3e50" rx="6"/>
+    <text x="200" y="248" text-anchor="middle" fill="#ecf0f1" font-family="SF Mono, monospace" font-size="12">L = Σᵢ ‖f̂ᵢ − yᵢ‖²</text>
+    <rect x="430" y="40" width="340" height="240" fill="#fdebd0" stroke="#b8860b" stroke-width="2" rx="8"/>
+    <text x="600" y="68" text-anchor="middle" font-weight="bold" font-size="14" fill="#b8860b">Generative — Likelihood</text>
+    <text x="600" y="92" text-anchor="middle" font-size="11" fill="#2c3e50">"내가 그린 분포에 데이터가 잘 떨어지나"</text>
+    <path d="M 470 200 Q 530 200 560 140 Q 590 80 600 80 Q 620 80 650 140 Q 690 200 730 200" stroke="#e67e22" stroke-width="2.5" fill="none"/>
+    <circle cx="540" cy="180" r="4" fill="#2c3e50"/>
+    <circle cx="570" cy="160" r="4" fill="#2c3e50"/>
+    <circle cx="590" cy="135" r="4" fill="#2c3e50"/>
+    <circle cx="610" cy="135" r="4" fill="#2c3e50"/>
+    <circle cx="640" cy="160" r="4" fill="#2c3e50"/>
+    <circle cx="670" cy="180" r="4" fill="#2c3e50"/>
+    <line x1="540" y1="200" x2="540" y2="180" stroke="#27ae60" stroke-width="1" stroke-dasharray="2,2"/>
+    <line x1="570" y1="200" x2="570" y2="160" stroke="#27ae60" stroke-width="1" stroke-dasharray="2,2"/>
+    <line x1="590" y1="200" x2="590" y2="135" stroke="#27ae60" stroke-width="1" stroke-dasharray="2,2"/>
+    <line x1="610" y1="200" x2="610" y2="135" stroke="#27ae60" stroke-width="1" stroke-dasharray="2,2"/>
+    <line x1="640" y1="200" x2="640" y2="160" stroke="#27ae60" stroke-width="1" stroke-dasharray="2,2"/>
+    <line x1="670" y1="200" x2="670" y2="180" stroke="#27ae60" stroke-width="1" stroke-dasharray="2,2"/>
+    <line x1="460" y1="200" x2="740" y2="200" stroke="#7f8c8d" stroke-width="1"/>
+    <rect x="460" y="220" width="280" height="45" fill="#2c3e50" rx="6"/>
+    <text x="600" y="248" text-anchor="middle" fill="#ecf0f1" font-family="SF Mono, monospace" font-size="12">L = ∏ᵢ p(xᵢ | μ, Σ)</text>
+  </svg>
+  <div class="figure-caption">왼쪽은 정답 y와의 차이를 합산. 오른쪽은 분포 곡선 아래 데이터가 떨어지는 확률값의 곱. 둘 다 "잘 맞는다"를 다르게 정의한 것.</div>
+</div>
+
+<div class="warning">
+"<strong>Loss를 최소화하느냐, Likelihood를 최대화하느냐</strong>" — 부호가 반대인 게 중요. Discriminative는 error를 min, generative는 probability를 max. 자세히 보면 사실 −log L = "negative log likelihood loss"라서 min/max는 표기만 다를 뿐 같은 일이다.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. Likelihood Function의 도입 — 새로운 Objective <span class="timestamp">06:38</span></h2>
+
+<p>이제 본론. "Likelihood"라는 단어는 처음 들으면 헷갈리지만, 정의 자체는 단순하다 — <strong>"내가 만든 분포가 관측 데이터에 부여하는 확률"</strong>이다. 그게 높으면 좋은 분포, 낮으면 나쁜 분포.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[06:38]</span>
+  <div class="english">"So today we will study something called the likelihood function. Actually we discussed about this likelihood function in the previous lectures — for the logistic regression method, we defined two different objective functions. From the discriminative perspective we use the MSE function as our objective function, and also we use the likelihood function. We define some probability and we try to maximize that probability."</div>
+  <div class="korean">"오늘은 <strong>likelihood function</strong>이라는 걸 공부할 거예요. 사실 이전 강의에서도 likelihood function을 얘기했었어요 — logistic regression에서 두 가지 objective function을 정의했죠. Discriminative 관점에서 MSE function을 썼고, 또 likelihood function도 썼어요. 확률을 정의하고 그 확률을 최대화하려고 했던 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Likelihood는 신개념이 아니다. Logistic regression의 "log-likelihood loss" (=cross-entropy)에서 이미 잠깐 등장했었다. 오늘은 그걸 generative method 전체의 메인 objective로 격상시킨다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[07:41]</span>
+  <div class="english">"So likelihood function can initially sound confusing. So in statistics, the likelihood refers to assigning a high probability to the observed data. Do you have any mistake the meaning of this function? So this is the probability assigned to the data points. So the key idea is... we believe that our data points were generated from some underlying distribution right, so therefore the distribution Model we want to learn should assign the high probability to the data points we actually observe."</div>
+  <div class="korean">"Likelihood function이 처음에는 헷갈릴 수 있어요. 통계학에서 likelihood란 <strong>'관측된 데이터에 높은 확률을 부여하는 것'</strong>을 가리켜요. 이 함수의 의미를 오해하지 않는 게 중요해요 — 이건 데이터 포인트에 부여되는 확률이에요. 핵심 아이디어는: 우리 데이터가 어떤 underlying distribution에서 생성됐다고 믿잖아요. 그렇다면 우리가 학습할 distribution model은 <strong>실제로 관측한 데이터 포인트에 높은 확률을 부여</strong>해야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: Likelihood의 정의는 한 문장 — "내 분포 함수에 관측 데이터를 넣었을 때 나오는 값". 좋은 모델일수록 이 값이 크다.</span>
+</div>
+
+<div class="key">
+Likelihood의 정의: <strong>L(μ, Σ) = p(D | μ, Σ) = ∏ᵢ p(xᵢ | μ, Σ)</strong>. 그냥 <code>p(x)</code> PDF 함수 그 자체에 관측 데이터를 다 집어넣고 곱한 것. 학습 = 이 곱을 최대화하는 (μ, Σ)를 찾는 것.
+</div>
+
+<div class="formula-block">
+  Likelihood: &nbsp; L(μ, Σ) = p(z₁, z₂, …, zₙ | μ, Σ) = ∏ᵢ₌₁ᴺ p(zᵢ | μ, Σ)<br><br>
+  학습: &nbsp; (μ*, Σ*) = argmax<sub>μ, Σ</sub> &nbsp; L(μ, Σ)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[08:18]</span>
+  <div class="english">"We have some training data points and we believe that our data points were generated from some underlying distribution right. So therefore the distribution Model we want to learn should assign the high probability to the data points we actually observe. So this is perhaps the most basic and intuitive objective function can be used for generative method."</div>
+  <div class="korean">"우리한테 training data가 있고, 그 데이터가 어떤 underlying distribution으로부터 생성됐다고 믿어요. 그렇다면 우리가 학습할 distribution model은 <strong>실제 관측 데이터 포인트에 높은 확률을 부여해야</strong> 해요. 이게 아마도 generative method에서 쓸 수 있는 가장 basic하고 intuitive한 objective function이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 핵심 한 줄. "분포 함수에 관측 데이터를 넣었을 때 값이 크면 좋은 분포다." 시험에서 likelihood가 뭔지 묻는다면 이 문장으로 답하면 된다.</span>
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. Likelihood의 직관 — Red vs Blue Gaussian <span class="timestamp">08:56</span></h2>
+
+<p>교수님이 강의 중 손글씨로 직접 그린, 이 강의의 가장 직관적인 그림. 데이터 점들이 흩어져 있고, 그 위에 두 개의 Gaussian 등고선을 그린다 — 빨간색(나쁨)과 파란색(좋음). 이걸로 likelihood의 의미가 한 번에 잡힌다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[08:56]</span>
+  <div class="english">"From the generative perspective, the only information I have is just training data points. I want to introduce the Gaussian distribution as my method, and the goal is to find very good parameters of my Gaussian distribution function."</div>
+  <div class="korean">"Generative 관점에서, 내가 가진 정보는 training data point뿐이에요. 나는 Gaussian distribution을 method로 도입하고, 목표는 그 <strong>Gaussian distribution function의 좋은 parameter</strong>를 찾는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 강의실에 있는 정보는 단순하다 — 점 몇 개. 그 위에 가장 잘 맞는 Gaussian을 얹는 게 문제.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[09:34 ~ 11:03]</span>
+  <div class="english">"If the mean vector is over here and the covariance is something like this, then my first Gaussian Model can be represented with this red shapes. Keep in mind, the goal is performance is very good. If the performance feels good, then my method can find very reasonable parameters of the Gaussian distribution. So we can compare the performance between those two Gaussian methods. From the likelihood function perspective, the rule is: I want to assign high probability to the observed data points. So let's think about the red one. With the red distribution, the maximum probability will be near the mean point, right? For this reason, very small probability can be assigned — but I have some data points over here right? So for the observed data points, very small probability will be assigned using the red one — so the performance will be very poor. But if I have this blue distribution function — with my blue distribution function, very high probabilities will be assigned to my data points."</div>
+  <div class="korean">"내가 mean vector를 여기에 두고 covariance를 이렇게 잡으면, 첫 번째 Gaussian Model을 빨간 모양으로 그릴 수 있어요. 자, performance가 좋다는 게 뭐냐? Performance가 좋아야 우리 method가 합리적인 parameter를 찾을 수 있어요. 두 Gaussian method를 비교해봅시다. Likelihood function 관점의 rule은: <strong>관측 데이터 포인트에 높은 확률을 부여하고 싶다</strong>는 거예요. 빨간 분포를 봐요. 빨간 분포는 최대 확률이 평균 근처에 있는데, 데이터는 저쪽(다른 위치)에 있죠? 그러면 관측 데이터에 아주 작은 확률만 부여돼요 — 그래서 performance가 나빠요. 근데 파란 분포로 보면, 데이터에 <strong>아주 높은 확률</strong>이 부여돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 빨간 Gaussian은 데이터에서 멀리 떨어진 곳에 봉우리가 있다 → 데이터에 부여되는 확률이 작다 → likelihood 낮다 → 나쁨. 파란 Gaussian은 데이터 한가운데에 봉우리가 있다 → likelihood 높다 → 좋음. 손글씨 1페이지의 빨강·파랑 그림이 이걸 보여준다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 📜 [09:13 ~ 11:03 실시간 판서 재현] Red vs Blue Gaussian (Likelihood 직관)</div>
+  <svg viewBox="0 0 820 400">
+    <defs>
+      <marker id="arrRB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <line x1="40" y1="320" x2="780" y2="320" stroke="#2c3e50" stroke-width="2"/>
+    <text x="780" y="340" font-size="11" fill="#7f8c8d">x</text>
+    <ellipse cx="220" cy="180" rx="80" ry="60" fill="none" stroke="#e74c3c" stroke-width="2.5"/>
+    <ellipse cx="220" cy="180" rx="50" ry="38" fill="none" stroke="#e74c3c" stroke-width="2"/>
+    <ellipse cx="220" cy="180" rx="22" ry="17" fill="none" stroke="#e74c3c" stroke-width="2"/>
+    <circle cx="220" cy="180" r="4" fill="#e74c3c"/>
+    <text x="220" y="115" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">❌ Red (나쁨)</text>
+    <text x="220" y="130" text-anchor="middle" font-size="11" fill="#c0392b">데이터에서 멀리 떨어진 곳에 봉우리</text>
+    <line x1="220" y1="240" x2="220" y2="320" stroke="#e74c3c" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="220" y="338" text-anchor="middle" font-size="10" fill="#c0392b">μ_red (≠ 데이터 중심)</text>
+    <ellipse cx="500" cy="220" rx="120" ry="65" fill="none" stroke="#3498db" stroke-width="2.5"/>
+    <ellipse cx="500" cy="220" rx="80" ry="42" fill="none" stroke="#3498db" stroke-width="2"/>
+    <ellipse cx="500" cy="220" rx="40" ry="22" fill="none" stroke="#3498db" stroke-width="2"/>
+    <circle cx="500" cy="220" r="4" fill="#3498db"/>
+    <circle cx="430" cy="215" r="3" fill="#2c3e50"/>
+    <circle cx="450" cy="225" r="3" fill="#2c3e50"/>
+    <circle cx="470" cy="208" r="3" fill="#2c3e50"/>
+    <circle cx="490" cy="232" r="3" fill="#2c3e50"/>
+    <circle cx="510" cy="218" r="3" fill="#2c3e50"/>
+    <circle cx="530" cy="226" r="3" fill="#2c3e50"/>
+    <circle cx="550" cy="212" r="3" fill="#2c3e50"/>
+    <circle cx="570" cy="228" r="3" fill="#2c3e50"/>
+    <text x="500" y="115" text-anchor="middle" font-size="13" fill="#2980b9" font-weight="bold">✅ Blue (좋음 / reasonable)</text>
+    <text x="500" y="130" text-anchor="middle" font-size="11" fill="#2980b9">데이터 중심에 봉우리 + 데이터 모양에 맞는 covariance</text>
+    <line x1="500" y1="285" x2="500" y2="320" stroke="#3498db" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="500" y="338" text-anchor="middle" font-size="10" fill="#2980b9">μ_blue (≈ 데이터 평균)</text>
+    <text x="40" y="360" font-size="12" fill="#2c3e50" font-weight="bold">결론:</text>
+    <text x="100" y="360" font-size="12" fill="#2c3e50">L(red) ≪ L(blue) &nbsp; → &nbsp; Likelihood가 큰 쪽이 "더 좋은" 모델</text>
+    <text x="40" y="382" font-size="11" fill="#7f8c8d" font-style="italic">학습 = 우리가 결국 Blue 같은 모양을 찾도록 (μ, Σ)를 최적화하는 과정</text>
+  </svg>
+  <div class="figure-caption">📜 1페이지 중앙에 교수님이 강의 도중 직접 그리신 그림 재현. 빨간 펜으로 엉뚱한 위치에 등고선 → 파란 펜으로 데이터 위에 등고선 → "<em>good (reasonable)</em>"이라고 메모. 강의의 그 순간이 그대로 종이에 남아 있다.</div>
+</div>
+
+<div class="example">
+관측 데이터가 5개라고 가정. 빨간 분포에서 p(xᵢ) ≈ 0.01 씩이면 L_red = 0.01⁵ = 10⁻¹⁰. 파란 분포에서 p(xᵢ) ≈ 0.3 씩이면 L_blue = 0.3⁵ ≈ 0.0024. <strong>L_blue / L_red ≈ 2.4×10⁷</strong> — 한 자릿수 차이가 아니라 천만 배 차이가 난다. 곱셈 구조의 위력.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[11:03]</span>
+  <div class="english">"So I think we can fully understand the meaning of the likelihood function. So the role of the likelihood function is — I want to assign high probability to the observed data points. So from the likelihood function perspective, the blue one is better than the red one."</div>
+  <div class="korean">"이제 likelihood function의 의미를 완전히 이해할 수 있을 것 같아요. Likelihood function의 역할은 — <strong>관측된 데이터 포인트에 높은 확률을 부여하고 싶다</strong>는 거예요. Likelihood 관점에서, 파란 게 빨간 것보다 좋아요."</div>
+  <span class="interpret">💬 풀어쓰면: 강의에서 가장 자주 반복된 문장. 시험에서 "likelihood가 뭐냐"고 물으면 이 한 줄이 답.</span>
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. Joint PDF로 Z 모델링 — Z = (x, y) <span class="timestamp">11:59</span></h2>
+
+<p>Discriminative는 입력 x와 라벨 y를 분리해 다뤘다. Generative는 둘을 합쳐 하나의 벡터 <code>z = [x; y]</code>로 만든 뒤, 그 z의 joint distribution을 학습한다. 이 작은 트릭 하나로 generative가 분류·회귀·결측처리 모두를 풀 수 있게 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[12:38]</span>
+  <div class="english">"I have any number of data points and according to its data I have label information. It can be discrete value or continuous value. But in this slide I want to assume that the class label or the target variable is a continuous value, and we can concatenate those two informations — x and y — to make the z vector."</div>
+  <div class="korean">"data point가 N개 있고, 그 data에 따라 label 정보가 있어요. Discrete 값이거나 continuous 값일 수 있는데, 이 슬라이드에서는 class label 혹은 target variable이 <strong>continuous</strong>라고 가정할게요. 그러면 두 정보 x와 y를 <strong>concatenate</strong>해서 z vector를 만들 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: x ∈ ℝᴰ, y ∈ ℝ → z = [x; y] ∈ ℝ^(D+1). 입력과 라벨이 같은 공간으로 묶인다.</span>
+</div>
+
+<div class="formula-block">
+  x ∈ ℝᴰ, &nbsp; y ∈ ℝ &nbsp;⇒&nbsp; z = [x; y] ∈ ℝ^(D+1)<br><br>
+  Model: &nbsp; p(z) = 𝒩(μ_z, Σ_z)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: Z 변수 — 입력 x와 라벨 y를 한 벡터로</div>
+  <svg viewBox="0 0 820 280">
+    <defs>
+      <marker id="arrZ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="60" width="200" height="160" fill="#d6eaf8" stroke="#3498db" stroke-width="2" rx="6"/>
+    <text x="140" y="85" text-anchor="middle" font-weight="bold" font-size="13" fill="#2980b9">x ∈ ℝᴰ</text>
+    <text x="140" y="105" text-anchor="middle" font-size="11" fill="#2c3e50">입력 (feature)</text>
+    <rect x="100" y="125" width="80" height="80" fill="white" stroke="#3498db"/>
+    <text x="140" y="145" text-anchor="middle" font-size="13" fill="#2c3e50">x₁</text>
+    <text x="140" y="165" text-anchor="middle" font-size="13" fill="#2c3e50">x₂</text>
+    <text x="140" y="185" text-anchor="middle" font-size="13" fill="#2c3e50">⋮</text>
+    <text x="140" y="200" text-anchor="middle" font-size="13" fill="#2c3e50">x_D</text>
+    <rect x="280" y="100" width="80" height="80" fill="#fadbd8" stroke="#e74c3c" stroke-width="2" rx="6"/>
+    <text x="320" y="125" text-anchor="middle" font-weight="bold" font-size="13" fill="#c0392b">y ∈ ℝ</text>
+    <text x="320" y="145" text-anchor="middle" font-size="11" fill="#2c3e50">라벨</text>
+    <text x="320" y="170" text-anchor="middle" font-size="18" fill="#c0392b" font-weight="bold">y</text>
+    <line x1="370" y1="140" x2="430" y2="140" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrZ)"/>
+    <text x="400" y="125" text-anchor="middle" font-size="11" fill="#2c3e50">concat</text>
+    <text x="400" y="160" text-anchor="middle" font-size="11" fill="#2c3e50">↓</text>
+    <rect x="450" y="40" width="200" height="200" fill="#fdebd0" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <text x="550" y="65" text-anchor="middle" font-weight="bold" font-size="13" fill="#b8860b">z ∈ ℝ^(D+1)</text>
+    <text x="550" y="85" text-anchor="middle" font-size="11" fill="#2c3e50">합친 벡터</text>
+    <rect x="510" y="100" width="80" height="125" fill="white" stroke="#e67e22"/>
+    <text x="550" y="120" text-anchor="middle" font-size="13" fill="#2c3e50">x₁</text>
+    <text x="550" y="138" text-anchor="middle" font-size="13" fill="#2c3e50">x₂</text>
+    <text x="550" y="156" text-anchor="middle" font-size="13" fill="#2c3e50">⋮</text>
+    <text x="550" y="172" text-anchor="middle" font-size="13" fill="#2c3e50">x_D</text>
+    <line x1="515" y1="183" x2="585" y2="183" stroke="#7f8c8d" stroke-dasharray="2,2"/>
+    <text x="550" y="205" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">y</text>
+    <line x1="660" y1="140" x2="700" y2="140" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrZ)"/>
+    <rect x="710" y="100" width="90" height="80" fill="#9b59b6" rx="8"/>
+    <text x="755" y="130" text-anchor="middle" fill="white" font-weight="bold" font-size="12">p(z)</text>
+    <text x="755" y="150" text-anchor="middle" fill="#f4ecf7" font-size="11">= 𝒩(μ_z, Σ_z)</text>
+    <text x="755" y="170" text-anchor="middle" fill="#f4ecf7" font-size="10">Joint PDF</text>
+    <text x="410" y="260" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">"이 한 줄(p(z)) 안에 x와 y의 관계가 통째로 들어 있다"</text>
+  </svg>
+  <div class="figure-caption">x와 y를 따로 두지 않고 한 벡터 z로 묶으면, 둘 사이의 관계를 별도로 모델링하지 않아도 joint PDF 하나에 담긴다. → 📜 <strong>1페이지 하단</strong>에 교수님이 이 시점 (≈ 12:50)에 직접 적으신 식: "X₁, X₂, …, Xₙ ∈ ℝᴰ &nbsp;/&nbsp; y ∈ ℝ &nbsp;/&nbsp; Z = [1; x; y] ∈ ℝ^(D+1)".</div>
+</div>
+
+<details class="toggle-section">
+  <summary>❓ [의문] 합친 벡터 z의 공분산을 왜 네 블록으로 쓸 수 있지? <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p><strong>새로운 공식을 만든 것이 아니라, 긴 공분산 행렬을 x 부분과 y 부분으로 묶어 쓴 것</strong>이다. 가장 작은 다변량 예시로 x에 특징이 두 개 있다고 하자.</p>
+
+    <div class="formula-block">
+      x = [x₁, x₂]ᵀ, &nbsp; y ∈ ℝ<br><br>
+      z = [x₁, x₂, y]ᵀ ∈ ℝ³
+    </div>
+
+    <p>공분산 행렬은 “z의 각 성분을 행과 열에 차례로 놓고, 두 성분의 공분산을 모든 칸에 적은 표”다. 따라서 Σ_z는 실제로 다음 <strong>3×3 행렬</strong>이 된다.</p>
+
+    <div style="overflow-x:auto; margin:16px 0;">
+      <table style="min-width:720px; text-align:center;">
+        <thead>
+          <tr>
+            <th style="text-align:center;">Σ_z</th>
+            <th style="text-align:center;">x₁</th>
+            <th style="text-align:center;">x₂</th>
+            <th style="text-align:center;">y</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th style="text-align:center;">x₁</th>
+            <td style="text-align:center; background:#d6eaf8;">Var(x₁)</td>
+            <td style="text-align:center; background:#d6eaf8;">Cov(x₁,x₂)</td>
+            <td style="text-align:center; background:#fdebd0;">Cov(x₁,y)</td>
+          </tr>
+          <tr>
+            <th style="text-align:center;">x₂</th>
+            <td style="text-align:center; background:#d6eaf8;">Cov(x₂,x₁)</td>
+            <td style="text-align:center; background:#d6eaf8;">Var(x₂)</td>
+            <td style="text-align:center; background:#fdebd0;">Cov(x₂,y)</td>
+          </tr>
+          <tr>
+            <th style="text-align:center;">y</th>
+            <td style="text-align:center; background:#f4ecf7;">Cov(y,x₁)</td>
+            <td style="text-align:center; background:#f4ecf7;">Cov(y,x₂)</td>
+            <td style="text-align:center; background:#fadbd8;">Var(y)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>위 표에서 같은 색 영역을 하나의 덩어리로 묶어 이름을 붙이면 다음과 같다.</p>
+
+    <div class="formula-block">
+      Σ_z =
+      [ Cov(x,x) &nbsp;&nbsp; Cov(x,y) ]<br>
+      [ Cov(y,x) &nbsp;&nbsp; Var(y) &nbsp;&nbsp; ]<br><br>
+      크기: &nbsp; (2×2) &nbsp;&nbsp; (2×1)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (1×2) &nbsp;&nbsp; (1×1)
+    </div>
+
+    <ul>
+      <li><strong>Cov(x,x)</strong>: x₁, x₂끼리의 관계를 담은 2×2 행렬</li>
+      <li><strong>Cov(x,y)</strong>: 각 x 특징과 y의 관계를 담은 2×1 열벡터</li>
+      <li><strong>Cov(y,x)</strong>: 위 열벡터를 전치한 1×2 행벡터</li>
+      <li><strong>Var(y)</strong>: y 하나의 분산이므로 숫자 하나</li>
+    </ul>
+
+    <div class="example">
+      x₁이 공부 시간, x₂가 출석률, y가 시험 점수라면 Cov(x,y)는
+      [Cov(공부 시간, 점수), Cov(출석률, 점수)]ᵀ이다. 즉 마지막 열에 “각 입력 특징이 점수와 함께 어떻게 변하는가”가 저장된다.
+    </div>
+
+    <div class="key">
+      겉모양만 2×2인 <strong>블록 행렬</strong>이다. 각 칸이 숫자 하나가 아니라 행렬·벡터일 수 있으며, 모두 펼치면 원래의 (D+1)×(D+1) 공분산 행렬이 된다.
+    </div>
+
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[13:33]</span>
+  <div class="english">"From the generative method perspective, I want to find a very good probability distribution function for the Z variable. So if we just think about the classification problem or regression problem, we don't need to assume any probability distribution over Z or x — because to solve the problem we can just find the direct function F from z to y, right? So we don't need to think about the probability functions. But for the generative method, we should define some probability distribution function — PDF — over the Z variable, and usually the Gaussian distribution is used."</div>
+  <div class="korean">"Generative method 관점에서, 나는 Z 변수에 대한 좋은 probability distribution function을 찾고 싶어요. Classification이나 regression 문제만 생각한다면 Z나 x에 대해 probability distribution을 가정할 필요가 없죠 — 그냥 z→y 같은 direct function F를 찾으면 되니까요. 근데 generative method에서는 Z 변수에 대한 probability distribution function (PDF)을 정의해야 해요. 보통 <strong>Gaussian distribution</strong>을 써요."</div>
+  <span class="interpret">💬 풀어쓰면: Discriminative는 함수, generative는 분포. 우리가 Gaussian을 가정한 순간 모델은 두 숫자(μ, Σ)로 완전히 결정된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[14:05]</span>
+  <div class="english">"In this class we will look at the Gaussian distribution. And the Gaussian distribution is defined based on only two information — μ and σ. I will call those two information parameters included in my Model. So this is my hypothesis. Now what is the training or learning process of the AI system or the machine learning? The parameter should be trained or estimated based on my training data. That is the definition of the training process."</div>
+  <div class="korean">"이 강의에서는 Gaussian을 살펴봐요. Gaussian distribution은 단 두 정보 — <code>μ</code>와 <code>σ</code> — 만으로 정의돼요. 이 두 정보를 내 모델의 <strong>parameter</strong>라고 부를 거예요. 이게 내 hypothesis예요. 그럼 AI 시스템·머신러닝의 training/learning이 뭐냐? <strong>Parameter를 training data로부터 학습/추정하는 것</strong>. 그게 training process의 정의예요."</div>
+  <span class="interpret">💬 풀어쓰면: "분포 학습 = parameter 학습"이라는 환원. Gaussian이 좋은 이유 1: parameter가 두 개뿐이라 간단하다.</span>
+</div>
+
+<!-- ============ HANDWRITTEN PAGE 1 (timeline insert) ============ -->
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 14:00 시점] 종이 위에 남은 모습 — 손글씨 1페이지 완성본 재현</div>
+  <svg viewBox="0 0 800 640">
+    <defs>
+      <pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+    </defs>
+    <rect width="800" height="640" fill="#fdfdfa"/>
+    <rect width="800" height="640" fill="url(#grid1)"/>
+
+    <text x="450" y="35" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">goal&nbsp;&nbsp;Gaussian distribution: μ, σ</text>
+    <text x="450" y="63" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">Objective func &amp; derivative</text>
+    <path d="M 700 22 Q 720 50 700 78" stroke="#2c3e50" stroke-width="2" fill="none"/>
+    <path d="M 700 22 L 690 22" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M 700 78 L 690 78" stroke="#2c3e50" stroke-width="2"/>
+
+    <circle cx="455" cy="120" r="3" fill="#2c3e50"/>
+    <text x="475" y="128" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">L = Σᵢ₌₁ᴺ ‖f̂ᵢ − yᵢ‖²</text>
+
+    <circle cx="455" cy="170" r="3" fill="#2c3e50"/>
+    <rect x="475" y="153" width="70" height="32" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="510" y="177" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">P(x)</text>
+
+    <circle cx="455" cy="220" r="3" fill="#2c3e50"/>
+    <text x="475" y="228" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">Likelihood</text>
+
+    <ellipse cx="360" cy="320" rx="55" ry="42" fill="none" stroke="#e74c3c" stroke-width="2" transform="rotate(-20 360 320)"/>
+    <ellipse cx="360" cy="320" rx="35" ry="26" fill="none" stroke="#e74c3c" stroke-width="2" transform="rotate(-20 360 320)"/>
+    <ellipse cx="360" cy="320" rx="15" ry="10" fill="none" stroke="#e74c3c" stroke-width="2" transform="rotate(-20 360 320)"/>
+    <circle cx="360" cy="320" r="3" fill="#e74c3c"/>
+
+    <ellipse cx="510" cy="350" rx="90" ry="38" fill="none" stroke="#3498db" stroke-width="2"/>
+    <ellipse cx="510" cy="350" rx="60" ry="25" fill="none" stroke="#3498db" stroke-width="2"/>
+    <ellipse cx="510" cy="350" rx="28" ry="13" fill="none" stroke="#3498db" stroke-width="2"/>
+    <circle cx="510" cy="350" r="3" fill="#3498db"/>
+    <circle cx="475" cy="345" r="1.8" fill="#2c3e50"/>
+    <circle cx="490" cy="350" r="1.8" fill="#2c3e50"/>
+    <circle cx="500" cy="343" r="1.8" fill="#2c3e50"/>
+    <circle cx="515" cy="354" r="1.8" fill="#2c3e50"/>
+    <circle cx="525" cy="346" r="1.8" fill="#2c3e50"/>
+    <circle cx="540" cy="352" r="1.8" fill="#2c3e50"/>
+    <circle cx="495" cy="357" r="1.8" fill="#2c3e50"/>
+    <circle cx="520" cy="340" r="1.8" fill="#2c3e50"/>
+
+    <text x="610" y="345" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#3498db">good (reasonable)</text>
+
+    <line x1="360" y1="395" x2="360" y2="430" stroke="#e74c3c" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="510" y1="385" x2="510" y2="430" stroke="#3498db" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="290" y1="430" x2="640" y2="430" stroke="#2c3e50" stroke-width="2"/>
+
+    <text x="270" y="485" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">"Learning"</text>
+
+    <text x="270" y="520" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">X₁, X₂, …, Xₙ ∈ ℝᴰ</text>
+    <text x="270" y="548" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">y₁, y₂, …, yₙ ∈ ℝ</text>
+
+    <text x="490" y="510" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">Z =</text>
+    <path d="M 535 488 L 528 488 L 528 558 L 535 558" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="555" y="498" font-family="Cambria, serif" font-size="14" fill="#2c3e50">1</text>
+    <text x="555" y="518" font-family="Cambria, serif" font-size="14" fill="#2c3e50">x</text>
+    <text x="555" y="538" font-family="Cambria, serif" font-size="14" fill="#2c3e50">⋮</text>
+    <text x="555" y="553" font-family="Cambria, serif" font-size="14" fill="#2c3e50">y</text>
+    <path d="M 580 488 L 587 488 L 587 558 L 580 558" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="600" y="525" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">∈ ℝ^(D+1)</text>
+
+    <line x1="270" y1="575" x2="700" y2="575" stroke="#2c3e50" stroke-width="1.5"/>
+
+    <ellipse cx="320" cy="605" rx="42" ry="16" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <text x="320" y="610" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">model</text>
+    <text x="380" y="610" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">P(z) = 𝒩(μ_z, Σ_z)</text>
+
+    <text x="80" y="618" font-family="Cambria, serif" font-style="italic" font-size="11" fill="#7f8c8d">→ 다음 줄: P(Z|μ_z, Σ_z) = ∏ᵢ p(zᵢ|μ_z, Σ_z) = ∏ᵢ (1/√(2π)^(D+1)|Σ_z|^(1/2)) exp(−½(zᵢ−μ_z)ᵀΣ_z⁻¹(zᵢ−μ_z)) → 2페이지로 이어짐</text>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">강의 03:21에 "goal" 박스로 시작 → MSE 식 → P(x) → Likelihood → 빨강/파랑 가우시안 그림(09:13~) → "Learning" 셋업 + Z 정의(12:50~) → model 박스로 마무리(14:00경). 이 한 페이지가 12분에 걸쳐 천천히 채워졌고, 마지막 한 줄(∏ p(zᵢ|μ_z, Σ_z) 식)을 적기 시작하면서 새 페이지로 넘어간다.</div>
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. MLE 유도 (1) — argmax와 log 변환 <span class="timestamp">18:08</span></h2>
+
+<p>이제 본격 수식으로. Likelihood를 maximize하는 (μ, Σ)를 찾는 게 학습이므로, 식을 세우고 미분한다. 곱셈 형태라 그대로 미분하면 복잡하니, <strong>log를 씌워 덧셈으로 바꾸는 트릭</strong>이 들어간다. 이 트릭은 logistic regression에서도 썼던 그것.</p>
+
+<div class="key">
+이 섹션부터 §9 끝까지의 모든 수식이 → 📜 <strong>2페이지에 교수님이 강의 18:08 ~ 32:00 사이에 실시간으로 적어 내려간 유도</strong>. 한 줄 한 줄이 영상의 한 컷에 대응한다고 생각하면 된다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[16:48]</span>
+  <div class="english">"So I constructed my Model and I want to train my Model. So I have to define the likelihood function, objective function. Very easily, intuitively for the Gaussian distribution, the likelihood function is — given my parameters, I want to assign the high probability for its training data points. Okay."</div>
+  <div class="korean">"내가 Model을 만들었고 학습시키고 싶어요. 그래서 likelihood function — 즉 objective function을 정의해야 해요. Gaussian distribution에서 likelihood function은 직관적으로 — <strong>parameter가 주어졌을 때, 그 training data point에 높은 확률을 부여하고 싶다</strong>는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 다시 한 번 같은 정의. 교수님이 이 정의를 강의 내내 5번도 넘게 반복하는 건 그만큼 중요하기 때문.</span>
+</div>
+
+<div class="formula-block">
+  L(μ, Σ) = p(Z | μ, Σ) = ∏ᵢ₌₁ᴺ p(zᵢ | μ, Σ)<br><br>
+  = ∏ᵢ₌₁ᴺ &nbsp; (1 / √(2π)^(D+1) · |Σ|^(1/2)) · exp(−½ (zᵢ − μ)ᵀ Σ⁻¹ (zᵢ − μ))
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[18:08]</span>
+  <div class="english">"So this is my training objective — I want to maximize this. How can you maximize? Take the derivative and set to zero and find the closed-form solution. Or if you cannot find the closed-form solution, just calculate the gradient and update μ or σ based on that objective function. We can define the optimization problem."</div>
+  <div class="korean">"이게 내 training objective예요 — 이걸 최대화하고 싶어요. 어떻게 maximize 해요? <strong>derivative를 0으로 놓고 closed-form solution을 찾거나</strong>, 못 찾으면 gradient만 계산해서 반복적으로 μ나 σ를 update해요."</div>
+  <span class="interpret">💬 풀어쓰면: 학습의 두 가지 방식. (1) 미분 = 0의 해석적 해 (Gaussian은 다행히 이게 가능), (2) gradient descent (neural net에서 쓰던 방식).</span>
+</div>
+
+<div class="formula-block">
+  (μ*, Σ*) &nbsp;=&nbsp; argmax<sub>μ, Σ</sub> &nbsp; ∏ᵢ₌₁ᴺ p(zᵢ | μ, Σ)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[20:10]</span>
+  <div class="english">"So this application is quite complex because there is multiplication term right? So we will just think about the log probability, because the log function is the monotonically increasing function. So the solution will not be changed after applying the log function right? 이거 어떻게 썼는지 다 기억나죠? 곱하기가 많이 있으면은 너무 복잡하니까 로그 함수 씌워서 시만 찾았었잖아요 그쵸? 왜냐하면 로그 함수는 어차피 monotonically increasing 함수라서 솔루션이 바뀌지 않잖아요."</div>
+  <div class="korean">"이 식은 곱하기 항이 많아서 복잡해요. 그래서 <strong>log probability</strong>를 생각할 거예요. log 함수가 monotonically increasing이라서, log를 씌워도 solution이 바뀌지 않아요. 이거 어떻게 썼는지 다 기억나죠? 곱하기가 많이 있으면 너무 복잡하니까 log 함수를 씌워서 시만 찾았었잖아요. log 함수는 어차피 monotonically increasing 함수라서 솔루션이 바뀌지 않잖아요. 지난번에 얘기했던 거랑 똑같은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: log의 두 효과 — (1) 곱을 합으로, (2) exp를 풀어 다항식으로. argmax의 값(=parameter)은 바뀌지 않지만 미분이 천 배 쉬워진다. → 📜 2페이지 상단에 교수님이 이 시점에 적은 식: <code>argmax ln ∏ p(Z|μ_z, Σ_z) = argmax Σ (−ln√(2π)^(D+1) |Σ_z|^(1/2) − ½(zᵢ−μ_z)ᵀΣ_z⁻¹(zᵢ−μ_z))</code>. 그리고 그 아래 굵은 글씨로 "<em>M</em>"이라고 식 전체에 이름을 붙이셨다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 곱셈 → log → 덧셈, MLE 유도의 첫 트릭</div>
+  <svg viewBox="0 0 820 280">
+    <defs>
+      <marker id="arrLog" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="40" width="240" height="200" fill="#fadbd8" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <text x="150" y="65" text-anchor="middle" font-weight="bold" font-size="13" fill="#c0392b">원본 (곱셈)</text>
+    <rect x="50" y="85" width="200" height="50" fill="white" stroke="#e74c3c" rx="4"/>
+    <text x="150" y="118" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono, monospace">L = ∏ᵢ p(zᵢ | μ, Σ)</text>
+    <text x="150" y="160" text-anchor="middle" font-size="11" fill="#c0392b">❌ 미분 어려움</text>
+    <text x="150" y="180" text-anchor="middle" font-size="11" fill="#c0392b">❌ exp(...) 곱들의 곱</text>
+    <text x="150" y="200" text-anchor="middle" font-size="11" fill="#c0392b">❌ 수치적으로도 underflow</text>
+    <text x="150" y="222" text-anchor="middle" font-size="10" fill="#7f8c8d">(예: 0.3^100 ≈ 10⁻⁵²)</text>
+    <line x1="280" y1="140" x2="320" y2="140" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrLog)"/>
+    <text x="300" y="125" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">ln(·)</text>
+    <text x="300" y="160" text-anchor="middle" font-size="10" fill="#7f8c8d">단조증가</text>
+    <rect x="330" y="40" width="280" height="200" fill="#d4edda" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="470" y="65" text-anchor="middle" font-weight="bold" font-size="13" fill="#16a085">log 적용 후 (덧셈)</text>
+    <rect x="350" y="85" width="240" height="50" fill="white" stroke="#16a085" rx="4"/>
+    <text x="470" y="118" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono, monospace">ln L = Σᵢ ln p(zᵢ | μ, Σ)</text>
+    <text x="470" y="160" text-anchor="middle" font-size="11" fill="#16a085">✅ 합 → 미분 한 항씩</text>
+    <text x="470" y="180" text-anchor="middle" font-size="11" fill="#16a085">✅ exp이 풀려 (zᵢ−μ)ᵀΣ⁻¹(zᵢ−μ)</text>
+    <text x="470" y="200" text-anchor="middle" font-size="11" fill="#16a085">✅ argmax는 동일!</text>
+    <text x="470" y="222" text-anchor="middle" font-size="10" fill="#7f8c8d">(monotonic increasing 덕분)</text>
+    <line x1="620" y1="140" x2="660" y2="140" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrLog)"/>
+    <rect x="670" y="100" width="130" height="90" fill="#9b59b6" rx="8"/>
+    <text x="735" y="130" text-anchor="middle" fill="white" font-weight="bold" font-size="13">∂(ln L)/∂μ = 0</text>
+    <text x="735" y="155" text-anchor="middle" fill="#f4ecf7" font-size="11">∂(ln L)/∂Σ = 0</text>
+    <text x="735" y="178" text-anchor="middle" fill="#f4ecf7" font-size="10">→ 닫힌 해</text>
+  </svg>
+  <div class="figure-caption">log를 한 번 씌우면 곱셈이 덧셈이 되고, exp 안쪽이 풀려 다항식이 된다. argmax는 변하지 않으니 "공짜로" 미분이 쉬워진다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[21:29 ~ 22:27]</span>
+  <div class="english">"Let's solve this problem — the process, the solution derivation is very easy. We will think about the log probability, so the multiplication will be changed to summation. Think about this as the end so this is just the objective function. To solve this optimization problem we should take the derivative of this objective function with respect to parameters. We have two kinds of parameters — μ and σ. So we should calculate the partial derivative of this function. Note: not to remember this after the class."</div>
+  <div class="korean">"이 문제를 풀어봐요 — 유도 자체는 쉬워요. Log probability를 생각하면 곱셈이 덧셈으로 바뀌어요. 이게 우리 objective function인데, 이걸 풀려면 <strong>parameter에 대해 미분</strong>해야 해요. parameter가 두 개 — μ랑 σ — 라서 각각 <strong>partial derivative</strong>를 계산해야 해요. 참고로 이거 강의 끝나고 외울 필요는 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: 시험에 유도 자체가 나올 가능성은 낮지만, <strong>흐름</strong>은 알아둬야 한다. log 씌우기 → μ에 대해 편미분 → 0 = 식 정리 → empirical mean이 답.</span>
+</div>
+
+<div class="formula-block">
+  ln L = Σᵢ₌₁ᴺ &nbsp; [ −ln √(2π)^(D+1) |Σ|^(1/2) &nbsp; − &nbsp; ½ (zᵢ − μ)ᵀ Σ⁻¹ (zᵢ − μ) ]<br><br>
+  ⏟<br>
+  이걸 M 으로 부르자 (objective function)
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. MLE 유도 (2) — μ에 대한 편미분 <span class="timestamp">22:27</span></h2>
+
+<p>이제 ∂M/∂μ_z = 0 을 풀어 μ의 closed-form solution을 얻는다. 트릭은 단순 — μ에 의존하지 않는 항(상수와 |Σ| 관련 항)을 무시하고, 남은 quadratic term만 다룬다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[23:24]</span>
+  <div class="english">"As there's no μ-related term we don't think about the second term right? So we can ignore this term. We can ignore the constant minus one-over-two. And then there are two terms — so the first term is summation, sigma z and sigma..."</div>
+  <div class="korean">"μ가 들어가지 않는 항은 신경 안 써도 돼요 — 그래서 두 번째 항 (det Σ 관련) 무시. 상수 −½도 무시. 그러면 남는 식은..."</div>
+  <span class="interpret">💬 풀어쓰면: 편미분에서는 변수와 관계없는 항이 0이 되므로 무시 가능. 깔끔하게 quadratic term만 남는다.</span>
+</div>
+
+<div class="formula-block">
+  ∂M / ∂μ_z &nbsp;=&nbsp; ∂/∂μ_z &nbsp; Σᵢ₌₁ᴺ &nbsp; (−½) (zᵢ − μ_z)ᵀ Σ_z⁻¹ (zᵢ − μ_z)<br><br>
+  =&nbsp; Σᵢ₌₁ᴺ &nbsp; (−½) · 2 · (−Σ_z⁻¹) (zᵢ − μ_z)<br><br>
+  =&nbsp; Σᵢ₌₁ᴺ &nbsp; Σ_z⁻¹ (zᵢ − μ_z) &nbsp; = &nbsp; 0
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[25:33]</span>
+  <div class="english">"So actually there's no index inside of here — you can ignore those two terms, you can cancel. And if there's no i — just this is the μ, so this term will be the N times μ right? And what are the parameters? You want to calculate the μ right? So the goal is to calculate the μ."</div>
+  <div class="korean">"실제로 여기 인덱스 i가 안 붙은 항이 있는데, 그건 cancel 가능해요. i가 없는 항(μ 자체)은 N번 더해지니까 <strong>N · μ</strong>가 돼요. Parameter는 뭐죠? μ죠. 목표는 μ를 계산하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Σᵢ μ = N·μ. Σ⁻¹을 양변에서 cancel(곱하기)하면 식이 깔끔해진다.</span>
+</div>
+
+<div class="formula-block">
+  Σᵢ₌₁ᴺ Σ_z⁻¹ zᵢ &nbsp;=&nbsp; Σᵢ₌₁ᴺ Σ_z⁻¹ μ_z &nbsp;=&nbsp; N · Σ_z⁻¹ μ_z<br><br>
+  ⇒ &nbsp; Σ_z⁻¹ &nbsp;·&nbsp; Σᵢ zᵢ &nbsp;=&nbsp; N · Σ_z⁻¹ μ_z<br><br>
+  ⇒ &nbsp; <span style="background:#fff3cd; padding:2px 8px; border-radius:3px; color:#2c3e50;">μ_z &nbsp;=&nbsp; (1/N) Σᵢ₌₁ᴺ zᵢ</span> &nbsp; ← Empirical Mean !
+</div>
+
+<div class="example">
+이 마지막 줄이 → 📜 <strong>2페이지 중간에 교수님이 직접 박스로 둘러싸서 강조하신 결과</strong>. "<em>: Empirical Mean</em>"이라고 손글씨로 라벨까지 붙이셨다. 강의 26분경에 박스 그리는 손짓이 transcript의 "<em>so this is the μ of the Gaussian — from the maximum likelihood estimation perspective, it is just average of the data points</em>"과 정확히 동시 진행.
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 행렬-벡터 미분의 간단 정리 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>위 유도에서 사용한 핵심 행렬-벡터 미분 공식들:</p>
+    <div class="formula-block">
+      ∂(aᵀ x) / ∂x &nbsp;=&nbsp; a<br><br>
+      ∂(xᵀ A x) / ∂x &nbsp;=&nbsp; (A + Aᵀ) x &nbsp; (A 대칭이면 2 A x)<br><br>
+      ∂(xᵀ A x) / ∂A &nbsp;=&nbsp; x xᵀ
+    </div>
+    <p>Σ_z (covariance matrix)는 대칭이고 양의 정부호이므로 Σ_z⁻¹도 대칭. 따라서:</p>
+    <div class="formula-block">
+      ∂/∂μ &nbsp; (z − μ)ᵀ Σ⁻¹ (z − μ) &nbsp;=&nbsp; −2 Σ⁻¹ (z − μ)
+    </div>
+    <p>−½ 와 곱해서 −½ · −2 · Σ⁻¹(z − μ) = Σ⁻¹(z − μ)가 되고, 전체 항을 sum + zero 처리하면 본문의 식.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[26:18]</span>
+  <div class="english">"Starting from the likelihood function, as we have two parameters we should think about two partial derivatives. So first derivative is this one — round and round the μ. The process is very easy, you can understand very intuitively right? So we can calculate the closed-form solution for our first parameter. What is the meaning of this solution? So this is the μ of the Gaussian — from the maximum likelihood estimation perspective, it is just average of the data points. These are my data points, this represents the average of my data points. So the result is very intuitive, very easy. You can easily understand about the results."</div>
+  <div class="korean">"Likelihood function에서 출발해서, parameter가 두 개니까 partial derivative 두 개를 생각해요. 첫 번째 derivative — μ에 대한 미분. 과정 자체는 아주 쉬워요, 직관적으로 이해 가죠? 그러면 첫 번째 parameter의 closed-form solution을 계산할 수 있어요. 이 결과의 의미가 뭐냐? <strong>Gaussian의 μ를 MLE 관점에서 구하면, 그냥 데이터 포인트들의 평균</strong>이에요. 결과가 아주 직관적이고 쉬워요."</div>
+  <span class="interpret">💬 풀어쓰면: 한 학기 내내 미적분 돌린 결과가... "그냥 평균 내라"는 거다. Gaussian의 매력 1: 결과가 손으로 계산 가능할 만큼 단순.</span>
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. MLE 결과 — μ = Empirical Mean, Σ = Empirical Covariance <span class="timestamp">26:18</span></h2>
+
+<p>μ에서 얻은 결과를 한 줄로 적고, 같은 방식으로 Σ에 대해서도 편미분을 적용하면 또 다른 직관적인 결과 — empirical covariance — 가 나온다. 두 결과 모두 PRML 책 2.3절 (93쪽)에 동일한 형태로 적혀 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[27:12]</span>
+  <div class="english">"If your Model is Gaussian distribution, the optimal μ position is just the empirical mean. What is the meaning of the empirical mean? Just take the average of the training data. So if you calculate the average of my training data points, that will be the optimal μ point position of my Gaussian Model based on the likelihood function."</div>
+  <div class="korean">"내 모델이 Gaussian distribution이면, optimal μ는 그냥 <strong>empirical mean</strong>이에요. Empirical mean이 뭐냐? 그냥 training data의 평균이에요. Training data의 평균을 계산하면 그게 likelihood function 기준 우리 Gaussian Model의 optimal μ 위치예요."</div>
+  <span class="interpret">💬 풀어쓰면: μ̂ = 데이터 평균. 단순하지만 이론적으로 정확한 답. 직관과 일치하는 결과.</span>
+</div>
+
+<div class="formula-block">
+  <span style="background:#fff3cd; padding:2px 8px; border-radius:3px; color:#2c3e50; font-weight:bold;">μ̂_z &nbsp;=&nbsp; (1/N) Σᵢ₌₁ᴺ zᵢ</span> &nbsp;&nbsp;: Empirical Mean
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[30:22]</span>
+  <div class="english">"There are other options other functions can be used to use as our training objective function. So in this example we just use the likelihood function as my objective function, but there are going to be another concept — maximum a posteriori (MAP) method. So if you are interested in this field, the graduate school course maybe learns about another objective function. So this method we call this method maximum likelihood estimation. We define the likelihood function as my objective function right, and we want to maximize the likelihood function. But there is another method that can be used to train your generative method. At least from the analytic perspective, the optimal parameters of Gaussian distribution can be very easily calculated. So the first parameter [μ], and actually we have another parameter which is σ — as you might expect, the result is just empirical covariance."</div>
+  <div class="korean">"다른 함수를 objective로 쓸 수도 있어요. 이번 예시에서는 likelihood function을 썼지만, 또 다른 개념인 <strong>MAP (maximum a posteriori)</strong>도 있어요. 대학원 수업에서는 다른 objective function도 배워요. 이번에 한 방식이 <strong>maximum likelihood estimation (MLE)</strong>이에요 — likelihood function을 objective로 정의하고 maximize. 다른 학습 방식도 있긴 하지만, analytic 관점에서 Gaussian의 optimal parameter는 아주 쉽게 계산돼요. 첫 번째 parameter는 [μ]였고, 두 번째 parameter σ는 — 예상대로 그냥 <strong>empirical covariance</strong>예요."</div>
+  <span class="interpret">💬 풀어쓰면: 이름 정리 — 오늘 한 게 MLE (maximum likelihood estimation). 사촌으로 MAP도 있지만 대학원 과정. 그리고 σ의 답도 데이터의 분산/공분산 그대로.</span>
+</div>
+
+<div class="formula-block">
+  <span style="background:#fff3cd; padding:2px 8px; border-radius:3px; color:#2c3e50; font-weight:bold;">Σ̂_z &nbsp;=&nbsp; (1/N) Σᵢ₌₁ᴺ (zᵢ − μ̂_z)(zᵢ − μ̂_z)ᵀ</span> &nbsp;&nbsp;: Empirical Covariance<br><br>
+  <span style="color:#bdc3c7; font-size:0.9em;">(PRML §2.3, p93)</span>
+</div>
+
+<div class="example">
+이 결과도 → 📜 <strong>2페이지 하단</strong>. μ 박스 바로 아래에 같은 손글씨로 적어두셨고, 옆에 <strong>빨간 펜으로 "(prml 2.3, 93p)"</strong>이라는 책 페이지 참조까지 메모하셨다 — 출처를 즉석에서 친절히 알려주신 셈. 그 아래 살짝 작게 "∂M/∂Σ_z = 0"이라고 적어 두셨는데, 이 미분 자체는 칠판에 풀이를 적지 않고 "결과는 이거다"라고 던지셨다(유도는 PRML 참조).
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: MLE 결과의 기하학적 의미 — 데이터 한가운데에 봉우리, 데이터 모양대로 등고선</div>
+  <svg viewBox="0 0 820 340">
+    <defs>
+      <marker id="arrEM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">① μ̂ = 데이터 점들의 무게중심</text>
+    <rect x="40" y="50" width="320" height="240" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <circle cx="120" cy="120" r="4" fill="#3498db"/>
+    <circle cx="160" cy="140" r="4" fill="#3498db"/>
+    <circle cx="200" cy="115" r="4" fill="#3498db"/>
+    <circle cx="240" cy="165" r="4" fill="#3498db"/>
+    <circle cx="180" cy="195" r="4" fill="#3498db"/>
+    <circle cx="220" cy="220" r="4" fill="#3498db"/>
+    <circle cx="280" cy="195" r="4" fill="#3498db"/>
+    <circle cx="140" cy="240" r="4" fill="#3498db"/>
+    <circle cx="260" cy="240" r="4" fill="#3498db"/>
+    <circle cx="195" cy="175" r="9" fill="#e67e22"/>
+    <line x1="195" y1="175" x2="195" y2="175" stroke="white" stroke-width="2"/>
+    <text x="220" y="178" font-size="13" fill="#e67e22" font-weight="bold">μ̂</text>
+    <text x="200" y="320" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">데이터의 평균 = 분포의 중심</text>
+    <line x1="380" y1="170" x2="420" y2="170" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrEM)"/>
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">② Σ̂ = 데이터 점들의 산포 모양</text>
+    <rect x="440" y="50" width="340" height="240" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <ellipse cx="595" cy="175" rx="115" ry="65" fill="rgba(52,152,219,0.15)" stroke="#3498db" stroke-width="1.5" stroke-dasharray="3,3" transform="rotate(-25 595 175)"/>
+    <ellipse cx="595" cy="175" rx="80" ry="45" fill="rgba(52,152,219,0.25)" stroke="#3498db" stroke-width="2" transform="rotate(-25 595 175)"/>
+    <ellipse cx="595" cy="175" rx="45" ry="25" fill="rgba(52,152,219,0.4)" stroke="#3498db" stroke-width="2" transform="rotate(-25 595 175)"/>
+    <circle cx="520" cy="120" r="4" fill="#2c3e50"/>
+    <circle cx="560" cy="140" r="4" fill="#2c3e50"/>
+    <circle cx="600" cy="115" r="4" fill="#2c3e50"/>
+    <circle cx="640" cy="165" r="4" fill="#2c3e50"/>
+    <circle cx="580" cy="195" r="4" fill="#2c3e50"/>
+    <circle cx="620" cy="220" r="4" fill="#2c3e50"/>
+    <circle cx="680" cy="195" r="4" fill="#2c3e50"/>
+    <circle cx="540" cy="240" r="4" fill="#2c3e50"/>
+    <circle cx="660" cy="240" r="4" fill="#2c3e50"/>
+    <circle cx="595" cy="175" r="9" fill="#e67e22"/>
+    <text x="620" y="178" font-size="13" fill="#e67e22" font-weight="bold">μ̂</text>
+    <text x="600" y="320" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">데이터의 분산·기울기 → 등고선의 길이·각도</text>
+  </svg>
+  <div class="figure-caption">왼쪽: 데이터 평균점에 봉우리를 둔다. 오른쪽: 데이터가 길게 늘어진 방향대로 등고선이 길게 늘어진다. MLE 결과는 "그냥 데이터를 똑같이 흉내내라"는 답.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] Σ에 대한 편미분 유도 (∂M/∂Σ_z = 0) <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>Σ에 대한 유도는 trace 미분 공식을 사용해야 해서 μ보다 까다롭다. 핵심 공식 두 개:</p>
+    <div class="formula-block">
+      ∂/∂Σ &nbsp; ln |Σ| &nbsp;=&nbsp; (Σ⁻¹)ᵀ &nbsp;=&nbsp; Σ⁻¹ &nbsp;(대칭)<br><br>
+      ∂/∂Σ &nbsp; tr(Σ⁻¹ A) &nbsp;=&nbsp; −(Σ⁻¹ A Σ⁻¹)ᵀ
+    </div>
+    <p>Quadratic form은 trace로 바꿔야 미분 가능:</p>
+    <div class="formula-block">
+      (zᵢ − μ)ᵀ Σ⁻¹ (zᵢ − μ) &nbsp;=&nbsp; tr[ Σ⁻¹ · (zᵢ − μ)(zᵢ − μ)ᵀ ]
+    </div>
+    <p>이걸 ∂/∂Σ = 0에 대입하고 정리하면:</p>
+    <div class="formula-block">
+      −(N/2) Σ⁻¹ &nbsp;+&nbsp; ½ Σ⁻¹ [ Σᵢ (zᵢ − μ)(zᵢ − μ)ᵀ ] Σ⁻¹ &nbsp;=&nbsp; 0<br><br>
+      ⇒ Σ̂ &nbsp;=&nbsp; (1/N) Σᵢ (zᵢ − μ̂)(zᵢ − μ̂)ᵀ
+    </div>
+    <p>결과는 직관적인 empirical covariance — "데이터 점에서 평균을 뺀 벡터의 외적 평균". 이게 분포의 산포 모양을 그대로 흉내내는 행렬.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<table>
+  <tr><th>Parameter</th><th>MLE 결과</th><th>한국어 의미</th><th>책 참조</th></tr>
+  <tr><td><strong>μ̂_z</strong></td><td><code>(1/N) Σᵢ zᵢ</code></td><td>데이터 평균</td><td>PRML §2.3 p93</td></tr>
+  <tr><td><strong>Σ̂_z</strong></td><td><code>(1/N) Σᵢ (zᵢ − μ̂)(zᵢ − μ̂)ᵀ</code></td><td>데이터 (편향) 공분산</td><td>PRML §2.3 p93</td></tr>
+</table>
+
+<div class="warning">
+교과서·통계 책에서 <code>(N − 1)</code> 로 나눈 <strong>unbiased</strong> 추정량을 보이기도 한다. MLE 결과는 <code>N</code>으로 나누는 형태(biased)인데, N이 충분히 크면 차이가 무시 가능하다. 시험 답안은 강의 형식대로 <code>(1/N)</code>로 적는다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[32:22]</span>
+  <div class="english">"If you assume your Model as the Gaussian distribution, there are many advantages of using the Gaussian distribution. So the estimation step is very easy — just calculate the empirical mean and covariance, and after calculating these you can think 'I know every information about my probability distribution', because I know the joint distribution P(z) — because I know about μ and Σ, that is the only characters related to that Gaussian distribution. But how we have solved every problem related to this probability distribution? So I will give you some examples — inference problems can be solved with this approach."</div>
+  <div class="korean">"내 모델을 Gaussian으로 가정하면 장점이 정말 많아요. Estimation step이 아주 쉽죠 — 그냥 <strong>empirical mean과 covariance만 계산</strong>하면 끝. 이 두 값을 계산하고 나면 '나는 내 probability distribution에 대한 모든 정보를 안다'고 말할 수 있어요. 왜냐? <strong>μ와 Σ가 Gaussian을 완전히 결정</strong>하니까요. 그럼 이 분포로 무엇을 풀 수 있냐? 여러 예시가 있어요 — inference problem들을 이 방식으로 풀 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 학습 끝. 이제 학습된 분포로 할 수 있는 게 뭔지가 다음 주제. 세 가지 응용 — generation, regression, imputation — 이 차례로 등장한다.</span>
+</div>
+
+<!-- ============ HANDWRITTEN PAGE 2 (timeline insert) ============ -->
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 32:00 시점] 종이 위에 남은 모습 — 손글씨 2페이지 완성본 재현 (MLE 유도)</div>
+  <svg viewBox="0 0 800 740">
+    <defs>
+      <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+    </defs>
+    <rect width="800" height="740" fill="#fdfdfa"/>
+    <rect width="800" height="740" fill="url(#grid2)"/>
+
+    <text x="320" y="35" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">μ_z, Σ_z =&nbsp;&nbsp;</text>
+    <text x="430" y="30" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">argmax</text>
+    <text x="435" y="48" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">μ_z, Σ_z</text>
+    <text x="510" y="35" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">p(Z | μ_z, Σ_z)</text>
+
+    <text x="320" y="90" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">μ_z, Σ_z =&nbsp;&nbsp;</text>
+    <text x="430" y="85" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">argmax</text>
+    <text x="435" y="103" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">μ_z, Σ_z</text>
+    <text x="510" y="90" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">ln ∏ p(Z | μ_z, Σ_z)</text>
+
+    <text x="340" y="140" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">=&nbsp; argmax</text>
+    <text x="365" y="156" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">μ_z, Σ_z</text>
+    <text x="455" y="140" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Σᵢ₌₁ᴺ ( −ln √(2π)^(D+1) |Σ_z|^(1/2) − ½ (zᵢ−μ_z)ᵀ Σ_z⁻¹ (zᵢ−μ_z) )</text>
+    <path d="M 455 162 Q 590 175 720 162" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="595" y="190" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">M</text>
+
+    <text x="270" y="240" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">∂M/∂μ_z =</text>
+    <text x="380" y="240" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">∂/∂μ_z ( Σᵢ₌₁ᴺ −½ (zᵢ − μ_z)ᵀ Σ_z⁻¹ (zᵢ − μ_z) )</text>
+
+    <text x="310" y="290" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">= Σᵢ₌₁ᴺ &nbsp; −½ &nbsp; Σ_z⁻¹ &nbsp; (zᵢ − μ_z)&nbsp; = 0</text>
+
+    <text x="290" y="340" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Σᵢ₌₁ᴺ Σ_z⁻¹ zᵢ&nbsp;&nbsp;=&nbsp;&nbsp;Σᵢ₌₁ᴺ Σ_z⁻¹ μ_z&nbsp;&nbsp;=&nbsp;&nbsp;N · μ_z</text>
+
+    <rect x="280" y="380" width="260" height="55" rx="12" fill="none" stroke="#2c3e50" stroke-width="2.5"/>
+    <text x="410" y="415" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">μ_z = (1/N) Σᵢ₌₁ᴺ zᵢ</text>
+    <text x="565" y="415" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">: Empirical Mean</text>
+
+    <line x1="80" y1="475" x2="720" y2="475" stroke="#2c3e50" stroke-width="1.5"/>
+
+    <text x="270" y="520" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">Σ_z = (1/N) Σᵢ₌₁ᴺ (zᵢ − μ_z)(zᵢ − μ_z)ᵀ</text>
+    <text x="270" y="548" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">: Empirical Covariance</text>
+
+    <text x="540" y="595" font-family="Caveat, cursive" font-style="italic" font-size="22" fill="#e74c3c">(prml 2.3, 93p)</text>
+
+    <text x="270" y="650" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">∂M/∂Σ_z = 0</text>
+
+    <text x="80" y="710" font-family="Cambria, serif" font-style="italic" font-size="11" fill="#7f8c8d">→ Σ에 대한 미분은 칠판에 풀이를 적지 않으심: "결과는 PRML 책 보면 똑같이 나와 있어요." 다음 페이지로 넘어감</text>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">강의 18:08에 argmax 식으로 시작 → ln 변환(20:10) → 한 줄로 펼쳐 적고 그 아래 굵게 "<em>M</em>" 명명 → μ에 대한 편미분을 한 줄씩 풀어 내려가심(22:27~25:33) → <strong>둥근 모서리 박스 + Empirical Mean 라벨</strong>(26:18, 강의의 가장 인상적인 판서 순간) → 가로줄 → Σ 결과 한 줄로 적음(30:22~) → 빨간 펜 잡고 우측에 "(prml 2.3, 93p)" 메모. 이 한 페이지에 강의의 수학적 핵심이 다 들어 있다.</div>
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. 머신러닝의 본질 — 교수님 한국어 통합 정리 <span class="timestamp">33:00</span></h2>
+
+<p>이 구간(약 7분)에서 교수님은 영어 설명을 끊고 한국어로 길게 머신러닝의 본질을 정리한다. 한 학기 내내 강조한 골격을 한 번에 묶어주는 부분 — likelihood/MLE를 막 배운 직후라 가장 잘 와 닿는 타이밍.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[33:00]</span>
+  <div class="korean">"이게 너무 자명한 것 같아서 오히려 헷갈릴 수도 있는데, Gaussian을 쓰면 Gaussian의 parameter가 μ랑 σ 두 개 — 이거는 제가 한 100번도 넘게 말했으니까 다 이해를 했을 것 같고. 그다음에 제가 지난 시간부터 계속 강조하고 있는 거는, 머신러닝 하려고 하는 거는 <strong>내가 모델에 포함시킨 parameter를 데이터로부터 찾는 것</strong> — 그거 제가 지금 세사 내내 (학기 내내) 앵무새처럼 얘기하고 있는 거잖아요. 그게 이제 머신러닝이 계속 하려는 게 그게 전부예요."</div>
+  <span class="interpret">💬 풀어쓰면: 핵심을 다시 — 머신러닝의 정의는 단 한 줄. "모델에 박아둔 parameter를 데이터로부터 찾기." Discriminative든 generative든 이 한 문장의 변주일 뿐.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[33:55]</span>
+  <div class="korean">"내가 모델을 세우는데 내가 이제 hypothesis를 만들고, 대신 그 hypothesis를 parameter로 포함시켜서 내가 모델을 세우고 그 parameter를 데이터로부터 잘 찾는 게 그냥 머신러닝이 하는 정도예요. 내가 얼마나 많은 지식을 가지고 있어서 내 데이터에 적합한 모델을 가져오느냐 그게 능력의 차이가 될 수 있겠지만 — vector를 쓰느냐 MLP를 쓰느냐 뭘 쓰느냐 어떤 모델을 세워서 어떻게 W를 업데이트 하느냐 parameter estimation 하느냐 그게 지금 계속 얘기하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 모델 선택은 "내가 데이터를 얼마나 잘 아느냐" 싸움. SVM이냐 MLP냐 Gaussian이냐는 도메인 지식의 차이. 그러나 그 다음 과정(parameter 찾기)은 똑같다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: 머신러닝 한 학기 한 장 정리</div>
+  <svg viewBox="0 0 820 380">
+    <defs>
+      <marker id="arrML2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="410" y="30" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">"이게 한 학기 동안 우리가 한 일의 전부"</text>
+    <rect x="40" y="55" width="140" height="90" fill="#3498db" rx="8"/>
+    <text x="110" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① Task</text>
+    <text x="110" y="105" text-anchor="middle" fill="#eaf2f8" font-size="10">classification?</text>
+    <text x="110" y="120" text-anchor="middle" fill="#eaf2f8" font-size="10">regression?</text>
+    <text x="110" y="135" text-anchor="middle" fill="#eaf2f8" font-size="10">generation?</text>
+    <line x1="185" y1="100" x2="215" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrML2)"/>
+    <rect x="220" y="55" width="160" height="90" fill="#9b59b6" rx="8"/>
+    <text x="300" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② Model + Param</text>
+    <text x="300" y="105" text-anchor="middle" fill="#f4ecf7" font-size="10">SVM: w, b</text>
+    <text x="300" y="120" text-anchor="middle" fill="#f4ecf7" font-size="10">MLP: W₁, W₂, ...</text>
+    <text x="300" y="135" text-anchor="middle" fill="#f4ecf7" font-size="10">Gaussian: μ, Σ</text>
+    <line x1="385" y1="100" x2="415" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrML2)"/>
+    <rect x="420" y="55" width="160" height="90" fill="#e67e22" rx="8"/>
+    <text x="500" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ Objective</text>
+    <text x="500" y="105" text-anchor="middle" fill="#fdebd0" font-size="10">SVM: hinge loss</text>
+    <text x="500" y="120" text-anchor="middle" fill="#fdebd0" font-size="10">MLP: MSE/CE</text>
+    <text x="500" y="135" text-anchor="middle" fill="#fdebd0" font-size="10">Gaussian: likelihood</text>
+    <line x1="585" y1="100" x2="615" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrML2)"/>
+    <rect x="620" y="55" width="160" height="90" fill="#16a085" rx="8"/>
+    <text x="700" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">④ Optimize</text>
+    <text x="700" y="105" text-anchor="middle" fill="#d1f2eb" font-size="10">∂L/∂param = 0</text>
+    <text x="700" y="120" text-anchor="middle" fill="#d1f2eb" font-size="10">or gradient descent</text>
+    <text x="700" y="135" text-anchor="middle" fill="#d1f2eb" font-size="10">→ closed form / iterative</text>
+    <rect x="40" y="190" width="740" height="70" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2" stroke-dasharray="5,3" rx="8"/>
+    <text x="410" y="215" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">교수님의 한 줄 정리</text>
+    <text x="410" y="238" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">"<tspan font-weight="bold">모델에 박아둔 parameter를 데이터로부터 잘 찾는 게 머신러닝이 하는 것의 전부</tspan>"</text>
+    <text x="410" y="253" text-anchor="middle" font-size="11" fill="#7f8c8d">[Linear Method · Neural Network · SVM · KNN · Generative Method] 다 똑같음</text>
+    <text x="40" y="295" font-size="13" fill="#2c3e50" font-weight="bold">Generative는 ② Model이 함수가 아니라 분포일 뿐:</text>
+    <rect x="40" y="305" width="350" height="55" fill="#fff3cd" stroke="#b8860b" rx="6"/>
+    <text x="215" y="328" text-anchor="middle" font-size="12" fill="#2c3e50">f(x) → y &nbsp;&nbsp;(<tspan font-weight="bold">경계</tspan>를 모델링)</text>
+    <text x="215" y="348" text-anchor="middle" font-size="11" fill="#7f8c8d">Discriminative</text>
+    <rect x="420" y="305" width="360" height="55" fill="#d4edda" stroke="#16a085" rx="6"/>
+    <text x="600" y="328" text-anchor="middle" font-size="12" fill="#2c3e50">p(x, y) &nbsp;&nbsp;(<tspan font-weight="bold">데이터 자체</tspan>를 모델링)</text>
+    <text x="600" y="348" text-anchor="middle" font-size="11" fill="#7f8c8d">Generative</text>
+  </svg>
+  <div class="figure-caption">한 학기 한 장 정리. 모든 알고리즘이 같은 4-step을 공유하고, 차이는 ②Model의 형태(함수 vs 분포)에 있다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[34:30]</span>
+  <div class="korean">"오늘 강조하고 싶었던 거는, generative method에서 그럼 parameter를 어떻게 학습을 하느냐 — discriminative method도 정확하게 parameter를 내 모델에 포함시키죠 내가 모델을 세우고. 근데 그 모델은 약간 목표하는 바가 다른데, discriminative method는 그냥 boundary를 찾고자 하는 거라서 그 경계를 잘 모델링하는 어떤 함수를 parameter로 표현을 하는 반면, generative method는 내 데이터를 생성하는 데 사용됐을 어떤 distribution function 자체를 찾고 싶은 거고, 그래서 보통 확률 분포를 얘기를 하는데 그 확률 분포 function을 parameter를 포함시켜서 모델로 선정해요."</div>
+  <span class="interpret">💬 풀어쓰면: Discriminative의 parameter는 "경계 함수"를 결정하는 숫자들, generative의 parameter는 "분포 모양"을 결정하는 숫자들. 무엇을 모델링하는지가 다르지만, parameter 학습 방법은 동일.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[35:59]</span>
+  <div class="korean">"보통 우리가 Gaussian을 쓰고, 지난번에 얘기했던 몇 가지 장점들 때문에 그러니까 Gaussian distribution을 나의 모델로 쓰고, Gaussian도 당연히 parameter로 포함시키고 있어요. 그러면 우리가 여태까지 얘기했던 거에 따르면 Gaussian에 포함되어 있는 parameter를 데이터로부터 찾는 게 training의 목표가 될 거예요. 그럼 그냥 그걸 하면 되는데 — 우리가 그 parameter를 어떻게 찾아내냐? 우리가 두 달 동안 해왔던 거를 복기를 해보면 <strong>objective function을 세운 다음에 그 objective function을 parameter에 대해서 미분해서 그 gradient 형태 값을 사용을 해요</strong>. 그래서 내가 미분을 한 식을 0으로 둬서 답을 찾을 수 있으면 closed-form solution이라고 얘기를 했고, 만약에 0으로 만족시키는 어떤 equation을 깔끔하게 얻을 수가 없으면 우리가 gradient만 계산을 한 다음에 그 gradient를 가지고 w를 계속 반복적으로 업데이트를 했어요."</div>
+  <span class="interpret">💬 풀어쓰면: SVM·MLP에서 했던 두 가지 방식(closed-form / iterative gradient descent)이 generative에도 똑같이 적용. Gaussian은 운 좋게 closed-form이 존재.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[37:30]</span>
+  <div class="korean">"내가 내 데이터를 잘 설명하는 distribution을 찾겠다는 거는 내 데이터 포인트마다 높은 확률을 부여하겠다는, 내가 관측한 데이터는 높은 확률을 받으면 돼요. 그게 내 데이터가 생성되는 데 사용됐을 함수를 찾는 거의 정의. 내가 찾은 함수가 관측 데이터에 높은 확률을 부여하는 — 그걸 이제 직관적으로 이해를 할 수 있는 게 아까 그 두 개의 Gaussian을 비교하는 거고. 내가 만약에 학습을 잘못해서 이상한 Gaussian을 찾았다면 내 데이터의 probability를 적게 부여할 수밖에 없고, 근데 내 모델이 좋았다면 내가 가지고 있는 데이터에 높은 probability를 부여할 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 빨강(나쁨) vs 파랑(좋음)의 직관이 결국 이 한 문단에 압축된다. Likelihood = "관측 데이터에 모델이 부여하는 확률".</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[38:17 ~ 39:33]</span>
+  <div class="korean">"그냥 PDF function이 그냥 likelihood라고 생각하면 — 그게 좀 이해를 못하고 보면 좀 헷갈리는데, <strong>왜 PDF가 그냥 likelihood로 쓰이느냐</strong> — 의미가 그래요. 그냥 지금 현재 나의 parameter로 표현되는 함수가 내 데이터에 얼마나 높은 확률을 부여하는가, 그래서 PDF function 그 자체가 likelihood로 사용이 되고. Gaussian은 그거에 대한 미분이 아주 편리하게 — 이게 나의 training objective면 그냥 이게 미분하면 되고, parameter가 두 가지니까 μ에 대해서도 미분하고 σ에 대해서도 미분해서 closed-form solution이 있는지, 없으면 gradient를 구해서 그냥 iteratively update를 하면 되는데, <strong>Gaussian은 closed-form solution이 있어요</strong>. 심지어 아주 쉬워요. 그냥 내 데이터 평균이 내 Gaussian 모델의 optimal μ가 되고, 내 데이터를 가지고 covariance를 그냥 계산하면 내 모델의 optimal Σ가 되는 게 스토리예요. 아주 쉽죠."</div>
+  <span class="interpret">💬 풀어쓰면: 가장 헷갈리는 지점 — "PDF function == likelihood function"이라는 동치 관계. 이 문장이 head에 박혀야 다음 응용을 이해할 수 있다.</span>
+</div>
+
+<div class="key">
+"PDF function ≡ Likelihood function" — 같은 함수다. 보는 관점이 다를 뿐:
+<ul>
+  <li><strong>PDF로 볼 때</strong>: x가 변수, parameter (μ, Σ)는 고정 → 새 점 x의 확률값.</li>
+  <li><strong>Likelihood로 볼 때</strong>: 데이터 x가 고정, parameter (μ, Σ)가 변수 → 그 parameter가 얼마나 데이터에 맞는지.</li>
+</ul>
+같은 식 <code>𝒩(x | μ, Σ)</code>에 어느 쪽을 변수로 보느냐의 차이.
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. 응용 1 — Sample Generation <span class="timestamp">40:41</span></h2>
+
+<p>학습이 끝났다. 이제 (μ̂, Σ̂)를 손에 쥐고 무엇을 할 수 있나? 가장 먼저, 그 분포에서 <strong>새로운 샘플</strong>을 뽑을 수 있다. 5_19 강의에서 다룬 CDF 역함수 샘플링 / MCMC 등이 여기서 쓰인다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[41:10]</span>
+  <div class="english">"So I have every information related to my generative method — which is Gaussian distribution. After that what can I do with this Gaussian distribution function? Then might be another topic. As we already discussed about this part — we can generate some new samples according to my Model right? So as we calculated the optimal Gaussian distribution, according to this distribution we can generate new samples. So that might be one application can be solved with the generative method — sample, generate new sample. And maybe we can solve another practical problem — first of all, we can solve some regression problem."</div>
+  <div class="korean">"내 generative method에 관한 모든 정보(Gaussian distribution)를 알아냈어요. 이제 이걸로 뭘 할 수 있죠? 또 다른 주제예요. 이미 얘기했던 것처럼 — <strong>이 모델로부터 새로운 샘플을 generate</strong>할 수 있어요. 최적의 Gaussian을 계산했으니, 이 분포를 따라 새로운 샘플을 만들 수 있어요. 이게 generative method의 첫 번째 응용 — sample generation. 그리고 또 다른 실용 문제도 풀 수 있어요 — regression problem이요."</div>
+  <span class="interpret">💬 풀어쓰면: 응용 ①번 = generation. ChatGPT가 문장을 만들 듯, 학습한 분포를 따라 새 데이터를 만든다. 이미지·텍스트·음성 모두 같은 원리.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: 응용 1 — 학습된 Gaussian에서 새 샘플 뽑기</div>
+  <svg viewBox="0 0 820 280">
+    <defs>
+      <marker id="arrGen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="50" width="200" height="180" fill="#d4edda" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="130" y="78" text-anchor="middle" font-weight="bold" font-size="13" fill="#16a085">① 학습된 분포</text>
+    <ellipse cx="130" cy="155" rx="70" ry="40" fill="rgba(52,152,219,0.2)" stroke="#3498db" stroke-dasharray="3,3"/>
+    <ellipse cx="130" cy="155" rx="40" ry="22" fill="rgba(52,152,219,0.4)" stroke="#3498db"/>
+    <circle cx="130" cy="155" r="3" fill="#3498db"/>
+    <text x="130" y="215" text-anchor="middle" font-size="11" fill="#2c3e50">N(μ̂, Σ̂)</text>
+    <line x1="245" y1="140" x2="285" y2="140" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrGen)"/>
+    <text x="265" y="125" text-anchor="middle" font-size="11" fill="#2c3e50">샘플링</text>
+    <rect x="295" y="50" width="240" height="180" fill="#fdebd0" stroke="#e67e22" stroke-width="2" rx="8"/>
+    <text x="415" y="78" text-anchor="middle" font-weight="bold" font-size="13" fill="#b8860b">② Sampling 알고리즘</text>
+    <text x="315" y="105" font-size="11" fill="#2c3e50">① u ~ Uniform[0,1] 뽑기</text>
+    <text x="315" y="125" font-size="11" fill="#2c3e50">② CDF F(x) 계산</text>
+    <text x="315" y="145" font-size="11" fill="#2c3e50">③ x = F⁻¹(u) → 샘플</text>
+    <text x="415" y="175" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">(다변량은 MCMC / </text>
+    <text x="415" y="195" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">Cholesky decomp 사용)</text>
+    <line x1="550" y1="140" x2="590" y2="140" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrGen)"/>
+    <rect x="600" y="50" width="190" height="180" fill="#fadbd8" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <text x="695" y="78" text-anchor="middle" font-weight="bold" font-size="13" fill="#c0392b">③ 새 샘플</text>
+    <text x="630" y="120" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="660" y="140" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="690" y="160" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="720" y="120" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="750" y="155" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="640" y="190" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="695" y="220" text-anchor="middle" font-size="11" fill="#c0392b">학습 분포에서 새로 생성된 z</text>
+  </svg>
+  <div class="figure-caption">학습된 분포 → CDF 역함수(혹은 MCMC)로 샘플링 → 새 데이터. GAN/VAE/Diffusion 모두 같은 골격, 분포 추정 방법만 다르다.</div>
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. 응용 2 — Regression (Joint → Conditional) <span class="timestamp">41:57</span></h2>
+
+<p>두 번째 응용 — 분류·회귀. 우리는 z = (x, y)로 두고 joint p(z) = p(x, y)를 학습했다. 그런데 분류기가 원하는 건 p(y|x). Joint를 알면 conditional이 자동으로 계산되므로, generative로 회귀를 풀 수 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[41:57]</span>
+  <div class="english">"Our Z random variable is a concatenating vector right — it consists of x and y line. I told you that y might be the label information right. So y might be the discretized random variable or y might be the continuous random variable. We assume the y as the continuous random variable because our Model was just the Gaussian distribution over the z random variable, and Gaussian is defined on the continuous space — so y should be the continuous random variable. So if I can calculate this probability we can solve some regression problem."</div>
+  <div class="korean">"Z random variable은 concatenating vector예요 — x랑 y로 구성되죠. y가 label 정보일 수 있다고 했고, discrete든 continuous든 가능해요. 우리는 y가 <strong>continuous</strong>라고 가정해요 — 우리 모델이 Gaussian이고 Gaussian은 continuous space에 정의되니까. <strong>이 확률을 계산할 수 있으면 regression 문제를 풀 수 있어요</strong>."</div>
+  <span class="interpret">💬 풀어쓰면: y가 연속이면 회귀, 이산이면 분류. 어느 쪽이든 같은 원리 — joint에서 conditional 뽑기.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[43:51]</span>
+  <div class="english">"How can you solve this regression problem? In the previous slide notes what did we do? Using the empirical mean and empirical covariance calculation we find some distribution function for the Z random variable. And Z is actually the joint distribution right — Z was just concatenating random variables consisting of x and y. So actually we calculated, we modeled the joint distribution over (x, y) with Gaussian distributional assumption. And one practical application of this generative method — we can think about this regression problem."</div>
+  <div class="korean">"이 regression 문제를 어떻게 풀까요? 이전 슬라이드 노트에서 우리가 뭘 했죠? Empirical mean과 covariance를 계산해서 Z에 대한 distribution function을 찾았어요. Z는 사실 <strong>joint distribution</strong>이죠 — Z = (x, y) 합친 거니까요. 그러니까 우리는 사실 <strong>(x, y)에 대한 joint distribution을 Gaussian이라고 가정하고 학습</strong>한 거예요. 이 generative method의 실용적 응용으로 regression 문제를 생각할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 회귀 문제의 정체 = p(y|x)를 안다. Generative는 p(x, y)를 학습했으니 한 번 더 가공하면 conditional이 나온다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[45:00]</span>
+  <div class="english">"From the probability perspective this is just conditional PDF right? And I know the joint distribution — can we calculate the conditional PDF? You can. We already discussed about this point — as our joint distribution is Gaussian, then conditional PDF will be also the Gaussian. That was the most important advantage of using the Gaussian distribution. If joint is the Gaussian then the conditional will be also Gaussian and marginal is also Gaussian right?"</div>
+  <div class="korean">"확률 관점에서 [회귀는] 그냥 <strong>conditional PDF</strong>예요. Joint distribution을 알면 conditional PDF를 계산할 수 있죠? 우리가 이미 얘기했어요 — joint가 Gaussian이면 <strong>conditional도 Gaussian, marginal도 Gaussian</strong>이에요. 이게 Gaussian을 쓰는 가장 중요한 장점이었어요."</div>
+  <span class="interpret">💬 풀어쓰면: 5_14 강의에서 강조한 "Gaussian의 마법" 세 줄. (1) joint Gaussian → (2) marginal Gaussian → (3) conditional Gaussian. 셋 다 닫혀있다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: Joint Gaussian에서 Conditional Gaussian으로</div>
+  <svg viewBox="0 0 820 320">
+    <defs>
+      <marker id="arrCond" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="180" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">① 학습한 Joint p(x, y)</text>
+    <rect x="40" y="50" width="280" height="240" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <line x1="60" y1="270" x2="300" y2="270" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="270" x2="60" y2="70" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="300" y="285" font-size="11" fill="#7f8c8d">x</text>
+    <text x="50" y="75" font-size="11" fill="#7f8c8d">y</text>
+    <ellipse cx="180" cy="170" rx="100" ry="60" fill="rgba(155,89,182,0.15)" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="3,3" transform="rotate(-20 180 170)"/>
+    <ellipse cx="180" cy="170" rx="70" ry="42" fill="rgba(155,89,182,0.25)" stroke="#9b59b6" stroke-width="2" transform="rotate(-20 180 170)"/>
+    <ellipse cx="180" cy="170" rx="40" ry="22" fill="rgba(155,89,182,0.4)" stroke="#9b59b6" stroke-width="2" transform="rotate(-20 180 170)"/>
+    <circle cx="180" cy="170" r="4" fill="#9b59b6"/>
+    <text x="195" y="174" font-size="11" fill="#9b59b6">μ_z</text>
+    <line x1="220" y1="50" x2="220" y2="270" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="225" y="60" font-size="11" fill="#c0392b">x = x₀ (관측)</text>
+    <line x1="340" y1="170" x2="380" y2="170" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrCond)"/>
+    <text x="360" y="155" text-anchor="middle" font-size="11" fill="#2c3e50">슬라이스</text>
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">② Conditional p(y | x = x₀)</text>
+    <rect x="400" y="50" width="380" height="240" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <line x1="420" y1="270" x2="760" y2="270" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="420" y1="270" x2="420" y2="70" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="760" y="285" font-size="11" fill="#7f8c8d">y</text>
+    <text x="410" y="80" font-size="11" fill="#7f8c8d">p(y|x₀)</text>
+    <path d="M 420 268 Q 480 268 540 240 Q 590 130 600 100 Q 610 100 640 200 Q 700 268 760 268" stroke="#e67e22" stroke-width="3" fill="rgba(230,126,34,0.2)"/>
+    <line x1="600" y1="100" x2="600" y2="270" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="600" y="290" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">μ_{y|x}</text>
+    <text x="580" y="105" font-size="10" fill="#e67e22">또 다른 Gaussian!</text>
+    <text x="600" y="215" text-anchor="middle" font-size="10" fill="#16a085" font-weight="bold">σ²_{y|x}</text>
+    <line x1="540" y1="240" x2="660" y2="240" stroke="#16a085" stroke-width="1" stroke-dasharray="2,2"/>
+  </svg>
+  <div class="figure-caption">2차원 joint Gaussian을 x=x₀에서 자르면, 그 단면이 또 다른 1차원 Gaussian이 된다. 이 단면의 평균 μ_{y|x}가 곧 "x가 주어졌을 때 y의 회귀 예측값".</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[45:48]</span>
+  <div class="english">"We assumed that the distribution over z is the Gaussian distribution — actually z is just a joint distribution and we know about the joint distribution now right? We estimated the parameters related to this joint distribution with the ML approach. So we know about every important necessary information related to this distribution. We defined our joint distribution and as this is just Gaussian distribution then the conditional PDF will be also Gaussian. And actually we know the rule to calculate the parameters for this conditional PDF — we wrote down the rule to calculate the conditional μ and conditional covariance. So we solve this conditional PDF for the regression problem."</div>
+  <div class="korean">"z에 대한 분포를 Gaussian으로 가정했고 — 사실 z는 그냥 joint distribution이고, 우리가 그 joint를 알고 있어요. ML 방식으로 parameter를 추정했으니까요. 그러니까 이 분포에 관한 모든 필요한 정보를 알고 있고, joint가 Gaussian이니까 conditional PDF도 Gaussian이에요. 그리고 우리는 <strong>conditional μ와 conditional covariance를 계산하는 규칙(공식)도 알고 있어요</strong>. 그래서 이 conditional PDF를 가지고 regression 문제를 풀어요."</div>
+  <span class="interpret">💬 풀어쓰면: 다음 섹션에서 그 "공식"이 등장. PDF가 닫혀있다는 Gaussian의 성질 덕에 분류/회귀가 거의 공짜로 따라온다.</span>
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Conditional Gaussian 공식 — Block Matrix 분해 <span class="timestamp">46:25</span></h2>
+
+<p>학자들이 미리 계산해 둔 공식. → 📜 <strong>3페이지가 거의 통째로 이 섹션의 시각 자료</strong>다. 교수님이 "Inference"라고 박스로 적으신 뒤, 그 아래에 (μ_z, Σ_z)를 적고 → conditional 공식의 자리마다 굵은 굽은 화살표 4개로 4-block의 어느 원소가 어디로 가는지를 즉석에서 매핑해 보이셨다. <strong>μ_z를 두 토막으로 자르고 Σ_z를 4-block으로 자르면, p(y|x)의 평균과 공분산이 단순한 행렬 연산으로 표현된다.</strong> 외울 필요는 없고 — "이런 식이 PRML/위키피디아에 있다" 정도만 알면 충분.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[47:41 ~ 49:00]</span>
+  <div class="english">"We need two information — we can define the conditional PDF, actually we know about the rule to calculate the μ for the conditional PDF and covariance for the conditional PDF. The first D elements will be the μ_x right and the last components will be the μ_y. And the covariance matrix for the random variable Z is (D+1) by (D+1) matrix — in this matrix it will be divided into four components right? So the first component will be the Σ_x, and Σ_xy, Σ_yx, Σ_y. So after estimating our joint distribution — that means in other words, we calculated the μ_z and Σ_z covariance — we know about those two informations. So just divide this μ vector into two parts: the first part will flow into this point and the last point. And from the covariance matrix just plug the information into the equation."</div>
+  <div class="korean">"두 정보가 필요해요 — conditional PDF를 정의할 수 있어요. Conditional PDF의 μ와 covariance를 계산하는 규칙(rule)을 우리가 알고 있어요. <strong>μ_z의 처음 D개 원소가 μ_x, 마지막 원소가 μ_y</strong>예요. 그리고 Z의 covariance matrix는 (D+1)×(D+1) — <strong>4-block</strong>으로 나뉘어요. 첫 block이 Σ_x, 그다음 Σ_xy, Σ_yx, Σ_y. Joint distribution을 추정한 다음(μ_z, Σ_z를 계산한 다음), μ를 두 부분으로 나누고 covariance matrix의 정보를 공식에 대입하면 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 4-block 행렬을 분해하면 (Σ_x, Σ_xy, Σ_yx, Σ_y) 네 조각이 나오는데, 이걸 공식에 plug-in 하면 끝.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: 📜 [46:25 ~ 49:00 실시간 판서 재현] Block Matrix 분해 — 굽은 화살표 4개로 매핑</div>
+  <svg viewBox="0 0 820 460">
+    <defs>
+      <marker id="arrBlk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="410" y="30" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">학습 결과 (μ_z, Σ_z)를 토막내기</text>
+    <text x="180" y="65" text-anchor="middle" font-weight="bold" font-size="13" fill="#3498db">μ_z 분해</text>
+    <rect x="120" y="75" width="120" height="140" fill="white" stroke="#3498db" stroke-width="2" rx="4"/>
+    <text x="180" y="110" text-anchor="middle" font-size="14" fill="#2c3e50">μ_x</text>
+    <text x="180" y="125" text-anchor="middle" font-size="10" fill="#7f8c8d">(D개)</text>
+    <line x1="125" y1="145" x2="235" y2="145" stroke="#3498db" stroke-dasharray="3,3"/>
+    <text x="180" y="180" text-anchor="middle" font-size="14" fill="#c0392b">μ_y</text>
+    <text x="180" y="195" text-anchor="middle" font-size="10" fill="#7f8c8d">(1개)</text>
+    <text x="600" y="65" text-anchor="middle" font-weight="bold" font-size="13" fill="#e67e22">Σ_z 4-block 분해</text>
+    <rect x="490" y="75" width="220" height="140" fill="white" stroke="#e67e22" stroke-width="2" rx="4"/>
+    <line x1="490" y1="145" x2="710" y2="145" stroke="#e67e22" stroke-dasharray="3,3"/>
+    <line x1="600" y1="75" x2="600" y2="215" stroke="#e67e22" stroke-dasharray="3,3"/>
+    <text x="545" y="115" text-anchor="middle" font-size="13" fill="#3498db" font-weight="bold">Σ_x</text>
+    <text x="545" y="130" text-anchor="middle" font-size="9" fill="#7f8c8d">D×D</text>
+    <text x="655" y="115" text-anchor="middle" font-size="13" fill="#9b59b6" font-weight="bold">Σ_xy</text>
+    <text x="655" y="130" text-anchor="middle" font-size="9" fill="#7f8c8d">D×1</text>
+    <text x="545" y="180" text-anchor="middle" font-size="13" fill="#9b59b6" font-weight="bold">Σ_yx</text>
+    <text x="545" y="195" text-anchor="middle" font-size="9" fill="#7f8c8d">1×D</text>
+    <text x="655" y="180" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">Σ_y</text>
+    <text x="655" y="195" text-anchor="middle" font-size="9" fill="#7f8c8d">1×1</text>
+    <line x1="410" y1="250" x2="410" y2="280" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBlk)"/>
+    <text x="430" y="270" font-size="11" fill="#2c3e50">plug-in</text>
+    <rect x="60" y="290" width="700" height="100" fill="#2c3e50" rx="8"/>
+    <text x="410" y="315" text-anchor="middle" fill="#fdebd0" font-weight="bold" font-size="13">p(y | x) = 𝒩(  μ_{y|x},  Σ_{y|x}  )</text>
+    <text x="410" y="345" text-anchor="middle" fill="#ecf0f1" font-family="SF Mono, monospace" font-size="12">μ_{y|x} &nbsp;=&nbsp; μ_y &nbsp;+&nbsp; Σ_yx · Σ_x⁻¹ · (x − μ_x)</text>
+    <text x="410" y="370" text-anchor="middle" fill="#ecf0f1" font-family="SF Mono, monospace" font-size="12">Σ_{y|x} &nbsp;=&nbsp; Σ_y &nbsp;−&nbsp; Σ_yx · Σ_x⁻¹ · Σ_xy</text>
+    <text x="410" y="420" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">우리가 가진 (μ_z, Σ_z) 4-block을 그냥 끼워 넣기만 하면 회귀 예측 평균/분산이 나온다</text>
+  </svg>
+  <div class="figure-caption">📜 3페이지 핵심 — <strong>강의 도중 교수님이 펜으로 굽은 화살표를 4번 그으시는 모습</strong>이 그대로 종이에 남아 있다. Σ_z의 각 sub-block (Σ_x, Σ_xy, Σ_yx, Σ_y)을 동그라미로 묶은 뒤 위쪽 공식 p(y|x) = 𝒩(...)의 정확한 위치로 화살표를 끌어 올리는, 가장 시각적이고 인상적인 판서.</div>
+</div>
+
+<div class="formula-block">
+  μ_z &nbsp;=&nbsp; [ μ_x ; μ_y ]<br>
+  Σ_z &nbsp;=&nbsp; [ Σ_x, &nbsp; Σ_xy ; &nbsp; Σ_yx, &nbsp; Σ_y ]<br><br>
+  <span style="background:#fff3cd; padding:2px 8px; border-radius:3px; color:#2c3e50; font-weight:bold;">μ_{y|x} &nbsp;=&nbsp; μ_y + Σ_yx Σ_x⁻¹ (x − μ_x)</span><br><br>
+  <span style="background:#fff3cd; padding:2px 8px; border-radius:3px; color:#2c3e50; font-weight:bold;">Σ_{y|x} &nbsp;=&nbsp; Σ_y − Σ_yx Σ_x⁻¹ Σ_xy</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[50:49]</span>
+  <div class="korean">"이게 제가 지난 시간에 Gaussian 얘기하면서 굳이 굳이 conditional probability랑 marginal probability를 얘기했던 이유예요. 지난 시간에도 특히 강조했던 것 같은데, Gaussian을 쓰는 장점이나 이유가 여러 가지가 있다고 했는데 <strong>가장 critical한 이유는 Gaussian은 joint가 Gaussian이면 조건부도 Gaussian이고 marginal도 Gaussian</strong>이에요. 그게 trivial하지 않다고 얘기를 했고. 그다음에 학자들이 이미 그 관계를 다 계산을 해놨기 때문에, joint가 Gaussian일 경우에 conditional PDF의 μ와 covariance가 어떻게 계산되는지 다 식을 만들어놨잖아요. 식이 복잡해 보여도 그냥 대입해서 계산만 하면 되는 거잖아요. <strong>이게 얼마나 행복한 거지</strong>. 그러니까 이걸 다 계산을 해놓은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 5_14에서 marginal·conditional Gaussian 얘기를 길게 한 게 바로 이 순간을 위해서였다. 우리는 그냥 공식에 대입만 하면 된다 — 미분도 적분도 할 필요 없다.</span>
+</div>
+
+<div class="example">
+구체적 예: 키(<code>x</code>)로 몸무게(<code>y</code>)를 예측하는 회귀. 데이터로 학습된 (μ_z, Σ_z)에 새 사람의 키 <code>x = 175</code>를 위 공식에 대입하면, μ_{y|x} = <code>μ_y + Σ_yx · Σ_x⁻¹ · (175 − μ_x)</code> ← 이게 우리의 몸무게 회귀 예측값. Σ_{y|x}는 그 예측에 대한 불확실성(신뢰구간).
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. Generative ⊃ Discriminative — 슈퍼셋 관계 <span class="timestamp">49:39</span></h2>
+
+<p>섹션 12·13의 결론이 던지는 메시지 — generative method는 discriminative가 풀 수 있는 모든 문제를 풀 수 있다. 반대는 성립하지 않는다. 즉 <strong>generative ⊃ discriminative</strong>. 다만 generative가 더 어렵다(분포 자체를 추정해야 하니까).</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[49:39]</span>
+  <div class="english">"So after estimating the joint distribution we can easily calculate the conditional PDF, which means we can solve the regression problem under the conditional assumption. So if you solve the generative problem then you can easily solve the discriminative related problem. But if your Model is designed to solve the discriminative related task, we cannot solve the generative related problem. So somehow generative method is the superset of the discriminative method. Intuitively I can say after training the generative method, you can solve the discrete classification problem too."</div>
+  <div class="korean">"Joint distribution을 추정한 후엔 conditional PDF를 쉽게 계산할 수 있어요 — 즉 conditional 가정 하에 regression 문제를 풀 수 있어요. <strong>Generative problem을 풀면 discriminative related problem도 쉽게 풀 수 있어요. 근데 반대는 안 돼요</strong> — 모델이 discriminative task만을 위해 설계됐다면 generative 관련 문제는 못 풀어요. 그래서 어쨌든 <strong>generative method가 discriminative method의 superset</strong>이에요. 직관적으로 말하면, generative method를 학습한 다음엔 discrete classification 문제도 풀 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 그림으로 그리면 discriminative ⊂ generative. Generative는 분포를 알아냈으니 conditional 한 번 더 가공해서 분류기 노릇도 한다. Discriminative는 경계만 알지 데이터를 생성할 수는 없다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: Generative ⊃ Discriminative 슈퍼셋 다이어그램</div>
+  <svg viewBox="0 0 820 360">
+    <defs>
+      <marker id="arrSet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#c0392b"/>
+      </marker>
+    </defs>
+    <ellipse cx="410" cy="180" rx="350" ry="150" fill="rgba(39,174,96,0.15)" stroke="#27ae60" stroke-width="3"/>
+    <text x="410" y="60" text-anchor="middle" font-weight="bold" font-size="16" fill="#27ae60">Generative Method</text>
+    <text x="410" y="80" text-anchor="middle" font-size="12" fill="#16a085" font-style="italic">p(x, y) 모두 모델링</text>
+    <ellipse cx="410" cy="220" rx="180" ry="80" fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="3"/>
+    <text x="410" y="195" text-anchor="middle" font-weight="bold" font-size="14" fill="#2980b9">Discriminative Method</text>
+    <text x="410" y="215" text-anchor="middle" font-size="11" fill="#1f4e79">p(y|x) 만 모델링</text>
+    <text x="410" y="240" text-anchor="middle" font-size="10" fill="#1f4e79" font-style="italic">(SVM, MLP, KNN, Logistic Reg)</text>
+    <text x="100" y="120" font-size="12" fill="#27ae60" font-weight="bold">✓ Sample 생성</text>
+    <text x="100" y="145" font-size="12" fill="#27ae60" font-weight="bold">✓ Marginal 분포</text>
+    <text x="100" y="170" font-size="12" fill="#27ae60" font-weight="bold">✓ Imputation (결측)</text>
+    <text x="600" y="120" font-size="12" fill="#27ae60" font-weight="bold">✓ Joint 분포 자체</text>
+    <text x="600" y="145" font-size="12" fill="#27ae60" font-weight="bold">✓ 회귀·분류도 가능</text>
+    <text x="600" y="170" font-size="12" fill="#27ae60" font-weight="bold">✓ 데이터 이해</text>
+    <line x1="220" y1="290" x2="280" y2="320" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrSet)"/>
+    <text x="290" y="335" font-size="12" fill="#c0392b" font-weight="bold">⚠️ 어려움: 분포 전체를 추정해야 함</text>
+    <text x="410" y="350" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">"Generative는 discriminative의 superset — 어렵지만 할 수 있다면 더 많은 문제를 푼다"</text>
+  </svg>
+  <div class="figure-caption">큰 원(generative)이 작은 원(discriminative)을 완전히 포함한다. Generative가 풀 수 있는 일은 분류 + 생성 + 결측처리 등 모두.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[51:50]</span>
+  <div class="korean">"조인트를 표현하는 μ랑 σ를 우리가 아는 거잖아요. 그걸 알면 사실 모든 문제를 다 풀었다고 얘기를 하는데, 그 모든 문제에 뭐가 포함이 되냐면 이런 inference 문제를 풀 수 있는 거예요. P(y|x)는 분류기들이 보통 하는 거에서 모델을 세우는 건데, 우리가 generative method로 joint distribution을 모델링을 할 수 있으면 분류기가 하는 문제도 자연스럽게 풀 수 있어요. P(y|x)도 우리가 joint를 알면 당연히 계산을 할 수가 있고, Gaussian일 경우에는 — 이게 Gaussian이고 joint로부터 Gaussian인 conditional PDF는 무난하게 계산을 할 수가 있으니까 — 그러면 joint를 계산을 한 다음에 그냥 classification related problem이라고 그냥 풀어요. 근데 반대는 안 되죠. <strong>P(y|x)를 안다고 해서 P(x, y)를 알 수가 없어요</strong>. 그래서 제가 얘기한 게 joint를 아는 게 그러니까 generative method가 discriminative method의 슈퍼셋이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 슈퍼셋 관계의 수학적 본질. P(y|x) = P(x, y)/P(x) → joint를 알면 conditional이 나오지만, conditional만으로는 joint를 복원할 수 없다.</span>
+</div>
+
+<table>
+  <tr><th>관점</th><th>Discriminative</th><th>Generative</th></tr>
+  <tr><td><strong>모델링 대상</strong></td><td><code>P(y|x)</code></td><td><code>P(x, y)</code></td></tr>
+  <tr><td><strong>난이도</strong></td><td>쉬움 (직접 함수 추정)</td><td>어려움 (분포 자체 추정)</td></tr>
+  <tr><td><strong>분류·회귀</strong></td><td>✓ 가능 (본 목적)</td><td>✓ 가능 (conditional로 변환)</td></tr>
+  <tr><td><strong>샘플 생성</strong></td><td>❌ 불가능</td><td>✓ 가능</td></tr>
+  <tr><td><strong>결측 처리</strong></td><td>❌ 불가능 (heuristic only)</td><td>✓ 가능 (marginalization)</td></tr>
+  <tr><td><strong>대표 알고리즘</strong></td><td>SVM, MLP, KNN, Logistic Reg</td><td>Gaussian, GMM, BN, GAN, VAE</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[52:57]</span>
+  <div class="korean">"Generative method로는 discriminative가 풀 수 있는 문제도 풀 수 있지만, discriminative method로는 generation을 할 수가 없어요. Generative method만으로 generation을 할 수 있어요. <strong>또 다른 흥미로운 generative method의 응용은 imputation problem일 수 있어요</strong>. Imputation problem이 뭐냐?"</div>
+  <span class="interpret">💬 풀어쓰면: 이제 응용 3 = imputation으로 넘어간다. 분류·회귀에 이어 generative의 또 다른 위력.</span>
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. 응용 3 — Imputation Problem (결측 변수) <span class="timestamp">53:38</span></h2>
+
+<p>실무에서 가장 자주 마주치지만 가장 흔히 대충 처리되는 문제 — 데이터에 구멍이 뚫려 있다. 어떤 환자는 혈압을 측정하지 않았고, 어떤 표본은 센서가 고장 났다. 이걸 어떻게 채우나? Generative method가 이론적으로 가장 깔끔한 답을 준다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[53:38]</span>
+  <div class="english">"What is the imputation problem? In real problems, the missing variable problem is a very popular problem. The missing variable or imputation problem means some situation where some values are missing from data — more often than you might expect. So for example when dealing with medical data to diagnose diabetic patients, some values may be missing because different hospitals use different equipment, or some patients cannot measure some value."</div>
+  <div class="korean">"<strong>Imputation problem</strong>이 뭐냐? 실제 문제에서 missing variable 문제는 굉장히 흔해요. Missing variable 혹은 imputation problem은 데이터의 어떤 값이 빠져 있는 상황을 말해요 — 여러분 생각보다 훨씬 자주 일어나요. 예를 들어 당뇨병 환자 진단을 위한 의료 데이터를 다룰 때, 어떤 값이 빠져 있을 수 있어요 — 병원마다 쓰는 장비가 달라서, 또는 환자가 어떤 측정을 못 받아서 등."</div>
+  <span class="interpret">💬 풀어쓰면: 결측 변수 = 데이터의 어떤 열(column)이 비어있는 행. 의료·금융·센서·설문 모든 도메인에 만연하다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[54:22]</span>
+  <div class="english">"For example you can define blood, demand, on a column vector to define your patients, but according to the hospital — Samsung hospital uses only one equipment so maybe those one values might be not collected from first hospital, and maybe the second hospital does not use the first equipment so maybe first part cannot be measured from the first hospital. Something like this. So in a real world problem the missing variable problem is very popular. Or in other cases some measurements may fail."</div>
+  <div class="korean">"예를 들어 환자 데이터를 column vector로 정의했다고 해요 — 혈액검사, 수요 등등. 근데 병원에 따라 다르죠. 삼성 병원은 어떤 장비 하나만 쓰니까 거기서 측정 안 되는 값이 있을 수 있고, 두 번째 병원은 첫 번째 장비를 안 쓰니까 첫 번째 값을 못 가져올 수도 있고. 그런 식이에요. 실제 문제에서 missing variable problem은 굉장히 흔하고, 아니면 측정 자체가 실패할 수도 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 결측이 발생하는 원인 ≠ 데이터의 결함. 측정 환경·기관 차이·기기 한계 모두가 원인. "쓸데없는 데이터 빼고 깨끗하게"가 불가능한 이유.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: Imputation 문제 — 병원 데이터의 결측</div>
+  <svg viewBox="0 0 820 320">
+    <text x="410" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">환자 N명 × 측정값 (D+1)개</text>
+    <rect x="40" y="50" width="740" height="220" fill="white" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="40" y1="80" x2="780" y2="80" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="200" y1="50" x2="200" y2="270" stroke="#2c3e50"/>
+    <line x1="320" y1="50" x2="320" y2="270" stroke="#2c3e50"/>
+    <line x1="440" y1="50" x2="440" y2="270" stroke="#2c3e50"/>
+    <line x1="560" y1="50" x2="560" y2="270" stroke="#2c3e50"/>
+    <line x1="680" y1="50" x2="680" y2="270" stroke="#2c3e50"/>
+    <text x="120" y="70" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">환자 ID</text>
+    <text x="260" y="70" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">혈압</text>
+    <text x="380" y="70" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">콜레스테롤</text>
+    <text x="500" y="70" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">혈당</text>
+    <text x="620" y="70" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">BMI</text>
+    <text x="730" y="70" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">y (당뇨)</text>
+    <line x1="40" y1="110" x2="780" y2="110" stroke="#bdc3c7"/>
+    <line x1="40" y1="140" x2="780" y2="140" stroke="#bdc3c7"/>
+    <line x1="40" y1="170" x2="780" y2="170" stroke="#bdc3c7"/>
+    <line x1="40" y1="200" x2="780" y2="200" stroke="#bdc3c7"/>
+    <line x1="40" y1="230" x2="780" y2="230" stroke="#bdc3c7"/>
+    <text x="120" y="100" text-anchor="middle" font-size="11">A001 (서울)</text>
+    <text x="260" y="100" text-anchor="middle" font-size="11">130</text>
+    <text x="380" y="100" text-anchor="middle" font-size="11">220</text>
+    <text x="500" y="100" text-anchor="middle" font-size="11">95</text>
+    <text x="620" y="100" text-anchor="middle" font-size="11">24.5</text>
+    <text x="730" y="100" text-anchor="middle" font-size="11">0</text>
+    <text x="120" y="130" text-anchor="middle" font-size="11">A002 (삼성)</text>
+    <rect x="201" y="113" width="118" height="25" fill="#fadbd8"/>
+    <text x="260" y="130" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">— (결측)</text>
+    <text x="380" y="130" text-anchor="middle" font-size="11">240</text>
+    <text x="500" y="130" text-anchor="middle" font-size="11">105</text>
+    <text x="620" y="130" text-anchor="middle" font-size="11">28.1</text>
+    <text x="730" y="130" text-anchor="middle" font-size="11">1</text>
+    <text x="120" y="160" text-anchor="middle" font-size="11">A003 (캐나다)</text>
+    <text x="260" y="160" text-anchor="middle" font-size="11">125</text>
+    <rect x="321" y="143" width="118" height="25" fill="#fadbd8"/>
+    <text x="380" y="160" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">— (결측)</text>
+    <text x="500" y="160" text-anchor="middle" font-size="11">88</text>
+    <text x="620" y="160" text-anchor="middle" font-size="11">22.7</text>
+    <text x="730" y="160" text-anchor="middle" font-size="11">0</text>
+    <text x="120" y="190" text-anchor="middle" font-size="11">A004 (센서 오류)</text>
+    <text x="260" y="190" text-anchor="middle" font-size="11">140</text>
+    <text x="380" y="190" text-anchor="middle" font-size="11">195</text>
+    <text x="500" y="190" text-anchor="middle" font-size="11">110</text>
+    <rect x="561" y="173" width="118" height="25" fill="#fadbd8"/>
+    <text x="620" y="190" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">— (결측)</text>
+    <text x="730" y="190" text-anchor="middle" font-size="11">1</text>
+    <text x="120" y="220" text-anchor="middle" font-size="11">A005 (서울)</text>
+    <text x="260" y="220" text-anchor="middle" font-size="11">128</text>
+    <text x="380" y="220" text-anchor="middle" font-size="11">210</text>
+    <text x="500" y="220" text-anchor="middle" font-size="11">92</text>
+    <text x="620" y="220" text-anchor="middle" font-size="11">23.8</text>
+    <text x="730" y="220" text-anchor="middle" font-size="11">0</text>
+    <text x="410" y="255" text-anchor="middle" font-size="11" fill="#c0392b" font-style="italic">⚠️ 병원마다 장비가 달라 다른 위치에 구멍이 뚫림 — "어떻게 채울 것인가?"</text>
+  </svg>
+  <div class="figure-caption">실제 데이터의 모습. 빨간 셀이 결측치. 모든 환자 데이터를 버리기엔 아깝고, 평균으로 채우자니 찝찝하다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[55:39]</span>
+  <div class="english">"How do we fill in these missing values? That might be very fundamental question. In the machine learning field, there might be some missing values according to the situation or the technical issue. And if we have a very limited number of data points, we should — what we should fill in those missing values? We call this problem the imputation problem — fill in these missing values. And this is a very important problem than you might expect. Do you have any idea to fill in those missing values? Maybe the average can be used to make up these values."</div>
+  <div class="korean">"이 결측치들을 <strong>어떻게 채울 것인가</strong>? 굉장히 fundamental한 질문이에요. 머신러닝 분야에서 상황이나 기술적 이슈에 따라 결측치가 있을 수 있고, data point가 한정적이라면 우리는 그걸 채워야 해요. 이 문제를 imputation problem이라고 해요. 여러분이 생각하는 것보다 훨씬 중요한 문제예요. 어떻게 채울 아이디어가 있나요? 평균을 써서 채울 수도 있겠죠."</div>
+  <span class="interpret">💬 풀어쓰면: 가장 쉬운 답 — "평균으로 채우자". 그게 흔히 쓰는 heuristic. 그러나 generative method를 알면 더 좋은 답이 있다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[56:25]</span>
+  <div class="english">"To make up these values, okay. So according to the column vector you can calculate some average value, then put back the average values — but there's an easy robust problem. Can we deal with this situation? Using the Gaussian method you can solve this problem more carefully. So I want to give you the right solution to deal with the missing variable or imputation problem."</div>
+  <div class="korean">"열 별로 평균을 계산해서 그 평균값을 채워넣을 수 있어요 — 근데 이건 robust한 방법이 아니에요. Generative method (Gaussian)을 쓰면 이 문제를 더 careful하게 풀 수 있어요. 그래서 missing variable / imputation problem을 다루는 <strong>올바른 solution</strong>을 보여줄게요."</div>
+  <span class="interpret">💬 풀어쓰면: 평균 채우기 = heuristic. Generative-based imputation = 이론적으로 옳음. 둘의 차이를 다음 섹션에서 본다.</span>
+</div>
+
+<!-- ============ HANDWRITTEN PAGE 3 (timeline insert) ============ -->
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 57:18 시점] 종이 위에 남은 모습 — 손글씨 3페이지 완성본 재현 (Conditional + Missing 셋업)</div>
+  <svg viewBox="0 0 800 720">
+    <defs>
+      <pattern id="grid3" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+      <marker id="arrCurve" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect width="800" height="720" fill="#fdfdfa"/>
+    <rect width="800" height="720" fill="url(#grid3)"/>
+
+    <rect x="270" y="20" width="100" height="32" rx="6" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <text x="320" y="42" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">Inference</text>
+
+    <text x="430" y="42" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">⋯</text>
+    <ellipse cx="455" cy="45" rx="22" ry="14" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <ellipse cx="455" cy="45" rx="12" ry="8" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="500" y="48" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">p(Z) = p(x, y)</text>
+
+    <text x="270" y="100" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">Z =</text>
+    <path d="M 310 78 L 303 78 L 303 130 L 310 130" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="325" y="92" font-family="Cambria, serif" font-size="14" fill="#2c3e50">1</text>
+    <text x="325" y="110" font-family="Cambria, serif" font-size="14" fill="#2c3e50">x</text>
+    <text x="325" y="127" font-family="Cambria, serif" font-size="14" fill="#2c3e50">y</text>
+    <path d="M 350 78 L 357 78 L 357 130 L 350 130" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+
+    <text x="80" y="195" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">p(y|x) = 𝒩(</text>
+    <text x="195" y="195" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">μ_y + Σ_yx Σ_x⁻¹ (x − μ_x)</text>
+    <line x1="195" y1="200" x2="430" y2="200" stroke="#2c3e50" stroke-width="0.8"/>
+    <text x="430" y="195" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">,</text>
+    <text x="245" y="230" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Σ_y − Σ_yx Σ_x⁻¹ Σ_xy</text>
+    <line x1="245" y1="234" x2="440" y2="234" stroke="#2c3e50" stroke-width="0.8"/>
+    <text x="445" y="230" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">)</text>
+
+    <text x="560" y="100" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">μ_z =</text>
+    <path d="M 615 78 L 608 78 L 608 130 L 615 130" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="635" y="95" font-family="Cambria, serif" font-size="14" fill="#2c3e50">μ_x</text>
+    <text x="635" y="125" font-family="Cambria, serif" font-size="14" fill="#2c3e50">μ_y</text>
+    <path d="M 690 78 L 697 78 L 697 130 L 690 130" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+
+    <text x="560" y="250" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Σ_z =</text>
+    <rect x="615" y="225" width="120" height="80" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="675" y1="225" x2="675" y2="305" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="615" y1="265" x2="735" y2="265" stroke="#2c3e50" stroke-width="1.5"/>
+    <ellipse cx="645" cy="245" rx="20" ry="14" fill="none" stroke="#2c3e50" stroke-width="1"/>
+    <text x="645" y="250" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">Σ_x</text>
+    <ellipse cx="705" cy="245" rx="20" ry="14" fill="none" stroke="#2c3e50" stroke-width="1"/>
+    <text x="705" y="250" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">Σ_xy</text>
+    <ellipse cx="645" cy="285" rx="20" ry="14" fill="none" stroke="#2c3e50" stroke-width="1"/>
+    <text x="645" y="290" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">Σ_yx</text>
+    <ellipse cx="705" cy="285" rx="20" ry="14" fill="none" stroke="#2c3e50" stroke-width="1"/>
+    <text x="705" y="290" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">Σ_y</text>
+
+    <path d="M 645 230 Q 600 180 350 215" stroke="#2c3e50" stroke-width="1.3" fill="none" marker-end="url(#arrCurve)"/>
+    <path d="M 705 235 Q 660 195 400 215" stroke="#2c3e50" stroke-width="1.3" fill="none" marker-end="url(#arrCurve)"/>
+    <path d="M 645 295 Q 540 320 280 235" stroke="#2c3e50" stroke-width="1.3" fill="none" marker-end="url(#arrCurve)"/>
+    <path d="M 705 290 Q 540 270 270 195" stroke="#2c3e50" stroke-width="1.3" fill="none" marker-end="url(#arrCurve)"/>
+
+    <line x1="60" y1="350" x2="740" y2="350" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M 50 350 Q 40 360 50 370" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+
+    <text x="270" y="395" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">For an inference with a missing variable.</text>
+
+    <path d="M 200 425 L 195 425 L 195 510 L 200 510" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <rect x="210" y="430" width="30" height="20" fill="none" stroke="#2c3e50" stroke-width="1"/>
+    <text x="225" y="446" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">0</text>
+    <text x="225" y="475" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">x</text>
+    <rect x="210" y="485" width="30" height="20" fill="none" stroke="#2c3e50" stroke-width="1"/>
+    <text x="225" y="500" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">0</text>
+    <path d="M 250 425 L 255 425 L 255 510 L 250 510" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+
+    <path d="M 290 425 L 285 425 L 285 510 L 290 510" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="305" y="445" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">x</text>
+    <text x="305" y="465" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">0</text>
+    <text x="305" y="485" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">0</text>
+    <text x="305" y="505" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">0</text>
+    <path d="M 325 425 L 330 425 L 330 510 L 325 510" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+
+    <rect x="430" y="425" width="270" height="120" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="430" y1="455" x2="700" y2="455" stroke="#2c3e50" stroke-width="0.8"/>
+    <line x1="430" y1="485" x2="700" y2="485" stroke="#2c3e50" stroke-width="0.8"/>
+    <line x1="430" y1="515" x2="700" y2="515" stroke="#2c3e50" stroke-width="0.8"/>
+    <line x1="490" y1="425" x2="490" y2="545" stroke="#2c3e50" stroke-width="0.8"/>
+    <line x1="560" y1="425" x2="560" y2="545" stroke="#2c3e50" stroke-width="0.8"/>
+    <line x1="630" y1="425" x2="630" y2="545" stroke="#2c3e50" stroke-width="0.8"/>
+    <text x="460" y="448" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">x</text>
+    <text x="595" y="448" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">x</text>
+    <text x="665" y="448" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">x</text>
+    <text x="525" y="478" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">K</text>
+    <text x="595" y="478" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">y</text>
+    <text x="460" y="508" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">K</text>
+    <text x="525" y="508" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">y</text>
+    <text x="565" y="540" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="11" fill="#7f8c8d">⋮</text>
+
+    <path d="M 200 590 L 195 590 L 195 680 L 200 680" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="220" y="608" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Z = (</text>
+    <text x="260" y="608" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">X₁</text>
+    <text x="260" y="640" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">X₂</text>
+    <text x="265" y="672" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">y</text>
+    <text x="290" y="640" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">)</text>
+    <path d="M 305 590 L 310 590 L 310 680 L 305 680" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="340" y="608" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">D₁ ⎫</text>
+    <text x="340" y="640" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">D₂ ⎬ D</text>
+    <text x="340" y="672" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">−1 ⎭</text>
+
+    <text x="490" y="650" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">⇒&nbsp;</text>
+    <text x="525" y="650" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">p(y | x)</text>
+    <line x1="525" y1="660" x2="610" y2="660" stroke="#2c3e50" stroke-width="2"/>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">강의 44:04에 "Inference" 박스로 시작 → p(Z) = p(x, y) 메모 → Z = [1; x; y] 재기재 → 핵심 공식 p(y|x) = 𝒩(...) 한 줄로 적기(46:25경) → 우측에 μ_z, Σ_z 분해를 적고 → <strong>강의의 가장 시각적인 순간(48:00경)</strong>: 4-block의 각 원소(Σ_x, Σ_xy, Σ_yx, Σ_y)에서 위 공식의 정확한 자리로 굵은 굽은 화살표 4개를 그으심. → 가로줄 → "For an inference with a missing variable" 새 절(53:00경) → [0;X;0] 매트릭스 + 데이터 테이블 + Z=(X₁,X₂,y)^T 정의(57:18경 마무리). 페이지가 가득 찼고 4페이지로 넘어갈 차례.</div>
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. Marginalization으로 결측 해결 — 알고리즘 <span class="timestamp">57:18</span></h2>
+
+<p>핵심 아이디어: 결측 변수 X₂가 있을 때, 평균으로 추측해 채우지 말고 — <strong>아예 무시할 수 있게 적분(marginalize)으로 없애버린다</strong>. 확률 복습 때 굳이 marginal을 다뤘던 이유가 여기서 풀린다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[57:18]</span>
+  <div class="english">"So the situation, the problem is: I want to Model over the z random variable, and the z vector consists of three parts. Actually the first two parts are related to the input and the last one related to the y information. So the first x₁ might have D₁ elements [and x₂ might have D₂ elements, and y is 1-dim]. If I want to calculate this conditional probability distribution, if I can Model this distribution then we can deal with the missing values problem. So assume there is no information related to the x₂ for some patients."</div>
+  <div class="korean">"상황은 이래요: z random variable에 대해서 모델링을 하고 싶은데, z vector는 <strong>세 부분</strong>으로 구성돼요. 처음 두 부분은 input이고 마지막은 y 정보예요. <strong>x₁은 D₁개 원소, x₂는 D₂개 원소, y는 1개</strong>. 우리가 conditional probability distribution을 계산할 수 있다면 missing values 문제를 다룰 수 있어요. 그래서 어떤 환자의 x₂에 대한 정보가 없다고 가정해봐요."</div>
+  <span class="interpret">💬 풀어쓰면: 입력을 두 부분으로 자른다. x₁ = 측정 가능한(observed) 부분, x₂ = 결측(missing) 부분. y는 우리가 예측하고 싶은 라벨.</span>
+</div>
+
+<div class="formula-block">
+  z &nbsp;=&nbsp; [ x₁ ; &nbsp; x₂ ; &nbsp; y ] &nbsp; ∈ &nbsp; ℝ^(D₁ + D₂ + 1)<br><br>
+  x₁ = observed part (관측된 변수)<br>
+  x₂ = missing part (결측 변수)<br>
+  y = target (예측할 라벨)
+</div>
+
+<div class="example">
+이 정의가 적힌 순간이 → 📜 <strong>3페이지 하단</strong>. 교수님이 "For an inference with a missing variable"이라고 위쪽에 라벨을 쓰신 뒤, 그 아래에 매트릭스 모양으로 [0; X; 0]을 즉석 도식하시고, 옆에 Z = (X₁, X₂, Y)ᵀ ⇒ p(y|x) 라고 화살표를 다신 것. 이 시각 트랙이 4페이지의 marginalization 흐름으로 자연스럽게 이어진다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[58:14 ~ 59:53]</span>
+  <div class="english">"Observed tested data point — if there's no x₂ parts, I just have the x₁ parts. With this limited information what I want to do is calculate the probability of y, but there is no information related to the x₂ part. So this is the problem — how can we? First of all, train your joint probability distribution. Model — construct the joint PDF over X₁ and X₂ and Y. So construct your joint PDF function. Then calculate the marginal distribution — marginalize out the X₂ variable. So starting from this joint distribution, think about the marginal distribution. After that calculate the conditional PDF — then we can ignore the effect of X₂. I understand this is the most theoretically robust solution to deal with the missing variable. So starting from the joint distribution, marginalize off some variable (missing variable) and calculate the conditional."</div>
+  <div class="korean">"관측한 새 데이터에 x₂ 부분이 없으면, x₁만 있어요. 이 제한된 정보로 우리가 하고 싶은 건 y의 확률을 계산하는 건데, x₂가 없어요. 이게 문제예요. 어떻게 풀까요? <strong>첫째, joint probability distribution을 학습</strong>해요 — X₁, X₂, Y 위의 joint PDF를 만들어요. <strong>둘째, marginal distribution을 계산</strong>해요 — X₂ 변수를 marginalize out 해요. Joint에서 시작해서 marginal을 생각해요. <strong>셋째, conditional PDF를 계산</strong>해요 — 그러면 X₂의 영향을 무시할 수 있어요. 이게 missing variable을 다루는 데 가장 이론적으로 robust한 solution이에요. Joint distribution에서 시작해서 missing variable을 marginalize off하고 conditional을 계산하는 것."</div>
+  <span class="interpret">💬 풀어쓰면: 3단계 알고리즘. (1) joint 학습 → (2) 결측 변수 적분으로 없애기 → (3) conditional 계산. "추측"이 아니라 "수학적으로 깔끔하게 제거".</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: 📜 [57:18 ~ 1:00:00 실시간 판서 재현] Marginalization 3단계 알고리즘</div>
+  <svg viewBox="0 0 820 320">
+    <defs>
+      <marker id="arrMrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="80" width="220" height="160" fill="#3498db" rx="8"/>
+    <text x="140" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① Joint 학습</text>
+    <text x="140" y="140" text-anchor="middle" fill="white" font-family="SF Mono, monospace" font-size="13">p(X₁, X₂, Y)</text>
+    <text x="140" y="170" text-anchor="middle" fill="#eaf2f8" font-size="11">MLE로 μ_z, Σ_z 추정</text>
+    <text x="140" y="195" text-anchor="middle" fill="#eaf2f8" font-size="10">(전체 변수 다 포함한 채로)</text>
+    <text x="140" y="220" text-anchor="middle" fill="#eaf2f8" font-size="10">→ 한 번만 학습</text>
+    <line x1="255" y1="160" x2="295" y2="160" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrMrg)"/>
+    <text x="275" y="148" text-anchor="middle" font-size="10" fill="#2c3e50">∫ dx₂</text>
+    <rect x="300" y="80" width="220" height="160" fill="#9b59b6" rx="8"/>
+    <text x="410" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">② Marginalize X₂</text>
+    <text x="410" y="140" text-anchor="middle" fill="white" font-family="SF Mono, monospace" font-size="13">p(X₁, Y)</text>
+    <text x="410" y="170" text-anchor="middle" fill="#f4ecf7" font-size="11">= ∫ p(X₁,X₂,Y) dX₂</text>
+    <text x="410" y="195" text-anchor="middle" fill="#f4ecf7" font-size="10">Gaussian이면:</text>
+    <text x="410" y="215" text-anchor="middle" fill="#f4ecf7" font-size="10">X₂ 관련 행/열 그냥 제거</text>
+    <line x1="525" y1="160" x2="565" y2="160" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrMrg)"/>
+    <text x="545" y="148" text-anchor="middle" font-size="10" fill="#2c3e50">조건부</text>
+    <rect x="570" y="80" width="220" height="160" fill="#e67e22" rx="8"/>
+    <text x="680" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ Conditional</text>
+    <text x="680" y="140" text-anchor="middle" fill="white" font-family="SF Mono, monospace" font-size="13">p(Y | X₁)</text>
+    <text x="680" y="170" text-anchor="middle" fill="#fdebd0" font-size="11">= p(X₁, Y) / p(X₁)</text>
+    <text x="680" y="195" text-anchor="middle" fill="#fdebd0" font-size="10">또 Gaussian!</text>
+    <text x="680" y="215" text-anchor="middle" fill="#fdebd0" font-size="10">공식 대입 → 예측</text>
+    <text x="410" y="30" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">결측 환자 회귀 — Marginalization 알고리즘</text>
+    <text x="410" y="55" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">p(X₁, X₂, Y) → p(X₁, Y) → p(Y | X₁) &nbsp; ← 손글씨 4페이지 그대로</text>
+    <text x="410" y="275" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">"Gaussian이면 ②③ 모두 closed-form. 그냥 행렬 계산만"</text>
+    <text x="410" y="295" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">→ x₂를 평균으로 채우는 것보다 훨씬 robust</text>
+  </svg>
+  <div class="figure-caption">📜 4페이지 — 강의 막바지(약 59분경)에 교수님이 흰 종이 위에 단 한 줄로 남기신 한 줄: "<em>p(X₁,X₂,Y) ⇒ p(X₁,Y) ⇒ p(Y|X₁)</em>"과 그 옆에 작은 박스로 "<em>marginalization</em>". 이게 missing variable 처리의 전부라는 의미. 결측 변수를 "추측"하지 않고 "수학적으로 제거"한다.</div>
+</div>
+
+<div class="formula-block">
+  ① Joint &nbsp;&nbsp; p(X₁, X₂, Y) &nbsp;~&nbsp; 𝒩(μ_z, Σ_z) &nbsp; (학습)<br><br>
+  ② Marginal &nbsp;&nbsp; p(X₁, Y) &nbsp;=&nbsp; ∫ p(X₁, X₂, Y) &nbsp; dX₂ &nbsp; ~ &nbsp; 𝒩(μ_{x₁y}, Σ_{x₁y})<br><br>
+  ③ Conditional &nbsp;&nbsp; p(Y | X₁) &nbsp;=&nbsp; p(X₁, Y) / p(X₁) &nbsp; ~ &nbsp; 𝒩(μ_{Y|X₁}, Σ_{Y|X₁})
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:00:43]</span>
+  <div class="english">"In our course, our basic assumption is we will use the Gaussian distribution as our PDF. This distribution follows the Gaussian distribution, so if the joint is Gaussian we know that the marginal distribution will be also Gaussian right? And as this Gaussian — do you go with this idea? Very cool idea but very very fully robust. In companies, if there's some missing variable then usually the average value is used to fill in these missing values, but that is something like the heuristic solution. Theoretically the right solution is just Model the joint distribution and marginalize out the effect of the missing variable, and calculate some conditional PDF related to observed variable."</div>
+  <div class="korean">"우리 강의에선 PDF로 Gaussian을 가정해요. 분포가 Gaussian이니까 joint가 Gaussian이면 marginal도 Gaussian이죠? 동의하나요? 매우 cool하면서도 굉장히 robust한 아이디어예요. <strong>회사에서는 보통 평균값으로 결측치를 채워요 — 근데 그건 heuristic solution이에요. 이론적으로 올바른 solution은 joint distribution을 모델링하고, missing variable의 영향을 marginalize out한 다음, observed variable에 대한 conditional PDF를 계산하는 것</strong>이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 산업 표준 vs 이론적 정답. Heuristic은 잘 동작하지만 "왜 동작하는지" 설명이 없다. Marginalization은 수학적으로 옳다.</span>
+</div>
+
+<div class="key">
+Gaussian의 marvel: <strong>joint가 Gaussian이면 어떤 변수를 marginalize해도, 어떤 변수로 condition해도 결과는 또 Gaussian</strong>. 이 성질 덕에 (3단계 알고리즘) 전체가 행렬 연산 몇 줄로 끝난다. Gaussian이 아니면 ②의 적분이 풀리지 않아 거의 항상 수치적 근사가 필요.
+</div>
+
+<!-- ============ HANDWRITTEN PAGE 4 (timeline insert) ============ -->
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 1:00:30 시점] 종이 위에 남은 모습 — 손글씨 4페이지 완성본 재현 (Marginalization 한 줄)</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <pattern id="grid4" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+    </defs>
+    <rect width="800" height="320" fill="#fdfdfa"/>
+    <rect width="800" height="320" fill="url(#grid4)"/>
+
+    <text x="300" y="80" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">p(X₁, X₂, y)</text>
+    <text x="470" y="80" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">⇒</text>
+    <line x1="475" y1="90" x2="510" y2="90" stroke="#2c3e50" stroke-width="2"/>
+    <text x="520" y="80" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">p(X₁, y)</text>
+    <text x="640" y="80" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">⇒</text>
+    <line x1="645" y1="90" x2="680" y2="90" stroke="#2c3e50" stroke-width="2"/>
+    <text x="690" y="80" font-family="Cambria, serif" font-style="italic" font-size="22" fill="#2c3e50">p(y | X₁)</text>
+
+    <text x="490" y="135" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">p(y | X₁)</text>
+
+    <rect x="680" y="115" width="115" height="32" rx="4" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <text x="737" y="138" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">marginalization</text>
+
+    <text x="80" y="240" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#7f8c8d">→ 단 한 줄의 흐름이 70분 강의의 visual track 마지막 메모.</text>
+    <text x="80" y="262" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#7f8c8d">&nbsp;&nbsp;&nbsp;X₂ 변수를 ∫로 marginalize → joint를 작게 만들고 → 조건부로 변환 → p(y|X₁)이라는 결측-안전한 회귀식.</text>
+    <text x="80" y="284" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#7f8c8d">&nbsp;&nbsp;&nbsp;이 한 줄을 적고 "여기까지" 하시며 펜을 내려놓으심. 이후 한국어로 회사/병원 사례를 길게 풀어 강의를 마무리.</text>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">강의 막바지(약 1:00:30)에 새 페이지를 펴고 단 한 줄로 적으신 핵심: <strong>p(X₁, X₂, y) ⇒ p(X₁, y) ⇒ p(y|X₁)</strong>, 우측에 박스로 "marginalization"이라고 라벨. 3페이지 끝부분의 미궁(missing variable)에 대한 답이 이 한 줄에 응축되어 있다. 이게 오늘 강의의 시각 트랙 마지막 모습.</div>
+</div>
+
+<!-- ============ SECTION 17 ============ -->
+<h2 id="sec17">17. Heuristic vs Theoretical — 실무의 의미 <span class="timestamp">1:01:28</span></h2>
+
+<p>강의의 톤이 한국어로 전환되며, 교수님이 자신의 캐나다 병원 협업 경험을 곁들여 imputation 문제의 실무적 중요성을 강조한다. 5분 가까이 이어지는 이 부분이 "왜 generative method를 배워야 하는가"에 대한 가장 설득력 있는 답.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[1:01:28]</span>
+  <div class="korean">"이게 진짜 중요한 건데 이것도 모르는 사람이 되게 많아요. 이게 전달이 잘 됐으면 좋겠는데, 이게 생각보다 여러분들이 회사를 가거나 실제 문제에서 겪게 되는 굉장히 자주 겪는 문제예요. 생각보다 우리는 항상 되게 정제된, 모든 칸이 채워져 있는 데이터가 들어올 거라고 가정을 하지만, 근데 사실 그렇지 않거든요."</div>
+  <span class="interpret">💬 풀어쓰면: 교실에서 가정하는 "깨끗한 데이터셋"은 환상. 실제 데이터는 늘 구멍이 뚫려 있다. 이 사실 자체를 모르고 사회에 나가는 사람이 많다는 경고.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[1:02:17]</span>
+  <div class="korean">"실제 문제에서는, 특히 병원에서 이런 문제가 많이 생기는데 병원마다 protocol이 진짜 달라요. 저희도 지금 캐나다 병원이랑 일을 하고 있는데 어떤 병원은 어떤 장비를 쓰기 때문에 세 번째 값이 안 들어오고, 어떤 병원은 다른 장비를 써서 네 번째 값이 안 들어와요. 이런 일이 되게 많거든요. 아니면 우리가 스마트폰에서 센서를 입력한다고 하면 생각보다 아주 자주 빈번하게 measurement에 에러가 많이 발생하거든요. 30초에, 일주일에 한 번씩 값이 기록이 된다고 하는데 값이 튀는 경우가 굉장히 많아요. 이건 실제 진짜 많이 있는 얘기거든요. 근데 내가 테이블을 이렇게 쭉 모았을 때 뻥뻥 뚫린 데이터가 되게 많다는."</div>
+  <span class="interpret">💬 풀어쓰면: 두 도메인 — (1) 의료(병원 간 장비/프로토콜 차이), (2) IoT/센서(측정 오류·신호 튐). 둘 다 "뻥뻥 뚫린 데이터"가 일상.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:03:13]</span>
+  <div class="korean">"그럼 이제 빵꾸 뚫린 걸 어떻게 처리하느냐가 문제이고 이게 진짜 아주 fundamental한 문제예요. 생각보다 제가 일부러 지어낸 문제가 아니고 진짜 많이 있는 문제 — missing variable이 있는 데이터를 어떻게 잘 처리할 것인가, 어떻게 하는 게 가장 맞을까요? 아주 데이터가 많다면 missing이 있는 애들 다 빼내는 게 사실 제일 좋기는 하겠죠. 데이터가 한 100만 개 있는데 한 두 개가 missing이면 빼는 게 사실 제일 속상한데, 그렇지 않은 경우가 많고요. 데이터가 되게 한정적인데 빵 뚫려 있어요. 그럼 어떻게 할 것인가, 그게 문제예요."</div>
+  <span class="interpret">💬 풀어쓰면: 옵션 1 = "결측 행을 다 버리자" — 데이터가 풍부할 때만 가능. 옵션 2 = "어떻게든 채우자" — 한정된 데이터일 때 필수. 후자가 imputation 문제의 본질.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[1:04:00 ~ 1:04:22]</span>
+  <div class="korean">"걔를 이제 heuristic하게는, 이게 키고 몸무게고 나이면 키를 그냥 평균치로 넣는 게 제일 안전할 수도 있고, 그래서 보통 평균치 계산해서 채워 넣는 일을 많이 하기는 하는데 그게 사실 번쩍 맞는 방법은 아니죠. 찝찝하죠. 그거를 이론적으로 가장 맞는 방법은 — 내가 joint distribution을 안다고 했을 때, 만약에 내가 joint를 아는데 새로 들어온 환자가 다른 병원에서 와서 x₂에 대한 정보가 없어요. 내가 새로운 환자에 대해서 x₁에 대한 정보밖에 없어요. <strong>그럼 가장 안전한 방법은 x₂를 평균값으로 채워넣어서 joint랑 비교하는 게 아니고, 그냥 x₂를 무시할 수 있는 식을 찾는 거예요. 그게 marginalize / marginalization</strong>."</div>
+  <span class="interpret">💬 풀어쓰면: Heuristic의 본질적 문제 — 평균을 채워도 그게 진짜 그 환자의 값이라는 보장은 없다. 그냥 "그럴듯한 추측". Marginalization은 추측을 안 하고, 변수를 식에서 깔끔히 제거한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:05:00]</span>
+  <div class="korean">"우리가 확률 review할 때 굳이 marginalize를 얘기를 했던 건데, joint distribution이 있을 때 한 변수에 대해서 다 더해버리는 거죠. x₁, x₂가 있을 때 x₁에 대한 확률 분포만 계산을 해보는 거예요. 그럼 다르게 얘기하면 <strong>x₂에 대한 영향력을 없애는 거</strong>거든요. x₂랑 상관없는 x₁에 대한 확률 분포를 계산을 하는, 그걸 우리가 marginalize라고 얘기를 했는데, 만약에 새로 들어온 환자의 x₂에 대한 정보가 없으면 x₂에 대한 영향력을 없애는 식을 계산해줘. 그래서 x₁에 대해서만 가지고 y를 계산할 수 있게 — 이게 사실 제일 맞는 방법이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 5_14 확률 복습 강의에서 marginalize를 다룬 이유가 정확히 이 순간에 필요해서였다. 한 학기의 모든 조각이 여기서 맞물린다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: Heuristic vs Theoretical 비교</div>
+  <svg viewBox="0 0 820 360">
+    <defs>
+      <marker id="arrHvT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="50" width="370" height="280" fill="#fadbd8" stroke="#c0392b" stroke-width="2" rx="8"/>
+    <text x="215" y="80" text-anchor="middle" font-weight="bold" font-size="14" fill="#c0392b">❌ Heuristic — 평균 채우기</text>
+    <text x="50" y="115" font-size="12" fill="#2c3e50">① X₂의 평균 x̄₂ 계산</text>
+    <text x="50" y="140" font-size="12" fill="#2c3e50">② 결측 자리에 x̄₂ 넣기</text>
+    <text x="50" y="165" font-size="12" fill="#2c3e50">③ 평소처럼 회귀 → ŷ</text>
+    <text x="215" y="200" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">문제점:</text>
+    <text x="50" y="225" font-size="11" fill="#c0392b">✗ 진짜 값과 무관 — 그냥 "그럴듯한 추측"</text>
+    <text x="50" y="245" font-size="11" fill="#c0392b">✗ 분산 정보를 잃음 — 모든 결측이 같은 값</text>
+    <text x="50" y="265" font-size="11" fill="#c0392b">✗ X₂가 정말 중요해도 평균으로 가려짐</text>
+    <text x="50" y="290" font-size="11" fill="#7f8c8d" font-style="italic">"찝찝하지만 동작은 한다"</text>
+    <text x="215" y="320" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">→ 실무 표준이지만 이론적으로는 임시방편</text>
+    <rect x="430" y="50" width="370" height="280" fill="#d4edda" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="615" y="80" text-anchor="middle" font-weight="bold" font-size="14" fill="#16a085">✅ Theoretical — Marginalization</text>
+    <text x="450" y="115" font-size="12" fill="#2c3e50">① Joint p(X₁, X₂, Y) 학습</text>
+    <text x="450" y="140" font-size="12" fill="#2c3e50">② X₂ 변수를 ∫ 로 marginalize</text>
+    <text x="450" y="165" font-size="12" fill="#2c3e50">③ p(Y | X₁) 공식으로 회귀 → ŷ</text>
+    <text x="615" y="200" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">장점:</text>
+    <text x="450" y="225" font-size="11" fill="#16a085">✓ "추측 없음" — 식에서 깔끔히 제거</text>
+    <text x="450" y="245" font-size="11" fill="#16a085">✓ X₂의 영향력을 0으로 정확히 만든다</text>
+    <text x="450" y="265" font-size="11" fill="#16a085">✓ Gaussian이면 closed-form 계산</text>
+    <text x="450" y="290" font-size="11" fill="#7f8c8d" font-style="italic">"이론적으로 가장 맞는 방법"</text>
+    <text x="615" y="320" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">→ Generative method가 있어야 가능</text>
+  </svg>
+  <div class="figure-caption">왼쪽은 산업 표준이지만 임시방편. 오른쪽은 수학적으로 깔끔 — 그러나 joint p(X₁, X₂, Y)를 학습할 수 있어야 한다는 전제가 붙는다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:05:29]</span>
+  <div class="korean">"Heuristic하게 평균 계산해서 값을 채워 넣는 거 — 이게 이제 generative method를 썼을 때 얻을 수 있는 또 다른 장점이고, 이런 flow가 있는데 이 flow를 만약에 여기가 joint를 Gaussian으로 가정하면 이 모든 게 다 쉽죠. <strong>Joint가 Gaussian이 아니면 marginal도 Gaussian이 아니고 conditional도 Gaussian이 아니고, 이 marginal에 대해서 μ랑 σ를 어떻게 계산해야 되는지도 알 수 있고, 요게 이제 계산되면 저 conditional도 또 식에 그냥 대입해서 계산하면 되니, 그래서 Gaussian이면 모든 걸 쉽게 할 수가 있어요</strong>."</div>
+  <span class="interpret">💬 풀어쓰면: Gaussian의 마법 다시 한 번 — 이론적 알고리즘이 손 계산으로 풀린다. 다른 분포(GMM, mixture 등)였다면 이 단계마다 적분/근사가 필요해 훨씬 어렵다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:06:30]</span>
+  <div class="korean">"제가 오늘 하려고 했던 거는, generative method 즉 joint에 대한 확률 모델링을 했을 때 어떤 일을 풀 수 있나? 아까 영어로도 얘기했듯이 <strong>① 그냥 새로운 데이터 자체를 만들어낼 수도 있고</strong> — 마치 ChatGPT가 문장을 생성하듯이 생성할 수도 있고 그게 본질적으로 하고 싶은 말이긴 하지만, practical하게는 <strong>② joint를 알면 conditional을 계산할 수 있기 때문에 뭔가 classification problem을 풀 수가 있고, 아니면 ③ 이런 식으로 missing variable에 대한 문제를 해결할 수도 있어요</strong>. Generative method는 어렵긴 하지만 할 수 있으면 더 많은 문제를 풀 수 있는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의의 한 줄 종합. Generative의 세 응용 ①생성 ②회귀 ③결측처리. 어렵지만 한 번 학습되면 다목적.</span>
+</div>
+
+<!-- ============ SECTION 18 ============ -->
+<h2 id="sec18">18. 강의 최종 정리 + 다음 강의 예고 <span class="timestamp">1:07:02</span></h2>
+
+<p>강의의 마지막 1분에 교수님이 직접 한 영어 정리. 오늘 한 일을 차분히 다섯 줄로 압축한다 — 이게 그대로 시험 답안의 골격이 될 만한 깔끔한 정리.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[1:07:02 ~ 1:07:55]</span>
+  <div class="english">"The goal of generative method — okay, I want to find, I want to know about the underlying distribution. To estimate the underlying distribution we have to define some model, and the Model contains the parameters, and parameters will be trained on the training data set. To learn about the parameters we should define the objective function — and for the generative method, usually the likelihood function is used as the objective function. So we discussed about the meaning of the objective function. After that the remaining process is the same as the discriminative method — take the derivative with respect to the parameters which are μ and σ. And fortunately, for the Gaussian distribution we can derive the closed-form solution to estimate the parameters. So this process gave us a very good result. By estimating the parameters we can define the joint distribution right — so that is our Model for the joint distribution."</div>
+  <div class="korean">"Generative method의 목표 — 우리는 underlying distribution을 알고 싶어요. 그 분포를 추정하려면 model을 정의해야 하고, 모델은 parameter를 포함하고, parameter는 training data로 학습해요. Parameter를 학습하려면 objective function을 정의해야 하는데 — generative method에서는 보통 <strong>likelihood function</strong>을 objective function으로 써요. Objective function의 의미를 이야기했죠. 그 뒤로는 discriminative method와 같은 process — parameter (μ, σ)에 대해서 미분. 그리고 운 좋게도 Gaussian에 대해서는 closed-form solution이 나와요. 이 process로 아주 좋은 결과를 얻었어요. Parameter를 추정해서 joint distribution을 정의했고 — 그게 우리 joint distribution model이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의의 다섯 줄 답안. (1) 목표 = 분포 추정 / (2) 모델 = Gaussian / (3) Objective = Likelihood / (4) 학습 = 미분 → closed-form / (5) 결과 = empirical mean/cov.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:08:23]</span>
+  <div class="english">"So fundamentally you can generate a new sample according to the Gaussian distribution by calculating the cumulative distribution function. Or you can practically solve the discriminative related problems by calculating the conditional PDF function, or you can solve the missing variable problem."</div>
+  <div class="korean">"근본적으로는 <strong>① Gaussian distribution을 따라 CDF로 새 sample을 generate</strong>할 수 있고, 실용적으로는 <strong>② conditional PDF function을 계산해서 discriminative related problem(분류·회귀)을 풀 수 있고</strong>, 아니면 <strong>③ missing variable problem을 풀 수 있어요</strong>."</div>
+  <span class="interpret">💬 풀어쓰면: 세 응용을 한 번 더 못박는 마무리. 이 셋이 generative의 핵심 차별점.</span>
+</div>
+
+<div class="quote">
+다음 강의(목요일): "<strong>Parameter의 개수</strong>"가 주제. Gaussian의 μ는 D-차원 벡터(D개 숫자), Σ는 D×D 행렬(D² 개 숫자). 고차원 데이터에서 학습할 parameter 수가 폭발하는 문제 → <strong>Bayesian Network</strong>로 parameter 수를 줄이는 방법으로 이어진다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[1:08:52]</span>
+  <div class="english">"Thursday's lecture we will discuss about the number of parameters. So how many parameters should be estimated for the Gaussian distribution — that will be the next topic. There are two different parameters — μ and σ. The μ is the D dimensional vector. But how about σ? Σ is the covariance matrix — there are D² number of values. So if we think about the high dimensional data space, then this occurs a huge number. So we should estimate a bunch of parameters — we want to reduce the number of parameters. That will be the next topic. So we will talk about the <strong>Bayesian network</strong>. On the Bayesian network we can reduce the number of parameters if you have some domain knowledge related to your problem."</div>
+  <div class="korean">"목요일 강의에서는 <strong>parameter의 개수</strong>를 다룰 거예요. Gaussian distribution에 몇 개의 parameter를 추정해야 하는가? μ는 D차원 vector, Σ는 D×D covariance matrix — D² 개의 값. 고차원 data space로 가면 parameter 수가 엄청 커져요. 그래서 parameter 수를 줄이고 싶고, 그게 다음 주제 — <strong>Bayesian Network</strong>예요. Bayesian network는 domain knowledge가 있을 때 parameter 수를 줄여줘요."</div>
+  <span class="interpret">💬 풀어쓰면: 다음 주제 = "고차원에서 Gaussian이 비현실적인 이유 + BN으로 해결". Generative 시리즈의 자연스러운 연속.</span>
+</div>
+
+<!-- ============ FINAL SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">1:07:02</span></h2>
+
+<p>강의 70분 동안 음성 트랙(transcript)과 시각 트랙(태블릿 판서 4페이지)이 동시에 흘러갔다. 본문 곳곳에 각 페이지의 완성본을 끼워 넣었지만, 마지막으로 4페이지가 전체 강의 시간축의 어디에 매핑되는지 한눈에 정리.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 70분 강의 ↔ 4페이지 판서 시간축 매핑</div>
+  <svg viewBox="0 0 800 500">
+    <defs>
+      <marker id="arrPg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="white"/>
+      </marker>
+    </defs>
+    <rect x="30" y="20" width="740" height="100" fill="#3498db" rx="8"/>
+    <text x="50" y="50" fill="white" font-weight="bold" font-size="14">📜 1페이지</text>
+    <text x="50" y="75" fill="white" font-size="12">Goal Gaussian: μ, σ &nbsp; / &nbsp; MSE Loss 복습 (L = Σ‖f̂ᵢ − yᵢ‖²)</text>
+    <text x="50" y="93" fill="#eaf2f8" font-size="11">Likelihood 직관: Red Gaussian (나쁨) vs Blue Gaussian (good/reasonable)</text>
+    <text x="50" y="110" fill="#eaf2f8" font-size="11">Z = [x; y] ∈ ℝ^(D+1), &nbsp; P(z) = 𝒩(μ_z, Σ_z), &nbsp; ∏ p(zᵢ | μ_z, Σ_z) 식 작성</text>
+    <line x1="400" y1="125" x2="400" y2="145" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPg)"/>
+    <rect x="30" y="150" width="740" height="100" fill="#9b59b6" rx="8"/>
+    <text x="50" y="180" fill="white" font-weight="bold" font-size="14">📜 2페이지</text>
+    <text x="50" y="205" fill="white" font-size="12">argmax → ln 변환 → ∂M/∂μ_z = 0</text>
+    <text x="50" y="223" fill="#f4ecf7" font-size="11">[박스] μ_z = (1/N) Σᵢ zᵢ : Empirical Mean</text>
+    <text x="50" y="241" fill="#f4ecf7" font-size="11">Σ_z = (1/N) Σ(zᵢ−μ)(zᵢ−μ)ᵀ : Empirical Covariance &nbsp;&nbsp;(붉은 글씨 "PRML 2.3, 93p")</text>
+    <line x1="400" y1="255" x2="400" y2="275" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPg)"/>
+    <rect x="30" y="280" width="740" height="100" fill="#e67e22" rx="8"/>
+    <text x="50" y="310" fill="white" font-weight="bold" font-size="14">📜 3페이지</text>
+    <text x="50" y="335" fill="white" font-size="12">Inference: p(Z) = p(X, Y)</text>
+    <text x="50" y="353" fill="#fdebd0" font-size="11">p(y|x) = 𝒩(μ_y + Σ_yx Σ_x⁻¹(x − μ_x), &nbsp; Σ_y − Σ_yx Σ_x⁻¹ Σ_xy)</text>
+    <text x="50" y="371" fill="#fdebd0" font-size="11">Σ_z 4-block 분해 (4개 굽은 화살표) &nbsp;&nbsp;/&nbsp;&nbsp; Z = (X₁, X₂, Y)ᵀ ⇒ p(y|x)</text>
+    <line x1="400" y1="385" x2="400" y2="405" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPg)"/>
+    <rect x="30" y="410" width="740" height="60" fill="#16a085" rx="8"/>
+    <text x="50" y="440" fill="white" font-weight="bold" font-size="14">📜 4페이지</text>
+    <text x="200" y="440" fill="white" font-size="13">p(X₁, X₂, Y) ⇒ p(X₁, Y) ⇒ p(Y | X₁) &nbsp;&nbsp;[marginalization]</text>
+    <text x="50" y="492" fill="#7f8c8d" font-size="11" font-style="italic">⇒ 다음 강의: Parameter 수 줄이기 (Bayesian Network)</text>
+  </svg>
+  <div class="figure-caption">📜 4페이지가 강의 70분 진행과 시간축으로 정확히 매핑된다 — transcript의 한 줄이 흘러가는 동안 종이 위에서는 그 줄에 대응되는 식·그림이 동시에 적혀 나갔다. 1페이지: 03:21~14:00 (도입·직관) / 2페이지: 18:08~32:00 (MLE 유도) / 3페이지: 44:04~57:18 (조건부 공식) / 4페이지: 57:18~1:05:00 (결측 처리).</div>
+</div>
+
+<h3>오늘 강의 한 장 정리</h3>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 강의 전체 한 장 — 학습부터 응용까지</div>
+  <svg viewBox="0 0 820 540">
+    <defs>
+      <marker id="arrFin" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="410" y="30" text-anchor="middle" font-size="15" fill="#2c3e50" font-weight="bold">Generative Method 전체 흐름 (오늘 강의 한 장 정리)</text>
+    <rect x="30" y="60" width="200" height="80" fill="#3498db" rx="8"/>
+    <text x="130" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① 데이터 + 가정</text>
+    <text x="130" y="110" text-anchor="middle" fill="#eaf2f8" font-size="11">{(xᵢ, yᵢ)}, &nbsp; z=(x,y)</text>
+    <text x="130" y="128" text-anchor="middle" fill="#eaf2f8" font-size="11">p(z) ~ 𝒩(μ, Σ)</text>
+    <line x1="235" y1="100" x2="265" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+    <rect x="270" y="60" width="200" height="80" fill="#9b59b6" rx="8"/>
+    <text x="370" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② Objective</text>
+    <text x="370" y="110" text-anchor="middle" fill="#f4ecf7" font-size="11">L = ∏ p(zᵢ | μ, Σ)</text>
+    <text x="370" y="128" text-anchor="middle" fill="#f4ecf7" font-size="11">→ ln L = Σ ln p(zᵢ)</text>
+    <line x1="475" y1="100" x2="505" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+    <rect x="510" y="60" width="280" height="80" fill="#e67e22" rx="8"/>
+    <text x="650" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ MLE 결과 (closed-form)</text>
+    <text x="650" y="110" text-anchor="middle" fill="#fdebd0" font-size="11">μ̂ = (1/N) Σ zᵢ (empirical mean)</text>
+    <text x="650" y="128" text-anchor="middle" fill="#fdebd0" font-size="11">Σ̂ = (1/N) Σ (zᵢ−μ̂)(zᵢ−μ̂)ᵀ (empirical cov)</text>
+    <line x1="410" y1="155" x2="410" y2="180" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+    <rect x="200" y="190" width="420" height="50" fill="#c0392b" rx="8"/>
+    <text x="410" y="220" text-anchor="middle" fill="white" font-weight="bold" font-size="14">학습된 분포 p(x, y) = 𝒩(μ̂, Σ̂)</text>
+    <line x1="200" y1="245" x2="130" y2="280" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+    <line x1="410" y1="245" x2="410" y2="280" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+    <line x1="620" y1="245" x2="690" y2="280" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+    <rect x="30" y="290" width="200" height="180" fill="#27ae60" rx="8"/>
+    <text x="130" y="318" text-anchor="middle" fill="white" font-weight="bold" font-size="13">응용 1 — Generation</text>
+    <text x="130" y="342" text-anchor="middle" fill="#d4edda" font-size="11">새 z 샘플 생성</text>
+    <text x="50" y="368" fill="#d4edda" font-size="11">① u ~ Uniform[0,1]</text>
+    <text x="50" y="385" fill="#d4edda" font-size="11">② x = F⁻¹(u)</text>
+    <text x="50" y="402" fill="#d4edda" font-size="11">③ 새 데이터 ★</text>
+    <text x="130" y="440" text-anchor="middle" fill="white" font-size="10" font-style="italic">GAN/VAE/Diffusion</text>
+    <text x="130" y="458" text-anchor="middle" fill="white" font-size="10" font-style="italic">의 공통 골격</text>
+    <rect x="310" y="290" width="200" height="180" fill="#3498db" rx="8"/>
+    <text x="410" y="318" text-anchor="middle" fill="white" font-weight="bold" font-size="13">응용 2 — Regression</text>
+    <text x="410" y="342" text-anchor="middle" fill="#eaf2f8" font-size="11">x → ŷ 예측</text>
+    <text x="330" y="368" fill="#eaf2f8" font-size="11">Joint → Conditional:</text>
+    <text x="330" y="388" fill="#eaf2f8" font-size="10">μ_{y|x} = μ_y +</text>
+    <text x="330" y="402" fill="#eaf2f8" font-size="10">&nbsp;&nbsp;Σ_yx Σ_x⁻¹ (x−μ_x)</text>
+    <text x="410" y="445" text-anchor="middle" fill="white" font-size="10" font-style="italic">Discriminative와 같은 일</text>
+    <text x="410" y="460" text-anchor="middle" fill="white" font-size="10" font-style="italic">을 할 수 있음 (superset)</text>
+    <rect x="590" y="290" width="200" height="180" fill="#9b59b6" rx="8"/>
+    <text x="690" y="318" text-anchor="middle" fill="white" font-weight="bold" font-size="13">응용 3 — Imputation</text>
+    <text x="690" y="342" text-anchor="middle" fill="#f4ecf7" font-size="11">결측 X₂ 처리</text>
+    <text x="610" y="368" fill="#f4ecf7" font-size="11">① joint p(X₁,X₂,Y)</text>
+    <text x="610" y="385" fill="#f4ecf7" font-size="11">② ∫dX₂ → p(X₁,Y)</text>
+    <text x="610" y="402" fill="#f4ecf7" font-size="11">③ p(Y|X₁)</text>
+    <text x="690" y="440" text-anchor="middle" fill="white" font-size="10" font-style="italic">Heuristic(평균) ≠</text>
+    <text x="690" y="458" text-anchor="middle" fill="white" font-size="10" font-style="italic">Theoretical(marginalize)</text>
+    <line x1="410" y1="485" x2="410" y2="505" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFin)"/>
+    <rect x="180" y="510" width="460" height="25" fill="#34495e" rx="6"/>
+    <text x="410" y="528" text-anchor="middle" fill="#ecf0f1" font-size="12" font-weight="bold">다음 강의: Parameter 수 줄이기 — Bayesian Network</text>
+  </svg>
+  <div class="figure-caption">한 학기의 모든 조각이 이 그림에 들어 있다. 학습 4-step + 응용 3가지 + 다음 강의 예고.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 5_26 인공지능 강의 핵심 정리</h3>
+
+  <h4>1. 오늘 강의의 한 줄</h4>
+  <ul>
+    <li>Generative method의 학습 = <strong>Likelihood function을 maximize</strong>하는 (μ, Σ)를 찾는 것.</li>
+    <li>Gaussian이면 closed-form: <code>μ̂ = empirical mean</code>, <code>Σ̂ = empirical covariance</code>.</li>
+    <li>학습된 분포로 3가지 응용 가능: ① 샘플 생성, ② 회귀(Joint→Conditional), ③ 결측 처리(Marginalization).</li>
+  </ul>
+
+  <h4>2. Likelihood Function</h4>
+  <ul>
+    <li><strong>정의</strong>: 내가 만든 분포가 관측 데이터에 부여하는 확률. <code>L(μ, Σ) = ∏ᵢ p(zᵢ | μ, Σ)</code>.</li>
+    <li>"PDF function ≡ Likelihood function". 변수가 x인지 (μ, Σ)인지의 관점 차이.</li>
+    <li>직관: Red Gaussian (데이터에서 멀어 likelihood 작음) vs Blue Gaussian (데이터 중심, likelihood 큼).</li>
+  </ul>
+
+  <h4>3. MLE 유도 (Gaussian)</h4>
+  <ul>
+    <li>곱셈을 다루기 어려우니 <strong>log를 씌워</strong> 덧셈으로 변환 (argmax는 그대로).</li>
+    <li>μ에 대한 편미분 → 0 →&nbsp; <code>μ̂_z = (1/N) Σᵢ zᵢ</code> (empirical mean).</li>
+    <li>Σ에 대한 편미분 → 0 →&nbsp; <code>Σ̂_z = (1/N) Σᵢ (zᵢ−μ̂)(zᵢ−μ̂)ᵀ</code> (empirical covariance).</li>
+    <li>책 참조: <strong>PRML §2.3, p93</strong>.</li>
+  </ul>
+
+  <h4>4. Conditional Gaussian 공식 (Block Matrix)</h4>
+  <ul>
+    <li>μ_z = [μ_x ; μ_y], Σ_z = 4-block.</li>
+    <li><code>μ_{y|x} = μ_y + Σ_yx Σ_x⁻¹ (x − μ_x)</code></li>
+    <li><code>Σ_{y|x} = Σ_y − Σ_yx Σ_x⁻¹ Σ_xy</code></li>
+    <li>Gaussian의 marvel: joint Gaussian → marginal Gaussian → conditional Gaussian.</li>
+  </ul>
+
+  <h4>5. Generative ⊃ Discriminative</h4>
+  <ul>
+    <li>Joint p(x, y)를 알면 conditional p(y|x)도, marginal p(x)도 자동으로 얻음.</li>
+    <li>역은 성립 안 함 — discriminative는 분포 자체를 알지 못해 생성·결측 처리 불가능.</li>
+    <li>대신 generative가 더 어려움 (분포 전체를 학습).</li>
+  </ul>
+
+  <h4>6. Imputation Problem (실무 필수)</h4>
+  <ul>
+    <li>실제 데이터는 늘 결측 — 의료, IoT, 설문 어디든.</li>
+    <li><strong>Heuristic</strong>: 평균값으로 채우기 — 산업 표준이지만 임시방편.</li>
+    <li><strong>Theoretical</strong>: Marginalization으로 결측 변수를 식에서 제거 → <code>p(Y|X₁) = ∫ p(X₁,X₂,Y) dX₂ / p(X₁)</code>.</li>
+    <li>Gaussian이면 closed-form (행렬 연산), 다른 분포면 적분/근사 필요.</li>
+  </ul>
+
+  <h4>7. 다음 강의 예고 (목요일)</h4>
+  <ul>
+    <li><strong>Parameter 수 문제</strong>: μ는 D개, Σ는 D² 개. 고차원이면 폭발.</li>
+    <li>해법 = <strong>Bayesian Network</strong>. Domain knowledge로 parameter 수를 줄이는 구조적 가정.</li>
+    <li>Generative 시리즈의 연속편 — 5_19(철학) → 5_26(MLE) → 다음(BN)으로 이어지는 흐름.</li>
+  </ul>
+
+  <h4>8. 시험 대비 (cumulative)</h4>
+  <ul>
+    <li>기말은 <strong>전 범위 누적형</strong>. 중간 EM 주제도 다 포함 — Linear method, Neural network, SVM, Generative method.</li>
+    <li>오늘 분량은 <strong>Likelihood 정의 + MLE 유도(흐름) + 세 응용의 의미</strong>가 핵심.</li>
+    <li>Conditional Gaussian 공식 자체는 외우지 않아도 OK — 4-block 분해와 흐름만 이해.</li>
+  </ul>
+</div>
+
+<div class="quote">
+"<strong>모델에 박아둔 parameter를 데이터로부터 잘 찾는 게 머신러닝이 하는 정도예요</strong>" — 한 학기를 통틀어 가장 자주 반복된 문장. 오늘 강의는 그 정의가 generative method에도 한 글자도 빠짐없이 적용된다는 증명이었다.
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 5_26 인공지능 | 강의자: 김은솔 교수님 | 학생: 조지훈 | 강의일: 2026.05.26</p>
+  <p>📜 자료 출처: 강의 녹음 transcript + 교수님이 <strong>강의 중 실시간으로 그리신 태블릿 판서 4페이지</strong>. 음성 트랙과 시각 트랙이 70분간 동시 진행됨 (1페이지: 03:21~14:00 / 2페이지: 18:08~32:00 / 3페이지: 44:04~57:18 / 4페이지: 57:18~1:05:00).</p>
+  <p>💡 이 노트는 강의 녹음 + 실시간 판서 통합 정리. 교수님 직접 발언 인용 박스 60개 + 인라인 SVG 다이어그램 17종 + <strong>📜 손글씨 페이지 4종 완성본 재현(노란 점선 박스)이 본문 타임라인 그대로 §6/§9/§15/§16 직후에 삽입</strong>됨. 부록으로 따로 빼지 않고 강의가 흘러가는 순서대로 시각 트랙을 따라갈 수 있게 배치.</p>
+</footer>
+
+</body>
+</html>

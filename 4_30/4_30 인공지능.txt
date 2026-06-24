@@ -1,0 +1,457 @@
+﻿4_30 인공지능
+2026.04.30 목 오전 10:36 ・ 70분 47초
+조지훈
+
+
+참석자 1 00:40
+Okay so we are going to talk about the robustness of the classifiers.
+So first since it is a undergraduate level course we will start with a very simple setting which is I want to assume that the finary classification problem and the two classes are well separated.
+In other words we will focus on the linearly separable setting very familiaric setting words.
+So of course next week we will remove the linearity assumption
+
+참석자 1 01:19
+and study algorithm the work in non linearly separable setting nonlinearly separable places in the next but today we are gonna think about a very simple setting which is a linearble mininary classification problem.
+
+참석자 1 01:55
+We might find very good classing your classifier.
+
+참석자 1 02:18
+We will expand to the nonally separable setting but we will not cover the non separable cases which are
+
+참석자 1 02:42
+if we compare those two cases the right one is we cannot find the video classifier.
+
+참석자 1 02:57
+You maybe think about a very complex boundary if we want to find the correct one CS classifier So rather than this one compared to this one this one is the linearly separable
+
+참석자 1 03:17
+We know none se pro cases then you can report to the 7 point 2 chapter of our parama Next week
+
+참석자 1 03:42
+suppose we are given a line zoms like this on the left side and in this case is there only one linear classifier that can effectively classify or are there many class fire?
+What do you think? Is there one class fire or are there many linear classifier perfectly classify the data set 어떻게?
+
+참석자 1 04:30
+This one might be the first correct you class fire or this one might be the second one
+
+참석자 1 05:35
+So this one is the first one
+
+참석자 1 05:43
+So you have three classifier one to three and which one should we choose?
+Which one is the better classifier?
+
+참석자 1 06:03
+Any other suggestion among the three classifier which is the better and what does the better means?
+In the previous course we already discussed about that right?
+The ultimate goal of the emersional algorithm is to achieve very good test performance or devalidation performance right?
+
+참석자 1 06:39
+It will be a good place for your right into TV 여기서 동의할 수 없으면 그 밥을 너무 먹고 있었는데 2번 1 2 3 중에 뭐가 좋은 거 같아?
+아니면 1번이 조육 깔리면 2 3번 중에는 어떤 느낌 같아?
+
+참석자 1 07:00
+2번은 가운데 있고 3번은 이렇게 누워 있는 거 2 3번 중에는 뭐가 더 좋은 크래시파이
+
+참석자 1 07:16
+근데 요즘은 너무 지저분하게 그려서
+
+참석자 1 07:41
+For those two classifiers the training increases will be one hundred percent right for both classifier If you have to select one Model to deploy as your service What should choose?
+
+참석자 1 08:10
+Maybe one cler will be better even though we cannot explain the reason clearly but initably
+
+참석자 1 08:31
+I think we should really these point This is the main point of today's lecture.
+If we compare this two lear classifier probably the number one classifier will be
+
+참석자 1 09:01
+all right So the fundamental assumption is our training data set is generated from the some underlying patterns right we discussed about on the LFD move right We should assume that the data points are generated using some underlying equations or from the underlying distribution where we should assume that there should be some pattern in our data set right For example you can think about the red parts the data points it is generated with some patter or some equation right or some distribution.
+
+참석자 1 09:56
+Also those data points are also generated from another distribution or occasion met.
+So based on this intuition you can think about that near this near the circle inside of the red one there might be a
+
+참석자 1 10:32
+dry parts inside of this region.
+You can expect that inside of this region there might be some correspond to the cost.
+
+참석자 1 10:56
+Do you agree with this intention this idea?
+So we expect that nearby points are likely to share the same class label right which means make we select the class number two.
+We have some 테스트 에어콘 보고 there
+
+참석자 1 11:23
+if I selected please fy your number two as our solution final solution after the multile selection parts.
+So if this is my classifier and if I have data points over there 엑스1 so X1 is the 현승 test data points.
+So for the X1 test data points our classifier number 2 we will assign the class label cross to the points then might be the ADOM so this is related to the robustness of the classifier.
+
+참석자 1 12:03
+So the although among the infinite number of possible class practical classifiers that means in terms of the training data training data points if any number of classifier can perfectly classify that we should select one very good classifier as our solution for the to play service which one should consult it?
+This will be the main customer of today's lecture.
+For our intrion the number 1 classifier will be better
+
+참석자 1 12:39
+and we will formalize this idea our intuition.
+So number one will be better than number two because this is in the middle of two classes right so this is our intrision and I want to formalize this intuition to some Merchion linning algorithm to design the Robot sequifier.
+This will be the main it's three of the today's lecture.
+
+참석자 1 13:14
+I can make some statement about this situation with very clearly in very clear said it makes sense to place the decision boundary in such a way that it stays as far as as far as possible from both classes 됐어 so the number 1 class the number of classifier meetings represents this idea.
+Our intuition might be as clearly described with this statement the decision boundary stay as far as possible from both classes right
+
+참석자 1 14:12
+so in other words placing the boundary in the middle seems like the roots of the stre place the bory at middle or as far as possible from the east clus.
+That might be another statement to describe about the idea related to classify number one.
+So from this intuition discussion I want to define the margin and based on the definition of emersion we can implement or we can design some very interesting idea merion line algorithm which is very robust to the test data set.
+
+참석자 1 15:10
+I want to place our decision B boundary in the middle of the class.
+There are two classes two class distributions so the middle should be defined more robustly right so I want to define a mucation margin.
+
+참석자 1 15:47
+So by definition the margin is the distance between the classifier and the closest data so this will be the marsy or if there is another benefit here this will be another marsy.
+So in terms of this margin definition our for idea on the P value number one can be described again in other statements.
+So if we compare the class number 1 classifier number 1 and 2, the margin of the classifier number 1 is more large
+
+참석자 1 16:31
+margin of the clash fire number 1 is large the margin of the class fire number two is very small.
+So the definition of the margin is distance between the closest data points in the classifier right so that's the medium of the marsy.
+Let's go back to this example.
+So if you think about the CES of those two clus fires the margin of the clus fire number 1 is it's a large right but the margin of the pest B number two is very smooth.
+
+참석자 1 17:13
+So now we can implement some algorithm based on this idea.
+So what I want to do is
+
+참석자 1 17:37
+this is my training objective.
+I want to maximize the marg If I can maximize the marcon then I can have the robust classifier Do you agree?
+
+참석자 1 17:57
+So in the case of the binary classification the marin it's maximized when the decision boundary is equally distant from the closest point of the classes right
+
+참석자 1 18:18
+with the maximum margin should be in the middle.
+If the boundary is best to some class then the margin will be very small right so the margin the to maximize the margin the boundary should be in the middle.
+That means the margin for the left part the margin for the right part should be 이건 제가 한 번 볼게요.
+그니까 투 클래스 클래시피케이션인데 마진을 내가 미리 맥시마이즈 하려고 하면은 양쪽에 다 같은 마진을 가지고 있어야지.
+이게 마크 맥시마이즈가 되겠지 한 쪽 키우면 한쪽이 줄어들고 한쪽 키우면 한쪽이 줄어들잖아요 그렇지 일단 이 콜이 돼야 되는 것 같고 그래서 하나만 일단 신경 쓰면
+
+참석자 1 19:15
+so my training objective will be this statement.
+I want to make some I pronouns and is this the sufficient condition
+
+참석자 1 19:38
+for the same data configuration this boundary we will have very beak margin right right So this is not a good classifier right So this is our primary condition maximize the margin but we have to think about some constraints.
+So our first assumption is we can find the infinite number of correct classifier right and among the correct classifier I want to choose the robust robust one in terms of the margin right so we should think about that condition so subject to
+
+참석자 1 20:28
+oh da among the correct classifier right among the correct classifier We want to maximize the margin that will be the
+
+참석자 1 21:01
+이 윈도우에서 원 노트 말고 이거 노트 할 수 있는 거 혹시 알아?
+뭐가 있지?
+
+참석자 1 21:36
+새로운 페이지를 넣는 거 혹시 뭐라고? 이게 너무 구리지 않아요?
+못 알아보지 않겠어요 혹시
+
+참석자 1 21:49
+I'm sorry I think the politic of this that's his very course.
+I'd like to change the Do you know any good idea?
+인도 유
+
+참석자 2 22:05
+혹시 보면은
+
+참석자 1 23:05
+So what is the margin the distance between the clash wire to the closest data place so in the final classification case the margin for the first class label and second class label should be equal to maximize the margin right so our training objective will be optimization problem.
+I want to maximize the margin as I already say the if I just maximize the marin our class fires might be the left sized one
+
+참석자 1 23:48
+one classifier one and two and one is the poor classifier right so we should maximize the margin with some constraints right so the constraints will be the correct classifier right so formally the constraint will be described with this statement so I want to maximize the margin subset to
+
+참석자 1 24:26
+so this is the main idea of the large margin classifier so this is the
+
+참석자 1 24:44
+so from now on What should we do?
+We should define some occasion to implement this idea all right so maybe we should we should introduce some equations to explain the margin right so margin will be transported into suification and we now know that to maximize the margin maybe we should take a negative the margin in terms of the parameters and we will update the parameters with some to do right so that will be the familiar part process.
+
+참석자 1 25:22
+So the basic fundamental idea underlying idea of the logic clash fire is the robustness of the clash fire among the possible classifiers I want to choose the robust one because the fundamental global emerchion learning is such the good performance on the test ans right so to quick the robustness the Marchin learning researchers introduces the notation margin the definition was already explained right so after defining their margin our idea the intuition can be clearly described
+
+참석자 1 26:06
+statement and now we will define some equation and we will solve the problem right So do you understand the main idea of the plasma plus fire?
+We just need to define some margin equation to describe the margin he said
+
+참석자 1 26:52
+points and in the middle I have my boundary Is it a boundary?
+The decision boundary will be described with double transpose x minus b equal to zo.
+
+참석자 1 27:15
+So our classifier will be described with two kinds of ppometers.
+Of course the normal vector of our decision boundary is W and another setting is the left part in Fide connects the points closest points of the local plus you can find some line and if I connect the closest point to the boundary from the cross class class labels and you can also draw some line
+
+참석자 1 28:10
+because the ber should be in the meal between the press so the distance will be the same and I just want to define the equation L to just two ones that is a prevalent so
+
+참석자 1 28:32
+the left one the equation will be double transpose x minus b equal to one because the lines should be parallel right right so w transpose x minus b the form will be the same but the bus will be different and by definition the bus will be well and for the right equation
+
+참석자 1 29:21
+so for this part inside of this part the data points will
+
+참석자 1 29:44
+so this is the study. So based on this study what should I do is I should define the margin
+
+참석자 1 30:40
+This is my class decision boundary govern transport x minus sun equal to 0 and as a margin to the both classes will be the same So I just want to think about the right one
+
+참석자 1 31:13
+the normal vector of the decision boundary is w.
+We can introduce two points
+
+참석자 1 31:30
+based on this study I think you can define the margin equation very easily.
+So how can you define what is the margin?
+Margin is the length of this vector right length of this right So then this if I think about this vector connecting X0 and X1 data points If I project this vector onto the W vector right and that will be this all right and that will be our margin You and we know the projection of the two vectors.
+
+참석자 1 32:25
+What I want to do is I want to project x minus x0 vector uo w.
+
+참석자 1 32:42
+We define the theta to represent the angle between those two vectors then the w transpose this vector will be length of W and length of
+
+참석자 1 33:11
+but I want to calculate so the marin I want to introduce this notation
+
+참석자 1 33:36
+so I have one occasion and actually I know the value of this occasion because if I expand this equation doubly transpose x minus stubble transpose x0 right so the first equation is the stubble transpose x minus public transpose x right and the value is public transpose x is and public transport extra is 1 plus b right so the value is just 1
+
+참석자 1 34:33
+앞에 거가 5마이너스 비 플러스 1이고 뒤에 거가 막 긴 거 같아요.
+지금 바쁜 것 같아요. 그래서 내가 이걸 한 번 판매.
+
+참석자 1 35:14
+So anyway the result is length of WW and length of the margin is just one and what do we know?
+What do I want to know is just length of this margin right and this is simply
+
+참석자 1 35:48
+I derived some equations to represent the margin so this is the margins the length of the W vector and I want to maximize the margin cor So I want to I have to minimize the lengths of the dobject This will be our training objective.
+
+참석자 1 36:48
+I want to maximize the margin to get a robust classifier and we know that the margin is just the one over length of the W so
+
+참석자 1 37:02
+we can define this subjective function I just want to minimize the length of the W and the reason why should refu that part 2 will be resulted from me but the result the solution will not be changed if you introducing the power to So anyway so I just want to minimize the ww length of EW to maximize the margin 둘 important point over here is I want to choose the robust one among the correct classifier right so that was our another condition
+
+참석자 1 37:41
+so there were some conditions actually there is a number of conditions because the role training data should be classified correctly right that means
+
+참석자 1 38:01
+if the class labeled as one this country should be greater than one right
+
+참석자 1 38:34
+the bottom part right so we define the three lines and we assume that those parts the lay up points
+
+참석자 1 39:16
+so for the data base and this one so if the first table is minus 1 then the double transpose s minus b should be minus 1
+
+참석자 1 39:36
+So we have any number of constructs to represent the correct classifier with the constraints.
+What I want to do is maximize of m.
+Listen that is our problem definition the definition of the last one testifi.
+
+참석자 1 40:00
+So again the right parts represent the conditions or the necessary conditions to represent a qu classified
+
+참석자 1 40:17
+for the class number of minus 1 The size of cont should be less than minus 1 With these equations you can represent the correct classifier that was our assumption among the correct one I want to choose the robust one in terms of mar.
+So can you understand the minimum decations?
+
+참석자 1 41:03
+Because the condition part can be combined so if I multiply the YI value with
+
+참석자 1 41:56
+we are familiar with the optimization problem but we did not discuss about the demigration with the constraints setting all right In the previous lectures we do think about the dopimization problem right so maximize the electric good or minimize the MSA function like this There was no constraints but from now on we should deal with the constraints
+
+참석자 1 42:47
+but actually the humination with the constraint is
+
+참석자 1 43:01
+I think you guys are already familiar with this stuff
+
+참석자 1 43:16
+in the middle school We solved this problem already so I want to find the minimum point minimum value of this function but there is some constraint with this constraints I want to find the minimum value of this while you can solve this one right How can you solve?
+
+참석자 1 43:50
+This is one of the very simple example related to the optimization of the constraints.
+I want to minimize the yy right and there's one constraint So if there's no constraints how can you solve?
+Just take a derivative and set it equal to 1 all right equal to zero and find some value.
+But if I have some constraints how can you solve this one?
+Actually as this says this is a very simple case we can draw the plot so d x equal 1 The function will have
+
+참석자 1 44:36
+global movement point but as there is some constraints should be greater than three we should find a minimum value in this reason so I call this reason
+
+참석자 1 45:02
+in featable reason we should find the minimum value right so that will be the
+
+참석자 1 45:16
+So this is the solution How can you solve the optimization problem with the constraints?
+So generally I can say that to solve this optimization with a constraint problem the solution will be either in the global minimum point or in a constraint point position.
+If the constraint was x should be greater than zero then the feedable reason it will be something like this With these constraints The solution will be y 1 correct and exit to 1
+
+참석자 1 46:02
+or with the first constraints to be greater than three then the solution is on this one
+
+참석자 1 46:31
+the global migration position and we're at the boundary the solution and we know that to calculate the global optimization position we should take the derivative right After calculating the pure dervative we can find this position or the solution will be on.
+So that is the main idea of the optimization with constraints.
+So I want to generalize this idea
+
+참석자 1 47:29
+and the constraints is also another function.
+So if I want to maximize loose function or E optimized objective function such that usually we assume that the constraints function it should be greater than 0 because the sign can be completely smart so we usually assume the constraints should be greater than so The solution is we should define another objective function as prime
+
+참석자 1 48:17
+by combining the objective function optimization function will be constraints So the new objective function will be erotex plus gx because I want to maximize some value So I want to combine those two functions with the plus 1
+
+참석자 1 49:01
+So if you have some constraint with your objective function you should define a new objective function enterprime by combining the original optimization function with the constraints
+
+참석자 1 49:27
+Finding a solution to make this neatification equal cleaser.
+So the narrative is
+
+참석자 1 50:08
+so the solution may be on the global optimization position which means to satisfy the first derive right The solution might be on the global optimization position to represent this idea the solution
+
+참석자 1 50:38
+and if my solution is on the boundary position boundary condition the g it's start little biser right So we know that the search we should consider both case right global optimization points to represent the global optimization point you should think about this condition take the derivative of the original objective function and get the solution x
+
+참석자 1 51:24
+and the second represent the bound boundary cases to make the robust solution.
+
+참석자 1 53:08
+This additional conditions represent this situation.
+In the previous slide we introduced nuclearize this ocation
+
+참석자 1 53:45
+so this should be zero so the lambda should be zero but this one will be greater than zero so for the first case the gradient will be zero the dvative will be zero.
+So the first parts
+
+참석자 1 54:12
+for the global optimal case the luna will be zero and the content the constraint will not be zero.
+And for the second case this is the boundary case and the boundary represents boundary needs the solution will satisfy the cust.
+So for the boundary case the solution should satisfy the gx equation so the gxar will be zero for the mouter case that means the lamda will not be zero so lambda can be positive value.
+
+참석자 1 55:37
+So this is another optimization with constraint problem.
+Actually as this is a very simple problem we can draw the figure clot related to this problem.
+Actually the L represent the suckle right?
+Consider x1 and x2 plane in a two dimensional space e represent the circle and g presents some constraints which is a potic function right?
+So it's two greater than x1 scared plus 1 which means there is a product function gx
+
+참석자 1 56:23
+this is a cross ring contra and the visurable region will be over there and in this visable region I want to minimize the value related to the suffle and the solution will be on this mother so that will be the solution.
+So if we can grow some figure we can find the solution but if we cannot draw the figure then we should introduce the igrant multiplier and take the derivative and think about some cases
+
+참석자 1 57:08
+define a new objective function by combining the original objective function with the constraint right?
+So this is our starting point so L prime is lx and lamda gx but as this is the minimization problem I will introduce the minus sign in this example I want to maximize the L right so we should introduce the plus but as this is a minimization problem those two functions will be combined with the minus sign so this is a root so this is our starting point vacation will be x1 scare x2 scare 마이너스 난다
+
+참석자 1 58:08
+Okay and we should take the derivative of this
+
+참석자 1 58:21
+actually we should think about the partial derivative of the outpime says 2 x1 마이너스 란다 마이너스 2 x1 and round two x2 minus lambda We will find some solution to make those two equations qu fix
+
+참석자 1 58:57
+and I told you that we should think about both cases the global screams and the octor case
+
+참석자 1 59:16
+and if the lumba is not equal to 1 then the condition should be satisfied.
+
+참석자 1 59:31
+So if the lambda is equal to zero that means the global position and if the lambda is greater than zero then i will be on the boundary.
+
+참석자 1 59:52
+If lambda is equal to 0 this is corresponds to the first equusion right the solution or the global position.
+So if the lamba is equal to zero then using those two equations and applying the zero to lambda so x1 will be zero x two will be also zero Just very simple calculation If the lambda is equal to zo and x1 should be zo and x2 will also be zo right
+
+참석자 1 1:00:42
+for the lamba equal zo case the the solution is not on the boundary right so the constraints should be satisfied Okay so if I check
+
+참석자 1 1:01:19
+does not satisfy the constraint which means the solution is not included in the feat of reason we drew already the figures right these reports represent the origin and these reports are not included in the featural region right so feature regions are about this function so the first case should not be our solution.
+In second case the luna will be greater than zero which means our solution will be on the boundary That means
+
+참석자 1 1:02:01
+our solution should satisfy the constraints with the equal conditions then we can define three equations.
+So in the previous slides we already have two equations right and x2 minus x1 minus 1 equals zero this is the gx.
+The previous occasion we derived two occasions right so 남가 2x2
+
+참석자 1 1:02:45
+then the solution will be x1 will be zero and x2 it will be 1 and we know that this cation satisfy the constraint g this will be our solution.
+
+참석자 1 1:03:11
+Actually you don't need to solve the optimization with classifier problem You know for the final reason I just want to give you some idea related to victimization because in the next week we will talk about the AS FM algorithm with this large MIC classifier we should deal with the multiple constraints and I just want to say how can I solve this optimization problem with the constraints?
+The main idea is introducing the program to multiplier 다
+
+참석자 1 1:03:49
+and combine the original optimization function with the constraints and there will be another new optimization function and the process will be same.
+Just take the derivative but we should consider one more case which is the boundary case.
+So that is the main idea. You don't need to exercise or solve some exercise problem related to this one
+
+참석자 1 1:04:27
+OK just combine the constraint functions with the original functions introducing the round up and take the L tip and we will calculate the optimal solution.
+But we should consider another case which is the undergar case that is the main blow.
+
+참석자 1 1:05:01
+Our main topic was lajamatic classifier right?
+So until now we introduce the objective function of the lgmagic classifier.
+The problem is to solve the lasmata class fire.
+We should solve the optimization with clustering problem right?
+And the main idea is to introduce the log fly.
+So in the next week I will give you the solution to the larmagic classifier and after that we will review the linear classifier condition assumption.
+
+참석자 1 1:05:40
+We will expand this idea to the non minally separable configuration.
+The algorithm is the SM algorithm which is the most powerful version of the algorithm.
+
+참석자 1 1:06:08
+오늘은 이렇게 별로 반응이 없어. 시험이 끝나서 그래 아니면 이게 튼 노파심에 얘기하자면 이거 잘 풀어야지 돼요.
+이거 주말고사 봐서 알겠지만 막 그렇게 수업 우리가 수업이 아니니까 이 날 때도 저 문제를 많이 풀고 그걸 원하는 게 아니에요.
+알고리즘들을 우리가 이번 학기에 그래도 한 10 개 정도를 배울 건데 걔네들의 특징이랑 메인 아이디어를 잘 캐치하도록 하는 게 제가 목표하는 거라고 했잖아요.
+어떤 차이점들이 그 측면에서만 잘 이해를 하면 좋겠어요.
+그게 앞으로 여러분들이 필요한 부분이라고 나는 생각을 하기 때문에 그런 관점에서 오늘의 알고리즘의 핵심은 이제 플래시 파이어가 뭐가 로버스트하다고 볼 수 있을까 그리고 밸리데이션 어크스를 봐서 로봇트 한 거를 고를 수도 있지만 알고리즘 자체에서 어떤 로봇스트니스를 고려할 수 있지 않을까 하는 게 요거를 만든 사람들의 아이디어고 그 사람들의 아이디어이고 그 사람들이 정의한 이제 로버스트 니스는 마진을 가지고 정의를 하는 거예요.
+
+참석자 1 1:07:19
+마진을 맥시마이즈를 한다고 하면 최대한 그 디스트리뷰션의 차이를 벌릴 수 있는 거니까 요 사이에 데이터가 들어온다고 해도 우리는 로고스트 트랜스파이를 할 수가 있으니까 마진을 늘리면 요버스트하다고 볼 수 있겠다.
+핵심 아이디어이고 그 마진을 우리가 수학으로 정의를 했고 이거 그냥 이너 프로덕트로 그냥 정의를 한 거잖아요.
+이런 세팅을 만들어 놓고 마지막 어떤 수학으로 우리가 정의를 한 다음에 얘를 그냥 맥시마이즈를 하면 돼요.
+때 뭐였냐면 처음에 해석이 뭐였냐면 사준이 뭐냐면 무조건 마진을 늘리는 게 아니고 맞는 클래시파이어들 중에서 마진이 높은 거를 고르겠다는 거였기 때문에 그냥 마진만 높이는 게 아니고 정답의 클래시파이어 중에서 골라야 돼서 제 그게 이제 컨스트렌트로 붙는 건데 정답이 뭐냐를 표현하는 게 저는 리케이션이었어요.
+그 오른쪽에 constraint트가 corct트 한 클래스파이어를 얘기하는 것들이고 그것들 중에서 나신 큰 거를 내가
+
+참석자 1 1:08:20
+트 라지 마지 바리오의 핵심 아이디어 일단 이거가 잘 전달이 됐으면 좋겠고 근데 우리가 그래도 한부에서 인공지능 수업을 들었는데 이걸 어떻게 푸는지 핵심 아이디어는 알아야 되잖아요.
+그래서 옵티마이제이션 문제를 푸는데 조건이 붙어 있는 옵티마이제이션 문제인데 그 조건이 붙어 있는 옵티마이제이션 문제를 어떻게 푸느냐 하고 면접에서 누가 물어보면 라감지 멀티플라이어를 도입을 해서 새롭게 오브젝트 펑션을 디자인을 합니다.
+이제 내가 다음 시간에 KP. 펑션이라고 하는 걸로 다시 말을 해주겠지만 어쨌든 핵심 아이디어는 라브런트 멀티플라이어로 컨스트레이트 펑션이랑 원래 오브젝트 펑션을 결합하는 그러면 우리가 새로운 로트 펑션 l 프라임이 정의가 되고 원래 하던 대로 걔를 그냥 버티고 취해서 0이 되는 지점을 찾으면 돼요.
+근데 이제 한 가지 고민해야 되는 거는
+
+참석자 1 1:09:12
+컨스트레인트가 있다 보니까 한 가지 그 코너 케이스가 생길 수가 있는데 원래 우리가 하던 것처럼 데이버티브가 0인 지점이 어트머리일 수도 있고 아니면 그냥 바운더리에 답이 걸려 있을 수가 있어요.
+고청 케이스만 우리가 보면 돼. 원래대로 네버 티브를 취해서 0이 되는 지점을 찾거나 아니면 바운거리 기획사를 찾거나 그걸 이제 유식하게 수식으로 표현하면은 이거 두 개인데 첫 번째는 그냥 브레이디얼트가 0인 지점의 솔루션이 있는 거고 두 번째는 바운더리에 솔루션이 있는 거 바운더리에 솔루션이 있다는 거는 네 우리가 원하는 솔루션이 바운더리 즉 원래 그레이드 된 크거나 갔다가 컨스트레인트였는데 이제 0이 되는 거가 바운더리 잖아.
+그래서 이 솔루션이 0을 만족시키면 바운더리에 있다는 걸 표현하는 거고 고 두 번째 컨디션이 그걸 말하는 거고 첫 번째는 원래대로 그레전스가 0인지 적인 솔루션이 거예요.
+
+참석자 1 1:10:14
+그 이 두 케이스를 우리가 고려를 하면 되는 거고 그걸 이제 풀어는 이점을 하나 보여줬던 거고 그냥 흐름을 잘 알면 돼요.
+그 연습 문제를 여러 개를 풀어서 누가 직접 풀으라는 걸 내가 요구할 건 아니.
+So that's all for today's lecture and fortunately or unfortunately the next Tuesday is the holiday right so I see you me next Thursday.
+
+
+clovanote.naver.com

@@ -1,0 +1,507 @@
+﻿4/7 인공지능
+2026.04.07 화 오후 2:32 ・ 82분 25초
+조지훈
+
+
+참석자 1 00:07
+In your reversion Model we can select some layers to construct later complex metrics.
+So today I will explain about why should we collect multiple signal functions and why should wepect some layers so I will give you some motivations about.
+So what I want to say here is Muttal carguidm is part similar to the Petron algorithm so two weeks ago we talk about that right 이러니 내가는 I introduce the PA 라고
+
+참석자 1 00:53
+that's and the perception algorithm is very similar to linear reversion or logistic reversion algorithm right so basically this
+
+참석자 1 01:43
+so please prepare rope prepare your met and again the problem set to prepare the mom set will be provided maybe the next week.
+So you can prepare you can solve the problem and you can read the electronics and
+
+참석자 1 02:19
+chapter of the PM 라고 그래서 피레멜 will be covered.
+And I don't remember the exact
+
+참석자 1 03:07
+you really know about the PLA algorithm but I want to give you some motivation about the perception algorithm.
+And basically this algorithm is inspired by some biological findings.
+So this Model perceptor Model was first introduced by a Frank Ro Rosen Blox Rosen blocks.
+
+참석자 1 03:40
+So at that time it was inspired directly by the functioning of the biological neurons.
+Do you know what is a neuron?
+Urine is a cell in our nervous system.
+So basically mostically in our brain the cell there is some urin right so urine is one of the name of the cell and the functionality of the neuron is very special.
+So and I know this is a quite simplified the mechanism of perception is quite complex but
+
+참석자 1 04:20
+from the computer scientists perspective we want to simplify the function of the perception and basically the AI systems.
+The computer scientists in AI field want to mimic the human intelligence yes and at the time scientists believe that if we can understand the neurons or our brain brain system or nervous system and if we limit the functionality we can limit the human intelligence.
+That's why the computer scientists want to Model human nervous system quoting per
+
+참석자 1 05:07
+because perception is a building block of our human brain.
+And if we understand the mechanism of the human brain and we believe that we can limit the human intelligence or the 기막 라다 artificial intelligence so the scientists wanted to Model meanism of the perception.
+If you know this is very simple but the main idea or the main functionality mechanism of the perception is there is a cell body and this a cell the cell is connected with multiple other perceptron other neurons
+
+참석자 1 05:52
+and the connection between those two perceptron neurons we call that connection and synapse.
+Anyway so this cell this perceptron is connected with multiple previous perception by dendrite so there is some dendrite so from the my neighborhood perception we will receive some signals from our neighborhoods and I collect this cell perception this urum collects signals from my neighborhoods and if the signal be overall cle flow is greater than some threshold than this year will be
+
+참석자 1 06:38
+activated. This means this signal will transfer some signal to other neighborhoods.
+That is the main mechanism of the perceptr.
+So based on this mechanism understanding about the perception the computational scientists want to build some Model to mimic the behavior with this perception with this very oversimplified me syatics.
+So the socle represent a one perception one M
+
+참석자 1 07:12
+as I said this urine is connected with neighborhood perceptrons.
+So in this diagram we assume that there are two neighborhood perceptron this my cell will receive some signals from my neighborhood with some weights so X1 X2 represent this signal from my neighborhood and W1 WW to represent some great strength of connection between those two neurons.
+If my neuron is quite similar or quite quite similar to the neighborhood than the WW will be lost
+
+참석자 1 07:59
+something like this. So WW represent some strings of connection between those two neurons.
+Anyway my cell will receive multiple signals from my near neighborhood signal percetra and I will collect the signal.
+So I was summer Summer at whole signal from my neighborhood per second so there is some summation notation over here and if this total signal is greater than some threshold then my neuron will be activated so that means the output of my neuron will be one
+
+참석자 1 08:39
+and if the total signal is less than some threshold then minor will not be activated.
+That means the output of this cell will be minus so nive okay so that is a so the scientists wanted to mimic the behavior he perceptron with this very simple
+
+참석자 1 09:10
+the behavior of the perception with this Viagram.
+So the main idea is quite similar to the previous slide.
+So this part with two subcles represent 8 percent so this is my muron current muron this neuron connected with any number of different neurons so there are any number of neighborhoods an excellent to exor desert should be the end.
+This is a type so there are n number of signals so excellent uron give me some value as the signal and there are M different number of these signals
+
+참석자 1 09:57
+and there are some connections.
+I want to represent the strength of connection between those two urs and I told you that if I collect pole signals from any different neighborhoods and if the overall signal is greater than some threshold then my urine will be activated.
+So to represent that parts if the signal is greater than some thresholds I can introduce a biased term this is Dw0.
+So the input felt into dw1 will always one.
+M1 needs something like the threshold all right
+
+참석자 1 10:48
+so if I introduce a dominant to represent a bias and the bias is connected to some threshold then we do need to compare this signal to the threshold right so the threshold can be represented with this 0 term over here and then we can compare this over siga with this 0.
+So the who is something like the threshold
+
+참석자 1 11:38
+in this diagram there are end number of neighborhood so the dimensionality will be the end.
+So if I use this notation then I should use the d to represent the bias or the threshold but you can red this cation with very compact form will be augmented vector form all right so the B will be the W1.
+So now the W prime x prime is the n plus 1 number of dimensions gendion of this space right in connect with the WG will be always one.
+I want to use the WG always
+
+참석자 1 12:30
+then we don't need to use the plus a term just double prime principles experiment that's why the dure is introduced over here to represent the fresholder or the bice.
+So does this matter be just a very simple treat?
+So in microns perceptron the linear combination of the signal and what rate will be calculated so this is a overall signal and if this signal is greater than zero right because maybe the threshold is considered with this woul joint
+
+참석자 1 13:09
+so this over signal will be compared with just zero.
+So if this the sign of this signal is greater than zero sinus plus then this perception will be activated it means the object is what and if the signal overall signal is less than zero then this perceptor will not be activate so I will be zero or minus so you can choose 0 or minus 1 in terms of your of your problem.
+So this is a perception algorithm
+
+참석자 1 13:52
+about the perception or feeling.
+This algorithm is very similar to the linear models discussed in the previous lectures right so a one perceptron it's correspond to a linear Model.
+If we just think about the if there is no activation function we can just calculate it some output of the linear function there will be a linear verson 하고 So even though the perception is inspired by some biological models right biological perceptrum neuron cells
+
+참석자 1 14:44
+the algorithm of the perceptron is very similar to the linear Model swips mess
+
+참석자 1 14:55
+there are two different inputs and those two different inputs is connected with some weights values wmw2 and there will be a biestan and as inside of the acel body the linear combination of the vector and W vector is calculated.
+So a perceptor represent a 1 linear hyperoplane.
+So a 1 perceptor correspond to A1 linear hypo linear regression 하고 So the perception algorithm is the same with the perception algorithm if the perception algorithm does not include the activation function
+
+참석자 1 15:46
+if the sigmoid activation function is included in the perception algorithm and the same as the logistic regression algorithm anyway a perception represent a linear hyperoplane.
+So if we think about those two inputs neighborhood perceptrum as our indexes input space the WW represents the direction and position of my linear function
+
+참석자 1 16:35
+you should know about it.
+The perception is same the lina Model
+
+참석자 1 16:44
+오케이 and from the LDA book we already discussed about the percentral learning algorithm PLA algorithm right so we draw some 2 dimendional figure to explain about the crading approval problem right there was a bunch of two groups of the two the two clusters data points right so each cluster represent the cluster approval cases and dehine cases and we want to update our linear methods
+
+참석자 1 17:21
+by applying some rules right So we derive some rules we derive the equation corresponding to the PLA algorithm and here I will explain about the same algorithm and based on some very simple example you can understand the PLA algorithm or you can derive cgorism from this very simple example even though if you don't remember the C algorism of this type.
+We also talk about three different kinds of the updates updates methods in terms of the number of errors.
+So we talk about debating and
+
+참석자 1 18:09
+stochastic gradient algorithm minimatch learning and online learning algorithm right so this example is basically based on the online learning algorithm which means every single data points we want to update our rate vectors right We don't want to consider who
+
+참석자 1 18:42
+so we asson the online learning method in terms of the B back up.
+So let's think about some.
+So we collected four different number of data points
+
+참석자 1 19:13
+so we have only four data points and the input dimension is just two.
+
+참석자 1 19:28
+Train my perception algorithm to classify those full data points into two different classes correctly.
+So to build microceptron we should introduce three different inputs two correspond to the input factors and one correspond to a bias.
+
+참석자 1 20:11
+And as the first node represent the bias the in the external node will be the one will be assigned always because this should be ED because this is a bias term and the input for the two nodes will be changed according to my data set.
+So let's think about the first taste it says the zero zero as our input so 0 0 will be assigned for second third note and as these weight values the weight vector is our parameter which means the weight represent the
+
+참석자 1 20:56
+direction and position of my linear functions.
+So the first solution will be randomly initialized so those three values are randomly initialized and usually those values will be sampled from the normal distribution.
+In practice anyway those values are randomly initialized randomly selected value from the cusion distribution.
+So what should we do? Just calculate the linear combination of those vectors those two vectors this is the meaning of this
+
+참석자 1 21:36
+and after calculating 1 multiplied by the minus 06 plus zero multiplied this value and zero This value 오케이
+
+참석자 1 21:52
+overall signal linear combination of the two vectors will be this one and as the sign of this value is negative so this perception will not be activated which means the output of this perception will be vision should be
+
+참석자 1 22:36
+let 1 1 because our output is still one So we don't want to use this minus 1 plus 1 step function So let's want to use this step function but this is not a anyway As this content is less than zero then my the output of this perceptor will be zero and this is met with my gronous label which is true So we don't need to update our solution pronto solution I've heard the second case same calculation will be applied so the
+
+참석자 1 23:20
+and then I put real be zero and okay same with my branchus lable죠 So okay We don't need to update my crunch solution and same with the third example but let's think about the first one for the very last example If I calculate the output for this one then the cont the over signal will be this one
+
+참석자 1 23:54
+all right So for the last case we have some error
+
+참석자 1 24:06
+How should we change the public vectors?
+If you don't remember the PLA알고리듬 you can think about the methods intreatably and if you remember D P 알고리듬 then you can easily think about the direction of the our W vectors for that plastic.
+How should we taste How can we taste?
+So the problem is the overall signal is less than zero but the overall signal should be greater than zero to match with my cover figure sample right
+
+참석자 1 24:47
+So the double transport x country should be greater than zero So the country should be increased with some We should increase the rate rate values for these examples all right So we want to increase the contact of double transposx Right If we can increase the double transpose x value then the output will be what?
+And this will be mixed with Migratus label all right We can determine the direction We should increase the value of the double transpose x So I want to increase
+
+참석자 1 25:35
+the public transpose x And what is the x?
+x is just positive values right so for the positive value to increase this quantity we should increase ew values
+
+참석자 1 26:00
+and now I think we can think about this direction correspond to the gradients right so this is the very fundamental intuition to understand the emotional l we want to increase the wou transport tax value and access the positive factor so the w will be increased.
+So that is the direction to update our ww vector to mix with migrants label right?
+So actually this direction can be calculated from the gradients or the function derivative and from this very simple example
+
+참석자 1 26:52
+you can intuitively design the update rule for the double vectors.
+이게 별건 아닌데 여태까지 퍼셉트론 알고리즘을 했는데 왜 이거를 굳이 설명하냐고 생각할 수 있지만 제가 지금 영어로 설명한 건 뭐냐면 우리가 PLA 알고리즘을 들어줘.
+PLA 알고리즘을 만약에 기억하고 있으면 제가 지금 이렇게 힘들게 설명하는 게 필요 없을 수 있는데 bla 알고리즘에서 w를 어떻게 업데이트해야 되는지 그때 막 벡터 곱으로 막 설명했었잖아요.
+백터를 이렇게 바꿔가지고 그거 이제 알고리즘을 만든 거고 그거를 만약에 기억을 못한다고 해도 이 간단한 이그 샘플을 잘 놓고 생각을 하다 보면 내가 목표하는 바를 맞추기 이루기 위해서 w를 어떻게 업데이트해야 하는지를 생각을 해볼 수가 있고 그게 이제 나중에 다시 집에 가서 공부를 해보면 지금 우리가 얘기하는 이 인트위티브한 정성적으로 얘기하는 업데이트 놀이
+
+참석자 1 27:53
+플레이 알고리즘이랑 다 매치가 되고 그게 사실 우리가 계속 계산해왔던 데버티브 그 그래디언트랑 매체가 된다는 걸 알 수가 있어요.
+그러니까 지금 우리가 여태까지 얘기한 것들이 다 연결이 되는 거고 요 이그젠 플로도 우리가 수식 없이 그냥 인튜이티브하게 이해를 할 수 있다는 걸 설명하고 싶어요.
+핵심은 뭐냐면 1이 되려면 여기에서 지금 왜 에러가 발생했냐면 여기 아웃풋이 0이었기 때문인데 왜 0이었냐면 토블 트랜스포즈가 0보다 작았기 때문이고 그러면 w 트랜스포 x를 키우면 되잖아.
+w 트랜스포즈 x를 키우면 되는데 그냥 무작정 w로 키우면 안 되죠 x의 값에 따라서 바뀔 수 있으니까.
+근데 지금 맥스가 그냥 112이니까 요거에 대해서 w 트랜스포즈 x를 키우려면 w도 그냥 커지면 돼.
+그러니까 커지면 된다는 방향을 우리는 안 뭐와 뭐를 가지고 아웃풋하고 브런치 트레스 레이블 차이를 가지고 w를 어떤 방향으로 바꿔야 되는지 알지?
+강연을 한 거죠.
+
+참석자 1 28:56
+그게 PLA 알고리즘에서 w랑 x를 곱하는 그 y x y랑 아웃풋을 곱하는 부분에 있고 그게 이제 그래디언트를 계산하는 거랑 마찬가지죠.
+So now we understand how should we update the w vectors to increase the value of the w transposed we want to increase the output 게 있어요.
+You will increase DW values but we don't know how much should we increase DW value so turistically we should design some step size.
+So in this example I will define the step size as a zero point zero 1 and 1 11 represent the direction
+
+참석자 1 29:52
+of the w vector the change of the w vector so 111 represent we wanted to increase the w values to increase the wtposx value right so the 111 represent the direction of changing the double value in front of the direction the ata will be multiplied right?
+So this is a step size so according to that direction this is a step size the amount of the update if we update this rule and my solution will be changed so the direction of this linear function and position will be changed
+
+참석자 1 30:35
+so my solution is updated so this is my second solution and now what should we do according to the second solution?
+We should check about the error of my Model with my training data box.
+So with the second solution there will be no error the results will be met with the first example and let's think about the second example for the second solution for the second example there will be some error right?
+So if we apply the if we assign zero 1 value
+
+참석자 1 31:18
+for two note and calculate the double transpos and then the sign will be great sign will be plus which means the output will be one but the grounds is through so there are some miss then this is error right This is an error We should update our W vector and let's think about the direction of the updates.
+
+참석자 1 31:48
+The double transpose x should be less than zero to match with the migrants label and in this case we want to decrease the value of double transport ADS.
+
+참석자 1 32:35
+Maybe the second component of the zero could not be considered right because the input was through just consider two components of the W and to decrease this country the W should be decreased
+
+참석자 1 33:00
+the interval so we cannot determine the effect of the second weight for this ro value input right So this will not be changed the minuson vector will be applied and with the lecture we should ding the amount of the updates of the W vector so we determine the we introduce the 하이퍼ar step size 까 so the W will be updated with this occasion So this is my third occasion third solution and okay apply fed into the third fed the third to my perception and TCK the
+
+참석자 1 33:52
+correspondence with my solution and de brons label and again with the perfect for example there is again some error and determine the direction to update the W parameters.
+
+참석자 1 34:43
+The label is different from the three other data points right and the precise said that perceptron represent a linear line right So maybe our first solution will be was over here right for the first solution have over here anyway because in the first solution we have
+
+참석자 1 35:27
+the location is updated solution is updated to this line and then this one it will be upgraded to something like this.
+So if we have some EDER then the W will be updated the direction of the updates will be determined by the comparison between the output of my function perceptor and G.
+Anyway the line will be updated deteritively Once you met the EDER from my data point right
+
+참석자 1 36:16
+the direction can be intuitively determined so we know the purpose of the update of my proception right We want to match with my output of my perception with my gradus label by comparing those two values we can determine the update direction of MW victims and that is say make the perceptor learning algorithm discussing weeks two weeks ago maybe I remember that y and FS is multiplied to determine the direction of the W update
+
+참석자 1 36:57
+I like the occasion was discussed and this occasion met with this idea.
+So this is the
+
+참석자 1 37:26
+just hypothetic where this is my function Model and my Model will contain some parameters right So what is the parameter perceptron
+
+참석자 1 37:43
+after collecting your data points the value for the input will be determined right so we don't need to learn about this.
+The WW vector switches the strength of the connection between two perceptron the connects of the synapse will be trained.
+The WW vector is a pun right so perception this slide just represents a Model Model construction part right So we just constructed our Model It means my Model is perception basically the perception is a linear legeracy Model
+
+참석자 1 38:29
+and my Model is represented with the W vector right So this is a Model construction part and we should design some training method training 알고리듬 which means we have to train the parameters W vector to achieve some goal right?
+So we want to separate we want to classify the data pointing to some predefined clusters right so real of JW barriers to achieve that goal according to your problem right
+
+참석자 1 39:06
+So we constructed the problem test definition and we constructed my Model containing some parameters and we should design some training rule We should train the W vectors according to some objective function right?
+So the training algorithm is discussed this very simple examples right and actually this training the main idea of the projection algorithm is already discussed in this video of this slide and we can summarize the training algorithm update.
+
+참석자 1 39:54
+So inside of my perception the double transpose x linear combination of the signal input of from my neighborhood perception will be calculated right so there's a grid vector so w transpose x will be calculated.
+And one thing different from the previous slide is the activation function is now a sigmoid function is applied all right so in the previous slides I told you that if the WOU transpose x is greater than zero then this perception will be activated
+
+참석자 1 40:32
+and if this is less than zero then this perception will not be activated.
+So these two equations correspond to a step function right it's according to the value the output will be determined right but now we know that to calculate the direction of the great updating parts we should calculate the derivative right and the step function is not directive differentiable function right?
+So a similar function which is the sign mode is applied to mimic the step function
+
+참석자 1 41:18
+for in the in the discussion of linear reversion algorithms I told you that the sigmoid function is applied to represent a probability right?
+So we can think about two different perspective of introducing this sigma function.
+First one is if you want to interpret the output of this function as a probability we can apply the signal moid function so the output will be changed similar to the probability zero to 1 right?
+
+참석자 1 41:54
+And another second purpose of introducing this function is if you want to introduce a differentiable function similar to a step function then sigmited function will be very good choice.
+So the shape is very similar to the step function and the step function is not is not differential function but this is differential right and we should think about the different function derivative to calculate the gradient right
+
+참석자 1 42:27
+differential function is a very good criteria of introducing some function into your RUL netoc algorithm.
+So usually the sigmoid function is considered so only one different thing from the previous slide is just use the sigmal function all right for the step function so the same idea can be applied.
+So what is my training 알고리즘 그때 시모이 션 what is the output output or what is my function what is my Model
+
+참석자 1 43:31
+from the linear regression algorithm can be used to represent the perception algorithm so 1 over 1 plus
+
+참석자 1 43:50
+and again the ww the parameter is w so the w will be updated according to your If you consider the classification 알고리듬 it means if there's a discretized GRNDS label we can construct our op function or target function with this loose function right and the loose function the input of the loose function is just due for any different number of data points the error can be calculated.
+So if I use the y to represent the class label Bronchus label y i and f
+
+참석자 1 44:39
+the same lost function can be used to train my perception algorithm.
+If the perception algorithm contains the sigmoid function as the outper function
+
+참석자 1 45:07
+the notation used in the previous lectures and we derived the derivative for the sigmoid function in the previous lectures right so the derivative is very very simple F prime is just f d 1 minus f right so we already developed the rule for the derivative of a 그oid function.
+So if we use this rule we can derive the training algorithm.
+
+참석자 1 45:52
+In the previous we used the one notation to represent the target label
+
+참석자 1 46:06
+for each data points. The difference between the Model output and target label will be calculated to calculate to represent the error and we should collect the error value for the end different number of data points right so this will be my lost function or the target function or objective function and this function will be optimized right in terms of the grid respect to the W vector.
+So this is the target vector
+
+참석자 1 46:38
+so we should calculate the derivative of my loss function with respect to the W vector.
+And in the previous lecture we already derived this gradient function derivative right so just train rule is applied and for the derivative of the sigmoid function f 1 minus f is applied and the exis from the inner function derivative of the inner function
+
+참석자 1 47:17
+and this represent the direction of the gradient so this is a gradient.
+So geometrically we can think about we can analyze this location something like this.
+So this control represent our loss function because the loss function is color function and if our input dimension is only two dimensional equal space we can imagine this control like the lost function.
+So this is a minimum point and our function ww our solution will be randomly initialized.
+
+참석자 1 47:55
+So in this example we assume that these extra points correspond to the first solution and this red arrow represent the gradients and this gradient calculated with this equation diversification so this is a vector right this skellar skellar skellar skelear this is a vector so this represent a vector it is a right so this is represent a direction and we should define the step size the amount of the update to this direction.
+
+참석자 1 48:32
+So if we represent the length of this vector as the EPA and our next solution will be over here and at this point this vector will be recalculated and now the direction is changed so the second solution will be over here something like this
+
+참석자 1 49:01
+learning rate so the minus two can be with this constant so the C represent the step size month of the updates according to the WW direction.
+So the same training algorithm is derived
+
+참석자 1 49:31
+that is same with the loggest durigation algorithm.
+And if you use just the linear function for the perceptron and that is saying the linear reverse numbers anyway the perceptron is basically a linear Model.
+
+참석자 1 50:01
+From now until now I assume that we just assume a linearly separable data configuration video very simple data configuration so there are two clusters and there's no EDER or intersection overlap between the clusters right so we just assume very simple very easy air configuration and I tell you that this configuration C
+
+참석자 1 50:39
+we cannot expect the very simple linear with probable data configuration so usually our data will be the distribution will be very complex.
+This means there might be some overlap between two clusters right So you cannot find only one linear function linear boundary to classify this data points into two parts correctly right So we cannot find the solution with the linear boundary function linear functions right And how can you solve this problem with the linear models?
+
+참석자 1 51:20
+If you introduce more than two perception we can use two different linear functions right we can divide our two dimensional space into four parts.
+There will be one solution to deal with the non linear set prob of configuration
+
+참석자 1 51:51
+to solve this problem classification problem with one linear line We cannot solve this problem right but if we introduce if we can use the two different linear functions so this is F1 and this is F2 then by combining the output of those two functions
+
+참석자 1 52:48
+greater than zero then the class label will be supper right right So for this data configuration it says non linear separable configuration We cannot solve this problem with only one linear hypoplane but if you can introduce more than two hypoplanes then we can solve this one
+
+참석자 1 53:19
+with more than 2 perception we can deal with the nonlinear receparable problems.
+
+참석자 1 53:29
+So this air confiration is highly complex right that's not a so we should introduce multiple more than 2 or 10 linear lines by combining the output from this 10 or training functions we can solve this classification problem quickly.
+All right that is the rule of the number of perception so you can combine multiple perception.
+
+참석자 1 54:09
+In the previous slides I've told you that one perception corresponds to only one linear function.
+So if you increase the number of the perceptron then the linear functions will be the number of linear function will be also increased and sometimes you want to introduce a non linear function.
+If you want to introduce a non linear boundary then we can stack some layers.
+So in the Thursday lecture we will talk about the multiple layer multilayer perceptron this is MP.
+
+참석자 1 54:54
+In that lecture I will introduce about the role of he layers.
+So by stacking some layers we can change the boundary into non linear or after the mid term end we will discuss about the SVM algorithm.
+So in the classes I will introduce a callor function so we can transform the input space.
+So if we just think about the 2 dimensional space but we can increase the dimensionality of our input.
+So for the 2 dimensional input
+
+참석자 1 55:33
+data configuration you can change this into the three dimensional states by applying some rules which is the common function or data transform function then we can apply the nonlinear non linear boundaries.
+So there are some tricks to introduce to use the non linear boundary.
+So in terms of the neural network perspective by stacking multiple layers we can expect the non linear forming boundaries
+
+참석자 1 56:18
+okay So in the first slide of today's lecture I told you that the Rozan Blot in 1958 the Rosen blood mu scientists inspired by the biological findings right so the neuroscientists published about the behavior of the urons and computer scientists think that if we collect if we can limit the1 urine behavior of D1 유은 thestic perceptor right and in our brain system in our brain there is 10 to the 11 power of the neurons in our brain.
+So if we can collect huge number of the perceptron
+
+참석자 1 57:02
+then we might mimic the performance of the human brain.
+There very life idea from the AI AI researchers.
+So we just want to construct a network and the basic flow was the perceptron right because the basic Model of human brain is perceptron we designed the perception algorithm that is our building block and if we can collect 10 to the 11 power number of the perceptron and can you accept the performance of the human brain there is the main idea of the traditional
+
+참석자 1 57:44
+A scientist. So that's why we introduced the network architecture.
+We want to collect multiple perceptron because human has a huge number of the perceptron right that's that's why we called this igorism Buro Netk.
+We constructed network architecture basically we want to collect a huge number of the perceptrum so its link blog of the network is just perceptrum.
+So as this is just the EP layer that is not the perception and but those are the perception so this is a perception
+
+참석자 1 58:26
+so this perceptron connected with three inputs right and second perception also connected with three inputs so we consider three dimensional input input right and there are full perception if we ignore the last layer.
+And the one characteristic of the neurolectoral algorithm is there's no electoral connection which means LS in the same layer there's no connection there's only interconnections
+
+참석자 1 59:09
+characteristics. And let's think about the number of parameters if we ignore the last layer last layer if you just think about those two layer how many parameters included in this pale can you calculate can you say the number of parameters
+
+참석자 1 59:42
+you should think about the you should check about the number of parameters including how many twelve
+
+참석자 1 59:59
+if you think about the bias term Yeah that's mean so I said that this is just a input right so bios term threshold is ignored in this diagram but so if you ignore the bias you're all right.
+So for each perception there are three connections right but if we should think about the bias term then for each perception there will be three
+
+참석자 1 1:00:30
+double transpose x for its perceptron there will be one bias right so for first perceptron there will be four parameters for so sixteen parameters we will be included in this layer.
+
+참석자 1 1:00:56
+Each perceptrum correspond to a just linear line right so we can expect that maximum four different linear lines
+
+참석자 1 1:01:16
+and after that another second layer can be stacked above this hidden layer.
+So you can just introduce two different oculators and similar to the previous song there is two different perception.
+So basically every building block building block of the muraletorical algorithm is always perception except the E layer.
+So those are the perception and those are also perception
+
+참석자 1 1:01:46
+as this is the perception this perception represent the linear lines.
+If you think about the value of this hidden layers our input so this is also linear combination of this act the activation from the hidden layer and there's two different perceptron and if you consider the bias then there might be the 10
+
+참석자 1 1:02:16
+You can increase the number of hidden layers If you consider a very complex data configuration right If you need multiple linear line linear boundaries and if you want to make if you want to introduce highly complex non linear bone of your boundary then you can stack or you can add increased number of layers.
+
+참석자 1 1:02:47
+So the number of hidden layers and number of urins included in each hidden layers is it is depend on your Pcse.
+If your problem is highly complex then you can use the last number of layers.
+If your problem is quite simple then you can use the simple 유로 네트워크 피팅
+
+참석자 1 1:03:41
+You can define the out You should define the output value of your Model right So how can
+
+참석자 1 1:03:57
+I'll calculate the output So now you should introduce the matrix to represent your partners right For this perception 3 dimensional vector We will be assigned as the promptor and there's another 3 dimensional vector vector vector right So if we collect four different WW then for the first layer there will be three by four matrix promo matrix right 어요 So the X is just vector three dimensional vector right 인풋 백터
+
+참석자 1 1:04:50
+and then at the heeden layer wy transpose x we'll be calculating right If we can ignore the values some activation function will be applied
+
+참석자 1 1:05:22
+WW prime What is the shape of D WW prime
+
+참석자 1 1:05:38
+We calculated If we just want to use the transpose then the shape is simple like this
+
+참석자 1 1:05:53
+will be to be introduced to represent the connections or parameters between hidden layer and upper layer.
+
+참석자 1 1:06:18
+이게 그냥 밑에 다 서 거기 영 퍼스크립트를 써가지고 W2 트랜스포스
+
+참석자 1 1:06:51
+As you can see here my output will be also vector not a scalar value right so E is just vector and we can define a loss function.
+
+참석자 1 1:07:15
+HI Model is multilayer perceptor 뉴로 네트워크 알보이드 and my elet igorithm contains two different parameter matrices which are W1 and W2 and based on those two parameters two different matrix my output can be calculated with this equation.
+So we've constructed our Model and now what should we do?
+We should design some training igorithm and the purpose of my training
+
+참석자 1 1:07:49
+procedure is to find very good W vector or WW matrices included in my app function to achieve some performance measure good performance of curacy.
+
+참석자 1 1:08:08
+The same lost function can be designed to my MLP algorithm.
+So every is my function output right containing the punters and or why is the Bronchus label collected from my data set So just calculate the error for lost function with the NSC function means C error function right So the same function lost function is applied to train my MFP algorithm and how can you train the parameters included in my E function just take the 내버티 and we will apply the multiple train rules.
+
+참석자 1 1:09:02
+We have we have a composition of two sigmoid functions right so our function is a sigmoid function and also inside of that sigmoid function there's another sigmoid function right so first of all we will take the derivative for the out of function first sigmoid which is correspond to the second layer right and after that take the derivative apply the chain rule to calculate the derivative for the inner function.
+So the chain rule will be effectively applied
+
+참석자 1 1:09:45
+and my Model should contain some parameters and calculate the output value.
+So make some location to calculate the output and definitely the output function will contain some parameters right and that is the Model construction part and we are ready to make some training igorithm to define your training procedure JS to define the target function and usually for the classification algorithm ms loose function will be used right so the same MSE lose function is applied to train my MP algorithm.
+
+참석자 1 1:10:22
+So the MSA function will be optimized in terms of the two different parameters.
+Now so W1 and W2 will be optimized and how can you solve the midation problem just take the derivative train room twice and we will derive some rule can be applied then can be applied to train the MP 알고 and actually this procedure called back propagation 알고리즘.
+So this is a very famous famous training algorithm because the most all of the monon mion learning algorithm based on the neuron talk algorithm
+
+참석자 1 1:11:13
+and the back propagation algorithm is the training rule applied for the neuro electric algorithm.
+So the back propagation algorithm is the most popular training algorithm.
+So layer we calculate the activation value for each hidden layer right so first hidden layer for the first seed layer the activation value will be calculated right just the W 1, transpose x will be calculated for the first layer.
+After that, the second layer will be calculated and third layer can be calculated
+
+참석자 1 1:11:51
+and the final layer, output layer is calculated right so this procedure to calculate the output of my function is forward processed.
+
+참석자 1 1:12:11
+We calculated the output of my function which is the elector algorithm that is the F right and at this top of my eleater carbon the error will be calculated and based on this error value, the WW included in the come layer will be updated first because the detailed procedure will be derived in the first day lecture.
+But think about let's imagine the top level dervation procedure.
+So if I, apply the chain rule then the WW for the time layer will be calculate it first right
+
+참석자 1 1:13:01
+because the output function will be calculated first After that, the inner function derivative for the inner function will be calculated right so the chain rule will be applied for the first the PUM layer and the email layer will be applied right so in the forward direction, the output will be calculated and the native procedure, the tum layer W, will be updated first.
+After that, the inner layer dative or the inner layer will be calculated.
+At the last the input layer will be updated
+
+참석자 1 1:13:47
+so the updated procedure the direction for the updated procedure will be reversed direction so the in the forward direction the output will be calculated but for the weight update, the reverse direction will be applied.
+That's why the name of this training algorithm is back propagation algorithm.
+So for the precision process to calculate the output and back propagation 알고리즘 to update your WW vectors from the tomb layer to the tle layer.
+
+참석자 1 1:14:32
+So the properation algorithm is the training algorithm for the ROET and this is introduced in 1980s maybe so this is very old 라고 해야 되.
+
+
+clovanote.naver.com

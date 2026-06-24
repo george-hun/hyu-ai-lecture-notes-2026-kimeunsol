@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23f7e6f2' stroke='%23722e5d' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23c44fa0'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>4</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23722e5d' text-anchor='middle'>30</text></svg>">
+<title>인공지능 강의 노트 - 2026.04.30 (Large Margin Classifier)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.8;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 30px 40px;
+    background: #fafafa;
+    color: #222;
+  }
+  header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+  h1 { color: #2c3e50; margin-bottom: 5px; }
+  .meta { color: #666; font-size: 0.95em; }
+  h2 {
+    color: #2c3e50;
+    border-left: 5px solid #3498db;
+    padding-left: 12px;
+    margin-top: 45px;
+    background: #ecf0f1;
+    padding: 10px 12px;
+  }
+  h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+  h4 { color: #16a085; margin-top: 22px; }
+  .key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+  .key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+  .warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+  .warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+  .example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+  .example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+  .quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+  code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+  .formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+  table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+  th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+  th { background: #34495e; color: white; }
+  tr:nth-child(even) { background: #f2f2f2; }
+  ul, ol { padding-left: 25px; }
+  li { margin: 6px 0; }
+  .toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+  .toc h3 { margin-top: 0; border: none; }
+  .toc a { color: #2980b9; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+  .timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+  .figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .figure svg { max-width: 100%; height: auto; }
+  .figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+  .figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+  /* Toggle (details) — 쉬운 예시 펼치기/접기 */
+  details.toggle-section {
+    background: #fff8e7;
+    border: 2px solid #f39c12;
+    border-radius: 8px;
+    padding: 0;
+    margin: 18px 0;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  details.toggle-section[open] {
+    box-shadow: 0 4px 12px rgba(243, 156, 18, 0.15);
+  }
+  details.toggle-section > summary {
+    cursor: pointer;
+    padding: 14px 20px;
+    font-weight: bold;
+    color: #b8860b;
+    background: linear-gradient(to right, #fff3cd, #fff8e7);
+    list-style: none;
+    user-select: none;
+    font-size: 1.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  details.toggle-section > summary::-webkit-details-marker { display: none; }
+  details.toggle-section > summary::before {
+    content: "▶";
+    font-size: 0.85em;
+    transition: transform 0.2s;
+    color: #f39c12;
+  }
+  details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+  details.toggle-section > summary:hover { background: linear-gradient(to right, #ffeaa7, #fff3cd); }
+  details.toggle-section > .toggle-body { padding: 18px 22px 22px 22px; }
+  details.toggle-section > .toggle-body > h4:first-child { margin-top: 4px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>📚 인공지능 강의 노트 — Large Margin Classifier</h1>
+    <div class="meta">
+      <strong>강의일:</strong> 2026.04.30 (목) 오전 10:36 |
+      <strong>교수:</strong> 김은솔 |
+      <strong>강의 시간:</strong> 70분 47초<br>
+      <strong>주제:</strong> 분류기의 Robustness · Margin · Large Margin Classifier · 제약조건이 있는 최적화 (Lagrange Multiplier)<br>
+      <strong>📊 다이어그램 12종 포함</strong> — Linearly separable, 무한 분류기, Robustness, Margin 정의, Decision Boundary, 벡터 projection, Constraints, Feasible region, Lagrange 두 케이스 등<br>
+      <strong>🆕 교수님 필기 기반 업그레이드:</strong> 워밍업 예시(y=x²−2x+3), 2D 예시 포물선 제약(g=x₂−x₁²−1), 해 (0,1), KKT 4종 세트 정리
+    </div>
+  </header>
+
+  <div class="toc">
+    <h3>📖 목차</h3>
+    <ol>
+      <li><a href="#sec1">강의 개요 — 분류기의 Robustness</a></li>
+      <li><a href="#sec2">Linearly Separable 가정과 오늘의 범위</a></li>
+      <li><a href="#sec3">무한히 많은 분류기 중 무엇을 고를까?</a></li>
+      <li><a href="#sec4">"좋은 분류기"의 의미 — Test 성능과 Underlying Distribution</a></li>
+      <li><a href="#sec5">Robustness 직관 — Test 데이터가 들어왔을 때</a></li>
+      <li><a href="#sec6">Margin의 정의</a></li>
+      <li><a href="#sec7">Training Objective: Maximize the Margin</a></li>
+      <li><a href="#sec8">Decision Boundary의 수식과 두 평행선</a></li>
+      <li><a href="#sec9">벡터 Projection으로 Margin 유도</a></li>
+      <li><a href="#sec10">Margin = 1/‖w‖ → ‖w‖를 Minimize</a></li>
+      <li><a href="#sec11">Constraints 추가: y<sub>i</sub>(w<sup>T</sup>x − b) ≥ 1</a></li>
+      <li><a href="#sec12">제약조건 있는 최적화 입문 — 중학교 예시</a></li>
+      <li><a href="#sec13">Lagrange Multiplier 도입</a></li>
+      <li><a href="#sec14">두 가지 케이스 — Global Optimum vs Boundary</a></li>
+      <li><a href="#sec15">2차원 구체 예시 (x<sub>1</sub><sup>2</sup> + x<sub>2</sub><sup>2</sup>)</a></li>
+      <li><a href="#sec16">정리와 다음 시간 예고 (SVM)</a></li>
+      <li><a href="#summary">최종 요약</a></li>
+      <li><a href="#prof-notes">🖼️ 교수님 필기 vs 본 노트 대응표 (NEW)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1">1. 강의 개요 — 분류기의 Robustness <span class="timestamp">00:40</span></h2>
+
+  <p>오늘은 <strong>분류기의 robustness(강건함)</strong>에 관한 이야기입니다. 학부 수업이므로 가장 단순한 세팅에서 출발합니다 — <strong>이진 분류(binary classification) 문제</strong>이며, 두 클래스가 잘 분리되어 있는 <strong>linearly separable</strong> 상황을 가정합니다.</p>
+
+  <div class="key">
+    오늘 다루는 세팅은 <strong>linearly separable binary classification</strong>. 다음 주에 linearity 가정을 빼고 nonlinearly separable 알고리즘(SVM)으로 확장합니다. <strong>non-separable</strong> 케이스(완전히 분리 불가능)는 다루지 않습니다 — 교재 7.2장 참고.
+  </div>
+
+  <h2 id="sec2">2. Linearly Separable 가정과 오늘의 범위 <span class="timestamp">01:55</span></h2>
+
+  <p>"Separable"이란, <strong>완벽하게 두 클래스를 나누는 분류기가 존재함</strong>을 의미합니다. 반대로 non-separable이란 어떤 분류기로도 완벽한 분리가 불가능한 경우입니다.</p>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 1: Linearly Separable vs Non-Separable</div>
+    <svg viewBox="0 0 800 320">
+      <text x="200" y="25" text-anchor="middle" font-weight="bold" fill="#2c3e50">Linearly Separable (오늘 다룸)</text>
+      <rect x="20" y="40" width="360" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <!-- 왼쪽: 두 클래스 잘 분리됨 + 직선 -->
+      <circle cx="80" cy="100" r="6" fill="#3498db"/>
+      <circle cx="110" cy="80" r="6" fill="#3498db"/>
+      <circle cx="100" cy="130" r="6" fill="#3498db"/>
+      <circle cx="140" cy="110" r="6" fill="#3498db"/>
+      <circle cx="70" cy="150" r="6" fill="#3498db"/>
+      <circle cx="130" cy="160" r="6" fill="#3498db"/>
+      <rect x="270" y="190" width="12" height="12" fill="#e74c3c"/>
+      <rect x="300" y="220" width="12" height="12" fill="#e74c3c"/>
+      <rect x="240" y="230" width="12" height="12" fill="#e74c3c"/>
+      <rect x="320" y="180" width="12" height="12" fill="#e74c3c"/>
+      <rect x="280" y="250" width="12" height="12" fill="#e74c3c"/>
+      <rect x="340" y="240" width="12" height="12" fill="#e74c3c"/>
+      <line x1="40" y1="240" x2="370" y2="80" stroke="#27ae60" stroke-width="2.5"/>
+      <text x="200" y="305" text-anchor="middle" font-size="13" fill="#16a085">→ 직선으로 완벽히 분리 가능</text>
+
+      <text x="600" y="25" text-anchor="middle" font-weight="bold" fill="#2c3e50">Non-Separable (오늘 다루지 않음)</text>
+      <rect x="420" y="40" width="360" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <!-- 오른쪽: 두 클래스 섞임 -->
+      <circle cx="490" cy="100" r="6" fill="#3498db"/>
+      <circle cx="530" cy="120" r="6" fill="#3498db"/>
+      <circle cx="600" cy="180" r="6" fill="#3498db"/>
+      <circle cx="650" cy="100" r="6" fill="#3498db"/>
+      <circle cx="700" cy="200" r="6" fill="#3498db"/>
+      <circle cx="560" cy="220" r="6" fill="#3498db"/>
+      <rect x="510" y="180" width="12" height="12" fill="#e74c3c"/>
+      <rect x="630" y="140" width="12" height="12" fill="#e74c3c"/>
+      <rect x="680" y="160" width="12" height="12" fill="#e74c3c"/>
+      <rect x="580" y="100" width="12" height="12" fill="#e74c3c"/>
+      <rect x="720" y="240" width="12" height="12" fill="#e74c3c"/>
+      <rect x="540" y="240" width="12" height="12" fill="#e74c3c"/>
+      <path d="M 440 240 Q 550 100 650 200 T 770 80" stroke="#e74c3c" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+      <text x="600" y="305" text-anchor="middle" font-size="13" fill="#c0392b">→ 어떤 직선으로도 완전 분리 불가</text>
+    </svg>
+    <div class="figure-caption">왼쪽처럼 직선으로 완벽히 분리 가능한 경우만 오늘 다룬다. 오른쪽 같은 케이스는 다음 주 SVM 확장에서 일부 다룸.</div>
+  </div>
+
+  <h2 id="sec3">3. 무한히 많은 분류기 중 무엇을 고를까? <span class="timestamp">03:42</span></h2>
+
+  <p>다음과 같이 데이터가 주어졌다고 합시다. 이 경우 <strong>완벽하게 분류하는 linear classifier가 단 하나뿐일까요? 아니면 여러 개일까요?</strong></p>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 2: 같은 데이터를 분류하는 여러 후보 직선</div>
+    <svg viewBox="0 0 700 320">
+      <rect x="40" y="20" width="620" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <!-- Class A (왼쪽 위) -->
+      <circle cx="120" cy="80" r="7" fill="#3498db"/>
+      <circle cx="160" cy="60" r="7" fill="#3498db"/>
+      <circle cx="100" cy="120" r="7" fill="#3498db"/>
+      <circle cx="180" cy="100" r="7" fill="#3498db"/>
+      <circle cx="140" cy="140" r="7" fill="#3498db"/>
+      <!-- Class B (오른쪽 아래) -->
+      <rect x="480" y="200" width="14" height="14" fill="#e74c3c"/>
+      <rect x="520" y="240" width="14" height="14" fill="#e74c3c"/>
+      <rect x="450" y="240" width="14" height="14" fill="#e74c3c"/>
+      <rect x="560" y="220" width="14" height="14" fill="#e74c3c"/>
+      <rect x="500" y="270" width="14" height="14" fill="#e74c3c"/>
+
+      <!-- 후보 1: 가운데를 지나는 깔끔한 직선 -->
+      <line x1="80" y1="270" x2="640" y2="60" stroke="#27ae60" stroke-width="3"/>
+      <text x="650" y="55" font-size="13" fill="#27ae60" font-weight="bold">①</text>
+      <!-- 후보 2: Class A 쪽에 치우침 -->
+      <line x1="200" y1="290" x2="440" y2="40" stroke="#f39c12" stroke-width="2.5" stroke-dasharray="6,3"/>
+      <text x="195" y="298" font-size="13" fill="#f39c12" font-weight="bold">②</text>
+      <!-- 후보 3: 약간 누운 직선, Class B 가까이 -->
+      <line x1="60" y1="200" x2="660" y2="160" stroke="#9b59b6" stroke-width="2.5" stroke-dasharray="3,3"/>
+      <text x="665" y="160" font-size="13" fill="#9b59b6" font-weight="bold">③</text>
+    </svg>
+    <div class="figure-caption">①, ②, ③ 모두 학습 데이터를 100% 분류한다. 그렇다면 어떤 것을 골라야 할까?</div>
+  </div>
+
+  <div class="quote">
+    "1번이 좀 깔리면 2, 3번 중에는 어떤 느낌 같아? 2번은 가운데 있고 3번은 이렇게 누워 있는 거 — 2, 3번 중에는 뭐가 더 좋은 클래시파이어?"
+  </div>
+
+  <p>학생들도 직관적으로 <strong>1번(가운데 직선)</strong>이 좋다고 느낍니다. 그러나 <em>왜</em> 좋은지 명확하게 설명할 수 있어야 합니다. 그것이 오늘의 핵심입니다.</p>
+
+  <h2 id="sec4">4. "좋은 분류기"의 의미 — Test 성능과 Underlying Distribution <span class="timestamp">06:39</span></h2>
+
+  <div class="key">
+    Machine Learning 알고리즘의 궁극적 목표는 <strong>좋은 test 성능 (또는 validation 성능)</strong>이다. 학습 정확도가 같다면 test에서 더 잘 맞는 것을 골라야 한다.
+  </div>
+
+  <h3>Underlying Distribution 가정</h3>
+
+  <p>모든 머신러닝의 근본 가정은 — 학습 데이터셋이 어떤 <strong>underlying pattern (또는 distribution)</strong>으로부터 생성되었다는 것입니다. (LFD 책에서 다룬 "Learning From Data" 개념)</p>
+
+  <ul>
+    <li>빨간 점들은 어떤 패턴/분포에서 생성됨 → 빨간 점들 근처에는 <strong>또 다른 빨간 점이 있을 가능성이 높다</strong>.</li>
+    <li>파란 점들도 마찬가지.</li>
+    <li>즉, "<strong>가까이 있는 점들은 같은 클래스 라벨을 가질 가능성이 높다</strong>"는 직관이 성립한다.</li>
+  </ul>
+
+  <h2 id="sec5">5. Robustness 직관 — Test 데이터가 들어왔을 때 <span class="timestamp">11:23</span></h2>
+
+  <p>2번 분류기(Class B 가까이 치우친 분류기)를 골랐다고 해봅시다. 그리고 새로운 test 점 X<sub>1</sub>이 들어왔을 때:</p>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 3: 분류기의 Robustness — Test point가 들어왔을 때</div>
+    <svg viewBox="0 0 800 340">
+      <text x="200" y="25" text-anchor="middle" font-weight="bold" fill="#2c3e50">분류기 ② (치우침) — Test 점이 위험</text>
+      <rect x="20" y="40" width="360" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <!-- Class A -->
+      <circle cx="80" cy="90" r="6" fill="#3498db"/>
+      <circle cx="120" cy="70" r="6" fill="#3498db"/>
+      <circle cx="100" cy="120" r="6" fill="#3498db"/>
+      <circle cx="140" cy="100" r="6" fill="#3498db"/>
+      <!-- Class B -->
+      <rect x="270" y="240" width="12" height="12" fill="#e74c3c"/>
+      <rect x="310" y="270" width="12" height="12" fill="#e74c3c"/>
+      <rect x="250" y="270" width="12" height="12" fill="#e74c3c"/>
+      <rect x="330" y="245" width="12" height="12" fill="#e74c3c"/>
+      <!-- 분류기 - 치우침 -->
+      <line x1="190" y1="290" x2="350" y2="50" stroke="#f39c12" stroke-width="2.5"/>
+      <!-- Test 점 X1 (실제로는 빨간색 분포) -->
+      <text x="240" y="170" font-size="20" fill="#e74c3c" font-weight="bold">★</text>
+      <text x="255" y="175" font-size="13" fill="#e74c3c">X₁ (실제 Class B)</text>
+      <text x="200" y="310" text-anchor="middle" font-size="13" fill="#c0392b">→ 분류기가 X₁을 Class A로 잘못 분류!</text>
+
+      <text x="600" y="25" text-anchor="middle" font-weight="bold" fill="#2c3e50">분류기 ① (가운데) — Robust</text>
+      <rect x="420" y="40" width="360" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <circle cx="480" cy="90" r="6" fill="#3498db"/>
+      <circle cx="520" cy="70" r="6" fill="#3498db"/>
+      <circle cx="500" cy="120" r="6" fill="#3498db"/>
+      <circle cx="540" cy="100" r="6" fill="#3498db"/>
+      <rect x="670" y="240" width="12" height="12" fill="#e74c3c"/>
+      <rect x="710" y="270" width="12" height="12" fill="#e74c3c"/>
+      <rect x="650" y="270" width="12" height="12" fill="#e74c3c"/>
+      <rect x="730" y="245" width="12" height="12" fill="#e74c3c"/>
+      <!-- 분류기 - 가운데 -->
+      <line x1="440" y1="290" x2="760" y2="50" stroke="#27ae60" stroke-width="3"/>
+      <text x="640" y="170" font-size="20" fill="#e74c3c" font-weight="bold">★</text>
+      <text x="555" y="175" font-size="13" fill="#e74c3c">X₁ (실제 Class B)</text>
+      <text x="600" y="310" text-anchor="middle" font-size="13" fill="#16a085">→ X₁을 올바르게 Class B로 분류 ✓</text>
+    </svg>
+    <div class="figure-caption">Test 점이 클래스 경계 근처에 들어오면, 치우친 분류기는 오분류한다. 가운데 분류기는 robust하다.</div>
+  </div>
+
+  <div class="key">
+    경계가 어느 한 쪽 클래스에 치우치면, <strong>그 쪽에서 들어온 새로운 test 점이 잘못 분류될 위험</strong>이 커진다. 가운데에 있어야 양쪽 모두에서 안전하다.
+  </div>
+
+  <h3>핵심 원칙 (formal statement)</h3>
+
+  <div class="quote">
+    "It makes sense to place the decision boundary in such a way that it stays <strong>as far as possible from both classes</strong>."
+  </div>
+
+  <p>즉, decision boundary를 양쪽 클래스로부터 <strong>최대한 멀리</strong> 두자 — 이것이 robust 분류기의 정의입니다.</p>
+
+  <h2 id="sec6">6. Margin의 정의 <span class="timestamp">15:10</span></h2>
+
+  <div class="key">
+    <strong>Margin = 분류기(decision boundary)와 가장 가까운 데이터 점 사이의 거리</strong>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 4: Margin의 정의 — 분류기 ①과 ②의 비교</div>
+    <svg viewBox="0 0 800 340">
+      <text x="200" y="25" text-anchor="middle" font-weight="bold" fill="#2c3e50">분류기 ① — Large Margin</text>
+      <rect x="20" y="40" width="360" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <circle cx="100" cy="100" r="6" fill="#3498db"/>
+      <circle cx="140" cy="80" r="6" fill="#3498db"/>
+      <circle cx="120" cy="130" r="6" fill="#3498db"/>
+      <rect x="280" y="240" width="12" height="12" fill="#e74c3c"/>
+      <rect x="250" y="270" width="12" height="12" fill="#e74c3c"/>
+      <rect x="310" y="245" width="12" height="12" fill="#e74c3c"/>
+      <!-- 분류기 가운데 -->
+      <line x1="60" y1="290" x2="360" y2="50" stroke="#27ae60" stroke-width="3"/>
+      <!-- Margin 표시 (수직 거리) -->
+      <line x1="120" y1="130" x2="195" y2="220" stroke="#9b59b6" stroke-width="2" stroke-dasharray="4,3"/>
+      <line x1="280" y1="240" x2="200" y2="155" stroke="#9b59b6" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="140" y="200" font-size="13" fill="#9b59b6" font-weight="bold">Margin (큼)</text>
+      <text x="245" y="200" font-size="13" fill="#9b59b6" font-weight="bold">Margin (큼)</text>
+
+      <text x="600" y="25" text-anchor="middle" font-weight="bold" fill="#2c3e50">분류기 ② — Small Margin</text>
+      <rect x="420" y="40" width="360" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <circle cx="500" cy="100" r="6" fill="#3498db"/>
+      <circle cx="540" cy="80" r="6" fill="#3498db"/>
+      <circle cx="520" cy="130" r="6" fill="#3498db"/>
+      <rect x="680" y="240" width="12" height="12" fill="#e74c3c"/>
+      <rect x="650" y="270" width="12" height="12" fill="#e74c3c"/>
+      <rect x="710" y="245" width="12" height="12" fill="#e74c3c"/>
+      <!-- 분류기 - Class B 가까이 -->
+      <line x1="580" y1="290" x2="700" y2="50" stroke="#f39c12" stroke-width="2.5"/>
+      <!-- Margin 표시 -->
+      <line x1="520" y1="130" x2="610" y2="190" stroke="#9b59b6" stroke-width="2" stroke-dasharray="4,3"/>
+      <line x1="680" y1="240" x2="660" y2="220" stroke="#9b59b6" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="540" y="200" font-size="13" fill="#9b59b6" font-weight="bold">Margin (큼)</text>
+      <text x="675" y="220" font-size="13" fill="#9b59b6" font-weight="bold">Margin (작음!)</text>
+    </svg>
+    <div class="figure-caption">분류기 ①은 양쪽 모두에서 margin이 크다. 분류기 ②는 한쪽이 작다 → 그쪽에서 robustness가 떨어진다.</div>
+  </div>
+
+  <p>"가장 가까운 점"은 양쪽 클래스 모두에서 정의됩니다. 두 클래스 각각에서 가장 가까운 점을 보며, 거기서 분류기까지의 거리가 margin입니다.</p>
+
+  <h2 id="sec7">7. Training Objective: Maximize the Margin <span class="timestamp">17:13</span></h2>
+
+  <div class="key">
+    Robust 분류기를 얻기 위한 training objective: <strong>Margin을 최대화 (maximize)</strong>
+  </div>
+
+  <h3>Binary Classification에서의 maximization 조건</h3>
+
+  <p>이진 분류 문제에서 margin이 최대화되려면, decision boundary가 두 클래스의 가장 가까운 점에서 <strong>같은 거리</strong>에 있어야 합니다.</p>
+
+  <div class="quote">
+    "두 클래스 클래시피케이션인데 마진을 맥시마이즈 하려고 하면은 양쪽에 다 같은 마진을 가지고 있어야지 마진이 맥시마이즈가 되겠지. 한쪽 키우면 한쪽이 줄어들고 한쪽 키우면 한쪽이 줄어들잖아요. 그렇지? 일단 이 콜이 돼야 되는 것 같고."
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 5: 양쪽 Margin이 같아야 최대가 된다</div>
+    <svg viewBox="0 0 700 240">
+      <rect x="20" y="20" width="660" height="200" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <!-- 가장 가까운 점 -->
+      <circle cx="160" cy="90" r="8" fill="#3498db"/>
+      <text x="155" y="75" font-size="11" fill="#3498db">가장 가까운 점 (Class A)</text>
+      <rect x="540" y="140" width="16" height="16" fill="#e74c3c"/>
+      <text x="455" y="170" font-size="11" fill="#e74c3c">가장 가까운 점 (Class B)</text>
+      <!-- 가운데 분류기 -->
+      <line x1="350" y1="40" x2="350" y2="200" stroke="#27ae60" stroke-width="3"/>
+      <text x="358" y="35" font-size="13" fill="#27ae60" font-weight="bold">Decision Boundary</text>
+      <!-- 양쪽 margin 표시 -->
+      <line x1="160" y1="115" x2="350" y2="115" stroke="#9b59b6" stroke-width="2"/>
+      <line x1="160" y1="110" x2="160" y2="120" stroke="#9b59b6" stroke-width="2"/>
+      <line x1="350" y1="110" x2="350" y2="120" stroke="#9b59b6" stroke-width="2"/>
+      <text x="240" y="110" font-size="14" fill="#9b59b6" font-weight="bold">Margin = m</text>
+      <line x1="350" y1="170" x2="548" y2="170" stroke="#9b59b6" stroke-width="2"/>
+      <line x1="350" y1="165" x2="350" y2="175" stroke="#9b59b6" stroke-width="2"/>
+      <line x1="548" y1="165" x2="548" y2="175" stroke="#9b59b6" stroke-width="2"/>
+      <text x="430" y="190" font-size="14" fill="#9b59b6" font-weight="bold">Margin = m</text>
+    </svg>
+    <div class="figure-caption">한쪽 margin을 늘리면 다른 쪽이 줄어든다. 따라서 maximum margin은 양쪽이 같을 때.</div>
+  </div>
+
+  <h3>Constraint의 필요성</h3>
+
+  <div class="warning">
+    그냥 margin만 maximize하면 잘못된 분류기도 큰 margin을 가질 수 있다 (예: 모든 점을 한쪽에 두는 boundary). 따라서 <strong>"올바르게 분류하는 분류기 중에서"</strong> margin을 maximize해야 한다.
+  </div>
+
+  <p>최적화 문제로 표현하면:</p>
+
+  <div class="formula-block">
+    maximize  <strong>margin (m)</strong> &nbsp;&nbsp;&nbsp; subject to &nbsp; (correct classifier)
+  </div>
+
+  <h2 id="sec8">8. Decision Boundary의 수식과 두 평행선 <span class="timestamp">26:52</span></h2>
+
+  <p>Decision boundary는 다음과 같이 표현됩니다:</p>
+
+  <div class="formula-block">
+    w<sup>T</sup>x − b = 0
+  </div>
+
+  <p>분류기는 두 종류의 파라미터로 정의됩니다:</p>
+  <ul>
+    <li><code>w</code> — decision boundary의 <strong>normal vector(법선 벡터)</strong>. 경계에 수직.</li>
+    <li><code>b</code> — bias (offset).</li>
+  </ul>
+
+  <h3>두 평행선 정의</h3>
+
+  <p>각 클래스의 가장 가까운 점들을 지나는 두 선을 정의합니다. 이 두 선은 decision boundary와 <strong>평행</strong>합니다 (boundary가 가운데에 있으니까). 식의 형태는 같고 상수만 다릅니다 — 편의를 위해 ±1로 놓습니다:</p>
+
+  <div class="formula-block">
+    w<sup>T</sup>x − b = +1 &nbsp;&nbsp;(Class +1 쪽 평행선)<br>
+    w<sup>T</sup>x − b = &nbsp;&nbsp;0 &nbsp;&nbsp;(Decision Boundary)<br>
+    w<sup>T</sup>x − b = −1 &nbsp;&nbsp;(Class −1 쪽 평행선)
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 6: Decision Boundary와 두 평행선 (±1)</div>
+    <svg viewBox="0 0 700 320">
+      <rect x="20" y="20" width="660" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <!-- 세 평행선 모두 같은 기울기 (slope -260/420 = -0.619) -->
+      <line x1="80" y1="280" x2="500" y2="20" stroke="#3498db" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="180" y1="280" x2="600" y2="20" stroke="#27ae60" stroke-width="3"/>
+      <line x1="280" y1="280" x2="700" y2="20" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,4"/>
+      <!-- 라벨 -->
+      <text x="50" y="290" font-size="13" fill="#3498db" font-weight="bold">w·x − b = +1</text>
+      <text x="170" y="295" font-size="13" fill="#27ae60" font-weight="bold">w·x − b = 0</text>
+      <text x="290" y="295" font-size="13" fill="#e74c3c" font-weight="bold">w·x − b = −1</text>
+
+      <!-- ============================================================
+           Support vectors: 평행선 위에 정확히 있는 점들 (각 클래스의 가장 가까운 점)
+           +1 평행선 식: y = 280 - 0.619·(x-80)
+           -1 평행선 식: y = 280 - 0.619·(x-280)
+           ============================================================ -->
+
+      <!-- Class +1 (파란 ○): 정확히 +1 평행선 위 -->
+      <!-- (130, 249): y = 280 - 0.619·50 = 249.05 ✓ -->
+      <!-- (220, 193): y = 280 - 0.619·140 = 193.33 ✓ -->
+      <!-- (310, 138): y = 280 - 0.619·230 = 137.62 ✓ -->
+      <circle cx="130" cy="249" r="7" fill="#3498db"/>
+      <circle cx="220" cy="193" r="7" fill="#3498db"/>
+      <circle cx="310" cy="138" r="7" fill="#3498db"/>
+
+      <!-- Class -1 (빨간 □): 정확히 -1 평행선 위 (□ 중심이 선 위) -->
+      <!-- (370, 224): y = 280 - 0.619·90 = 224.29 ✓ -->
+      <!-- (470, 162): y = 280 - 0.619·190 = 162.39 ✓ -->
+      <!-- (570, 100): y = 280 - 0.619·290 = 100.49 ✓ -->
+      <!-- 사각형은 width 14 이므로 중심을 위 좌표로 두려면 x = cx-7, y = cy-7 -->
+      <rect x="363" y="217" width="14" height="14" fill="#e74c3c"/>
+      <rect x="463" y="155" width="14" height="14" fill="#e74c3c"/>
+      <rect x="563" y="93" width="14" height="14" fill="#e74c3c"/>
+      <!-- normal vector w -->
+      <defs>
+        <marker id="arr1" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#9b59b6"/>
+        </marker>
+      </defs>
+      <!-- w 벡터: boundary와 perpendicular, +1 평행선 쪽을 향함.
+           단위 perpendicular toward +1: (-260, -420)/√(260²+420²) = (-0.5263, -0.8503)
+           시작점: boundary 위 (400, 144).  y at x=400 = 280-0.619·220 = 143.82 ≈ 144 ✓
+           끝점 (길이 53, +1 평행선까지): (400-27.89, 144-45.07) = (372, 99)
+           +1 평행선 위 검증: y at x=372 = 280-0.619·292 = 99.28 ≈ 99 ✓ -->
+      <line x1="400" y1="144" x2="372" y2="99" stroke="#9b59b6" stroke-width="3" marker-end="url(#arr1)"/>
+      <text x="345" y="90" font-size="14" fill="#9b59b6" font-weight="bold">w (법선)</text>
+    </svg>
+    <div class="figure-caption">파란/빨간 점선은 각 클래스의 <strong>가장 가까운 점들(support vectors)을 지나는 평행선</strong>. 가운데 초록 실선이 decision boundary. <code>w</code>는 boundary에 정확히 수직이며, <strong>+1 평행선(파란)이 있는 쪽을 향한다</strong> (w 방향으로 갈수록 w·x−b 값이 증가). w 화살표 길이 자체가 boundary↔+1선 수직거리(=margin).</div>
+  </div>
+
+  <h2 id="sec9">9. 벡터 Projection으로 Margin 유도 <span class="timestamp">30:40</span></h2>
+
+  <p>이제 margin의 길이를 수식으로 유도합니다. 다음 두 점을 정의합니다:</p>
+
+  <ul>
+    <li><strong>x<sub>0</sub></strong>: decision boundary 위의 한 점 → <code>w<sup>T</sup>x<sub>0</sub> − b = 0</code></li>
+    <li><strong>x<sub>1</sub></strong>: 가까운 클래스 평행선 위의 한 점 → <code>w<sup>T</sup>x<sub>1</sub> − b = 1</code></li>
+  </ul>
+
+  <p><strong>Margin은 (x<sub>1</sub> − x<sub>0</sub>) 벡터를 w 방향으로 projection한 길이</strong>입니다.</p>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 7: 벡터 Projection으로 Margin 정의</div>
+    <svg viewBox="0 0 700 360">
+      <rect x="20" y="20" width="660" height="320" fill="#fdfdfd" stroke="#bdc3c7"/>
+
+      <!-- ============================================================
+           좌표 검증:
+           - boundary: (100, 280) → (450, 40), 방향 (350, -240), 단위 (0.8247, -0.5657)
+           - 단위 perpendicular toward +1 (좌상단): (-0.5657, -0.8247)
+           - +1 평행선: boundary 끝점에서 perpendicular 방향 80px 이동
+             (100, 280) + 80·(-0.5657, -0.8247) = (54.74, 213.98) ≈ (55, 214)
+             (450, 40) + 80·(-0.5657, -0.8247) = (404.74, -25.98) ≈ (405, -26)
+           - x₀ on boundary: x=300 → y = 280 - (240/350)(300-100) = 142.86 ≈ 143
+           - x₁ on +1 line: x=200 → y = 214 - (240/350)(200-55) = 114.57 ≈ 115
+           - foot of w arrow (perpendicular from x₀ onto +1 line):
+             x₀ + 80·(-0.5657, -0.8247) = (254.74, 77.02) ≈ (255, 77)
+           ============================================================ -->
+
+      <!-- decision boundary -->
+      <line x1="100" y1="280" x2="450" y2="40" stroke="#27ae60" stroke-width="3"/>
+      <text x="60" y="295" font-size="12" fill="#27ae60" font-weight="bold">w·x − b = 0</text>
+
+      <!-- +1 평행선 -->
+      <line x1="55" y1="214" x2="405" y2="-26" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="60" y="200" font-size="12" fill="#e74c3c" font-weight="bold">w·x − b = +1</text>
+
+      <defs>
+        <marker id="arr2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#34495e"/>
+        </marker>
+        <marker id="arr3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#9b59b6"/>
+        </marker>
+      </defs>
+
+      <!-- x₀ on boundary (정확히 선 위) -->
+      <circle cx="300" cy="143" r="7" fill="#27ae60"/>
+      <text x="310" y="160" font-size="14" fill="#27ae60" font-weight="bold">x₀</text>
+
+      <!-- x₁ on +1 line (정확히 선 위) -->
+      <circle cx="200" cy="115" r="7" fill="#e74c3c"/>
+      <text x="208" y="111" font-size="14" fill="#e74c3c" font-weight="bold">x₁</text>
+
+      <!-- (x₁ − x₀) vector: 짙은 회색 -->
+      <line x1="300" y1="143" x2="208" y2="118" stroke="#34495e" stroke-width="2" marker-end="url(#arr2)"/>
+      <text x="225" y="138" font-size="13" fill="#34495e" font-weight="bold">x₁ − x₀</text>
+
+      <!-- w 벡터: x₀에서 perpendicular 방향으로 정확히 +1 평행선까지 (길이 80px) -->
+      <line x1="300" y1="143" x2="258" y2="83" stroke="#9b59b6" stroke-width="3" marker-end="url(#arr3)"/>
+      <text x="265" y="105" font-size="14" fill="#9b59b6" font-weight="bold">w (법선)</text>
+
+      <!-- foot point: w가 +1 평행선과 만나는 점 -->
+      <circle cx="255" cy="77" r="4" fill="#9b59b6"/>
+
+      <!-- 직각 마커 (w와 +1 평행선이 만나는 곳에 작은 사각형):
+           foot=(255, 77)에서
+           - w 방향 반대(x₀ 쪽): +(0.5657, 0.8247)·8 = (4.5, 6.6)
+           - +1 line 방향(x₁ 쪽): -(0.8247, -0.5657)·8 = (-6.6, 4.5)
+           네 꼭짓점: (255, 77), (259.5, 83.6), (252.9, 88.1), (248.4, 81.5) -->
+      <polygon points="255,77 259.5,83.6 252.9,88.1 248.4,81.5" fill="none" stroke="#9b59b6" stroke-width="1"/>
+
+      <!-- 각도 θ arc: x₀에서 (x₁-x₀) 방향과 w 방향 사이.
+           반지름 25 끝점:
+           - (x₁-x₀) 단위: (-100, -28)/103.85 = (-0.9629, -0.2696). 25·= (-24.07, -6.74). x₀+ = (275.93, 136.26)
+           - w 단위: (-0.5657, -0.8247). 25·= (-14.14, -20.62). x₀+ = (285.86, 122.38) -->
+      <path d="M 276 136 A 25 25 0 0 0 286 122" stroke="#7f8c8d" stroke-width="1.5" fill="none"/>
+      <text x="262" y="128" font-size="13" fill="#7f8c8d" font-weight="bold">θ</text>
+
+      <!-- 정사영 표시: x₁에서 foot으로 점선 (정사영의 "발").
+           x₁=(200,115)와 foot=(255,77)은 둘 다 +1 line 위에 있어서 이 점선은 +1 line 위에 겹침. -->
+      <line x1="200" y1="115" x2="255" y2="77" stroke="#9b59b6" stroke-width="2" stroke-dasharray="3,2" opacity="0.6"/>
+
+      <!-- Margin 라벨: w 화살표 옆에 -->
+      <text x="170" y="55" font-size="14" fill="#9b59b6" font-weight="bold">Margin = ‖x₁ − x₀‖ cos θ = ‖w 화살표‖</text>
+
+      <!-- 보조 화살표 (Margin 라벨 → w arrow) -->
+      <path d="M 280 60 Q 290 70 280 90" stroke="#9b59b6" stroke-width="1" fill="none" stroke-dasharray="2,2" opacity="0.6"/>
+    </svg>
+    <div class="figure-caption">x₀는 boundary 위, x₁은 +1 평행선 위의 한 점. <code>w</code>는 boundary에 <strong>수직</strong>이며 +1 쪽을 향함 (직각 마커로 표시). (x₁ − x₀)를 w 방향으로 정사영한 길이가 margin = ‖x₁−x₀‖ cos θ이고, 이는 boundary↔+1 평행선의 수직거리(=w 화살표 길이)와 같다.</div>
+  </div>
+
+  <h3>🎯 큰 그림 — 무엇을 하려는 건가?</h3>
+
+  <div class="key">
+    교수님 목표 (녹음 30:40~35:48): <strong>"Margin을 수학으로 정확히 정의하고, 그 길이를 ‖w‖만으로 표현하기"</strong>
+  </div>
+
+  <div class="quote">
+    녹음 31:13: <em>"the normal vector of the decision boundary is w. We can introduce two points"</em><br>
+    녹음 31:30: <em>"Margin is the length of this vector... If I project this vector onto the W vector, that will be our margin"</em>
+  </div>
+
+  <p>핵심 아이디어 한 줄: <strong>(x − x<sub>0</sub>)를 w 방향으로 사영(projection)하면 그 길이가 곧 margin이다.</strong> 그리고 그 사영 길이를 두 가지 방법(대수적 / 기하학적)으로 계산한 뒤 같다고 놓으면 ‖w‖ 한 변수로 깔끔하게 정리된다.</p>
+
+  <h3>① Setup — 두 점 잡기 (필기 좌상단 다이어그램)</h3>
+
+  <p>교수님이 칠판에 그린 그림은 다음과 같이 단순합니다:</p>
+
+  <ul>
+    <li><strong>x<sub>0</sub></strong>: decision boundary 위의 한 점 → <code>w<sup>T</sup>x<sub>0</sub> − b = 0</code> &nbsp; ∴ &nbsp; <code>w<sup>T</sup>x<sub>0</sub> = b</code></li>
+    <li><strong>x</strong>: +1 평행선 위의 한 점 → <code>w<sup>T</sup>x − b = 1</code> &nbsp; ∴ &nbsp; <code>w<sup>T</sup>x = b + 1</code></li>
+    <li><strong>(x − x<sub>0</sub>)</strong>: 두 점을 잇는 벡터</li>
+    <li><strong>θ</strong>: (x − x<sub>0</sub>)와 normal 벡터 w 사이의 각도</li>
+  </ul>
+
+  <div class="quote">
+    녹음 32:25: <em>"I want to project x minus x0 vector to w"</em>
+    <br>→ 필기 상단의 파란 글씨 <strong>"projc to w (inner product)"</strong> 와 정확히 대응.
+  </div>
+
+  <h3>② 핵심 등식 두 개 — 같은 양을 두 방법으로 계산</h3>
+
+  <p>교수님 필기 우측 파란 글씨가 본질입니다. <code>w<sup>T</sup>(x − x<sub>0</sub>)</code>이라는 같은 양을 <strong>대수적 방법</strong>과 <strong>기하학적 방법</strong>으로 따로 계산합니다.</p>
+
+  <h4>ⓐ 대수적 계산 — 정의로부터 그냥 1</h4>
+
+  <p>x와 x<sub>0</sub>의 정의를 그대로 대입:</p>
+
+  <div class="formula-block" style="text-align:left; padding:18px 25px;">
+    w<sup>T</sup>(x − x<sub>0</sub>) &nbsp;= w<sup>T</sup>x − w<sup>T</sup>x<sub>0</sub><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = (b + 1) − b<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <strong style="color:#f1c40f;">1</strong>
+  </div>
+
+  <div class="quote">
+    녹음 33:36: <em>"if I expand this equation: w<sup>T</sup>x − w<sup>T</sup>x<sub>0</sub> ... and the value is w<sup>T</sup>x is (1 + b) ... so the value is just 1"</em>
+  </div>
+
+  <p>핵심: <strong>b가 사라지고 상수 1만 남는다</strong>. 이게 ±1로 평행선을 잡은 이유 — 깔끔하게 떨어지게 하려고.</p>
+
+  <h4>ⓑ 기하학적 계산 — 내적의 의미</h4>
+
+  <p>두 벡터의 내적 = (한 벡터의 길이) × (다른 벡터의 길이) × cos(사이각):</p>
+
+  <div class="formula-block" style="text-align:left; padding:18px 25px;">
+    w<sup>T</sup>(x − x<sub>0</sub>) &nbsp;= ‖w‖ · ‖x − x<sub>0</sub>‖ · cos θ<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = ‖w‖ · <span style="color:#f1c40f;">‖x<sub>‖</sub>‖</span>
+  </div>
+
+  <p>여기서 두 번째 줄의 핵심: <strong>‖x − x<sub>0</sub>‖ · cos θ</strong>는 (x − x<sub>0</sub>)를 <strong>w 방향으로 사영한 길이</strong>입니다. 이걸 교수님은 <code>‖x<sub>‖</sub>‖</code> (또는 ‖x<sub>||</sub>‖)로 줄여 씁니다.</p>
+
+  <div class="quote">
+    녹음 32:42: <em>"We define theta to represent the angle between those two vectors, then w transpose this vector will be length of W and length of [the projection]"</em>
+  </div>
+
+  <div class="key">
+    <strong>‖x<sub>‖</sub>‖ = (x − x<sub>0</sub>)를 w 방향으로 사영한 길이 = 우리가 구하려는 margin!</strong>
+  </div>
+
+  <h3>③ 두 식을 연립 (필기 하단)</h3>
+
+  <p>같은 양을 두 가지로 계산했으니 등식 ⓐ = ⓑ:</p>
+
+  <div class="formula-block" style="font-size:1.1em;">
+    ‖w‖ · ‖x<sub>‖</sub>‖ &nbsp;=&nbsp; <strong>1</strong>
+  </div>
+
+  <div class="quote">
+    녹음 35:14: <em>"So anyway the result is length of W·W and length of the margin is just one"</em>
+  </div>
+
+  <p>이제 ‖x<sub>‖</sub>‖ (= margin)만 분리하면:</p>
+
+  <div class="formula-block" style="font-size:1.3em; background:linear-gradient(135deg, #2c3e50, #34495e);">
+    <strong>Margin = ‖x<sub>‖</sub>‖ = </strong> <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1;"><span style="display:block; padding-bottom:2px; border-bottom:2px solid #ecf0f1;">&nbsp;&nbsp;1&nbsp;&nbsp;</span><span style="display:block; padding-top:2px;">‖w‖</span></span>
+  </div>
+
+  <h3>④ 왜 이게 중요한가 — 다음 단계로의 다리</h3>
+
+  <div class="quote">
+    녹음 35:48: <em>"the margin is one over length of W. I want to maximize the margin so I have to minimize the length of W"</em>
+  </div>
+
+  <p>논리 체인:</p>
+
+  <div class="formula-block" style="text-align:left; padding:18px 25px;">
+    🎯 robust 분류기를 원함<br>
+    &nbsp;&nbsp;⤷ margin을 최대화하고 싶다<br>
+    &nbsp;&nbsp;⤷ 1/‖w‖ 를 최대화 = ‖w‖ 를 <strong>최소화</strong><br>
+    &nbsp;&nbsp;⤷ 다음 슬라이드: <strong>min ½‖w‖²</strong> 의 출발점 ★
+  </div>
+
+  <h3>📝 한 장 요약 — 필기 vs 본 노트</h3>
+
+  <table>
+    <tr>
+      <th>단계</th>
+      <th>필기 표현</th>
+      <th>의미 (한국어)</th>
+    </tr>
+    <tr>
+      <td>ⓐ</td>
+      <td><code>w<sup>T</sup>(x − x<sub>0</sub>) = (b+1) − b = 1</code></td>
+      <td>x, x<sub>0</sub> 정의에서 <strong>대수적</strong>으로 1</td>
+    </tr>
+    <tr>
+      <td>ⓑ</td>
+      <td><code>= ‖w‖ · ‖x − x<sub>0</sub>‖ · cos θ = ‖w‖ · ‖x<sub>‖</sub>‖</code></td>
+      <td>내적의 <strong>기하학적</strong> 의미 (사영 길이)</td>
+    </tr>
+    <tr>
+      <td>ⓐ = ⓑ</td>
+      <td><code>‖w‖ · ‖x<sub>‖</sub>‖ = 1</code></td>
+      <td>두 표현이 같은 양</td>
+    </tr>
+    <tr>
+      <td>∴</td>
+      <td><strong><code>‖x<sub>‖</sub>‖ = 1 / ‖w‖</code></strong></td>
+      <td>Margin이 ‖w‖의 역수</td>
+    </tr>
+  </table>
+
+  <div class="key">
+    교수님이 30:40부터 35:48까지 약 5분간 풀어낸 유도가, 필기에서는 <strong>다이어그램 1개 + 등식 4줄</strong>로 압축되어 있습니다. 필기의 파란 코멘트 <strong>"proj to w (inner product)"</strong>가 전체 흐름을 한 마디로 요약 — 같은 양 <code>w<sup>T</sup>(x − x<sub>0</sub>)</code>를 (대수적으로 = 1) (기하학적으로 = ‖w‖·‖x<sub>‖</sub>‖)로 두 번 계산해서 같다고 놓는 게 트릭의 전부.
+  </div>
+
+  <h2 id="sec10">10. Margin = 1/‖w‖ → ‖w‖를 Minimize <span class="timestamp">35:48</span></h2>
+
+  <div class="key">
+    Margin을 maximize하는 것은 곧 <strong>‖w‖를 minimize</strong>하는 것과 같다.
+  </div>
+
+  <p>편의상 ‖w‖<sup>2</sup>의 1/2을 minimize하는 형태로 자주 표현합니다 (해는 동일):</p>
+
+  <div class="formula-block">
+    minimize &nbsp; ½ ‖w‖<sup>2</sup>
+  </div>
+
+  <p>(½과 제곱은 미분을 깔끔하게 만들기 위한 트릭이며 해는 변하지 않습니다.)</p>
+
+  <details class="toggle-section">
+    <summary>🤔 잠깐, 왜 ‖w‖이 아니라 ½‖w‖² 를 minimize 해도 되나요? — 쉬운 예시로 풀어보기 (클릭하여 펼치기)</summary>
+    <div class="toggle-body">
+
+      <p>"같은 답이 나온다"는 말이 처음엔 이상하게 들릴 수 있어요. <strong>아주 쉬운 예시 3개</strong>로 풀어봅시다.</p>
+
+      <h4>📌 비유 ① — "키가 가장 작은 사람"</h4>
+
+      <div class="example">
+        A 학생 (170cm), B 학생 (160cm), C 학생 (180cm) 중에서 <strong>키가 가장 작은 사람</strong>을 찾고 싶어요.<br><br>
+        이때 키를 <strong>제곱해서</strong> 비교해도 되나요?
+        <ul>
+          <li>키 그대로: 170, <strong style="color:#e74c3c;">160</strong>, 180 → B가 최소</li>
+          <li>키의 제곱: 28900, <strong style="color:#e74c3c;">25600</strong>, 32400 → 여전히 B가 최소</li>
+        </ul>
+        숫자 자체는 달라지지만 <strong>"누가 가장 작냐"라는 순위는 그대로</strong>입니다. 양수에 한해 제곱해도 순위가 안 바뀌니까요.
+      </div>
+
+      <h4>📌 비유 ② — "거리가 가장 짧은 길"</h4>
+
+      <div class="example">
+        A 길 (3km), B 길 (5km), C 길 (4km) 중에서 가장 짧은 길을 고를 때:
+        <ul>
+          <li>거리: <strong style="color:#e74c3c;">3</strong>, 5, 4 → A 선택</li>
+          <li>거리의 제곱: <strong style="color:#e74c3c;">9</strong>, 25, 16 → 여전히 A 선택</li>
+          <li>½ × 거리의 제곱: <strong style="color:#e74c3c;">4.5</strong>, 12.5, 8 → 여전히 A 선택</li>
+        </ul>
+        어떤 형태로 비교하든 <strong>최솟값을 주는 길은 똑같이 A</strong>.
+      </div>
+
+      <h4>📌 수학적 이유 — 단조 변환은 argmin을 보존한다</h4>
+
+      <p>핵심 사실: 함수 <code>f(x)</code>가 <strong>단조증가(monotonically increasing)</strong>이면, <code>f(g(x))</code>를 minimize하나 <code>g(x)</code>를 minimize하나 <strong>같은 x</strong>가 답입니다.</p>
+
+      <ul>
+        <li><strong>제곱 (양수 영역)</strong>: x ≥ 0에서 x → x²은 단조증가. 따라서 ‖w‖ ≥ 0이 항상 양수이므로 ‖w‖를 최소화 ↔ ‖w‖²를 최소화 ✓</li>
+        <li><strong>½ 곱하기</strong>: 양의 상수를 곱하는 것도 단조 변환. ½‖w‖²를 최소화 ↔ ‖w‖²를 최소화 ✓</li>
+      </ul>
+
+      <h4>📊 그림으로 보기 — y = x vs y = x² vs y = ½x² (x ≥ 0)</h4>
+
+      <div class="figure">
+        <div class="figure-title">📊 그림 7.5: ‖w‖, ‖w‖², ½‖w‖² 모두 같은 곳(0)에서 최소</div>
+        <svg viewBox="0 0 700 360">
+          <rect x="20" y="20" width="660" height="320" fill="#fdfdfd" stroke="#bdc3c7"/>
+
+          <!-- 좌표축: 원점 (100, 320). x 50px/unit, y 60px/unit -->
+          <line x1="50" y1="320" x2="660" y2="320" stroke="#2c3e50" stroke-width="2"/>
+          <line x1="100" y1="40" x2="100" y2="340" stroke="#2c3e50" stroke-width="2"/>
+          <text x="668" y="325" font-size="13" fill="#2c3e50">‖w‖</text>
+          <text x="80" y="35" font-size="13" fill="#2c3e50">y</text>
+
+          <!-- y = ‖w‖ (선형, 파란색) -->
+          <line x1="100" y1="320" x2="350" y2="20" stroke="#3498db" stroke-width="2.5"/>
+          <text x="355" y="25" font-size="13" fill="#3498db" font-weight="bold">y = ‖w‖</text>
+
+          <!-- y = ‖w‖² (이차, 초록색) -->
+          <path d="M 100,320 Q 125,308 150,260 Q 175,185 200,80 L 212,20"
+                stroke="#27ae60" stroke-width="2.5" fill="none"/>
+          <text x="218" y="50" font-size="13" fill="#27ae60" font-weight="bold">y = ‖w‖²</text>
+
+          <!-- y = ½‖w‖² (이차, 보라색) -->
+          <path d="M 100,320 Q 125,310 150,290 Q 175,250 200,200 Q 225,132 250,50 L 258,20"
+                stroke="#9b59b6" stroke-width="2.5" fill="none"/>
+          <text x="265" y="50" font-size="13" fill="#9b59b6" font-weight="bold">y = ½‖w‖²</text>
+
+          <!-- 공통 최솟값 점 (0, 0) -->
+          <circle cx="100" cy="320" r="7" fill="#e74c3c" stroke="#2c3e50" stroke-width="2"/>
+          <text x="110" y="345" font-size="13" fill="#c0392b" font-weight="bold">★ 셋 다 ‖w‖=0 에서 최소!</text>
+
+          <!-- x축 눈금 -->
+          <line x1="150" y1="316" x2="150" y2="324" stroke="#2c3e50"/>
+          <line x1="200" y1="316" x2="200" y2="324" stroke="#2c3e50"/>
+          <line x1="250" y1="316" x2="250" y2="324" stroke="#2c3e50"/>
+          <line x1="300" y1="316" x2="300" y2="324" stroke="#2c3e50"/>
+          <text x="146" y="338" font-size="11" fill="#666">1</text>
+          <text x="196" y="338" font-size="11" fill="#666">2</text>
+          <text x="246" y="338" font-size="11" fill="#666">3</text>
+          <text x="296" y="338" font-size="11" fill="#666">4</text>
+
+          <!-- 각 함수 위 한 점에서 같은 ‖w‖ 값 비교 (예: ‖w‖=2) -->
+          <line x1="200" y1="320" x2="200" y2="80" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="205" y="100" font-size="11" fill="#7f8c8d">‖w‖=2일 때:</text>
+          <text x="205" y="115" font-size="11" fill="#3498db">‖w‖=2</text>
+          <text x="205" y="130" font-size="11" fill="#27ae60">‖w‖²=4</text>
+          <text x="205" y="145" font-size="11" fill="#9b59b6">½‖w‖²=2</text>
+        </svg>
+        <div class="figure-caption">세 함수 모두 ‖w‖이 커질수록 단조 증가. 따라서 <strong>최솟값을 주는 ‖w‖ 위치는 똑같다</strong> (모두 ‖w‖=0). 값(높이)만 다를 뿐 어디서 최소인지는 같음.</div>
+      </div>
+
+      <h4>🎁 그럼 왜 굳이 ½‖w‖²를 쓸까? — 미분의 마법</h4>
+
+      <div class="key">
+        답: <strong>미분이 깔끔해서</strong>. 그게 전부예요.
+      </div>
+
+      <p>세 가지 후보 함수를 미분해 보면:</p>
+
+      <table>
+        <tr>
+          <th>함수</th>
+          <th>미분 결과</th>
+          <th>예쁜가?</th>
+        </tr>
+        <tr>
+          <td><code>f(w) = ‖w‖</code></td>
+          <td>w / ‖w‖ &nbsp;(분수, ‖w‖=0에서 정의 안 됨)</td>
+          <td style="color:#c0392b;">😖 못생김</td>
+        </tr>
+        <tr>
+          <td><code>f(w) = ‖w‖²</code></td>
+          <td>2w</td>
+          <td style="color:#f39c12;">😐 괜찮음 (계수 2가 거슬림)</td>
+        </tr>
+        <tr>
+          <td><code>f(w) = ½‖w‖²</code></td>
+          <td><strong>w</strong></td>
+          <td style="color:#27ae60;">😍 가장 깔끔!</td>
+        </tr>
+      </table>
+
+      <p>마지막 줄을 자세히 보면 — <code>(½‖w‖²)' = ½ · 2w = w</code>. 1/2과 제곱이 정확히 상쇄되어 미분이 그냥 <code>w</code> 하나로 떨어져요.</p>
+
+      <div class="example">
+        <strong>한 줄 정리:</strong> <strong>"같은 답이 나오는 함수들 중에서 미분이 가장 예쁜 형태를 골랐다"</strong>는 게 ½‖w‖²의 진짜 이유. 답을 바꾸기 위해서가 아니라, 푸는 과정을 깔끔하게 만들기 위해서.
+      </div>
+
+      <div class="quote">
+        💡 SVM뿐 아니라 머신러닝/통계 어디서나 자주 쓰는 트릭입니다 — Linear regression의 MSE도 <code>½ Σ(y − ŷ)²</code>로 ½을 붙여 쓰는 이유가 똑같이 미분의 편의 때문이에요.
+      </div>
+
+    </div>
+  </details>
+
+  <h2 id="sec11">11. Constraints 추가: y<sub>i</sub>(w<sup>T</sup>x<sub>i</sub> − b) ≥ 1 <span class="timestamp">37:41</span></h2>
+
+  <p>"올바른 분류기" 조건은 모든 학습 데이터에 대해 성립해야 하므로 <strong>여러 개의 constraint</strong>를 가집니다.</p>
+
+  <table>
+    <tr>
+      <th>점 위치</th>
+      <th>실제 클래스 y<sub>i</sub></th>
+      <th>요구되는 조건</th>
+    </tr>
+    <tr>
+      <td>위쪽 평행선 위 또는 위쪽</td>
+      <td>+1</td>
+      <td>w<sup>T</sup>x<sub>i</sub> − b ≥ +1</td>
+    </tr>
+    <tr>
+      <td>아래쪽 평행선 위 또는 아래쪽</td>
+      <td>−1</td>
+      <td>w<sup>T</sup>x<sub>i</sub> − b ≤ −1</td>
+    </tr>
+  </table>
+
+  <p>두 조건은 y<sub>i</sub>를 곱해서 하나로 합쳐집니다:</p>
+
+  <div class="formula-block">
+    y<sub>i</sub> (w<sup>T</sup>x<sub>i</sub> − b) ≥ 1, &nbsp;&nbsp; ∀i = 1, ..., N
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 8: Constraints — 모든 점이 올바른 영역에</div>
+    <svg viewBox="0 0 700 320">
+      <rect x="20" y="20" width="660" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+      <!-- 세 평행선 모두 같은 기울기 (-260/420) — 그림 6과 일치 -->
+      <line x1="80" y1="280" x2="500" y2="20" stroke="#3498db" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="180" y1="280" x2="600" y2="20" stroke="#27ae60" stroke-width="3"/>
+      <line x1="280" y1="280" x2="700" y2="20" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,4"/>
+      <!-- Class +1 (모두 +1 평행선 위쪽/왼쪽 영역) -->
+      <circle cx="100" cy="100" r="7" fill="#3498db"/>
+      <circle cx="60" cy="180" r="7" fill="#3498db"/>
+      <circle cx="150" cy="80" r="7" fill="#3498db"/>
+      <circle cx="160" cy="200" r="7" fill="#3498db"/>
+      <!-- Class -1: 반드시 -1 평행선의 오른쪽/아래 영역.
+           -1 line at given y: x = 280 + (280-y) * 420/260 = 280 + 1.615*(280-y)
+           y=100 → line x = 290 + 1.615*180 = 280+291 = 571 → 점은 x>571 이어야
+           y=160 → line x = 280+1.615*120 = 474 → x>474
+           y=200 → line x = 280+1.615*80 = 409 → x>409
+           y=240 → line x = 280+1.615*40 = 345 → x>345 -->
+      <rect x="600" y="100" width="14" height="14" fill="#e74c3c"/>
+      <rect x="560" y="160" width="14" height="14" fill="#e74c3c"/>
+      <rect x="500" y="200" width="14" height="14" fill="#e74c3c"/>
+      <rect x="430" y="240" width="14" height="14" fill="#e74c3c"/>
+      <!-- 라벨 -->
+      <text x="40" y="40" font-size="13" fill="#3498db" font-weight="bold">y=+1 영역: w·x−b ≥ +1 ✓</text>
+      <text x="380" y="290" font-size="13" fill="#e74c3c" font-weight="bold">y=−1 영역: w·x−b ≤ −1 ✓</text>
+    </svg>
+    <div class="figure-caption">모든 점이 올바른 평행선 바깥 쪽에 위치 — 이것이 constraint를 만족하는 상태.</div>
+  </div>
+
+  <h3>최종 최적화 문제 정리</h3>
+
+  <div class="formula-block" style="font-size:1.1em;">
+    <strong>minimize</strong> &nbsp; ½ ‖w‖<sup>2</sup><br>
+    <strong>subject to</strong> &nbsp; y<sub>i</sub>(w<sup>T</sup>x<sub>i</sub> − b) ≥ 1, &nbsp; i = 1, ..., N
+  </div>
+
+  <div class="key">
+    이것이 <strong>Large Margin Classifier</strong>의 정식 문제 정의이다. 다음 주에 SVM으로 확장.
+  </div>
+
+  <h2 id="sec12">12. 제약조건 있는 최적화 입문 — 중학교 예시 <span class="timestamp">43:16</span></h2>
+
+  <p>이전 강의에서는 제약조건 없는 최적화(예: MSE를 최소화)만 다뤘습니다. 이제부터는 제약조건이 붙은 최적화를 다뤄야 합니다.</p>
+
+  <div class="example">
+    <strong>예시 (교수님 필기):</strong> y = x<sup>2</sup> − 2x + 3 의 최솟값을 구하라. 단, x ≥ 3.
+  </div>
+
+  <p>제약조건이 없다면? 미분해서 0이 되는 지점을 찾으면 됩니다:</p>
+  <div class="formula-block">
+    y' = 2x − 2 = 0 &nbsp; → &nbsp; x = 1, &nbsp; y(1) = 1 − 2 + 3 = <strong>2</strong> &nbsp;(전체 최솟값)
+  </div>
+  <p>그런데 x = 1은 <strong>feasible region(x ≥ 3) 밖</strong>입니다. 따라서 제약조건의 경계 x = 3에서 최솟값을 찾아야 합니다:</p>
+  <div class="formula-block">
+    y(3) = 9 − 6 + 3 = <strong>6</strong> &nbsp;(제약하 최솟값) &nbsp; → &nbsp; 답: <strong>(3, 6)</strong>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 9: 제약조건 있는 최적화 — Feasible Region (y = x² − 2x + 3)</div>
+    <svg viewBox="0 0 700 380">
+      <!-- 좌표 시스템: 원점 (100, 340), x축 50px/unit, y축 18px/unit -->
+      <!-- Feasible region (x>=3 영역 음영) -->
+      <rect x="250" y="40" width="400" height="300" fill="#27ae60" fill-opacity="0.10"/>
+
+      <!-- 좌표축 -->
+      <line x1="50" y1="340" x2="660" y2="340" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="100" y1="40" x2="100" y2="360" stroke="#2c3e50" stroke-width="2"/>
+      <text x="668" y="345" font-size="13" fill="#2c3e50">x</text>
+      <text x="90" y="35" font-size="13" fill="#2c3e50">y</text>
+
+      <!-- 포물선 y = x² - 2x + 3, vertex at (1, 2). 18px/unit on y axis -->
+      <!-- x=-1: y=6 → (50, 232); x=0: y=3 → (100, 286); x=1: y=2 → (150, 304); x=2: y=3 → (200, 286);
+           x=3: y=6 → (250, 232); x=4: y=11 → (300, 142); x=5: y=18 → (350, 16) -->
+      <path d="M 50,232 L 75,257 L 100,286 L 125,300 L 150,304 L 175,300 L 200,286 L 225,261 L 250,232 L 275,194 L 300,142 L 325,84 L 350,16"
+            stroke="#3498db" stroke-width="2.5" fill="none"/>
+      <text x="370" y="60" font-size="13" fill="#3498db" font-weight="bold">y = x² − 2x + 3</text>
+
+      <!-- x = 3 제약 -->
+      <line x1="250" y1="40" x2="250" y2="360" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="6,4"/>
+      <text x="258" y="55" font-size="13" fill="#e74c3c" font-weight="bold">x = 3 (제약 경계)</text>
+
+      <!-- Feasible region 라벨 -->
+      <text x="425" y="200" font-size="14" fill="#27ae60" font-weight="bold">Feasible Region (x ≥ 3)</text>
+
+      <!-- Global minimum (x=1, y=2) → (150, 304) - feasible 밖 -->
+      <circle cx="150" cy="304" r="7" fill="#e74c3c" stroke="#2c3e50" stroke-width="2"/>
+      <text x="115" y="328" font-size="12" fill="#c0392b" font-weight="bold">전체 최소 (1, 2)</text>
+      <text x="120" y="343" font-size="11" fill="#c0392b">✗ feasible 밖</text>
+
+      <!-- Constrained minimum (x=3, y=6) → (250, 232) -->
+      <circle cx="250" cy="232" r="8" fill="#27ae60" stroke="#2c3e50" stroke-width="2"/>
+      <text x="262" y="225" font-size="13" fill="#27ae60" font-weight="bold">★ 제약하 최소 (3, 6)</text>
+
+      <!-- x축 눈금/라벨 -->
+      <line x1="150" y1="336" x2="150" y2="344" stroke="#2c3e50" stroke-width="1.5"/>
+      <line x1="250" y1="336" x2="250" y2="344" stroke="#2c3e50" stroke-width="1.5"/>
+      <text x="146" y="358" font-size="11" fill="#666">1</text>
+      <text x="246" y="358" font-size="11" fill="#666">3</text>
+      <text x="96" y="358" font-size="11" fill="#666">0</text>
+
+      <!-- y축 눈금/라벨: y=2, y=6 -->
+      <line x1="96" y1="304" x2="104" y2="304" stroke="#2c3e50" stroke-width="1.5"/>
+      <text x="80" y="308" font-size="11" fill="#666">2</text>
+      <line x1="96" y1="232" x2="104" y2="232" stroke="#2c3e50" stroke-width="1.5"/>
+      <text x="80" y="236" font-size="11" fill="#666">6</text>
+      <line x1="250" y1="232" x2="100" y2="232" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="150" y1="304" x2="100" y2="304" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="3,3"/>
+    </svg>
+    <div class="figure-caption">전체 최소(x=1, y=2)는 feasible region 밖. 따라서 제약조건의 경계(x=3) 위에서 최소를 찾는다 — 답은 (3, 6).</div>
+  </div>
+
+  <div class="key">
+    제약 있는 최적화의 해는 <strong>두 곳 중 하나</strong>에 있다:<br>
+    ① <strong>Global minimum</strong> (제약을 무시한 미분=0 지점, 단 feasible region 안에 있어야 함), 또는<br>
+    ② <strong>제약조건의 경계(boundary)</strong> 위.
+  </div>
+
+  <h2 id="sec13">13. Lagrange Multiplier 도입 <span class="timestamp">47:29</span></h2>
+
+  <p>위의 두 케이스를 통합해서 풀 수 있는 일반적인 방법이 <strong>Lagrange Multiplier(라그랑주 승수법)</strong>입니다.</p>
+
+  <details class="toggle-section">
+    <summary>🎓 처음 듣는 개념이라면 — Lagrange Multiplier 처음부터 차근차근 (클릭하여 펼치기)</summary>
+    <div class="toggle-body">
+
+      <p>"라그랑주 승수법"이라는 말이 어렵게 느껴지죠? 이름이 무서울 뿐, 아이디어 자체는 단순합니다. <strong>5단계로 차근차근</strong> 풀어볼게요.</p>
+
+      <h4>🌟 1단계 — 왜 새로운 방법이 필요한가?</h4>
+
+      <p>지금까지 배운 최적화는 <strong>제약 없는 최적화</strong>였어요. 예: "y = x² + 3x − 2의 최솟값?" → 그냥 미분해서 0 되는 지점만 찾으면 끝.</p>
+
+      <p>그런데 인생에는 <strong>제약</strong>이 많죠:</p>
+
+      <div class="example">
+        <strong>일상 비유:</strong>
+        <ul>
+          <li>"용돈 1만원으로 가장 든든한 점심" → 예산 제약 (총합 ≤ 10000)</li>
+          <li>"100m 울타리로 가장 큰 정사각형 정원" → 둘레 제약 (2(w+l) = 100)</li>
+          <li>"몸무게 70kg 유지하며 가장 빠른 마라톤" → 체중 제약</li>
+        </ul>
+      </div>
+
+      <p><strong>문제는</strong>, 제약이 있을 때 "그냥 미분해서 0" 방식이 안 통한다는 거예요.</p>
+
+      <div class="warning">
+        예: minimize x² 에서 x ≥ 1 제약. 미분 = 2x = 0 → x = 0이지만, x = 0은 제약 위반! 진짜 답은 경계 x = 1에서 답: f(1) = 1.
+      </div>
+
+      <h4>🌟 2단계 — 순진한 첫 시도: "대입법"</h4>
+
+      <p>가장 단순한 아이디어: <strong>제약식을 한 변수에 대해 풀어서 목적함수에 대입</strong>하는 것.</p>
+
+      <div class="example">
+        <strong>정원 문제:</strong> 100m 울타리로 직사각형 정원의 면적을 최대로!
+        <ul>
+          <li>변수: 가로 w, 세로 l</li>
+          <li>목적: maximize A = w · l</li>
+          <li>제약: 2(w + l) = 100, 즉 w + l = 50</li>
+        </ul>
+        <strong>대입법으로 풀기:</strong>
+        <ol>
+          <li>제약식에서 l = 50 − w</li>
+          <li>목적함수에 대입: A(w) = w(50 − w) = 50w − w²</li>
+          <li>미분: dA/dw = 50 − 2w = 0 → <strong>w = 25</strong></li>
+          <li>l = 50 − 25 = 25 → <strong>정사각형!</strong> A = 625</li>
+        </ol>
+      </div>
+
+      <p>대입법은 단순한 경우엔 잘 통합니다. 그런데 <strong>제약식이 복잡해지면 한 변수로 풀기가 어려워져요</strong>. 더 일반적인 방법이 필요합니다.</p>
+
+      <h4>🌟 3단계 — 기하학적 직관 (이게 핵심!)</h4>
+
+      <p>다음 문제를 그림으로 생각해 봅시다:</p>
+
+      <div class="example">
+        <strong>예시 문제:</strong> minimize f(x, y) = x² + y² &nbsp; subject to &nbsp; x + y = 1
+        <br>(원점에서 가장 가까운, 직선 x+y=1 위의 점은?)
+      </div>
+
+      <p>두 가지를 한 그림에 그립니다:</p>
+
+      <ul>
+        <li><strong>목적함수의 등치선 (level curves)</strong>: f(x, y) = c 인 곡선들. 여기서는 원점 중심의 <strong>동심원들</strong>. (원이 클수록 f 값이 큼)</li>
+        <li><strong>제약 곡선</strong>: g(x, y) = 0 인 곡선. 여기서는 직선 x + y = 1.</li>
+      </ul>
+
+      <div class="figure">
+        <div class="figure-title">📊 그림 10.5: 등치선이 제약과 "접하는" 곳이 최적점</div>
+        <svg viewBox="0 0 700 380">
+          <rect x="20" y="20" width="660" height="340" fill="#fdfdfd" stroke="#bdc3c7"/>
+
+          <!-- 좌표축: 원점 (350, 200), 80px = 1 unit -->
+          <line x1="50" y1="200" x2="650" y2="200" stroke="#2c3e50" stroke-width="1.5"/>
+          <line x1="350" y1="40" x2="350" y2="360" stroke="#2c3e50" stroke-width="1.5"/>
+          <text x="660" y="205" font-size="13" fill="#2c3e50">x</text>
+          <text x="340" y="35" font-size="13" fill="#2c3e50">y</text>
+
+          <!-- 동심원 (등치선): 작은 원부터 큰 원까지 -->
+          <!-- 해 (1/2, 1/2)에서 f = 1/2, 반지름 = √(1/2) ≈ 0.707, 80px·0.707 = 56.6 -->
+          <circle cx="350" cy="200" r="40" fill="none" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,2"/>
+          <circle cx="350" cy="200" r="57" fill="none" stroke="#9b59b6" stroke-width="2" stroke-dasharray="3,2"/>
+          <circle cx="350" cy="200" r="80" fill="none" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,2"/>
+          <circle cx="350" cy="200" r="120" fill="none" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,2"/>
+          <circle cx="350" cy="200" r="160" fill="none" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="500" y="195" font-size="11" fill="#7f8c8d">f = c (등치원)</text>
+          <text x="245" y="248" font-size="11" fill="#9b59b6" font-weight="bold">접하는 등치선 (f = ½)</text>
+
+          <!-- 제약 직선 x + y = 1: y = 1 - x.
+               (x=-3, y=4) → screen (350-240, 200-320) = (110, -120) — 화면 위
+               (x=4, y=-3) → screen (350+320, 200+240) = (670, 440) — 화면 아래
+               화면 안쪽: x=-2~3 정도. (-2,3) → (190, -40) (3,-2) → (590, 360). 살짝 밖.
+               안전하게 (-1.5, 2.5) → (230, 0); (2.5, -1.5) → (550, 320) 사용 -->
+          <line x1="230" y1="0" x2="550" y2="320" stroke="#e74c3c" stroke-width="2.5"/>
+          <text x="555" y="325" font-size="13" fill="#e74c3c" font-weight="bold">x + y = 1 (제약)</text>
+
+          <!-- 해 (1/2, 1/2) → screen (350+40, 200-40) = (390, 160) -->
+          <circle cx="390" cy="160" r="8" fill="#27ae60" stroke="#2c3e50" stroke-width="2"/>
+          <text x="400" y="155" font-size="14" fill="#27ae60" font-weight="bold">★ 해 (½, ½)</text>
+
+          <!-- ∇f at solution: 원점에서 (1/2, 1/2) 방향. SVG: (40, -40) 방향 -->
+          <defs>
+            <marker id="arr_grad_f" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+              <polygon points="0 0, 10 3, 0 6" fill="#9b59b6"/>
+            </marker>
+            <marker id="arr_grad_g" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+              <polygon points="0 0, 10 3, 0 6" fill="#e67e22"/>
+            </marker>
+          </defs>
+          <!-- ∇f at (1/2, 1/2) = (1, 1) → 30px 길이 in (1,1)/sqrt(2) direction -->
+          <line x1="390" y1="160" x2="411" y2="139" stroke="#9b59b6" stroke-width="3" marker-end="url(#arr_grad_f)"/>
+          <text x="415" y="138" font-size="13" fill="#9b59b6" font-weight="bold">∇f</text>
+
+          <!-- ∇g = (1, 1) at any point on the line — 동일 방향. 30px in (1,1) direction, 살짝 위치 다르게 -->
+          <line x1="390" y1="160" x2="425" y2="125" stroke="#e67e22" stroke-width="3" marker-end="url(#arr_grad_g)" stroke-dasharray="2,2"/>
+          <text x="430" y="120" font-size="13" fill="#e67e22" font-weight="bold">∇g</text>
+
+          <!-- 두 gradient가 평행하다는 메시지 -->
+          <text x="430" y="195" font-size="12" fill="#34495e" font-style="italic">∇f ∥ ∇g (평행!)</text>
+
+          <!-- 원점 -->
+          <circle cx="350" cy="200" r="3" fill="#7f8c8d"/>
+          <text x="357" y="220" font-size="10" fill="#7f8c8d">원점 (0,0)</text>
+
+          <!-- 비교: 다른 점 (1, 0) at screen (430, 200) — 직선 위지만 더 큰 등치선 -->
+          <circle cx="430" cy="200" r="5" fill="#7f8c8d" opacity="0.6"/>
+          <text x="438" y="215" font-size="11" fill="#7f8c8d">(1,0): f=1 (더 큼 ✗)</text>
+
+          <circle cx="350" cy="120" r="5" fill="#7f8c8d" opacity="0.6"/>
+          <text x="290" y="115" font-size="11" fill="#7f8c8d">(0,1): f=1 (더 큼 ✗)</text>
+        </svg>
+        <div class="figure-caption">동심원 = 목적함수 등치선. 빨간 직선 = 제약. <strong>제약 직선과 가장 작은 등치원이 만나는 점</strong>이 답. 그 지점에서 두 곡선은 <strong>접하고</strong>, gradient (∇f, ∇g)는 <strong>같은 방향</strong>이다.</div>
+      </div>
+
+      <div class="key">
+        <strong>핵심 직관 (한 줄):</strong> 제약 곡선 위를 걸어가며 등치선을 가로지르면 f가 변한다. 더 이상 작은 등치선과 만나지 못하는 곳이 최소점 — 거기서 등치선과 제약이 <strong>접한다</strong>(tangent).
+      </div>
+
+      <h4>🌟 4단계 — "접한다 = gradient가 평행하다"</h4>
+
+      <p>"접한다(tangent)"는 직관을 수학으로 옮기면:</p>
+
+      <ul>
+        <li>두 곡선이 한 점에서 접한다 → 그 점에서 <strong>두 곡선의 접선 방향이 같다</strong>.</li>
+        <li>접선 방향이 같다 → <strong>법선(normal) 방향도 같다</strong>.</li>
+        <li>등치선의 법선 = <strong>∇f</strong> (목적함수의 gradient)</li>
+        <li>제약 곡선의 법선 = <strong>∇g</strong> (제약함수의 gradient)</li>
+      </ul>
+
+      <p>따라서 최적점에서:</p>
+
+      <div class="formula-block" style="font-size:1.1em;">
+        <strong>∇f = λ · ∇g</strong> &nbsp;&nbsp; (어떤 비례상수 λ가 존재함)
+      </div>
+
+      <p>이 λ가 바로 <strong>Lagrange multiplier(라그랑주 승수)</strong>입니다. 두 gradient가 같은 방향이지만 길이가 다를 수 있으니 비례상수가 필요한 거예요.</p>
+
+      <h4>🌟 5단계 — 마법 같은 트릭: Lagrangian 함수</h4>
+
+      <p>여기까지 오면 우리는 두 가지 조건이 동시에 성립해야 함을 알았습니다:</p>
+
+      <ol>
+        <li><strong>∇f = λ∇g</strong> (gradient 평행)</li>
+        <li><strong>g(x) = 0</strong> (제약 만족)</li>
+      </ol>
+
+      <h5>🔍 잠깐 — "L = f − λg" 식이 어디서 나왔지?</h5>
+
+      <p>대부분 책이 이 식을 마법처럼 던져주는데, 사실은 <strong>위 두 조건을 만들어낼 수 있는 함수를 역으로 디자인</strong>한 결과예요. 차근차근 따라가 봅시다.</p>
+
+      <h5>💭 질문: "한 함수의 gradient = 0이 두 조건을 동시에 만들 수 있나?"</h5>
+
+      <p>비제약 최적화는 <code>∂함수/∂변수 = 0</code> 한 줄로 풀려요. 우리도 그렇게 풀고 싶어요. 그럼 <strong>변수가 두 개</strong>인 어떤 함수 <code>L'(x, λ)</code> 를 만들어서:</p>
+
+      <ul>
+        <li><code>∂L'/∂x = 0</code> → 조건 ① <code>∇f = λ∇g</code> 가 나오고</li>
+        <li><code>∂L'/∂λ = 0</code> → 조건 ② <code>g(x) = 0</code> 가 나오면</li>
+      </ul>
+
+      <p>완벽하겠죠? 이런 함수를 어떻게 만들까?</p>
+
+      <h5>🛠️ 역공학 — 미분 결과부터 거꾸로 적분하기</h5>
+
+      <p><strong>조건 ①을 재배치:</strong></p>
+      <div class="formula-block">
+        ∇f = λ∇g &nbsp;&nbsp; ↔ &nbsp;&nbsp; <span style="color:#f1c40f;">∇f − λ∇g = 0</span>
+      </div>
+
+      <p>이 식의 좌변 <code>∇f − λ∇g</code>를 보고 묻습니다: <strong>"이게 어떤 함수를 x로 미분한 결과 같이 생겼는데?"</strong></p>
+
+      <p>x로 미분해서 <code>∇f</code>를 주는 함수는 <code>f(x)</code>. x로 미분해서 <code>−λ∇g</code>를 주는 함수는 <code>−λ·g(x)</code> (λ는 x와 무관한 상수처럼 취급). 더해서:</p>
+
+      <div class="formula-block">
+        <span style="color:#9b59b6;">L'(x, λ) = f(x) − λ · g(x)</span> &nbsp;&nbsp; → &nbsp; ∂L'/∂x = ∇f − λ∇g ✓
+      </div>
+
+      <p>이제 이 <strong>같은 함수</strong>를 λ로도 편미분 해봅시다 — 조건 ②가 나오나?</p>
+
+      <div class="formula-block">
+        ∂L'/∂λ = ∂/∂λ [f(x) − λ·g(x)] = <strong style="color:#f1c40f;">−g(x)</strong>
+      </div>
+
+      <p>그래서 <code>∂L'/∂λ = 0</code> ↔ <code>−g(x) = 0</code> ↔ <code>g(x) = 0</code> &nbsp;= 조건 ② ✓</p>
+
+      <div class="key">
+        <strong>핵심:</strong> <code>L' = f − λg</code> 는 우연이나 마법이 아니라 — <strong>"조건 ①을 x 편미분에서, 조건 ②를 λ 편미분에서 자동으로 토해내는 함수를 역으로 만들어낸" 결과</strong>입니다. λ를 그냥 또 하나의 변수처럼 다루면 두 조건이 한 함수의 gradient = 0 으로 합쳐지는 거예요.
+      </div>
+
+      <h5>🎁 정리: Lagrangian 함수</h5>
+
+      <div class="formula-block" style="font-size:1.2em;">
+        <strong>L(x, λ) = f(x) − λ · g(x)</strong>
+      </div>
+
+      <p>이 새 함수 <code>L</code>을 그냥 일반 비제약 최적화처럼 미분해서 = 0 하면, <strong>두 조건이 자동으로 나옵니다</strong>:</p>
+
+      <div class="formula-block" style="text-align:left; padding:18px 25px;">
+        ∂L/∂x = ∇f − λ∇g = 0 &nbsp;&nbsp; → &nbsp; <span style="color:#27ae60;">∇f = λ∇g ✓</span> (조건 1)<br>
+        ∂L/∂λ = −g(x) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 0 &nbsp;&nbsp; → &nbsp; <span style="color:#27ae60;">g(x) = 0 ✓</span> (조건 2)
+      </div>
+
+      <div class="key">
+        <strong>🪄 진짜 신기한 점:</strong> "제약 있는 최적화"가 "Lagrangian의 <em>제약 없는</em> 최적화"로 바뀌었어요! 그냥 ∂/∂x = 0과 ∂/∂λ = 0을 연립으로 풀면 됩니다.
+      </div>
+
+      <h5>± 부호 컨벤션 — 왜 어떤 책은 +λg, 어떤 책은 −λg?</h5>
+
+      <p>다른 책이나 자료에서 <code>L = f + λg</code>로 쓰는 걸 보고 헷갈렸을 수도 있어요. <strong>둘 다 맞아요</strong> — 단지 부호 컨벤션 차이입니다:</p>
+
+      <table>
+        <tr>
+          <th>경우</th>
+          <th>Lagrangian 형태</th>
+          <th>이유</th>
+        </tr>
+        <tr>
+          <td>min f, &nbsp; g(x) = 0 또는 g(x) ≥ 0</td>
+          <td><code>L = f − λg</code></td>
+          <td>제약을 위반(g &lt; 0)하면 −λ·(음수)=양수 추가 → 페널티</td>
+        </tr>
+        <tr>
+          <td>max f, &nbsp; g(x) = 0 또는 g(x) ≥ 0</td>
+          <td><code>L = f + λg</code></td>
+          <td>제약을 만족할수록 보너스 더하기 (max를 더 키우려고)</td>
+        </tr>
+      </table>
+
+      <p>등식 제약 <code>g(x) = 0</code>에서는 <strong>부호가 어느 쪽이든 풀이 결과가 같아요</strong> (λ가 음수 나오면 그게 실제 답). 부등식에서는 부호 컨벤션이 λ ≥ 0 조건과 맞아야 의미가 있어요.</p>
+
+      <h4>🌟 구체 예시 — 끝까지 풀어보기</h4>
+
+      <div class="example">
+        <strong>문제:</strong> minimize f(x, y) = x² + y² &nbsp; subject to &nbsp; g(x, y) = x + y − 1 = 0
+      </div>
+
+      <p><strong>Step 1.</strong> Lagrangian 만들기:</p>
+      <div class="formula-block">
+        L(x, y, λ) = x² + y² − λ(x + y − 1)
+      </div>
+
+      <p><strong>Step 2.</strong> 세 변수로 편미분 = 0:</p>
+      <div class="formula-block" style="text-align:left; padding:18px 25px;">
+        ∂L/∂x = 2x − λ = 0 &nbsp;&nbsp; → &nbsp; x = λ/2<br>
+        ∂L/∂y = 2y − λ = 0 &nbsp;&nbsp; → &nbsp; y = λ/2<br>
+        ∂L/∂λ = −(x + y − 1) = 0 &nbsp;&nbsp; → &nbsp; x + y = 1
+      </div>
+
+      <p><strong>Step 3.</strong> 연립으로 풀기:</p>
+      <ul>
+        <li>x = y = λ/2 (위 두 식에서)</li>
+        <li>x + y = 1 → λ/2 + λ/2 = 1 → <strong>λ = 1</strong></li>
+        <li>따라서 <strong>x = y = 1/2</strong></li>
+      </ul>
+
+      <div class="formula-block" style="font-size:1.15em;">
+        <strong>해: (½, ½)</strong>, &nbsp; f<sub>min</sub> = ½, &nbsp; λ = 1
+      </div>
+
+      <p>그림에서 본 직관(직선 x+y=1과 가장 작은 원이 접하는 점)과 정확히 일치하죠!</p>
+
+      <h4>📋 요약 — 외워야 할 것</h4>
+
+      <table>
+        <tr>
+          <th>단계</th>
+          <th>해야 할 일</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Lagrangian 작성: <code>L = f − λg</code> (또는 + λg)</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>모든 변수로 편미분 = 0 식 만들기</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>식들을 연립으로 풀어서 (x*, λ*) 찾기</td>
+        </tr>
+      </table>
+
+      <div class="quote">
+        <strong>한 줄 핵심:</strong> 제약 있는 문제 → Lagrangian이라는 새 함수로 바꾸면 제약 없는 문제처럼 풀린다. ∇f가 ∇g와 평행해야 한다는 기하학적 사실을 식 한 줄(L = f − λg)에 우아하게 인코딩한 트릭.
+      </div>
+
+      <h4>🌉 보너스 — 등식(=)에서 부등식(≥)으로: 교수님 필기와의 연결</h4>
+
+      <p>여기까지 읽었으면 한 가지 의문이 생길 수 있어요:<br>
+      <strong>"교수님 필기에는 <code>g(x) ≥ 0</code> 처럼 부등식이고, 케이스 ①·②로 나뉘던데, 위 설명은 등식 <code>g(x) = 0</code>이네?"</strong></p>
+
+      <div class="key">
+        정답: 위 5단계 설명은 <strong>입문용 (등식 버전)</strong>이고, 교수님 필기는 <strong>SVM에 직접 쓰이는 (부등식 버전 = KKT 조건)</strong>입니다. 같은 아이디어인데 제약 모양이 달라요. 부등식이 더 일반적이고, 등식은 그 특수 케이스.
+      </div>
+
+      <h5>📊 한눈에 비교</h5>
+
+      <table>
+        <tr>
+          <th>구분</th>
+          <th>등식 제약 (위 토글 설명)</th>
+          <th>부등식 제약 (교수님 필기 = KKT)</th>
+        </tr>
+        <tr>
+          <td>제약 형태</td>
+          <td><code>g(x) = 0</code> (곡선 위만)</td>
+          <td><code>g(x) ≥ 0</code> (영역 안)</td>
+        </tr>
+        <tr>
+          <td>Feasible region</td>
+          <td>1차원 곡선 (선)</td>
+          <td>2차원 영역 (면)</td>
+        </tr>
+        <tr>
+          <td>케이스 수</td>
+          <td>1개</td>
+          <td><strong>2개</strong> (inactive / active)</td>
+        </tr>
+        <tr>
+          <td>λ 부호</td>
+          <td>자유 (음수도 OK)</td>
+          <td><strong>λ ≥ 0</strong> 강제</td>
+        </tr>
+        <tr>
+          <td>추가 조건</td>
+          <td>없음</td>
+          <td><strong>λ · g(x*) = 0</strong> (complementary slackness)</td>
+        </tr>
+        <tr>
+          <td>대표 예시</td>
+          <td>"직선 위에서 가장 가까운 점"</td>
+          <td>"영역 안에서 가장 작은 값" / SVM</td>
+        </tr>
+      </table>
+
+      <h5>🎨 직관 — 곡선에서 영역으로 자유도가 커진다</h5>
+
+      <div class="example">
+        <strong>등식 (위 예시):</strong> "직선 x + y = 1 <em>위에서</em> 원점에 가장 가까운 점"<br>
+        → 답은 <strong>무조건 직선 위</strong>. 선택의 여지 없음.<br><br>
+        <strong>부등식 (KKT):</strong> "직선 x + y ≥ 1 <em>영역 안에서</em> 원점에 가장 가까운 점"<br>
+        → 답이 <strong>두 가지 시나리오로 갈림</strong>:
+        <ul>
+          <li>원점이 영역 <strong>안</strong>에 있으면? → 그냥 원점 (제약 무시 가능)</li>
+          <li>원점이 영역 <strong>밖</strong>에 있으면? → 경계까지 끌려옴</li>
+        </ul>
+      </div>
+
+      <div class="figure">
+        <div class="figure-title">📊 그림 10.6: 등식 vs 부등식 제약 — feasible 영역 비교</div>
+        <svg viewBox="0 0 800 360">
+          <rect x="20" y="20" width="760" height="320" fill="#fdfdfd" stroke="#bdc3c7"/>
+
+          <!-- 왼쪽 패널: 등식 제약 -->
+          <text x="200" y="40" text-anchor="middle" font-weight="bold" fill="#2c3e50" font-size="14">등식: g(x) = 0</text>
+
+          <!-- 좌측 좌표축. 원점 (200, 200) -->
+          <line x1="60" y1="200" x2="380" y2="200" stroke="#2c3e50" stroke-width="1.2"/>
+          <line x1="200" y1="60" x2="200" y2="340" stroke="#2c3e50" stroke-width="1.2"/>
+
+          <!-- 직선 x+y=1: 60px = 1 unit; (-2.3,3.3)→(62, 4); (3.3,-2.3)→(398, 338) — 화면 안 -->
+          <line x1="62" y1="4" x2="398" y2="338" stroke="#e74c3c" stroke-width="3"/>
+          <text x="290" y="330" font-size="12" fill="#e74c3c" font-weight="bold">x+y = 1</text>
+
+          <!-- Feasible region = 직선 자체 -->
+          <text x="200" y="55" text-anchor="middle" font-size="11" fill="#e74c3c">feasible = 직선 위만</text>
+
+          <!-- 해 (1/2, 1/2) → (230, 170) -->
+          <circle cx="230" cy="170" r="7" fill="#27ae60" stroke="#2c3e50" stroke-width="2"/>
+          <text x="240" y="165" font-size="12" fill="#27ae60" font-weight="bold">해 (½,½)</text>
+
+          <!-- 동심원 -->
+          <circle cx="200" cy="200" r="42" fill="none" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <circle cx="200" cy="200" r="80" fill="none" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- 원점 -->
+          <circle cx="200" cy="200" r="3" fill="#7f8c8d"/>
+          <text x="205" y="217" font-size="10" fill="#7f8c8d">(0,0)</text>
+
+          <!-- 분리선 -->
+          <line x1="400" y1="40" x2="400" y2="340" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="4,4"/>
+
+          <!-- 오른쪽 패널: 부등식 제약 -->
+          <text x="600" y="40" text-anchor="middle" font-weight="bold" fill="#2c3e50" font-size="14">부등식: g(x) ≥ 0</text>
+
+          <!-- 우측 좌표축. 원점 (600, 200) -->
+          <line x1="460" y1="200" x2="780" y2="200" stroke="#2c3e50" stroke-width="1.2"/>
+          <line x1="600" y1="60" x2="600" y2="340" stroke="#2c3e50" stroke-width="1.2"/>
+
+          <!-- 직선 x+y=1: 60px = 1 unit; (600, 200)이 원점 -->
+          <line x1="462" y1="4" x2="780" y2="322" stroke="#e74c3c" stroke-width="3"/>
+
+          <!-- Feasible region = 직선의 위쪽 영역 (오른쪽 위) — 음영 -->
+          <polygon points="462,4 780,322 780,40 462,40" fill="#27ae60" fill-opacity="0.12"/>
+          <text x="700" y="120" font-size="12" fill="#27ae60" font-weight="bold">feasible 영역</text>
+          <text x="700" y="135" font-size="11" fill="#27ae60">x+y ≥ 1</text>
+
+          <!-- 해 (1/2, 1/2) → (630, 170) — 경계 위 -->
+          <circle cx="630" cy="170" r="7" fill="#27ae60" stroke="#2c3e50" stroke-width="2"/>
+          <text x="638" y="155" font-size="12" fill="#27ae60" font-weight="bold">해 (½,½)</text>
+          <text x="638" y="170" font-size="10" fill="#27ae60">★ 경계 위 (Case ②)</text>
+
+          <!-- 동심원 (등치선) -->
+          <circle cx="600" cy="200" r="42" fill="none" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <circle cx="600" cy="200" r="80" fill="none" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- 원점 -->
+          <circle cx="600" cy="200" r="3" fill="#7f8c8d"/>
+          <text x="603" y="217" font-size="10" fill="#7f8c8d">(0,0) — feasible 밖!</text>
+
+          <!-- 추가: 가상으로 만약 원점이 feasible 안이라면? 작은 다이어그램 -->
+          <text x="490" y="280" font-size="11" fill="#7f8c8d" font-style="italic">※ 만약 원점이 feasible 안이면</text>
+          <text x="490" y="295" font-size="11" fill="#7f8c8d" font-style="italic">→ 원점이 답 (Case ①, 제약 무시)</text>
+        </svg>
+        <div class="figure-caption">왼쪽 (등식): 답은 무조건 직선 위. 오른쪽 (부등식): feasible region이 영역으로 넓어짐. 이번 예시는 원점이 영역 밖이라 답이 경계로 밀림 (Case ②). 만약 원점이 영역 안이면 그냥 원점이 답 (Case ①).</div>
+      </div>
+
+      <h5>🎯 두 시나리오 — 부등식이 만드는 분기</h5>
+
+      <table>
+        <tr>
+          <th></th>
+          <th>Case ① <span style="color:#27ae60;">inactive</span> (제약 안 묶임)</th>
+          <th>Case ② <span style="color:#e74c3c;">active</span> (제약이 묶음)</th>
+        </tr>
+        <tr>
+          <td><strong>상황</strong></td>
+          <td>진짜 최솟값이 feasible 안에 있음</td>
+          <td>진짜 최솟값이 feasible 밖, boundary로 끌려옴</td>
+        </tr>
+        <tr>
+          <td><strong>풀이</strong></td>
+          <td>그냥 ∇f = 0 (제약 무시)</td>
+          <td>등식 Lagrange와 동일: ∇f = λ∇g, g(x) = 0</td>
+        </tr>
+        <tr>
+          <td><strong>λ 값</strong></td>
+          <td>λ = 0 (제약이 안 작동하니 비례상수도 0)</td>
+          <td>λ &gt; 0</td>
+        </tr>
+        <tr>
+          <td><strong>g(x*) 값</strong></td>
+          <td>g(x*) &gt; 0 (영역 안쪽)</td>
+          <td>g(x*) = 0 (boundary)</td>
+        </tr>
+      </table>
+
+      <h5>🪄 마법의 한 줄: λ · g(x*) = 0 (Complementary Slackness)</h5>
+
+      <p>위 두 케이스를 <strong>한 줄의 식</strong>으로 우아하게 통합하는 게 KKT의 백미예요:</p>
+
+      <div class="formula-block" style="font-size:1.2em;">
+        <strong>λ · g(x*) = 0</strong>
+      </div>
+
+      <p>이 식이 강제하는 것: <strong>λ와 g(x*) 둘 중 적어도 하나는 0이어야 한다</strong>.</p>
+
+      <ul>
+        <li>λ = 0 → 제약이 inactive (Case ①)</li>
+        <li>g(x*) = 0 → boundary 위 (Case ②)</li>
+        <li>둘 다 0이어도 OK</li>
+      </ul>
+
+      <div class="example">
+        <strong>왜 이게 똑똑한가?</strong> "두 케이스 중 어느 쪽이든 만족"이라는 분기 로직을 풀이 과정에 직접 끼워넣지 않고, **하나의 등식**으로 자동 인코딩. 그래서 KKT 조건은 그냥 식 4개(stationarity, primal feasibility, dual feasibility, complementary slackness)로 모든 케이스를 커버합니다.
+      </div>
+
+      <h5>🔗 SVM과의 연결</h5>
+
+      <p>드디어 SVM으로 돌아옵시다. SVM의 제약은:</p>
+
+      <div class="formula-block">
+        y<sub>i</sub>(w<sup>T</sup>x<sub>i</sub> − b) ≥ 1 &nbsp;&nbsp; ↔ &nbsp;&nbsp; g<sub>i</sub>(w, b) = y<sub>i</sub>(w<sup>T</sup>x<sub>i</sub> − b) − 1 ≥ 0
+      </div>
+
+      <p>이건 명백히 <strong>부등식</strong>이라 KKT가 필요해요. 그리고 데이터 점마다 각각 제약이 하나씩 → λ<sub>i</sub>도 점마다 하나. KKT의 complementary slackness는:</p>
+
+      <div class="formula-block" style="font-size:1.1em;">
+        λ<sub>i</sub> · [y<sub>i</sub>(w<sup>T</sup>x<sub>i</sub> − b) − 1] = 0, &nbsp; ∀i
+      </div>
+
+      <p>이게 SVM의 핵심 통찰을 만들어내요:</p>
+
+      <ul>
+        <li><strong>점이 평행선 위 (= boundary)</strong>: g<sub>i</sub> = 0 → λ<sub>i</sub> &gt; 0 가능 → 이 점이 <strong>support vector</strong>!</li>
+        <li><strong>점이 평행선 밖 (안전지대)</strong>: g<sub>i</sub> &gt; 0 → λ<sub>i</sub> = 0 강제 → 이 점은 <strong>해에 영향 없음</strong>!</li>
+      </ul>
+
+      <div class="key">
+        <strong>그래서 "support vectors"라는 이름이 붙음:</strong> 평행선 위에 정확히 놓인 점들만 λ &gt; 0이라 SVM의 해 (w, b) 계산에 기여하고, 나머지 점들은 모두 영향 없음. 데이터가 100만 개여도 support vector 몇 개만이 실제로 분류기를 결정합니다. 이게 KKT 조건이 SVM에 주는 가장 큰 선물.
+      </div>
+
+      <h5>📋 최종 정리 — 둘을 한 화면에</h5>
+
+      <div class="formula-block" style="text-align:left; padding:18px 25px;">
+        <strong style="color:#3498db;">[등식 Lagrange]</strong> &nbsp; min f(x) s.t. g(x) = 0<br>
+        &nbsp;&nbsp;&nbsp; ① ∇f = λ∇g<br>
+        &nbsp;&nbsp;&nbsp; ② g(x) = 0<br><br>
+        <strong style="color:#e74c3c;">[부등식 KKT]</strong> &nbsp; min f(x) s.t. g(x) ≥ 0<br>
+        &nbsp;&nbsp;&nbsp; ① ∇f = λ∇g &nbsp; <span style="color:#9b59b6;">(stationarity, 동일)</span><br>
+        &nbsp;&nbsp;&nbsp; ② g(x) ≥ 0 &nbsp; <span style="color:#9b59b6;">(primal feasibility, 등호 → 부등호로 완화)</span><br>
+        &nbsp;&nbsp;&nbsp; ③ λ ≥ 0 &nbsp; <span style="color:#9b59b6;">(dual feasibility, 신규!)</span><br>
+        &nbsp;&nbsp;&nbsp; ④ λ · g(x) = 0 &nbsp; <span style="color:#9b59b6;">(complementary slackness, 신규!)</span>
+      </div>
+
+      <div class="quote">
+        💎 한 줄 핵심: <strong>"등식 Lagrange의 ②번을 ≥로 풀고, 대신 ③·④번 두 줄을 추가하면 KKT가 된다"</strong> — 그게 두 버전의 정확한 관계.
+      </div>
+
+    </div>
+  </details>
+
+  <h3>일반 setting (교수님 필기 그대로)</h3>
+
+  <p>일반적으로 다음 문제를 풀고자 합니다:</p>
+
+  <div class="formula-block">
+    optimize &nbsp; L(x) &nbsp;&nbsp; with a constraint &nbsp; g(x)<br>
+    e.g., &nbsp; max L(x) &nbsp; s.t. &nbsp; g(x) ≥ 0
+  </div>
+
+  <p>(제약은 부호를 바꿔서 항상 ≥ 0 형태로 통일.)</p>
+
+  <h3>새 objective function 정의</h3>
+
+  <p>다음과 같이 두 함수를 결합한 새 objective <strong>L'</strong>을 정의합니다:</p>
+
+  <div class="formula-block" style="font-size:1.1em;">
+    L'(x) = L(x) + λ · g(x) &nbsp;&nbsp; <span style="color:#9b59b6;">← λ: Lagrange multiplier</span>
+  </div>
+
+  <ul>
+    <li><strong>maximize</strong> 문제에서는 <code>+ λ g(x)</code>로 결합.</li>
+    <li><strong>minimize</strong> 문제에서는 <code>− λ g(x)</code>로 결합.</li>
+    <li><code>λ ≥ 0</code> 조건 (dual feasibility).</li>
+  </ul>
+
+  <h3>L'을 미분해서 0인 지점 찾기</h3>
+
+  <p>새 objective L'을 그냥 평소처럼 미분해서 0이 되는 지점을 찾으면 됩니다:</p>
+
+  <div class="formula-block" style="font-size:1.1em;">
+    <span style="color:#f1c40f;">dL'(x)/dx</span> = dL(x)/dx + λ · dg(x)/dx = 0
+  </div>
+
+  <div class="key">
+    <strong>핵심 통찰 (교수님 인용):</strong> "면접에서 누가 물어보면 — Lagrange Multiplier를 도입을 해서 새롭게 objective function을 디자인합니다. 핵심 아이디어는 Lagrange multiplier로 constraint function이랑 원래 objective function을 결합하는 것."
+  </div>
+
+  <h2 id="sec14">14. 두 가지 케이스 — Global Optimum vs Boundary <span class="timestamp">50:08</span></h2>
+
+  <p>해는 두 케이스 중 하나에 속합니다 (KKT 조건과 연결됨):</p>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 10: Lagrange Multiplier — 두 케이스 분기</div>
+    <svg viewBox="0 0 800 320">
+      <!-- 시작 박스 -->
+      <rect x="300" y="20" width="200" height="50" fill="#3498db" rx="8"/>
+      <text x="400" y="50" text-anchor="middle" fill="white" font-weight="bold" font-size="14">L'(x, λ) = L(x) ± λ·g(x)</text>
+      <!-- 화살표 -->
+      <defs>
+        <marker id="arr4" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#2c3e50"/>
+        </marker>
+      </defs>
+      <line x1="380" y1="70" x2="200" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr4)"/>
+      <line x1="420" y1="70" x2="600" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr4)"/>
+
+      <!-- Case 1: Global -->
+      <rect x="40" y="130" width="340" height="160" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+      <text x="210" y="155" text-anchor="middle" font-weight="bold" fill="#b8860b" font-size="15">Case ①: Global Optimum</text>
+      <text x="60" y="180" font-size="13" fill="#2c3e50">• λ = 0 (제약이 binding 안 함)</text>
+      <text x="60" y="205" font-size="13" fill="#2c3e50">• ∂L/∂x = 0 풀어서 해 구함</text>
+      <text x="60" y="230" font-size="13" fill="#2c3e50">• 해가 g(x) ≥ 0을 만족하는지 확인</text>
+      <text x="60" y="265" font-size="12" fill="#7f8c8d" font-style="italic">→ 만족하면 최종 해, 아니면 Case ②</text>
+
+      <!-- Case 2: Boundary -->
+      <rect x="420" y="130" width="340" height="160" fill="#d1ecf1" stroke="#0c5460" stroke-width="2" rx="8"/>
+      <text x="590" y="155" text-anchor="middle" font-weight="bold" fill="#0c5460" font-size="15">Case ②: Boundary</text>
+      <text x="440" y="180" font-size="13" fill="#2c3e50">• λ &gt; 0 (제약이 active)</text>
+      <text x="440" y="205" font-size="13" fill="#2c3e50">• g(x) = 0 (경계 위에 있음)</text>
+      <text x="440" y="230" font-size="13" fill="#2c3e50">• ∂L'/∂x = 0 와 g(x) = 0 연립</text>
+      <text x="440" y="265" font-size="12" fill="#7f8c8d" font-style="italic">→ 두 케이스 모두 검사 후 비교</text>
+    </svg>
+    <div class="figure-caption">Lagrange multiplier λ의 값으로 두 케이스를 구분: λ=0이면 global, λ&gt;0이면 boundary.</div>
+  </div>
+
+  <h3>KKT 조건 (교수님 필기 그대로)</h3>
+
+  <p>교수님 필기에서는 두 케이스를 다음과 같이 정리:</p>
+
+  <div class="formula-block" style="text-align:left; padding:18px 25px;">
+    <strong style="color:#f39c12;">Case ① (λ = 0):</strong><br>
+    &nbsp;&nbsp;&nbsp;∂L/∂x |<sub>x=x*</sub> = 0<br>
+    &nbsp;&nbsp;&nbsp;λ = 0, &nbsp; g(x*) ≥ 0<br><br>
+    <strong style="color:#5dade2;">Case ② (λ &gt; 0):</strong><br>
+    &nbsp;&nbsp;&nbsp;∂L'/∂x |<sub>x=x*</sub> = 0<br>
+    &nbsp;&nbsp;&nbsp;λ &gt; 0, &nbsp; g(x*) = 0
+  </div>
+
+  <table>
+    <tr>
+      <th>조건</th>
+      <th>Case ① (Global Optimum)</th>
+      <th>Case ② (Boundary)</th>
+    </tr>
+    <tr>
+      <td>λ</td>
+      <td>= 0</td>
+      <td>&gt; 0</td>
+    </tr>
+    <tr>
+      <td>g(x*)</td>
+      <td>≥ 0 (제약 자동 만족)</td>
+      <td>= 0 (경계 위)</td>
+    </tr>
+    <tr>
+      <td>풀이 식</td>
+      <td>∂L/∂x = 0</td>
+      <td>∂L'/∂x = 0 &amp; g(x) = 0 연립</td>
+    </tr>
+    <tr>
+      <td>의미</td>
+      <td>제약이 영향 없음 (inactive)</td>
+      <td>제약이 결정적 (active)</td>
+    </tr>
+  </table>
+
+  <div class="key">
+    공통적으로 항상 성립: <strong>λ · g(x*) = 0</strong> (둘 중 하나는 0). 이를 <strong>Complementary Slackness</strong>라 부른다 — KKT 조건의 핵심.
+  </div>
+
+  <h3>KKT 조건 4종 세트 (정식 정리)</h3>
+
+  <table>
+    <tr>
+      <th>조건명</th>
+      <th>수식</th>
+      <th>의미</th>
+    </tr>
+    <tr>
+      <td><strong>Stationarity</strong></td>
+      <td>∇L(x*) − λ∇g(x*) = 0</td>
+      <td>L'의 기울기 0</td>
+    </tr>
+    <tr>
+      <td><strong>Primal feasibility</strong></td>
+      <td>g(x*) ≥ 0</td>
+      <td>제약을 만족</td>
+    </tr>
+    <tr>
+      <td><strong>Dual feasibility</strong></td>
+      <td>λ ≥ 0</td>
+      <td>승수는 음 아님</td>
+    </tr>
+    <tr>
+      <td><strong>Complementary slackness</strong></td>
+      <td>λ · g(x*) = 0</td>
+      <td>λ=0 또는 g(x*)=0</td>
+    </tr>
+  </table>
+
+  <h2 id="sec15">15. 2차원 구체 예시 (포물선 제약) <span class="timestamp">55:37</span></h2>
+
+  <div class="example">
+    <strong>문제 (교수님 필기 그대로):</strong> minimize L(x) = x<sub>1</sub><sup>2</sup> + x<sub>2</sub><sup>2</sup> &nbsp; subject to &nbsp; g(x) = x<sub>2</sub> − x<sub>1</sub><sup>2</sup> − 1 ≥ 0
+    <br>(즉 x<sub>2</sub> ≥ x<sub>1</sub><sup>2</sup> + 1, <strong>포물선의 위쪽 영역</strong>)
+  </div>
+
+  <div class="warning">
+    제약은 <strong>직선이 아니라 포물선</strong>입니다. 단순히 x<sub>2</sub> − x<sub>1</sub> ≥ 1 같은 선형이면 한쪽에 치우친 답이 나오지만, x<sub>1</sub><sup>2</sup> 항이 있어서 답이 <strong>x<sub>1</sub> = 0 위에 정확히 떨어집니다</strong>.
+  </div>
+
+  <h3>그림으로 직관 얻기</h3>
+
+  <p>L = x<sub>1</sub><sup>2</sup> + x<sub>2</sub><sup>2</sup>은 원점 중심의 <strong>동심원(level curves)</strong>들. 제약 x<sub>2</sub> ≥ x<sub>1</sub><sup>2</sup> + 1은 <strong>위로 볼록한 포물선의 위쪽 영역</strong>입니다.</p>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 11: 2차원 예시의 시각화 (포물선 제약)</div>
+    <svg viewBox="0 0 700 420">
+      <!-- 좌표 시스템: 원점 (350, 320), 50px = 1 unit -->
+      <!-- 좌표축 -->
+      <line x1="50" y1="320" x2="650" y2="320" stroke="#2c3e50" stroke-width="1.5"/>
+      <line x1="350" y1="40" x2="350" y2="400" stroke="#2c3e50" stroke-width="1.5"/>
+      <text x="660" y="325" font-size="13" fill="#2c3e50">x₁</text>
+      <text x="340" y="35" font-size="13" fill="#2c3e50">x₂</text>
+
+      <!-- 원들 (목적함수 등치선): 반지름 1, 1.41, 2, 2.5 -->
+      <!-- 해 (0,1)을 지나는 원: 반지름 1, → r=50px -->
+      <circle cx="350" cy="320" r="50" fill="none" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <circle cx="350" cy="320" r="100" fill="none" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,2"/>
+      <circle cx="350" cy="320" r="150" fill="none" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,2"/>
+      <circle cx="350" cy="320" r="200" fill="none" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="500" y="290" font-size="11" fill="#7f8c8d">L = const (등치선)</text>
+      <text x="245" y="278" font-size="11" fill="#9b59b6" font-weight="bold">L = 1 (해 위 통과)</text>
+
+      <!-- 포물선 제약: x2 = x1² + 1, vertex at (0, 1) → (350, 270). 50px = 1 unit. -->
+      <!-- 정확한 좌표:
+           x1=-2: x2=5 → (250, 70); x1=-1.5: x2=3.25 → (275, 157.5); x1=-1: x2=2 → (300, 220);
+           x1=-0.5: x2=1.25 → (325, 257.5); x1=0: x2=1 → (350, 270);
+           x1=0.5: x2=1.25 → (375, 257.5); x1=1: x2=2 → (400, 220); x1=1.5: x2=3.25 → (425, 157.5);
+           x1=2: x2=5 → (450, 70).
+           Bezier 제어점: 인접한 두 sample point의 접선 교차점.
+           예: (-2,5)와 (-1,2) 사이 접선 교차 → (-1.5, 3) → screen (275, 170) -->
+      <path d="M 250,70 Q 275,170 300,220 Q 325,270 350,270 Q 375,270 400,220 Q 425,170 450,70"
+            stroke="#e74c3c" stroke-width="2.5" fill="none"/>
+      <text x="455" y="80" font-size="13" fill="#e74c3c" font-weight="bold">x₂ = x₁² + 1</text>
+
+      <!-- Feasible region (포물선 위쪽 영역) -->
+      <path d="M 250,70 Q 275,170 300,220 Q 325,270 350,270 Q 375,270 400,220 Q 425,170 450,70 L 450,40 L 250,40 Z"
+            fill="#27ae60" fill-opacity="0.10"/>
+      <path d="M 50,320 L 50,40 L 250,40 L 250,70 Q 275,170 300,220 Q 325,270 350,270 Q 375,270 400,220 Q 425,170 450,70 L 450,40 L 650,40 L 650,320 L 50,320 Z"
+            fill="#27ae60" fill-opacity="0.05"/>
+      <text x="80" y="80" font-size="13" fill="#27ae60" font-weight="bold">Feasible region (g ≥ 0)</text>
+
+      <!-- 원점 -->
+      <circle cx="350" cy="320" r="4" fill="#7f8c8d"/>
+      <text x="358" y="338" font-size="11" fill="#7f8c8d">원점 (0,0) — feasible 밖</text>
+
+      <!-- Solution: x1 = 0, x2 = 1 → (350, 270) -->
+      <circle cx="350" cy="270" r="8" fill="#27ae60" stroke="#2c3e50" stroke-width="2"/>
+      <text x="195" y="248" font-size="14" fill="#27ae60" font-weight="bold">★ 해: x* = (0, 1)</text>
+      <line x1="280" y1="252" x2="343" y2="265" stroke="#27ae60" stroke-width="1.5"/>
+
+      <!-- 접점 표시 -->
+      <text x="365" y="265" font-size="12" fill="#9b59b6">원과 포물선이 접함</text>
+    </svg>
+    <div class="figure-caption">원점이 제약을 위반(g(0,0) = −1 &lt; 0)하므로 해는 포물선 경계 위. 등치원과 포물선이 <strong>접하는 점</strong>이 답 — 대칭성 때문에 정점 (0, 1)에서.</div>
+  </div>
+
+  <h3>대수적 풀이 (교수님 필기 그대로)</h3>
+
+  <p>Lagrangian (minimize이므로 −):</p>
+
+  <div class="formula-block">
+    L'(x) = L(x) − λ g(x) = x<sub>1</sub><sup>2</sup> + x<sub>2</sub><sup>2</sup> − λ(x<sub>2</sub> − x<sub>1</sub><sup>2</sup> − 1)
+  </div>
+
+  <p>편미분:</p>
+
+  <div class="formula-block" style="text-align:left; padding:18px 25px;">
+    ∂L'(x)/∂x<sub>1</sub> &nbsp;= 2x<sub>1</sub> − λ(−2x<sub>1</sub>) &nbsp;= 2x<sub>1</sub>(1 + λ) = 0<br>
+    ∂L'(x)/∂x<sub>2</sub> &nbsp;= 2x<sub>2</sub> − λ = 0
+  </div>
+
+  <h4>Case ①: λ = 0</h4>
+  <p>∂L'/∂x<sub>2</sub> = 2x<sub>2</sub> = 0 → x<sub>2</sub> = 0. ∂L'/∂x<sub>1</sub> = 2x<sub>1</sub> = 0 → x<sub>1</sub> = 0.</p>
+  <p>제약 확인: g(0, 0) = 0 − 0 − 1 = <strong>−1 &lt; 0</strong> → <strong>제약 위반!</strong> ✗ 이 케이스 기각.</p>
+
+  <h4>Case ②: λ &gt; 0, g(x) = 0</h4>
+  <p>다음 세 식을 연립:</p>
+  <div class="formula-block" style="text-align:left; padding:18px 25px;">
+    ① &nbsp; x<sub>2</sub> − x<sub>1</sub><sup>2</sup> − 1 = 0<br>
+    ② &nbsp; λ = 2x<sub>2</sub> &nbsp; (∂L'/∂x<sub>2</sub> = 0에서)<br>
+    ③ &nbsp; 2x<sub>1</sub>(1 + λ) = 0
+  </div>
+
+  <p>③에서 λ &gt; 0이므로 1 + λ &gt; 0. 따라서 <strong>x<sub>1</sub> = 0</strong>.</p>
+  <p>①에 x<sub>1</sub> = 0 대입: x<sub>2</sub> = 1.</p>
+  <p>②에 대입: λ = 2 &gt; 0 ✓ (Case ② 가정 만족)</p>
+
+  <div class="formula-block" style="font-size:1.2em;">
+    <strong>해: x* = (0, 1)</strong> &nbsp;&nbsp; with &nbsp; λ* = 2
+  </div>
+
+  <p>그림에서 본 직관(원과 포물선이 정점 (0,1)에서 접함)과 정확히 일치합니다.</p>
+
+  <div class="key">
+    <strong>왜 (0, 1)인지 직관:</strong> 목적함수 x<sub>1</sub><sup>2</sup> + x<sub>2</sub><sup>2</sup>는 원점에서 거리의 제곱. feasible region(포물선 위)에서 원점에 가장 가까운 점은 — <strong>포물선의 정점 (0, 1)</strong>. 거기서 원점까지 거리 = 1이고, 그것이 최솟값.
+  </div>
+
+  <h2 id="sec16">16. 정리와 다음 시간 예고 (SVM) <span class="timestamp">1:03:11</span></h2>
+
+  <div class="warning">
+    교수의 강조: "최종 시험에서 이런 문제를 직접 풀라고 시키지는 않을 거예요. 핵심 아이디어 파악이 중요합니다."
+  </div>
+
+  <h3>오늘 다룬 알고리즘의 핵심 아이디어 (한국어 정리)</h3>
+
+  <div class="quote">
+    "이번 학기에 알고리즘들을 한 10개 정도 배울 건데, 걔네들의 <strong>특징과 메인 아이디어를 잘 캐치</strong>하도록 하는 게 제가 목표하는 거라고 했잖아요. 어떤 차이점들이 그 측면에서만 잘 이해를 하면 좋겠어요."
+  </div>
+
+  <div class="quote">
+    "오늘의 알고리즘 핵심은 — <strong>분류기가 뭐가 robust하다고 볼 수 있을까?</strong> 그리고 validation accuracy를 봐서 robust한 거를 고를 수도 있지만, <strong>알고리즘 자체에서 어떤 robustness를 고려할 수 있지 않을까</strong> 하는 게 이거를 만든 사람들의 아이디어고, 그 사람들이 정의한 robustness는 <strong>margin</strong>을 가지고 정의를 하는 거예요."
+  </div>
+
+  <div class="quote">
+    "마진을 maximize 한다고 하면 최대한 그 distribution의 차이를 벌릴 수 있는 거니까, 요 사이에 데이터가 들어온다고 해도 우리는 robust 클래시파이를 할 수 있으니까, 마진을 늘리면 robust하다고 볼 수 있겠다 — 이게 핵심 아이디어이고."
+  </div>
+
+  <div class="quote">
+    "그 마진을 우리가 수학으로 정의를 했고, 이거 그냥 inner product로 정의를 한 거잖아요. 이런 세팅을 만들어 놓고 마지막 어떤 수학으로 우리가 정의를 한 다음에 얘를 그냥 maximize를 하면 돼요."
+  </div>
+
+  <div class="quote">
+    "처음에 사전이 뭐냐면 — 무조건 마진을 늘리는 게 아니고, <strong>맞는 클래시파이어들 중에서 마진이 높은 거를 고르겠다</strong>는 거였기 때문에, 그게 이제 constraint로 붙는 건데, 정답이 뭐냐를 표현하는 게 저 equation이었어요."
+  </div>
+
+  <h3>최적화 풀이의 핵심 아이디어</h3>
+
+  <div class="quote">
+    "면접에서 누가 물어보면 — <strong>Lagrange Multiplier를 도입을 해서 새롭게 objective function을 디자인을 합니다.</strong> 다음 시간에 KKT condition이라고 하는 걸로 다시 말해 주겠지만, 어쨌든 핵심 아이디어는 Lagrange multiplier로 constraint function이랑 원래 objective function을 결합하는 것."
+  </div>
+
+  <div class="quote">
+    "그러면 우리가 새로운 L prime이 정의가 되고, 원래 하던 대로 걔를 그냥 미분 취해서 0이 되는 지점을 찾으면 돼요. 근데 한 가지 고민해야 되는 거는, constraint가 있다 보니까 한 가지 corner case가 생길 수가 있는데 — derivative가 0인 지점이 답일 수도 있고, 아니면 그냥 boundary에 답이 걸려 있을 수가 있어요. <strong>그 두 케이스만 우리가 보면 돼.</strong>"
+  </div>
+
+  <h3>다음 주 예고</h3>
+
+  <ul>
+    <li>Large margin classifier의 <strong>solution</strong> 도출 (Lagrangian dual)</li>
+    <li>Linearly separable 가정을 풀어서 <strong>nonlinearly separable</strong>로 확장</li>
+    <li>그 알고리즘이 바로 <strong>SVM (Support Vector Machine)</strong> — 가장 강력한 버전</li>
+  </ul>
+
+  <div class="warning">
+    다음 주 화요일은 휴일. <strong>다음 강의는 목요일!</strong>
+  </div>
+
+  <h2 id="summary">최종 요약 <span class="timestamp">전체</span></h2>
+
+  <div class="summary-box">
+    <h3 style="margin-top:0; border:none; color:#2c3e50;">🎯 오늘 배운 것 한 장 정리</h3>
+
+    <ol>
+      <li><strong>문제 설정:</strong> Linearly separable binary classification에서 정답 분류기는 무한히 많다. 그중 가장 좋은 것은?</li>
+      <li><strong>Robust 분류기의 정의:</strong> Test 데이터가 들어와도 잘 분류되는 것 → decision boundary가 양 클래스로부터 가능한 한 <strong>멀리</strong> 떨어진 것.</li>
+      <li><strong>Margin:</strong> Boundary와 가장 가까운 데이터 점 사이의 거리. <span class="formula">Margin = 1/‖w‖</span></li>
+      <li><strong>최적화 문제:</strong>
+        <div class="formula-block">min ½‖w‖² &nbsp; s.t. &nbsp; y<sub>i</sub>(w<sup>T</sup>x<sub>i</sub> − b) ≥ 1</div>
+      </li>
+      <li><strong>풀이 도구:</strong> Lagrange Multiplier로 새 objective L'을 정의하고 미분. <strong>두 케이스 (global / boundary)</strong>를 모두 검토.</li>
+      <li><strong>워밍업 예시:</strong> y = x² − 2x + 3, x ≥ 3 → 답: (3, 6) (제약 경계 위에서 최소)</li>
+      <li><strong>2D 예시:</strong> min x<sub>1</sub><sup>2</sup>+x<sub>2</sub><sup>2</sup> s.t. x<sub>2</sub>−x<sub>1</sub><sup>2</sup>−1 ≥ 0 → 답: <strong>(0, 1), λ=2</strong> (포물선 제약, Case ②만 유효)</li>
+      <li><strong>다음 주:</strong> Solution 도출 + 비선형 확장 (SVM).</li>
+    </ol>
+  </div>
+
+  <h2 id="prof-notes">🖼️ 교수님 필기 vs 본 노트 — 핵심 대응표</h2>
+
+  <table>
+    <tr>
+      <th>필기 위치</th>
+      <th>교수님 필기 핵심</th>
+      <th>본 노트 위치</th>
+    </tr>
+    <tr>
+      <td>이미지 1 상단</td>
+      <td>Large Margin Classifier · 무한 분류기 · ① vs ② 직관 · "robust one" · "poor"</td>
+      <td>Section 3 ~ 6</td>
+    </tr>
+    <tr>
+      <td>이미지 1 중단</td>
+      <td>w<sup>T</sup>x − b = ±1, 0 (세 평행선) · constraint "subject to all data are classified correctly"</td>
+      <td>Section 8, 11</td>
+    </tr>
+    <tr>
+      <td>이미지 1 하단</td>
+      <td>Projection 유도: w<sup>T</sup>(x − x<sub>0</sub>) = ‖w‖‖x − x<sub>0</sub>‖cosθ = 1 → ‖x<sub>u</sub>‖ = 1/‖w‖</td>
+      <td>Section 9</td>
+    </tr>
+    <tr>
+      <td>이미지 2 상단</td>
+      <td>min ‖w‖² s.t. y<sub>i</sub>(w<sup>T</sup>x<sub>i</sub> − b) ≥ 1</td>
+      <td>Section 11</td>
+    </tr>
+    <tr>
+      <td>이미지 2 중단</td>
+      <td>y = x² − 2x + 3 (x ≥ 3) feasible region 예시</td>
+      <td>Section 12 (✏️ 업그레이드됨)</td>
+    </tr>
+    <tr>
+      <td>이미지 2 하단</td>
+      <td>Lagrangian L'(x) = L(x) + λg(x), KKT 조건 두 케이스</td>
+      <td>Section 13, 14</td>
+    </tr>
+    <tr>
+      <td>이미지 3 전체</td>
+      <td>min x<sub>1</sub>²+x<sub>2</sub>² s.t. g = x<sub>2</sub>−x<sub>1</sub>²−1 ≥ 0 → 해 (0, 1), λ=2</td>
+      <td>Section 15 (✏️ 포물선 제약으로 수정됨)</td>
+    </tr>
+  </table>
+
+  <div class="key">
+    <strong>이번 업그레이드 요점:</strong> 기존 노트는 2D 예시에서 <em>선형 제약</em>으로 잘못 옮겨져 있어서 답이 (−½, ½)로 나왔지만, 교수님 필기는 명백히 <strong>포물선 제약</strong> g(x) = x<sub>2</sub> − x<sub>1</sub><sup>2</sup> − 1이고 답은 <strong>(0, 1)</strong>입니다. ∂L'/∂x<sub>1</sub> = 2x<sub>1</sub>(1+λ) = 0 부분이 핵심 — 이 식이 x<sub>1</sub>² 때문에 나오고, 결국 x<sub>1</sub> = 0이 강제됩니다.
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 12: 오늘 강의 전체 흐름도</div>
+    <svg viewBox="0 0 800 380">
+      <defs>
+        <marker id="arr5" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#2c3e50"/>
+        </marker>
+      </defs>
+      <!-- 1 -->
+      <rect x="20" y="20" width="180" height="60" fill="#3498db" rx="8"/>
+      <text x="110" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① 분류기 후보 무한개</text>
+      <text x="110" y="65" text-anchor="middle" fill="white" font-size="11">중 어떤 걸 고를까?</text>
+      <!-- 2 -->
+      <rect x="240" y="20" width="180" height="60" fill="#3498db" rx="8"/>
+      <text x="330" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② Robust = 양쪽에서</text>
+      <text x="330" y="65" text-anchor="middle" fill="white" font-size="11">멀리 떨어진 것</text>
+      <!-- 3 -->
+      <rect x="460" y="20" width="180" height="60" fill="#27ae60" rx="8"/>
+      <text x="550" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ Margin 정의</text>
+      <text x="550" y="65" text-anchor="middle" fill="white" font-size="11">(boundary↔closest point)</text>
+      <!-- arrows -->
+      <line x1="200" y1="50" x2="240" y2="50" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr5)"/>
+      <line x1="420" y1="50" x2="460" y2="50" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr5)"/>
+
+      <!-- 4 -->
+      <rect x="460" y="130" width="180" height="60" fill="#27ae60" rx="8"/>
+      <text x="550" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="13">④ Margin = 1/‖w‖</text>
+      <text x="550" y="175" text-anchor="middle" fill="white" font-size="11">(벡터 projection 유도)</text>
+      <line x1="550" y1="80" x2="550" y2="130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr5)"/>
+
+      <!-- 5 -->
+      <rect x="240" y="130" width="180" height="60" fill="#f39c12" rx="8"/>
+      <text x="330" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="13">⑤ 최적화 문제</text>
+      <text x="330" y="168" text-anchor="middle" fill="white" font-size="11">min ½‖w‖²</text>
+      <text x="330" y="183" text-anchor="middle" fill="white" font-size="11">s.t. yᵢ(w·xᵢ−b)≥1</text>
+      <line x1="460" y1="160" x2="420" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr5)"/>
+
+      <!-- 6 -->
+      <rect x="20" y="130" width="180" height="60" fill="#9b59b6" rx="8"/>
+      <text x="110" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="13">⑥ 제약 있는 최적화</text>
+      <text x="110" y="175" text-anchor="middle" fill="white" font-size="11">Lagrange Multiplier</text>
+      <line x1="240" y1="160" x2="200" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr5)"/>
+
+      <!-- 7 -->
+      <rect x="20" y="240" width="280" height="60" fill="#e74c3c" rx="8"/>
+      <text x="160" y="265" text-anchor="middle" fill="white" font-weight="bold" font-size="13">⑦ Case ① λ=0 (global)</text>
+      <text x="160" y="285" text-anchor="middle" fill="white" font-size="11">또는 Case ② λ&gt;0 (boundary)</text>
+      <line x1="110" y1="190" x2="110" y2="240" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr5)"/>
+
+      <!-- 8: 다음주 -->
+      <rect x="350" y="240" width="290" height="60" fill="#16a085" rx="8"/>
+      <text x="495" y="265" text-anchor="middle" fill="white" font-weight="bold" font-size="13">📅 다음 주</text>
+      <text x="495" y="285" text-anchor="middle" fill="white" font-size="11">Solution 도출 + 비선형 확장 → SVM</text>
+      <line x1="300" y1="270" x2="350" y2="270" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr5)"/>
+
+      <!-- 시험 팁 -->
+      <rect x="20" y="330" width="760" height="40" fill="#fff3cd" stroke="#f39c12" rx="8"/>
+      <text x="400" y="355" text-anchor="middle" fill="#b8860b" font-weight="bold" font-size="13">💡 시험 포인트: 알고리즘의 메인 아이디어와 차이점 (직접 풀이는 시키지 않음)</text>
+    </svg>
+    <div class="figure-caption">오늘 강의의 7단계 흐름 + 다음 주 예고. 각 단계의 핵심 아이디어를 잡는 게 시험 포인트.</div>
+  </div>
+
+  <hr>
+  <footer style="margin-top:30px; padding-top:15px; color:#666; font-size:0.9em;">
+    📝 <strong>녹음자:</strong> 조지훈 |
+    📚 <strong>과목:</strong> 한양대 인공지능 (김은솔 교수) |
+    🗓️ <strong>강의일:</strong> 2026.04.30 (목) |
+    ⏱️ <strong>녹음 시간:</strong> 70분 47초<br>
+    📂 원본 transcript: <code>4_30 인공지능.txt</code> (clovanote.naver.com)
+  </footer>
+</body>
+</html>

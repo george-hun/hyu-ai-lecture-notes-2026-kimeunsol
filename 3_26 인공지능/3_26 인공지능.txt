@@ -1,0 +1,517 @@
+﻿3/26 인공지능
+2026.03.26 목 오전 10:37 ・ 69분 36초
+조지훈
+
+
+참석자 1 00:06
+Still was fion because most of the AI systems were motion mody problems related to the OPT migration problem.
+And as we already discussed in the last lecture most of the optimization problem can be solved with the bondition problem.
+If you can calculate some device you can if you can calculate the device you can get some information related to the right.
+So today I will give you some explanation about the gradient distent algorithm is the numerical optimization problem but the F optimization
+
+참석자 1 00:49
+so most of the problem can't be solved with that human report myion problem the radiation problem.
+So if we can calculate or if we can get some information related to the gradu of some function with respect to the outcome contra input and we can do some optimization process that we will get some good solution
+
+참석자 1 01:18
+motion loning problem right So setting the problem so that construct your pass definition and C we should construct a performance measure.
+So if we want to optimize the performance measure with respect to this parameters and the parameters is our hypothetic set right So we already discussed so we should think about some hypothetic set.
+So in the previous slides previous lectures we assume that my hypothesis is a collection of the linear function of the two disps.
+
+참석자 1 01:56
+So there might be an infinite number of Peters to describe the each realize.
+So that is my hypothesis and each hypothes can be represented with a vector w vector and I call that ww ve as a parameter.
+Soar라ter is some variable included in my Model right So do you want to optimize that parmiter w it's achieve the optimal function optimal 관리 in terms of the performance measure that is the whole story single every Marchine learning algorithm can be exploring this frame
+
+참석자 1 03:11
+two different problems maybe from the first lecture on the first lecture I gave you two different problems.
+One is one was the house price prediction problem The second one might be the private approval system.
+What was the difference between those two examples the shape value target value so for the house price production the target is a scalar value or the actually the real value.
+
+참석자 1 03:57
+This is my data set quoted to solve the house price prediction.
+So I vote I think there was four input pictures and the last column represent the house price which means the
+
+참석자 1 04:22
+we that the plus label y is a real value then we call this problem as a regression problem right
+
+참석자 1 04:46
+credit approval problem this is one of the classification problems right so based on some information for a new customer so samely the four features can be considered and the y label as just minus 1 or plus 1 it approval or d.
+So the why is just a categorical variable since youre war one so this is the example representing the classification problem.
+
+참석자 1 05:34
+So the main topic of today's lecture will be related to business so in the previous lecture
+
+참석자 1 05:53
+and it can be applied to boost the problem and there might be some problems so that will be our today today so let me give you a detailed explanation about this.
+So anyway so the main purpose of today's lecture is we want to solve some linear classification problem.
+
+참석자 1 06:23
+So classifier means we want to solve the classification problem.
+So our packet label y will be a categorical variable not a real value okay
+
+참석자 1 06:43
+in other words our boundary will be a linear function.
+So that's the meaning of the linear classifier.
+
+참석자 1 06:59
+It's a set of cupols and its cupol consists of the input feature vector x a corresponding label w.
+
+참석자 1 07:26
+I want to assume that this is a binary classification problem so there is only two possible options which are zero wor
+
+참석자 1 07:59
+if I can do some I can think about this kind of digualization and what I want to do is I want to find something like this.
+Linear boundary which can divide whole any number of data points into two parts in the boundary is second floor linear It's because that is our assumption or that's my practice assumption.
+The normal vector of this linear boundary is represented with w vector.
+
+참석자 1 09:04
+There are some points on this line correspond to this equation right
+
+참석자 1 09:24
+minus b will be greater than zero You will dine this value will be less than zero and based on this country sign of this country I want to make some decision rule.
+So if this candidate is greater than zero then I will assign
+
+참석자 1 09:56
+if double transpose x minus is less than zero then the plus label will be assigned the zero will be assigned.
+So this is my decision rule
+
+참석자 1 10:16
+bound 뭐 할 거 그래 이 시간 바운더리 and also we assume the shape of the boundary this boundary as our original function Okay then how can you solve this problem?
+Solution means
+
+참석자 1 11:01
+in terms of desinution we can design some performance measure very simple performance measure can be designed.
+
+참석자 1 11:27
+You can list some parameters included in the air function in front of the semicolar.
+This is just the input of this function.
+
+참석자 1 12:00
+I want to compare those two events.
+If the f is greater than zero
+
+참석자 1 12:11
+the average is less than zero So if I subtract y from the atalue output of my function if we can minimize the value then we can find very good.
+Do you agree with this idea?
+So this is very intuitive very simple performance mjure a very very famously we should make this value as a possible value right?
+And as we have any number of training data points we have to consider this summation and we can apply very simple constants.
+
+참석자 1 12:57
+You can imagine the reason we have why we included the one of the three pon in front of this leger because I dative the two will be pocked off so you wanton't be cancel even though I added that one of the two in front of this the solution will not be changed right?
+So this is very simple
+
+참석자 1 13:22
+Can we call this function as our performance measure?
+And the name of this function is mean here
+
+참석자 1 13:40
+f minus 1 and we scared the value and we take the average according to our trading nebset so it's very intritive function and this is a very famous function So usually you use MSC function
+
+참석자 1 14:04
+again in the last lecture I told you that the input of the f function is the x but the input of the lost function for the performance measure is Aw Not we want to find good ww dress it can optimize the low value right?
+So the input of the loose function or the performance measure error function is the parameters of our Model
+
+참석자 1 14:42
+so we are ready to solve some cost called a mitrogen problem because linear classification is our problem definition and we collected any number of data points right so we also constructed the performance measure so we are ready to solve some problems but since we can define optimization problem you want to minimize the loss function with respect to the Aw.
+So that's the meaning of the arguments.
+The Argan optimization problem should be considered
+
+참석자 1 15:19
+and the optimal solution can be represented with the dou star.
+So I want to find a very good double star
+
+참석자 1 15:32
+so the w star is a value of w that make our w as small as possible.
+
+참석자 1 15:50
+And now I think you can solve this problem.
+From the last lecture we derived some rules which can be applied to the scalar function derivatives.
+So if you remember the chain rule I think we can solve this problem.
+So let's solve this problem.
+This will be very very easy because
+
+참석자 1 16:15
+it's just a linear function transpose.
+And as our first example I want to assume that B is
+
+참석자 1 16:37
+Model. You can include B in your version and you can solve same optimizations.
+
+참석자 1 16:57
+If we can assume that there is no bias then our lose function will be very simple.
+So WLW is just one over two.
+
+참석자 1 17:19
+And to get the optimal solution of this linear function we will calculate the DAT DLDW will be calculated.
+What is the derivative of this function DLTW at applying the train now
+
+참석자 1 17:52
+w transpose XI minus YI and the derivative of the inner function
+
+참석자 1 18:08
+if I can find some w vector which makes this equation equal to zero that will be 옵티머 솔루션을.
+
+참석자 1 18:37
+So to solve this problem maybe we should introduce some matrix location.
+
+참석자 1 18:54
+You can collect all data puts into one matrix which means the x matrix
+
+참석자 1 19:11
+in a number of data points.
+In why vector is a vector
+
+참석자 1 19:49
+I want to make this occation equal to zero.
+So the w is x transpose x inverse x transpose why
+
+참석자 1 20:41
+is w? Is the rule of the optimization problem
+
+참석자 1 21:02
+and this optimal solution can be calculated with very simple vector matrix multiplication
+
+참석자 1 21:22
+and my end matrix and you can to with the inverse of this one this is another matrix and this is PL
+
+참석자 1 21:37
+So we can calculate this very easily and there is the optimal solution.
+All right so we call this problem this solution as the closed form solution.
+
+참석자 1 22:35
+So this is the very very big huse of the benefits of the linear cification problem.
+
+참석자 1 23:13
+In some cases in the railroad if your problem can be easily
+
+참석자 1 23:36
+or if you have some problem and you designed some mision problem and very luckily fortunately if you can cperate some closul solution of your problem then your problem where system will be very very
+
+참석자 1 24:56
+and also 강원에모든 merching argorism you should collect huge number of data points.
+So the size of this x will be very a lot the dimension of DS will be very lot and the number of data will go very f.
+So the x matrix will be the exient matrix.
+That matrix calculation requires here competition and after that as you already mentions you should papul like the inverse then this can like allies on a numerical error.
+If these metrics is not the metrics
+
+참석자 1 26:18
+there might be two different categories can be applied.
+So the analytical solution
+
+참석자 1 26:39
+해석적인 해 그러니까 해를 그냥 딱 벌주면 돼요. 대응 명 이렇게 해서 오늘 것 같은 솔루션
+
+참석자 1 26:53
+to solve our arguing optimization problem We should calculate this dervative right We should solve this verification and if we can if we can calculate some close from solution
+
+참석자 1 27:28
+but most of the motion learning problem cannot be solved with the analytical solution.
+We should consider the 카테고리 더 approach to the numerical methods.
+이게 말하면서 쓰는 저 이 정도로 쓰진 않는데 so numerical method means can you heard Did you heard about the Mutton method?
+유턴 메스 들어왔죠 리얼자 색 크게 리니어 이렇게 업데이트 하는 거잖아요.
+
+참석자 1 28:05
+The means care letter is very simple coveructive function 그래서 정말 the convex function right because the
+
+참석자 1 29:06
+for the E function might be very complex function.
+So in the two weeks later we will discuss about the muralteral algorithm and our muroleteral algorithm is a composition of the functions some functions
+
+참석자 1 29:31
+non differentiable components for the composition of the function It might be very complex We cannot calculate the gradient exactly so the elevation itself can be very complex or the
+
+참석자 1 29:55
+it means we cannot calculate the analytical solution over this kind of very complex function.
+Lend this case
+
+참석자 1 30:13
+If you heard about the numerical updates ut the methods then we can update our W vector sort.
+So the initial step is just randomly initialize your govern it's miss from the ex space we have to select a random starting point as our first solution so maybe this solution
+
+참석자 1 30:52
+lose value of that input first solution and calculate the gradients and we know the name of the gradients.
+The gradient is the scriptist durction of this m.
+So after calculating this gradient we cannot calculate this closed form solution right so we cannot get the close form solution so we assume the numericalx the situation but we can calculate some very good direction to update our double.
+So we project this gradient description onto our input bubble spacew
+
+참석자 1 31:51
+that we know that if we move this initial solution to this direction then you will get more got value.
+
+참석자 1 32:19
+We have to introduce another hypoprometer step size so usually we introduce the ETA so this is your design you have to select some value scal value as your step size.
+So the direction is calculated by the verg so we can calculate this direction but we know the stet spots so usually the EA should be determined in front of your optimization process.
+So usually very small value will be considered so maybe 0.1 or the
+
+참석자 1 33:14
+so the next solution will be W1 over here and again calculate the loose function so take it at the E of the one and this is our second solution and again take the break
+
+참석자 1 33:50
+the gradient might be something like this direction.
+Again the WW will be moved according to the scription and our solution next solution W2 will be over here and calculate the.
+
+참석자 1 34:26
+So let me summarize this step process with clear equation.
+So the pro will be intercably updated so at time T we will calculate this derivative
+
+참석자 1 34:55
+and we should introduce the step size ETA according to that version the ETA size
+
+참석자 1 35:12
+and the substructed from the current WP to get the next solution
+
+참석자 1 35:35
+very huge number of steps so usually we apply this occasion maybe
+
+참석자 1 35:48
+I think a 100 million step something like this.
+So nowadays we should consider the fusion of peters and our lenders.
+Those function will be very complex so we should update our due very much often so usually we should update apply this updating rule 100 billion times something like this.
+So this is very time consuming step compared to the analytical solution.
+So let's think about the advantage of the closepn solution.
+So if we can cculate the Closeon solution we don't need to update W
+
+참석자 1 36:35
+just calculate one equation to get our solution and indeed that is the global solution global most of the Marchion learning algorithm cannot be sold with that on the methods.
+So usually we will uplay DW ve actually according to the Brigant direction and we don't know how much situation should be applied just simply just update our WW and calculate the performance measure.
+A next update inulate the performance measure just compare the performance measure to determine
+
+참석자 1 37:18
+whether we can stop something right now something like this.
+And the ETA is another heuristic optimization 배려able so you don't know the E at very goful value for that ETA.
+So okay you should design the particular experiment according to the ETA.
+So as your first experiment
+
+참석자 1 37:51
+calculate the best performance as well as I can experiment assign a level value to the ETA value and do some of the optimization the previous number of eration to get the W and calculate the performance measure and compare the optimal performance mature for different two setting.
+And
+
+참석자 1 38:17
+it requires huge number of poration steps updating steps that we should decide on.
+
+참석자 1 38:44
+Think about another optimization process and I said the starting point will be choosing randomly.
+
+참석자 1 39:02
+If we apply the multiple dent to some algorithm and you will get the
+
+참석자 1 39:41
+this kind of the optimization process will apply and here by this position the gradient will be
+
+참석자 1 39:59
+at the local CHAL solution.
+So with the numer TEM we cannot guarantee that the global solution according to your starting points you may get you in the local optimal solution.
+I like how
+
+참석자 1 40:55
+but we have to understand the limitations of taking the rimic comp
+
+참석자 1 41:13
+to be assigned and multiple experiments.
+
+참석자 1 41:51
+We can take the best performance measure and we can compare the best performance measure between those two different signing points.
+
+참석자 1 42:29
+If you apply some momentum then you can keep this smother.
+
+참석자 1 42:47
+Basically if your local landscape is very complex if your local landscape complex
+
+참석자 1 43:26
+로컬 미니
+
+참석자 2 43:27
+로 저는 이 어드셔스 팀 러닝 비트
+
+참석자 1 43:34
+좀 알죠 Do you know we've heard about okay so I prepared some slides to discuss about that point.
+So the learning rate is very very important.
+
+참석자 1 43:51
+Maybe two weeks later you can discuss a but the basic idea of be leunning right to this let's assume that very simple code up function
+
+참석자 1 44:17
+you can calculate the optimal position with a new location It's miss the gradient will be also calculated for the analytical solution to was close solution right but the closer version means we can calculate the optimal EPA stepsize.
+
+참석자 1 45:14
+But if you are learning with this very a lot can you guess the results?
+
+참석자 1 45:58
+You cannot solve the optimization problem.
+So with the small size learning rate we can get the optimal solution but we should update we should apply this updating rule very much right
+
+참석자 1 46:38
+So during your training process you have to monitor the loose C so if you loses
+
+참석자 1 46:53
+so I prepared some slides related to this concept So maybe in two or thirds later this point will be discussed in detail but you always you should monitor your locup so according to the
+
+참석자 1 47:18
+you shouldn't see the value of the training loss and if your training loss is
+
+참석자 1 48:11
+in the two weeks later in the first lecture
+
+참석자 1 48:28
+I can give you a more robust definition related to that method.
+So basically the Brapian distance method is most popular to micron method.
+
+참석자 1 48:53
+So this is one of the UN call옵imization problem.
+So the WW is Pctively updated and to update ow the gradients information is used.
+So according to the gradient gradient is PS means the W will be updated.
+So the name of the learning algorithm is the gradient this algorithm.
+So how can you calculate the gradient by definition the gradient to calculate the gradient we should consider the whole data points all right so our lost friendship contains this summation
+
+참석자 1 49:47
+so by definition the gradient distent algorithm.
+So one step updation requires to calculate the whole error.
+
+참석자 1 50:30
+We don't calculate the gradients with using the whole data points.
+Let's divide our whole data set into some small Vetch.
+We called this small size data data set as a mini bettch.
+So the L is the whole data set and you can divide our whole data set into small slots to construct the mini bets.
+So it can calculate the gradients using only mini bets data data points in the videos.
+So for example if your data pool data points contains 100 billion data points and you can divide your data set into
+
+참석자 1 51:19
+one hundred small minibatches and one inside of one minibch there will be 1 million DA points right
+
+참석자 1 51:37
+for extremely you can up to your W vector with only one example in the PLA라고 그러지 in the COR We updated AW vector according to the only one error values right and we called that kind of the paradigm of the online lun.
+So according to the number of examples used to update your WW veta so if the full data points is used than thatch learning and the small number of data points are used than
+
+참석자 1 52:34
+SGD is the most popular optimization problem applied to solve the 있는 다.
+
+참석자 1 53:34
+We designed some effo function actually in terms of our LVA book we use the gene resort effo is the underlying function the true function we will find we will design a green function to approximate that atom right So in terms of that context we
+
+참석자 1 54:10
+to solve the linear classification problem which is a credit approval system
+
+참석자 1 54:39
+and we designed loose function and we use the means scare data function as our loose performance measure.
+And the learning process is I want to get very good W vetter that is the learning process.
+So learning is the optimization process
+
+참석자 1 55:14
+so we want to learn very good WM in terms of the performance measure his care are function
+
+참석자 1 55:42
+and if you have a huge number of data points then stochastic gradientalgorithm can be applied or if you have small number of data points and you can think about the bular gradient algorithm and in terms of over your problem setting on line learning
+
+참석자 1 56:21
+ultimate goal The fundamental problem you want to solve was the classification problem then we applied the new calor performance measure.
+Have you ever thought about what kind of the issues might arise if we applied the E cata?
+
+참석자 1 56:57
+네 출력 값이 연속적이지 않다고 연속이죠 그렇죠 출력에 so the output value is a continuous value for my E function.
+If function is just linear function los function is also continuous function because F is the continuous function.
+Why is the capgor for variable?
+
+참석자 1 57:26
+No no no I think you have a very good intention but the continuous FFNLFLS are continuous function but that causes another problem 좀 더 생각해 보세요.
+좋은 방향은 맞아요.
+
+참석자 1 57:56
+But by this definition we design our function as the continuous function and there's no limits out of my e function.
+So the value of my linear function wouble transport x can be directrical it can be plus infinite and minus infinite right so the f might be the output of f can be the 10 plus 10 thousand or the minus 100 something like this even though the y variable is just through all this variable through some missmatch right 이런 거 생각해 본 적 있어요 So I think you should think about this cour
+
+참석자 1 58:45
+this is the optimal performance measure for my problem.
+This M c the error is optimal functions to solve my classification problem.
+This might be a very interesting point to discuss in our class.
+그 부분을 한번 생각해 보세요. 아마 그거를 생각하는 사람이 있었으면은 꼭 대학원을 가셨으면 좋겠는데 대학원생들도 많이 생각 안 하는 거거든요.
+What happens if we do binary classification if we solve binary classification problem using a linear Model with min scale performance measure that is
+
+참석자 1 59:31
+Oh Do you have any suggestion or do you have any idea related to this one?
+
+참석자 1 1:00:09
+So the socle represent me maybe one label and cros represent the zero label so every data points the output the grounds label will be between zero or one but our boundary was public transpose.
+Next if we can ignore the b bias value
+
+참석자 1 1:00:43
+data points over here maybe we can use the x prime the prime if we apply the x prime data points to this PT transpose execution.
+
+참석자 1 1:01:00
+For example a transpose x prime is one hundred and there is avers two prime and w transpose x2 prime is.
+
+참석자 1 1:01:24
+How about the loose? Our loose function was the means square there is f minus y.
+So for the same case because those two are 2 x prime and x2 prime have same plus label and we'll see ply classified right but for those two data points if you calculate the error the error value the difference will be very shif.
+For the x prime the error might will be 9 9 and for the x2 prime ER will be one.
+
+참석자 1 1:02:26
+We should reduce the range of the output of our function because in this problem we just want to solve the binary classification problem.
+So the runchers label will have
+
+참석자 1 1:02:48
+but based on my current setting public transports this is my current solution.
+So at that point this output of this function can be we will have very few links.
+So basically the output disfunction can be minus ED to the closing even though the plus label is just ster or so the range of the output function should be reduced to match the groundus label.
+You agree but if you consider the House price prediction problem that the as our first slide
+
+참석자 1 1:03:26
+today's lecture we compare two different settings right?
+So house price prediction is one of the example with the regression problem.
+For that integration problem you should apply the kind of linear function and you should apply the miss career.
+But for the citation problem or some other regression problem we should reduce the range of your output.
+
+참석자 1 1:03:59
+We want to introduce the sigmoid function to our live lineoplasty problem.
+So on the next Tuesday we will discuss a logistic regression problem.
+
+참석자 1 1:04:23
+So this is another very popular question asked by the degree of Eth.
+
+참석자 1 1:04:36
+So even though the name of this algorithm is this lotistic regression regression method but this is for the classification
+
+참석자 1 1:05:04
+so the classification boundary is again still the linear function but I want to change the range of my function output.
+
+참석자 1 1:05:32
+I can change the shape of the output so the e
+
+참석자 1 1:05:55
+so public transport adds in the inner products between those two BS.
+Do you know the name of this function?
+This is the ludest function or signal function and if you know the shape of this function
+
+참석자 1 1:06:17
+simpler one the f is the 1 over 1 plus exponential minus t so the input is the t according to the t here is some limits.
+For the plus infinite the output will go to the one
+
+참석자 2 1:06:36
+and for the minus infinity
+
+참석자 1 1:06:38
+the output will be go output goes to be zero and the zero input the output is one over two.
+So if we apply the signal function for the transcriptx then the output rate of the my output function output will be reduced to 0 to 1 and this r met let's just do our branches label right?
+That's why I want to introduce the list regression problem as our next problem from the next Tuesday.
+we 그래서 아까 얘기한 대로 제가 이제 이거 지금 10년째 하는 거 이제 5년째 하는 건데 매년 이제 제가 좀 생각하는 게 달라지는데 제가 올해에 조금 집중하고 싶은 거는
+
+참석자 1 1:07:31
+똑같은 로스 펑션을 다양한 문제에 다 적용할 수 있긴 하거든요.
+로스케 제로가 되게 유명한 거라서 그냥 일단 모르겠으면은 ms 로스를 쓰면 돼요.
+근데 이제 문제에 따라서 아니면 내가 가지고 있는 트레닉 셋의 값의 레인지에 따라서 이렇게 제대로 옵티마이제이션이 될 수도 있고 안 될 수도 있거든요.
+그걸 잘 생각을 해 봤으면 좋겠어요. 그러니까 제가 이런 고민을 하는 이유는 제가 이런 가르친 게 무슨 얘기 했겠죠 제가 실제로 은 것도 그런데 사실 선생들이 그러더라고 내가 이렇게 스마드를 올리면 채즈 피티한테 다 올리나 봐.
+그다음에 체즈피티가 이렇게 했대. 그러면 다음 시간에 나한테 와가지고 교수님은 이렇게 말했는데 체즈피티는 이렇게 말하는데 누가 맞아요?
+이렇게 질문을 해요. 지난 학기에 그랬거든요 약간 그걸 되게 흔트 봐가지고 내가 교육을 어떻게 해야 되나 고민이 많았는데 로드스 리그레션이 뭐다 뭐 리니어 리그레션이 뭐다 이거를
+
+참석자 1 1:08:24
+저 말고도 최신티가 더 잘 알려줄 수 있겠죠 그리고 이제 제가 조금 더 집중해야 되는 게 뭔가를 사실 고민을 많이 하는데 교수님들도 다 고민을 많이 하시겠지만 이제 이런 부분을 잘 구분해서 쓰는 게 여러분들한테 필요한 것 같아요.
+똑같이 MSA 로스를 이 문제에도 적용할 수도 있고 이 문제에도 적용할 수 있어요.
+실제 핑 텐한테 물어보면 적용 할 거야. 근데 이렇게 이 세팅해서 내가 MSC를 적용했을 때 발생할 수 있는 문제가 뭐가 있을까 이걸 이제 생각할 수 있는 능력이 더 중요할 것 같거든요.
+그래서 왜 로지스틱 리벌션이 왜 나오나 책을 보면 근데 막 확률처럼 생각하기 위해서 하겠다 얘기를 하는데 왜 이렇게 확률처럼 생각을 해야 되는가 그냥 스컬 에러를 아웃풋 리니아웃풋에다가 적용해도 분명 풀 수는 있는데 왜 이걸 적용을 하는 게 좋고 안 하면은 무슨 문제가 있을까를 생각을 해보세요.
+
+참석자 1 1:09:17
+제가 얘기했던 문제 말고도 또 다른 문제들이 많이 있을 수 있거든요.
+그거는 좀 잘 생각을 해보세요.
+
+
+clovanote.naver.com

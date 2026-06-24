@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>14</text></svg>">
+<title>강의 노트 - 2026.05.14 (Generative Methods & 확률 복습)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — Generative Methods 도입 & 확률 복습</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.14 (목) 오전 10:46 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 63분<br>
+    <strong>학생:</strong> 조지훈<br>
+    <strong>주제:</strong> Discriminative vs Generative Methods 비교 → 확률 기초 복습 (Random Variable, PDF, Joint/Conditional/Marginal PDF, Discrete RV의 PDF)<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript + <strong>교수님 손글씨 필기 4페이지</strong> (Discriminative vs Generative 다이어그램 / Probability Review / Probability density vs Probability / Joint·Conditional·Marginal PDF)<br>
+    <strong>📊 다이어그램 17종 포함</strong> — Discriminative vs Generative 비교, Decision Boundary, Random Variable 매핑, 동전던지기, 카디널리티, Conditional Probability, Gaussian PDF, Measure Zero, Expectation 가중합, Joint PDF Contour, Conditional/Marginal PDF 슬라이싱, 이산변수 PDF 테이블, 파라미터 비교, <strong>📜 교수님 필기 재현 도식 (5개 추가)</strong>
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">Discriminative Method의 정의 — 분류 문제와 Decision Boundary</a></li>
+    <li><a href="#sec2">분류(Classification) vs 회귀(Regression) — y의 타입에 따른 구분</a></li>
+    <li><a href="#sec3">Generative Method의 등장 — "discriminate"가 아니라 "generate"</a></li>
+    <li><a href="#sec4">두 방법의 본질적 차이 — 확률 분포 관점</a></li>
+    <li><a href="#sec5">왜 Generative가 더 어려운가 — Bayes Rule과 방향성</a></li>
+    <li><a href="#sec6">역사적 흐름 — ImageNet 시대에서 ChatGPT 시대로</a></li>
+    <li><a href="#sec7">확률 복습 — 왜 갑자기 확률을?</a></li>
+    <li><a href="#sec8">Random Variable의 진짜 정의 — Mapping Function</a></li>
+    <li><a href="#sec9">Probability — 카디널리티의 비율</a></li>
+    <li><a href="#sec10">Conditional Probability — 조건부 확률</a></li>
+    <li><a href="#sec11">PDF (Probability Density Function) — 두 가지 조건과 Gaussian</a></li>
+    <li><a href="#sec12">Measure Zero 문제 — 연속 확률변수의 한 점 확률은 0</a></li>
+    <li><a href="#sec13">Expectation & Covariance — 가중합으로서의 기댓값</a></li>
+    <li><a href="#sec14">Joint / Conditional / Marginal PDF 시각화</a></li>
+    <li><a href="#sec15">이산 확률변수의 PDF — "이거 진짜 모르는 사람 많아요"</a></li>
+    <li><a href="#sec16">파라미터의 의미 — Gaussian, Linear, Discrete의 통일된 관점</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+    <li><a href="#pdf-appendix">📜 부록: 교수님 손글씨 필기 4페이지 한 페이지 정리</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. Discriminative Method의 정의 — 분류 문제와 Decision Boundary <span class="timestamp">01:32</span></h2>
+
+<p>오늘 강의는 지금까지 배운 <strong>discriminative method</strong>(판별 방법)를 정리하면서 시작해서, 이번 학기 후반의 새로운 주제인 <strong>generative method</strong>(생성 방법)로 넘어가기 위한 기초 다지기 강의다.</p>
+
+<h3>📜 지금까지 배운 5가지 Discriminative Method (교수님 필기)</h3>
+
+<div class="summary-box">
+  <p>교수님 필기 첫 페이지에 적힌, 한 학기 동안 배운 5가지 판별 방법:</p>
+  <ol>
+    <li><strong>Logistic Regression</strong> — 로지스틱 회귀 (확률 기반 분류)</li>
+    <li><strong>FDA (Fisher Discriminant Analysis)</strong> — 피셔 판별 분석</li>
+    <li><strong>Perceptron</strong> — 퍼셉트론 (가장 기본 신경망)</li>
+    <li><strong>NN (Neural Network)</strong> — 신경망</li>
+    <li><strong>SVM (Support Vector Machine)</strong> — 서포트 벡터 머신</li>
+  </ol>
+  <p>이 5가지는 모두 <code>P(y|x)</code> 또는 <code>f: X → y</code>를 학습한다.</p>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1-A: 📜 교수님 손글씨 필기 재현 — Discriminative vs Generative 한 페이지 정리</div>
+  <svg viewBox="0 0 800 460">
+    <defs>
+      <marker id="arrPDF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 상단 헤더 -->
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="16" fill="#2c3e50">Discriminative</text>
+    <text x="400" y="30" text-anchor="middle" font-size="13" fill="#7f8c8d">vs</text>
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="16" fill="#2c3e50">Generative</text>
+
+    <!-- 좌측: 5가지 방법 -->
+    <text x="30" y="65" font-size="13" fill="#2c3e50">① Logistic Reg</text>
+    <text x="30" y="90" font-size="13" fill="#2c3e50">② FDA</text>
+    <text x="30" y="115" font-size="13" fill="#2c3e50">③ Perceptron</text>
+    <text x="30" y="140" font-size="13" fill="#2c3e50">④ NN</text>
+    <text x="30" y="165" font-size="13" fill="#2c3e50">⑤ SVM</text>
+    <!-- 데이터셋 표기 -->
+    <text x="30" y="200" font-size="12" fill="#7f8c8d">데이터셋:</text>
+    <text x="30" y="220" font-size="13" fill="#2c3e50" font-family="SF Mono">D = {(xᵢ, yᵢ)}ᴺᵢ₌₁</text>
+    <!-- 박스 -->
+    <rect x="30" y="245" width="100" height="35" fill="white" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="80" y="268" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">P(y|x)</text>
+    <rect x="140" y="245" width="100" height="35" fill="white" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="190" y="268" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">f: X → y</text>
+
+    <!-- 우측 상단: Decision Boundary 다이어그램 -->
+    <rect x="320" y="50" width="450" height="200" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="1.5"/>
+    <!-- 왼쪽 클러스터 (점들) -->
+    <circle cx="370" cy="120" r="2.5" fill="#2c3e50"/>
+    <circle cx="385" cy="135" r="2.5" fill="#2c3e50"/>
+    <circle cx="395" cy="105" r="2.5" fill="#2c3e50"/>
+    <circle cx="410" cy="130" r="2.5" fill="#2c3e50"/>
+    <circle cx="375" cy="150" r="2.5" fill="#2c3e50"/>
+    <circle cx="425" cy="155" r="2.5" fill="#2c3e50"/>
+    <circle cx="400" cy="170" r="2.5" fill="#2c3e50"/>
+    <circle cx="440" cy="180" r="2.5" fill="#2c3e50"/>
+    <text x="410" y="100" font-size="10" fill="#2c3e50">0</text>
+    <!-- 경계선 -->
+    <line x1="450" y1="60" x2="600" y2="240" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- 오른쪽 클러스터 X -->
+    <text x="540" y="100" font-size="14" fill="#2c3e50">×</text>
+    <text x="565" y="115" font-size="14" fill="#2c3e50">×</text>
+    <text x="555" y="135" font-size="14" fill="#2c3e50">×</text>
+    <text x="585" y="125" font-size="14" fill="#2c3e50">×</text>
+    <text x="600" y="150" font-size="14" fill="#2c3e50">×</text>
+    <text x="620" y="170" font-size="14" fill="#2c3e50">×</text>
+    <text x="650" y="190" font-size="14" fill="#2c3e50">×</text>
+    <text x="635" y="155" font-size="14" fill="#2c3e50">×</text>
+    <text x="610" y="100" font-size="10" fill="#2c3e50">1</text>
+    <text x="700" y="120" font-size="11" fill="#7f8c8d">←</text>
+    <text x="710" y="120" font-size="11" fill="#2c3e50">1</text>
+
+    <!-- 하단: Generative 시각화 -->
+    <!-- 클러스터 1 (빨강/검정 점) -->
+    <ellipse cx="180" cy="370" rx="60" ry="40" fill="rgba(231,76,60,0.05)" stroke="#bdc3c7" stroke-dasharray="3,2"/>
+    <circle cx="150" cy="350" r="2.5" fill="#e74c3c"/>
+    <circle cx="170" cy="360" r="2.5" fill="#2c3e50"/>
+    <circle cx="180" cy="375" r="2.5" fill="#e74c3c"/>
+    <circle cx="200" cy="365" r="2.5" fill="#2c3e50"/>
+    <circle cx="190" cy="390" r="2.5" fill="#e74c3c"/>
+    <circle cx="165" cy="385" r="2.5" fill="#2c3e50"/>
+    <circle cx="210" cy="380" r="2.5" fill="#e74c3c"/>
+    <circle cx="155" cy="375" r="2.5" fill="#2c3e50"/>
+    <text x="180" y="430" text-anchor="middle" font-size="13" fill="#2c3e50">y = 1</text>
+    <path d="M 130 410 Q 180 420 230 410" stroke="#2c3e50" stroke-width="1" fill="none"/>
+
+    <!-- 클러스터 2 (파랑/검정 X + 빨강 X 새로 생성!) -->
+    <ellipse cx="340" cy="370" rx="60" ry="40" fill="rgba(52,152,219,0.05)" stroke="#bdc3c7" stroke-dasharray="3,2"/>
+    <text x="310" y="350" font-size="14" fill="#2c3e50">×</text>
+    <text x="330" y="360" font-size="14" fill="#3498db">×</text>
+    <text x="350" y="350" font-size="14" fill="#3498db">×</text>
+    <text x="370" y="370" font-size="14" fill="#2c3e50">×</text>
+    <text x="340" y="380" font-size="14" fill="#3498db">×</text>
+    <text x="360" y="390" font-size="14" fill="#2c3e50">×</text>
+    <text x="320" y="385" font-size="14" fill="#3498db">×</text>
+    <text x="380" y="350" font-size="14" fill="#3498db">×</text>
+    <!-- 새로 생성된 빨강 X (강조!) -->
+    <text x="375" y="335" font-size="16" fill="#e74c3c" font-weight="bold">×</text>
+    <text x="395" y="335" font-size="9" fill="#e74c3c" font-style="italic">새 생성!</text>
+    <text x="340" y="430" text-anchor="middle" font-size="13" fill="#2c3e50">y = 2</text>
+    <path d="M 290 410 Q 340 420 390 410" stroke="#2c3e50" stroke-width="1" fill="none"/>
+
+    <!-- 우측: 수식 -->
+    <text x="450" y="300" font-size="11" fill="#7f8c8d">Generative의 목표:</text>
+    <ellipse cx="540" cy="320" rx="55" ry="22" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="540" y="325" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">P(x, y)</text>
+    <text x="540" y="358" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">P(x)</text>
+    <text x="475" y="345" font-size="14" fill="#2c3e50">{</text>
+
+    <!-- Bayes Rule 화살표 -->
+    <path d="M 600 325 Q 670 305 680 340" stroke="#2c3e50" stroke-width="1.5" fill="none" marker-end="url(#arrPDF)"/>
+    <text x="640" y="295" font-size="12" fill="#2c3e50" font-weight="bold">Bayes rule</text>
+    <text x="680" y="370" font-size="13" fill="#2c3e50" font-family="SF Mono" text-decoration="underline">P(y|x)</text>
+
+    <!-- BN/MRF -->
+    <text x="500" y="420" font-size="13" fill="#2c3e50">① BN / MRF</text>
+  </svg>
+  <div class="figure-caption">📜 교수님 필기 1페이지 재현. 5가지 discriminative 방법 ↔ generative의 목표(P(x,y), P(x)) ↔ Bayes rule로 P(y|x) 유도. 우측 하단의 빨간 X가 generative로 "새로 생성된 샘플"을 나타냄.</div>
+</div>
+
+<h3>Classification Problem의 정의</h3>
+
+<p>지금까지 배운 5가지 discriminative method는 모두 분류 문제(classification problem)를 푼다. Classification problem의 핵심 구성요소:</p>
+
+<ul>
+  <li><strong>입력 x</strong>: 벡터. 보통 <em>dimensionality</em>(차원)을 가짐 — 예) 4개 feature가 있으면 4차원 벡터</li>
+  <li><strong>라벨 y</strong>: 클래스 이름을 나타내는 숫자 (예: 0 또는 1)</li>
+  <li><strong>데이터셋</strong>: (x, y) 쌍의 집합</li>
+  <li><strong>목표</strong>: 데이터 포인트를 클래스별로 나누는 <em>decision boundary</em>를 찾는 것</li>
+</ul>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[02:05]</span>
+  <div class="english">"So if we have four different features to explain about our input, then the x will be the four-dim vector. We collected a bunch of data points — for example, we collected any number of x-vectors — and to define our classification problem, we should collect the label information also. What is the label? For example, the name of the class. Usually we discuss about the two-class binary classification problem."</div>
+  <div class="korean">"우리 입력을 설명하는 feature가 4개 있으면 x는 4차원 벡터가 되겠죠. 우리는 데이터 포인트를 한 무더기 모은 거예요 — 예를 들어 x 벡터를 여러 개 모은 거고 — classification problem을 정의하려면 라벨 정보도 모아야 돼요. 라벨이 뭐예요? 예를 들면 클래스 이름이죠. 보통 우리는 두 개짜리 binary classification problem을 다뤄요."</div>
+  <span class="interpret">💬 풀어쓰면: 분류 문제는 (x, y) 쌍을 모으는 것에서 시작. y는 클래스를 나타내는 숫자(예: 0/1).</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: Classification Problem — 데이터, 라벨, Decision Boundary</div>
+  <svg viewBox="0 0 800 340">
+    <defs>
+      <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 좌측: 데이터 -->
+    <text x="150" y="30" text-anchor="middle" font-weight="bold" fill="#2c3e50" font-size="14">데이터 (x, y) 쌍</text>
+    <rect x="30" y="50" width="240" height="240" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <!-- Class 0 (파랑 원) -->
+    <circle cx="80" cy="100" r="7" fill="#3498db"/>
+    <circle cx="110" cy="135" r="7" fill="#3498db"/>
+    <circle cx="80" cy="170" r="7" fill="#3498db"/>
+    <circle cx="125" cy="190" r="7" fill="#3498db"/>
+    <circle cx="95" cy="220" r="7" fill="#3498db"/>
+    <!-- Class 1 (빨강 X) -->
+    <text x="195" y="100" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="215" y="135" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="180" y="170" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="225" y="200" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="200" y="240" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <!-- 라벨 -->
+    <circle cx="55" cy="270" r="6" fill="#3498db"/>
+    <text x="75" y="275" font-size="12" fill="#2c3e50">y = 0</text>
+    <text x="160" y="275" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="190" y="275" font-size="12" fill="#2c3e50">y = 1</text>
+    <text x="40" y="310" font-size="11" fill="#7f8c8d">x = (x₁, x₂, ...) 벡터</text>
+
+    <!-- 화살표 -->
+    <line x1="290" y1="170" x2="370" y2="170" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arr1)"/>
+    <text x="330" y="160" font-size="13" fill="#16a085" font-weight="bold" text-anchor="middle">f(x) 학습</text>
+
+    <!-- 우측: Decision Boundary -->
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" fill="#2c3e50" font-size="14">Decision Boundary 발견</text>
+    <rect x="400" y="50" width="370" height="240" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <!-- Decision boundary line -->
+    <line x1="420" y1="270" x2="750" y2="80" stroke="#16a085" stroke-width="3" stroke-dasharray="6,4"/>
+    <!-- Class 0 (파랑) -->
+    <circle cx="450" cy="110" r="7" fill="#3498db"/>
+    <circle cx="480" cy="145" r="7" fill="#3498db"/>
+    <circle cx="450" cy="180" r="7" fill="#3498db"/>
+    <circle cx="495" cy="205" r="7" fill="#3498db"/>
+    <circle cx="465" cy="240" r="7" fill="#3498db"/>
+    <!-- Class 1 (빨강) -->
+    <text x="615" y="115" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="635" y="150" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="600" y="185" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="660" y="215" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="700" y="250" font-size="20" fill="#e74c3c" font-weight="bold">✕</text>
+    <!-- 라벨 -->
+    <text x="540" y="100" font-size="13" fill="#16a085" font-weight="bold">f(x) = 0</text>
+    <text x="430" y="285" font-size="11" fill="#16a085" font-style="italic">분포는 몰라도 됨!</text>
+    <text x="600" y="285" font-size="11" fill="#16a085" font-style="italic">경계만 찾으면 됨</text>
+  </svg>
+  <div class="figure-caption">Discriminative method는 데이터의 모양(분포)을 알 필요 없이 두 클래스를 가르는 <em>경계선</em>만 찾는다.</div>
+</div>
+
+<h3>Decision Boundary가 핵심 — 분포는 몰라도 됨</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[04:45]</span>
+  <div class="english">"From the discriminative perspective, classification perspective, we just focus on the decision boundary. 그래서 I don't need to know about how much the data points are scattered, or the shape of the distribution — we don't need to know about that. I just want to find that decision boundary classification function for the discriminative reason — that is the main goal of the classifiers."</div>
+  <div class="korean">"Discriminative 관점, classification 관점에서 우리는 그냥 decision boundary에만 집중해요. 그래서 데이터 포인트가 얼마나 흩어져 있는지, 분포의 모양이 어떤지 — 알 필요 없어요. 그냥 decision boundary, 즉 classification function을 찾고 싶은 거예요. 그게 classifier의 메인 목표예요."</div>
+  <span class="interpret">💬 풀어쓰면: KNN, SVM, MLP 등 분류기는 모두 "데이터가 어떻게 생겼나"는 신경 안 쓰고 "어떻게 나눌까"만 생각한다.</span>
+</div>
+
+<div class="key">
+Discriminative method의 본질은 <code>f(x) → y</code>라는 <strong>함수</strong>를 찾는 것. 굳이 확률을 안 써도 되고, 더 일반적으로는 그냥 함수 estimation 문제다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[05:26]</span>
+  <div class="english">"The goal of the discriminative method is: I want to know about, or I want to model this probability, or relationships. So more robustly, we don't need to define the probability. More generally, we can design this kind of function. So the role of the implementer is to find a very good f-function — the input of the function is x (this is the input vector), and based on the information included in the vector, I want to find the class label."</div>
+  <div class="korean">"Discriminative method의 목표는: 이 확률, 또는 관계를 모델링하고 싶다는 거예요. 더 robust하게 말하면, 확률을 정의할 필요도 없어요. 더 general하게 그냥 이런 함수를 디자인하면 돼요. 그래서 우리가 할 일은 좋은 f 함수를 찾는 거예요 — 함수의 입력은 x (입력 벡터)고, 이 벡터에 들어있는 정보를 바탕으로 클래스 라벨을 찾고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Discriminative는 확률을 안 써도 됨. 그냥 f(x)=y 만 찾으면 된다.</span>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. 분류(Classification) vs 회귀(Regression) — y의 타입에 따른 구분 <span class="timestamp">07:20</span></h2>
+
+<p>같은 discriminative method 안에서도 y의 타입에 따라 두 가지 문제로 갈린다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: y의 타입에 따른 문제 분류</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 상단 박스 -->
+    <rect x="280" y="20" width="240" height="50" fill="#2c3e50" rx="6"/>
+    <text x="400" y="50" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Discriminative Method</text>
+    <text x="400" y="85" text-anchor="middle" fill="#7f8c8d" font-size="12">y의 타입에 따라 분기</text>
+
+    <!-- 화살표 -->
+    <line x1="380" y1="95" x2="220" y2="135" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr2)"/>
+    <line x1="420" y1="95" x2="580" y2="135" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr2)"/>
+
+    <!-- 좌측: Classification -->
+    <rect x="60" y="135" width="320" height="140" fill="#d1ecf1" stroke="#0c5460" stroke-width="2" rx="8"/>
+    <text x="220" y="160" text-anchor="middle" font-weight="bold" font-size="15" fill="#0c5460">분류 (Classification)</text>
+    <text x="220" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">y는 <tspan font-weight="bold">scalar discrete</tspan> (이산값)</text>
+    <text x="220" y="210" text-anchor="middle" font-size="12" fill="#2c3e50">예: y ∈ {0, 1} (binary)</text>
+    <text x="220" y="232" text-anchor="middle" font-size="12" fill="#2c3e50">예: y ∈ {🐱, 🐶, 🐦}</text>
+    <text x="220" y="258" text-anchor="middle" font-size="11" fill="#0c5460" font-style="italic">→ Decision boundary 찾기</text>
+
+    <!-- 우측: Regression -->
+    <rect x="420" y="135" width="320" height="140" fill="#fff3cd" stroke="#b8860b" stroke-width="2" rx="8"/>
+    <text x="580" y="160" text-anchor="middle" font-weight="bold" font-size="15" fill="#8b6914">회귀 (Regression)</text>
+    <text x="580" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">y는 <tspan font-weight="bold">continuous</tspan> (실수값)</text>
+    <text x="580" y="210" text-anchor="middle" font-size="12" fill="#2c3e50">예: y = 집값, 키, 온도</text>
+    <text x="580" y="232" text-anchor="middle" font-size="12" fill="#2c3e50">예: y ∈ ℝ</text>
+    <text x="580" y="258" text-anchor="middle" font-size="11" fill="#8b6914" font-style="italic">→ 회귀 함수 찾기</text>
+  </svg>
+  <div class="figure-caption">y가 이산이면 분류, 연속이면 회귀. 같은 discriminative 계열의 두 갈래.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[07:41]</span>
+  <div class="english">"If your label y is the continuous variable or the real value, then our problem is regression. So we can design the linear regression problem according to the type of your y variable like this."</div>
+  <div class="korean">"라벨 y가 continuous variable이거나 real value면, 우리 문제는 회귀(regression)예요. 그래서 y 변수의 타입에 따라 linear regression problem을 디자인할 수 있죠."</div>
+  <span class="interpret">💬 풀어쓰면: y의 자료형이 분류/회귀를 가르는 기준이다.</span>
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. Generative Method의 등장 — "discriminate"가 아니라 "generate" <span class="timestamp">08:22</span></h2>
+
+<p>여기서 강의의 핵심 전환점이 등장한다. ChatGPT를 떠올려보자.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[08:22]</span>
+  <div class="english">"Think about the ChatGPT algorithm. We can generate some new images based on your text prompt, right? So can you imagine that, based on this f-function, can you generate some new data points? So that is the main question of today's lecture."</div>
+  <div class="korean">"ChatGPT 알고리즘을 생각해 보세요. text prompt로 새로운 이미지를 생성할 수 있잖아요? 그럼 이런 f 함수만 가지고 새로운 데이터 포인트를 만들 수 있을까요? 그게 오늘 강의의 핵심 질문이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 분류기만 갖고는 데이터를 "생성"할 수 없다. 왜? 그리고 어떻게 가능하게 할까?</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[10:01]</span>
+  <div class="english">"From the generative perspective, the goal of the generative method is: I want to generate a new sample. I just want to — I do not want to discriminate something. That is not our main goal of the generative method. The generative method, the goal is: I just want to generate new data points having the similar patterns of my training dataset."</div>
+  <div class="korean">"Generative 관점에서, generative method의 목표는: 새로운 sample을 만들어내는 거예요. 그냥 — 뭔가를 구분하고 싶은 게 아니에요. 그건 generative method의 목표가 아니에요. Generative method의 목표는: 내 training dataset과 비슷한 패턴을 가진 새로운 데이터 포인트를 만들어내는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Discriminative = "구분하기", Generative = "만들어내기". 목적 자체가 완전히 다르다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: Discriminative vs Generative — 본질적 비교</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 좌측: Discriminative -->
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="15" fill="#2c3e50">Discriminative — "구분하기"</text>
+    <rect x="30" y="50" width="340" height="280" fill="#fdedec" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <!-- 데이터 점들 -->
+    <circle cx="100" cy="130" r="6" fill="#3498db"/>
+    <circle cx="130" cy="155" r="6" fill="#3498db"/>
+    <circle cx="105" cy="180" r="6" fill="#3498db"/>
+    <circle cx="145" cy="200" r="6" fill="#3498db"/>
+    <text x="230" y="135" font-size="18" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="265" y="160" font-size="18" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="235" y="195" font-size="18" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="285" y="220" font-size="18" fill="#c0392b" font-weight="bold">✕</text>
+    <!-- Decision boundary -->
+    <line x1="70" y1="250" x2="320" y2="100" stroke="#16a085" stroke-width="3" stroke-dasharray="6,4"/>
+    <text x="100" y="290" font-size="12" fill="#16a085" font-weight="bold">⟵ 경계선만 찾음</text>
+    <text x="100" y="310" font-size="11" fill="#7f8c8d">목표: f(x) = y</text>
+
+    <!-- 우측: Generative -->
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="15" fill="#2c3e50">Generative — "만들어내기"</text>
+    <rect x="420" y="50" width="340" height="280" fill="#eafaf1" stroke="#27ae60" stroke-width="2" rx="8"/>
+    <!-- 분포 영역 (파랑) -->
+    <ellipse cx="510" cy="160" rx="65" ry="50" fill="rgba(52,152,219,0.2)" stroke="#3498db" stroke-dasharray="3,3"/>
+    <ellipse cx="510" cy="160" rx="40" ry="30" fill="rgba(52,152,219,0.35)" stroke="#3498db"/>
+    <!-- 데이터 포인트 -->
+    <circle cx="490" cy="150" r="5" fill="#3498db"/>
+    <circle cx="520" cy="165" r="5" fill="#3498db"/>
+    <circle cx="500" cy="175" r="5" fill="#3498db"/>
+    <!-- 새로 생성된 점 (별표) -->
+    <text x="540" y="170" font-size="22" fill="#27ae60" font-weight="bold">★</text>
+    <!-- 분포 영역 (빨강) -->
+    <ellipse cx="670" cy="220" rx="65" ry="50" fill="rgba(231,76,60,0.2)" stroke="#e74c3c" stroke-dasharray="3,3"/>
+    <ellipse cx="670" cy="220" rx="40" ry="30" fill="rgba(231,76,60,0.35)" stroke="#e74c3c"/>
+    <text x="655" y="215" font-size="16" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="685" y="230" font-size="16" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="660" y="240" font-size="16" fill="#c0392b" font-weight="bold">✕</text>
+    <!-- 새로 생성 -->
+    <text x="700" y="200" font-size="22" fill="#27ae60" font-weight="bold">★</text>
+
+    <text x="490" y="290" font-size="11" fill="#27ae60" font-weight="bold">★ = 새로 "생성"된 데이터</text>
+    <text x="490" y="310" font-size="11" fill="#7f8c8d">목표: 분포 P(x) 학습</text>
+  </svg>
+  <div class="figure-caption">왼쪽: 분류기는 경계선만 찾는다. 오른쪽: Generative는 데이터 분포 자체를 학습해서 같은 패턴의 새 데이터를 만들어낸다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[10:45]</span>
+  <div class="english">"For those red dots, I want to assign the number one as the class label. For the cross data points, I want to assign number two as a class label. So the main goal is: can I generate a new data point for class label number one? Intuitively, you can think about — those red dots can be considered as the class number one data points, because we can say that the red dots and black dots share the similar characteristics or pattern."</div>
+  <div class="korean">"빨간 점들에는 클래스 라벨 1을 부여하고, 크로스(✕) 점들에는 클래스 라벨 2를 부여하고 싶어요. 핵심 목표는: 클래스 1의 새로운 데이터 포인트를 만들어낼 수 있을까? 직관적으로, 빨간 점들은 클래스 1 데이터 포인트로 볼 수 있어요. 왜냐하면 빨간 점들과 검은 점들이 비슷한 특성이나 패턴을 공유하니까요."</div>
+  <span class="interpret">💬 풀어쓰면: "같은 클래스의 새 데이터"는 = 같은 패턴을 가진 새로운 점. ChatGPT가 새 문장 만들 듯.</span>
+</div>
+
+<div class="example">
+ChatGPT가 만들어내는 문장은 training set에 없는 새로운 문장이다. 하지만 training set의 패턴(문법, 의미)은 유지한다. 이것이 generative method의 핵심 직관.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 두 방법의 본질적 차이 — 확률 분포 관점 <span class="timestamp">13:39</span></h2>
+
+<p>이제 두 방법의 차이를 확률로 정확하게 정의할 수 있다.</p>
+
+<table>
+  <tr>
+    <th>관점</th>
+    <th>Discriminative Method</th>
+    <th>Generative Method</th>
+  </tr>
+  <tr>
+    <td><strong>목표 분포</strong></td>
+    <td>조건부 확률 <code>P(y | x)</code></td>
+    <td>결합 확률 <code>P(x, y)</code> 또는 주변 확률 <code>P(x)</code></td>
+  </tr>
+  <tr>
+    <td><strong>핵심 질문</strong></td>
+    <td>"이 x가 어느 클래스에 속하는가?"</td>
+    <td>"x는 어떤 분포에서 나오는가?"</td>
+  </tr>
+  <tr>
+    <td><strong>출력</strong></td>
+    <td>클래스 라벨 (분류) or 실수값 (회귀)</td>
+    <td>새로운 데이터 샘플</td>
+  </tr>
+  <tr>
+    <td><strong>난이도</strong></td>
+    <td>상대적으로 쉬움</td>
+    <td>훨씬 어려움</td>
+  </tr>
+  <tr>
+    <td><strong>대표 알고리즘</strong></td>
+    <td>KNN, SVM, MLP, Logistic Regression</td>
+    <td>Bayesian Network, MRF, GAN, Diffusion Model</td>
+  </tr>
+</table>
+
+<div class="formula-block">
+Discriminative: P(y | x) 모델링 &nbsp;&nbsp;|&nbsp;&nbsp; Generative: P(x, y) 또는 P(x) 모델링
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. 왜 Generative가 더 어려운가 — Bayes Rule과 방향성 <span class="timestamp">15:58</span></h2>
+
+<p>두 방법은 단방향 관계다. <strong>Generative → Discriminative는 가능하지만, 반대는 불가능하다.</strong></p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 두 방법의 비대칭 관계 — Bayes Rule</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#27ae60"/>
+      </marker>
+      <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#c0392b"/>
+      </marker>
+    </defs>
+
+    <!-- 좌측: Generative -->
+    <rect x="60" y="100" width="240" height="100" fill="#eafaf1" stroke="#27ae60" stroke-width="2" rx="8"/>
+    <text x="180" y="130" text-anchor="middle" font-weight="bold" font-size="14" fill="#1e8449">Generative</text>
+    <text x="180" y="160" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="SF Mono">P(x, y)</text>
+    <text x="180" y="185" text-anchor="middle" font-size="11" fill="#7f8c8d">결합 분포</text>
+
+    <!-- 우측: Discriminative -->
+    <rect x="500" y="100" width="240" height="100" fill="#fdedec" stroke="#c0392b" stroke-width="2" rx="8"/>
+    <text x="620" y="130" text-anchor="middle" font-weight="bold" font-size="14" fill="#922b21">Discriminative</text>
+    <text x="620" y="160" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="SF Mono">P(y | x)</text>
+    <text x="620" y="185" text-anchor="middle" font-size="11" fill="#7f8c8d">조건부 분포</text>
+
+    <!-- 화살표: Gen → Disc (Bayes) -->
+    <path d="M 305 130 Q 400 90 495 130" stroke="#27ae60" stroke-width="2.5" fill="none" marker-end="url(#arrG)"/>
+    <text x="400" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e8449">✅ 가능 (Bayes Rule)</text>
+    <text x="400" y="103" text-anchor="middle" font-size="10" fill="#1e8449" font-family="SF Mono">P(y|x) = P(x,y)/P(x)</text>
+
+    <!-- 화살표: Disc → Gen (불가능) -->
+    <path d="M 495 175 Q 400 215 305 175" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="5,4" fill="none"/>
+    <line x1="395" y1="215" x2="405" y2="225" stroke="#c0392b" stroke-width="3"/>
+    <line x1="395" y1="225" x2="405" y2="215" stroke="#c0392b" stroke-width="3"/>
+    <text x="400" y="245" text-anchor="middle" font-size="12" font-weight="bold" fill="#922b21">❌ 불가능</text>
+    <text x="400" y="262" text-anchor="middle" font-size="10" fill="#922b21">조건부에서 결합으로 못 감</text>
+
+    <text x="400" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">"더 많은 정보를 가진 쪽이 더 어렵다"</text>
+  </svg>
+  <div class="figure-caption">Generative가 더 많은 정보(결합분포)를 학습하므로 Discriminative까지 유도 가능. 반대는 불가능 — Generative가 더 어려운 이유.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[16:38]</span>
+  <div class="english">"Generative AI is more difficult rather than the discriminative method, because we should know about — sometimes the normalize factor, something like this. So usually the generative method is a harder problem, more difficult problem than the discriminative method problem. So before the ChatGPT, most of the machine learning algorithm focuses on the discriminative algorithm."</div>
+  <div class="korean">"Generative AI는 discriminative method보다 더 어려워요. 왜냐하면 normalize factor 같은 것까지 알아야 되니까요. 그래서 보통 generative method는 더 어려운 문제예요. 그래서 ChatGPT 전에는 대부분의 머신러닝 알고리즘이 discriminative algorithm에 집중했어요."</div>
+  <span class="interpret">💬 풀어쓰면: 결합 분포 P(x,y)를 모델링하려면 normalize factor까지 필요해서 훨씬 어렵다.</span>
+</div>
+
+<details class="toggle-section">
+<summary>🔍 왜 Generative → Discriminative는 가능하고, 반대는 안 되는가? <span class="toggle-hint">Bayes Rule 직관 5단계</span></summary>
+<div class="toggle-content">
+
+<p>이 부분이 헷갈리는 이유: "결합 분포가 더 많은 정보를 담는다"는 게 직관적으로 안 와닿기 때문.</p>
+
+<h4>📍 1. 구체적 숫자 예시 — 동전 두 번 던지기</h4>
+
+<p>x = 첫 번째 결과, y = 두 번째 결과. 각각 H 또는 T.</p>
+<p><strong>결합 분포 P(x, y) — 4가지 경우 다 알면:</strong></p>
+<table>
+  <tr><th></th><th>y=H</th><th>y=T</th></tr>
+  <tr><th>x=H</th><td>0.25</td><td>0.25</td></tr>
+  <tr><th>x=T</th><td>0.25</td><td>0.25</td></tr>
+</table>
+
+<p>여기서 <strong>주변 분포(marginal)</strong>를 유도: P(x=H) = 0.25 + 0.25 = 0.5</p>
+<p>그리고 <strong>조건부(conditional)</strong>도 유도: P(y=H | x=H) = 0.25 / 0.5 = 0.5 ✅</p>
+
+<p><strong>반대로</strong>, 조건부 P(y | x)만 알 때: <code>P(y=H | x=H) = 0.5</code>. 이걸로 P(x=H, y=H)를 못 구함. 왜냐하면 <code>P(x=H, y=H) = P(y=H|x=H) × P(x=H) = 0.5 × ?</code> — P(x=H)를 모르니까.</p>
+
+<h4>📍 2. 시각화</h4>
+
+<div class="figure">
+<svg viewBox="0 0 700 200">
+  <!-- 좌측: P(x,y) 알면 -->
+  <rect x="20" y="30" width="200" height="140" fill="#eafaf1" stroke="#27ae60" stroke-width="2" rx="6"/>
+  <text x="120" y="55" text-anchor="middle" font-weight="bold" fill="#1e8449">P(x, y) 알면</text>
+  <text x="120" y="80" text-anchor="middle" font-size="12">→ P(x) = ∑ P(x, y)</text>
+  <text x="120" y="100" text-anchor="middle" font-size="12">→ P(y) = ∑ P(x, y)</text>
+  <text x="120" y="120" text-anchor="middle" font-size="12">→ P(y|x) = P(x,y)/P(x)</text>
+  <text x="120" y="150" text-anchor="middle" font-size="11" fill="#1e8449" font-weight="bold">전부 다 유도 가능 ✅</text>
+
+  <!-- 화살표 -->
+  <text x="350" y="105" text-anchor="middle" font-size="40" fill="#7f8c8d">⟷</text>
+  <text x="350" y="135" text-anchor="middle" font-size="11" fill="#c0392b">한 방향만 가능</text>
+
+  <!-- 우측: P(y|x) 알면 -->
+  <rect x="480" y="30" width="200" height="140" fill="#fdedec" stroke="#c0392b" stroke-width="2" rx="6"/>
+  <text x="580" y="55" text-anchor="middle" font-weight="bold" fill="#922b21">P(y|x)만 알면</text>
+  <text x="580" y="80" text-anchor="middle" font-size="12">P(x)는 모름</text>
+  <text x="580" y="100" text-anchor="middle" font-size="12">P(x,y) = P(y|x) × P(x)</text>
+  <text x="580" y="120" text-anchor="middle" font-size="12">P(x)가 빠짐 ⚠️</text>
+  <text x="580" y="150" text-anchor="middle" font-size="11" fill="#922b21" font-weight="bold">결합 분포 못 구함 ❌</text>
+</svg>
+</div>
+
+<h4>📍 3. 직관적 비유 — 지도 vs 길안내</h4>
+
+<p><strong>P(x, y)</strong>는 도시 전체 <em>지도</em>다. 어디서 어디로든 길을 만들 수 있다.</p>
+<p><strong>P(y | x)</strong>는 "강남역에서 어디로 갈 수 있는가"라는 <em>길안내 정보</em>일 뿐. 강남역이 어디에 있는지 모르면 다른 길안내랑 연결을 못 한다.</p>
+
+<h4>📍 4. 대수적 전개 — Bayes Rule의 양방향성</h4>
+
+<div class="formula-block">
+P(x, y) = P(y | x) · P(x) = P(x | y) · P(y)
+</div>
+
+<p>여기서 P(y | x)만 알아도 P(x, y)를 구하려면 P(x)가 추가로 필요. 즉, <strong>조건부 알아도 주변 분포(prior) 정보가 따로 필요</strong>하다.</p>
+
+<h4>📍 5. 한 줄 요약 (시험/면접 답안)</h4>
+
+<div class="prof-quote">
+  <span class="label">한 줄 요약</span>
+  <div class="korean">"결합 분포 P(x, y)는 분류기에 필요한 P(y|x)뿐 아니라 prior P(x)까지 다 포함하기 때문에 더 많은 정보를 학습해야 하고, 그래서 더 어렵다."</div>
+  <span class="interpret">💬 이게 "Generative is harder than Discriminative"의 정수.</span>
+</div>
+
+<div class="toggle-close-wrap">
+  <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 토글 접기</button>
+</div>
+
+</div>
+</details>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. 역사적 흐름 — ImageNet 시대에서 ChatGPT 시대로 <span class="timestamp">17:12</span></h2>
+
+<div class="prof-quote">
+  <span class="label">교수님 역사 설명</span>
+  <span class="timestamp-inline">[17:12]</span>
+  <div class="english">"Have you heard about the ImageNet challenge? ImageNet classification challenge. So the popular — most of the problems are related to the classification problems five years ago, in the 2010 version like this. But after the ChatGPT era, most of the problems focus on generative method, which means we want to generate some new data, new images, or new sentences, or I want to design a new protein, something like this. Because now we can solve some generative method, we can design very complex generative AI."</div>
+  <div class="korean">"ImageNet challenge 들어봤어요? ImageNet classification challenge. 2010년대에는 대부분의 문제가 classification problem이었어요. 하지만 ChatGPT 시대 이후로는 대부분의 문제가 generative method에 집중돼요 — 새로운 데이터, 새로운 이미지, 새로운 문장을 만들어내고 싶거나, 새로운 단백질을 디자인하고 싶다거나. 이제 우리가 generative method를 풀 수 있게 됐고, 매우 복잡한 generative AI를 만들 수 있게 됐으니까요."</div>
+  <span class="interpret">💬 풀어쓰면: AI의 패러다임이 "구분" → "생성"으로 옮겨가는 큰 흐름.</span>
+</div>
+
+<div class="key">
+이번 학기 후반은 generative method에 집중. 다음 시간부터 <strong>Bayesian Network</strong>와 <strong>MRF (Markov Random Field)</strong> 같은 전통적인 generative method를 배운다. 오래된 방법이지만 모던 generative AI의 기본 아이디어와 매우 유사하기 때문에 꼭 알아야 한다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[18:25]</span>
+  <div class="english">"In our class, I expect that from the deep learning course in the 4th grade, maybe there is GenAI in the course or the computer vision course. In that course you will learn about more fancy or more modern generative methods. But as this is our very basic AI course, in our course I want to focus on very basic generative method."</div>
+  <div class="korean">"우리 수업에서는 — 4학년 deep learning 코스, 또는 GenAI나 computer vision 코스에서 좀 더 fancy하고 모던한 generative method를 배울 거예요. 근데 이건 매우 기본적인 AI 코스니까, 우리 수업에서는 아주 basic한 generative method에 집중할 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 이 수업은 GAN/Diffusion 같은 최신 모델 대신 그 기초가 되는 Bayesian Network와 MRF를 다룬다.</span>
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. 확률 복습 — 왜 갑자기 확률을? <span class="timestamp">20:07</span></h2>
+
+<p>Generative method를 배우려면 확률 분포를 정확히 이해해야 한다. 그래서 오늘은 확률 기초를 빠르게 복습.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 (한국어 부연)</span>
+  <span class="timestamp-inline">[20:40]</span>
+  <div class="korean">"확률에 대해서 되게 잘 알고 있으면 그냥 나가도 돼요. 오늘은 그냥 네 — 그래서 제가 앞에 시험을 괜히 많이 풀었는데, 우리가 이제 <strong>generative method</strong>라는 거에 대해서 얘기를 할 건데, generative method는 궁극적으로 <strong>P(x), P(x, y)</strong>를 모델링하는 게 generative method의 궁극적인 목표예요. 그리고 앞에서도 제가 얘기했지만 확률 분포 관점에서 보면 <em>discriminative method</em>는 <strong>P(y | x)</strong>를 모델링한다고 볼 수도 있는데, 굳이 확률을 안 써도 되고 좀 더 general하게 얘기하면 discriminative method는 그냥 펑션 f를 찾는 거라서 확률에 그렇게 상관이 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: Discriminative는 확률 없이도 됐지만, Generative부터는 확률이 필수다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비유 (학습 과정의 일관성)</span>
+  <span class="timestamp-inline">[22:30]</span>
+  <div class="korean">"여태까지 우리는 f를 파라미터라이즈해서 함수를 만들었어요. 가설로 세웠어요 — 내 가설이 linear 함수, 그러면 wᵀx + b는 f에 대해서 내가 가설을 세우는데, 그 가설에 파라미터가 있어요. 그 파라미터를 데이터를 통해서 학습하는 게 여태까지 우리가 한 일이잖아요. <strong>얘도 마찬가지고</strong> — generative method의 목표는 P(x, y)를 모델링하는 거야. 그것에 대해서 내가 가설을 세워야 돼. 그 가설이 어떤 파라미터를 포함할 거야. 그러면 그 파라미터를 데이터로부터 얻을 거예요. 똑같은 프로세스를 할 거거든요."</div>
+  <span class="interpret">💬 풀어쓰면: Discriminative와 Generative는 "가설 세우기 → 파라미터를 데이터로 학습"이라는 똑같은 큰 틀을 따른다. 다만 가설의 대상이 함수(f) vs 확률 분포로 다를 뿐.</span>
+</div>
+
+<div class="key">
+지금까지의 학습 = <strong>함수 f의 파라미터(w, b)를 데이터로 학습</strong><br>
+앞으로의 학습 = <strong>확률 분포의 파라미터(예: μ, σ)를 데이터로 학습</strong><br>
+→ 큰 틀은 똑같다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 솔직한 코멘트</span>
+  <span class="timestamp-inline">[22:30]</span>
+  <div class="korean">"역시 까먹었을 거다. 그래서 너무 — 앞으로 오늘 하는 얘기가 지난번 그 GenAI 드라이브 하는 거 이후로 진짜 지루한 맥주라서, 나의 이 코스에서 괜히 시험을 푼 건데... 아니, 그래서 오늘은 확률 리뷰를 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 학생들이 이전에 배운 확률을 까먹었을 가능성이 높다는 걸 알고 일부러 복습 시간을 마련.</span>
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Random Variable의 진짜 정의 — Mapping Function <span class="timestamp">23:44</span></h2>
+
+<p>Random variable(확률변수)는 그냥 "랜덤한 변수"가 아니다. <strong>함수다.</strong></p>
+
+<div class="prof-quote">
+  <span class="label">교수님 충격 발언</span>
+  <span class="timestamp-inline">[24:58]</span>
+  <div class="korean">"이것도 옛날에 학교 다닐 때는 — 그런 것들로 교수님들이 학점에서 꼭 주는 거 같아요. 이것도 모든 것 — 대학원 가서, actually the random variable is very interestingly that is a function. This is a <em>mapping function</em>."</div>
+  <span class="interpret">💬 풀어쓰면: Random variable이 함수라는 사실은 학부생 때 시험에서 자주 나오는 포인트. 그런데 의외로 모르는 사람이 많다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 정의</span>
+  <span class="timestamp-inline">[25:37]</span>
+  <div class="english">"As the random variable is a kind of function — the random variable X is a mapping function. So from the event domain, for an event, I want to assign a number. So if one of the events is ω from the events set, a number will be assigned. So basically the random variable is a function — actually, a mapping function."</div>
+  <div class="korean">"Random variable은 일종의 함수예요 — random variable X는 <strong>mapping function</strong>이에요. Event domain(사건 영역)에서 어떤 사건에 대해 숫자를 부여하고 싶은 거예요. 사건 ω가 event set에서 하나 뽑혔다면, 그것에 숫자를 부여하는 거예요. 그래서 기본적으로 random variable은 함수, 정확히는 mapping function이에요."</div>
+  <span class="interpret">💬 풀어쓰면: X는 "사건 ω → 실수"로 매핑하는 함수다. P(X = x)에서 X는 함수, x는 함수의 출력값.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: Random Variable as Mapping Function</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#9b59b6"/>
+      </marker>
+    </defs>
+
+    <!-- 좌측: Event Domain -->
+    <text x="180" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">Event Domain (사건 공간) Ω</text>
+    <ellipse cx="180" cy="160" rx="130" ry="100" fill="rgba(155,89,182,0.1)" stroke="#9b59b6" stroke-width="2"/>
+    <text x="100" y="100" font-size="13" fill="#2c3e50">ω₁ = HHHH</text>
+    <text x="100" y="130" font-size="13" fill="#2c3e50">ω₂ = HHHT</text>
+    <text x="100" y="160" font-size="13" fill="#2c3e50">ω₃ = HHTH</text>
+    <text x="100" y="190" font-size="13" fill="#2c3e50">ω₄ = HTHH</text>
+    <text x="100" y="220" font-size="13" fill="#2c3e50">... (16개)</text>
+
+    <!-- 중앙: 화살표 + X -->
+    <text x="400" y="120" text-anchor="middle" font-weight="bold" font-size="22" fill="#9b59b6">X</text>
+    <text x="400" y="145" text-anchor="middle" font-size="11" fill="#9b59b6" font-style="italic">(mapping function)</text>
+    <path d="M 320 165 L 480 165" stroke="#9b59b6" stroke-width="2.5" marker-end="url(#arrM)"/>
+    <text x="400" y="185" text-anchor="middle" font-size="11" fill="#7f8c8d">X(ω) = (H의 개수)</text>
+
+    <!-- 우측: Real Numbers -->
+    <text x="640" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">Real Number ℝ</text>
+    <line x1="540" y1="160" x2="760" y2="160" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="540" y1="155" x2="540" y2="165" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="760" y1="155" x2="760" y2="165" stroke="#2c3e50" stroke-width="2"/>
+    <circle cx="580" cy="160" r="5" fill="#16a085"/>
+    <text x="580" y="180" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">0</text>
+    <circle cx="620" cy="160" r="5" fill="#16a085"/>
+    <text x="620" y="180" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">1</text>
+    <circle cx="660" cy="160" r="5" fill="#16a085"/>
+    <text x="660" y="180" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">2</text>
+    <circle cx="700" cy="160" r="5" fill="#16a085"/>
+    <text x="700" y="180" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">3</text>
+    <circle cx="740" cy="160" r="5" fill="#16a085"/>
+    <text x="740" y="180" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">4</text>
+    <text x="650" y="220" text-anchor="middle" font-size="11" fill="#7f8c8d">가능한 값 x</text>
+  </svg>
+  <div class="figure-caption">동전 4번 던지기: 16개의 사건(ω)이 있고, X는 "앞면(H)의 개수"를 매기는 함수. P(X = 3) = (HHHT, HHTH, HTHH, THHH의 확률 합).</div>
+</div>
+
+<h3>표기법 — 대문자 X vs 소문자 x</h3>
+
+<div class="key">
+<code>P(X = x)</code>에서:<br>
+• <strong>대문자 X</strong>: random variable 자체 (함수)<br>
+• <strong>소문자 x</strong>: 가능한 사건 결과값 (예: H, T 또는 0, 1, 2, ...)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 동전 던지기 예시</span>
+  <span class="timestamp-inline">[26:23]</span>
+  <div class="english">"Think about the toss problem. So I have a very fair coin having two sides — head and tail — and I will toss the coin four times at one event. We can imagine one specific event have been this sequence, so this is one event, and we should define some number to be assigned on this. I want to design my random variable, where this metric function is the number of tails included in my events. So this is the definition of my random variable for the detection function."</div>
+  <div class="korean">"동전 던지기 문제를 생각해 봐요. 앞뒤가 있는 공정한 동전(fair coin)이 있어요. 이걸 4번 던지는 게 한 번의 사건이에요. 어떤 특정 사건은 H/T 시퀀스가 될 거예요 — 이게 하나의 사건이고, 거기에 어떤 숫자를 부여해야 돼요. 제 random variable을 디자인하고 싶은데, 이 함수는 사건에 포함된 앞면(또는 뒷면) 개수를 세는 거예요. 그게 random variable의 정의예요."</div>
+  <span class="interpret">💬 풀어쓰면: X = "동전 4번 던질 때 앞면 개수" — 사건마다 0~4 사이 정수를 부여하는 함수.</span>
+</div>
+
+<h3>📜 PDF 손글씨에 적힌 정확한 수식 — 이항 분포</h3>
+
+<p>교수님 필기 2페이지에 적힌 동전 던지기 예시의 정확한 수식:</p>
+
+<div class="example">
+  <strong>예제 설정</strong>:<br>
+  • ω = "HHTH" (한 번의 사건, 4번 던지기 결과)<br>
+  • X(ω) := # of heads (앞면 개수)<br>
+  • 질문: 앞면이 정확히 3번 나올 확률은?
+</div>
+
+<div class="formula-block">
+P(X = 3) = (₃⁴) · P_H³ · (1 - P_H)¹
+</div>
+
+<p>여기서:</p>
+<ul>
+  <li><code>(₃⁴) = ₄C₃ = 4</code> — 4번 던져서 앞면이 3번 나오는 위치 조합 수 (HHHT, HHTH, HTHH, THHH)</li>
+  <li><code>P_H</code> — 한 번 던졌을 때 앞면이 나올 확률 (공정한 동전이면 0.5)</li>
+  <li><code>(1 - P_H)¹</code> — 나머지 한 번은 뒷면이 나와야 하므로</li>
+</ul>
+
+<p>공정한 동전이라면: P(X = 3) = 4 × (0.5)³ × (0.5)¹ = 4 × 0.0625 = 0.25</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5-A: 📜 교수님 필기 재현 — 동전 던지기 이항 분포</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrCoin" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 좌측: 사건 -->
+    <rect x="30" y="40" width="220" height="200" fill="#fdfdfd" stroke="#2c3e50" stroke-width="1.5" rx="6"/>
+    <text x="140" y="65" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">사건 ω (Event)</text>
+    <text x="50" y="100" font-size="14" fill="#2c3e50" font-family="SF Mono">ω = "HHTH"</text>
+    <text x="50" y="135" font-size="12" fill="#7f8c8d">↓ X 적용</text>
+    <text x="50" y="170" font-size="14" fill="#2c3e50" font-family="SF Mono">X(ω) = # of heads</text>
+    <text x="50" y="195" font-size="14" fill="#e74c3c" font-family="SF Mono" font-weight="bold">= 3</text>
+    <text x="50" y="220" font-size="11" fill="#7f8c8d">(H가 3개 들어있음)</text>
+
+    <!-- 화살표 -->
+    <line x1="260" y1="140" x2="320" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCoin)"/>
+
+    <!-- 우측: P(X=3) 수식 -->
+    <rect x="330" y="40" width="450" height="200" fill="rgba(231,76,60,0.05)" stroke="#e74c3c" stroke-width="2" rx="6"/>
+    <text x="555" y="65" text-anchor="middle" font-weight="bold" font-size="13" fill="#c0392b">P(X = 3) 계산</text>
+
+    <!-- 큰 수식 -->
+    <text x="350" y="110" font-size="20" fill="#2c3e50" font-family="SF Mono">P(X = 3) =</text>
+    <!-- (4 choose 3) -->
+    <text x="510" y="100" text-anchor="middle" font-size="14" fill="#2c3e50">4</text>
+    <text x="510" y="120" text-anchor="middle" font-size="14" fill="#2c3e50">3</text>
+    <text x="495" y="115" font-size="30" fill="#2c3e50">(</text>
+    <text x="520" y="115" font-size="30" fill="#2c3e50">)</text>
+    <!-- · -->
+    <text x="545" y="115" font-size="16" fill="#2c3e50">·</text>
+    <!-- p_H^3 -->
+    <text x="560" y="115" font-size="16" fill="#2c3e50" font-family="SF Mono">(P_H)³</text>
+    <text x="620" y="115" font-size="16" fill="#2c3e50">·</text>
+    <text x="635" y="115" font-size="16" fill="#2c3e50" font-family="SF Mono">(1 - P_H)¹</text>
+
+    <!-- 라벨 -->
+    <line x1="490" y1="135" x2="525" y2="155" stroke="#7f8c8d" stroke-width="1"/>
+    <text x="430" y="180" font-size="11" fill="#7f8c8d">위치 조합</text>
+    <text x="450" y="195" font-size="11" fill="#7f8c8d">(4개 중 3개 H)</text>
+
+    <line x1="585" y1="135" x2="610" y2="160" stroke="#7f8c8d" stroke-width="1"/>
+    <text x="565" y="180" font-size="11" fill="#7f8c8d">H 3번 나올 확률</text>
+
+    <line x1="690" y1="135" x2="715" y2="160" stroke="#7f8c8d" stroke-width="1"/>
+    <text x="680" y="180" font-size="11" fill="#7f8c8d">T 1번 나올 확률</text>
+
+    <!-- 공정한 동전 결과 -->
+    <text x="555" y="225" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">공정한 동전(P_H=0.5): = 4 · 0.125 · 0.5 = 0.25</text>
+  </svg>
+  <div class="figure-caption">📜 교수님 필기 2페이지 그대로. 동전 4번 던질 때 H가 3번 나올 확률을 이항 분포 공식으로 정확히 표현.</div>
+</div>
+
+<div class="key">
+이 공식이 바로 <strong>이항 분포(Binomial distribution)</strong>의 일반 형태:<br>
+<code>P(X = k) = ₙCₖ · p^k · (1-p)^(n-k)</code>
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. Probability — 카디널리티의 비율 <span class="timestamp">29:36</span></h2>
+
+<p>확률은 직관적으로 "사건 비율"이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 정의</span>
+  <span class="timestamp-inline">[29:36]</span>
+  <div class="english">"Theoretically, the probability is defined with the concept of the cardinality or the area. If the S represents the total possible events — if we consider the discrete event — we can count the number of events included in both sides. So basically the probability is a ratio of cardinality, the number of elements included in each set."</div>
+  <div class="korean">"이론적으로 probability는 <em>카디널리티(cardinality)</em> 또는 면적(area) 개념으로 정의돼요. S가 가능한 모든 사건이라면 — 이산 사건의 경우 — 양쪽에 포함된 사건 개수를 셀 수 있어요. 그래서 기본적으로 probability는 각 집합에 포함된 원소 개수의 <strong>비율</strong>이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 확률 = (관심 사건의 개수) / (전체 사건의 개수). 직관적으론 면적 비율과 같은 이야기.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 확률 = 카디널리티의 비율</div>
+  <svg viewBox="0 0 700 280">
+    <!-- 전체 집합 S -->
+    <rect x="50" y="40" width="500" height="200" fill="rgba(127,140,141,0.1)" stroke="#7f8c8d" stroke-width="2" rx="6"/>
+    <text x="65" y="65" font-size="14" font-weight="bold" fill="#2c3e50">S (전체 사건)</text>
+
+    <!-- 사건 A -->
+    <ellipse cx="200" cy="155" rx="100" ry="65" fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="2"/>
+    <text x="200" y="160" text-anchor="middle" font-weight="bold" fill="#1f618d" font-size="20">A</text>
+    <text x="200" y="180" text-anchor="middle" font-size="11" fill="#1f618d">|A| = 5</text>
+
+    <!-- 점 표시 -->
+    <circle cx="170" cy="130" r="3" fill="#1f618d"/>
+    <circle cx="190" cy="145" r="3" fill="#1f618d"/>
+    <circle cx="220" cy="155" r="3" fill="#1f618d"/>
+    <circle cx="175" cy="180" r="3" fill="#1f618d"/>
+    <circle cx="225" cy="170" r="3" fill="#1f618d"/>
+
+    <!-- 외부 점들 -->
+    <circle cx="380" cy="90" r="3" fill="#7f8c8d"/>
+    <circle cx="420" cy="120" r="3" fill="#7f8c8d"/>
+    <circle cx="460" cy="100" r="3" fill="#7f8c8d"/>
+    <circle cx="400" cy="180" r="3" fill="#7f8c8d"/>
+    <circle cx="450" cy="200" r="3" fill="#7f8c8d"/>
+    <circle cx="480" cy="160" r="3" fill="#7f8c8d"/>
+    <circle cx="500" cy="200" r="3" fill="#7f8c8d"/>
+    <circle cx="350" cy="130" r="3" fill="#7f8c8d"/>
+    <circle cx="430" cy="60" r="3" fill="#7f8c8d"/>
+    <circle cx="500" cy="120" r="3" fill="#7f8c8d"/>
+    <circle cx="380" cy="220" r="3" fill="#7f8c8d"/>
+    <circle cx="520" cy="80" r="3" fill="#7f8c8d"/>
+    <circle cx="340" cy="190" r="3" fill="#7f8c8d"/>
+    <circle cx="320" cy="100" r="3" fill="#7f8c8d"/>
+    <circle cx="470" cy="220" r="3" fill="#7f8c8d"/>
+
+    <text x="500" y="65" font-size="11" fill="#7f8c8d">|S| = 20</text>
+
+    <!-- 공식 -->
+    <rect x="580" y="120" width="100" height="60" fill="#2c3e50" rx="6"/>
+    <text x="630" y="145" text-anchor="middle" fill="white" font-size="11">P(A) = |A|/|S|</text>
+    <text x="630" y="165" text-anchor="middle" fill="#ecf0f1" font-size="13" font-weight="bold">= 5/20 = 0.25</text>
+  </svg>
+  <div class="figure-caption">P(A)는 전체 S 중에서 A에 들어가는 원소 개수의 비율. 면적으로 보면 면적 비율.</div>
+</div>
+
+<div class="formula-block">
+P(A) = |A| / |S|  &nbsp;&nbsp;(이산)  &nbsp;&nbsp;|&nbsp;&nbsp; P(A) = Area(A) / Area(S) &nbsp;&nbsp;(연속)
+</div>
+
+<h3>📜 PDF 손글씨에 적힌 정확한 수식 — 두 사건 케이스</h3>
+
+<p>교수님 필기 2페이지에 정확히 적힌 공식 (두 사건 a, b가 전체 공간을 채우는 케이스):</p>
+
+<div class="formula-block">
+P(X = a) = A(a) / (A(a) + A(b))<br><br>
+P(X = b) = A(b) / (A(a) + A(b))
+</div>
+
+<p>여기서 <code>A(a)</code>는 사건 a의 면적(area) 또는 카디널리티. 전체 공간을 a와 b 둘로만 나누면 분모는 <code>A(a) + A(b)</code>가 된다 (전체 = 부분의 합).</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6-A: 📜 교수님 필기 재현 — 두 사건 a, b의 확률</div>
+  <svg viewBox="0 0 700 240">
+    <!-- 전체 원 -->
+    <circle cx="350" cy="120" r="90" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <!-- 가운데 구분선 -->
+    <line x1="350" y1="30" x2="350" y2="210" stroke="#2c3e50" stroke-width="2"/>
+    <!-- 왼쪽 a (점들) -->
+    <text x="295" y="120" font-size="20" fill="#2c3e50" font-style="italic">a</text>
+    <circle cx="280" cy="90" r="2" fill="#2c3e50"/>
+    <circle cx="305" cy="100" r="2" fill="#2c3e50"/>
+    <circle cx="285" cy="130" r="2" fill="#2c3e50"/>
+    <circle cx="310" cy="140" r="2" fill="#2c3e50"/>
+    <circle cx="295" cy="160" r="2" fill="#2c3e50"/>
+    <circle cx="275" cy="110" r="2" fill="#2c3e50"/>
+    <circle cx="320" cy="125" r="2" fill="#2c3e50"/>
+    <!-- 오른쪽 b (점들) -->
+    <text x="385" y="120" font-size="20" fill="#2c3e50" font-style="italic">b</text>
+    <circle cx="400" cy="90" r="2" fill="#2c3e50"/>
+    <circle cx="385" cy="105" r="2" fill="#2c3e50"/>
+    <circle cx="410" cy="120" r="2" fill="#2c3e50"/>
+    <circle cx="395" cy="140" r="2" fill="#2c3e50"/>
+    <circle cx="380" cy="160" r="2" fill="#2c3e50"/>
+    <circle cx="420" cy="100" r="2" fill="#2c3e50"/>
+    <circle cx="405" cy="155" r="2" fill="#2c3e50"/>
+
+    <!-- 우측 수식 -->
+    <text x="480" y="80" font-size="13" fill="#2c3e50" font-family="SF Mono">P(X = a) =</text>
+    <line x1="600" y1="65" x2="690" y2="65" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="645" y="60" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">A(a)</text>
+    <text x="645" y="85" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">A(a) + A(b)</text>
+
+    <text x="480" y="160" font-size="13" fill="#2c3e50" font-family="SF Mono">P(X = b) =</text>
+    <line x1="600" y1="145" x2="690" y2="145" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="645" y="140" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">A(b)</text>
+    <text x="645" y="165" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">A(a) + A(b)</text>
+  </svg>
+  <div class="figure-caption">📜 교수님 필기 그대로. 전체 공간을 a, b 두 영역으로 나눈 후 각 영역의 면적(또는 점 개수) 비율로 확률 정의.</div>
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Conditional Probability — 조건부 확률 <span class="timestamp">31:23</span></h2>
+
+<p>조건부 확률 P(A | C)는 "C가 일어났다는 전제 하에 A가 일어날 확률".</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Conditional Probability — 비율의 비율</div>
+  <svg viewBox="0 0 700 300">
+    <!-- 전체 -->
+    <rect x="30" y="40" width="640" height="240" fill="rgba(127,140,141,0.05)" stroke="#7f8c8d" stroke-width="1" rx="6"/>
+    <text x="50" y="65" font-size="13" fill="#7f8c8d">전체 사건 공간 S</text>
+
+    <!-- 사건 C (큰 원) -->
+    <ellipse cx="350" cy="170" rx="180" ry="90" fill="rgba(243,156,18,0.2)" stroke="#f39c12" stroke-width="2.5"/>
+    <text x="500" y="105" font-size="14" font-weight="bold" fill="#d68910">C (조건)</text>
+
+    <!-- 사건 A (작은 원, 일부 C와 겹침) -->
+    <ellipse cx="270" cy="170" rx="100" ry="70" fill="rgba(52,152,219,0.4)" stroke="#3498db" stroke-width="2.5"/>
+    <text x="200" y="160" font-size="14" font-weight="bold" fill="#1f618d">A</text>
+
+    <!-- A ∩ C (진한 부분) -->
+    <text x="280" y="190" font-size="12" font-weight="bold" fill="#27ae60">A ∩ C</text>
+
+    <!-- 공식 -->
+    <rect x="30" y="240" width="640" height="35" fill="#2c3e50" rx="6"/>
+    <text x="350" y="265" text-anchor="middle" fill="white" font-size="14" font-weight="bold">P(A | C) = |A ∩ C| / |C|  &nbsp;&nbsp;←  C 안에서 A가 차지하는 비율</text>
+  </svg>
+  <div class="figure-caption">P(A|C)는 "C라는 전제 안에서 A가 차지하는 비율"이다. 분모가 S → C로 바뀌었을 뿐 같은 cardinality 비율 개념.</div>
+</div>
+
+<div class="formula-block">
+P(A | C) = P(A ∩ C) / P(C) = |A ∩ C| / |C|
+</div>
+
+<h3>📜 PDF 손글씨에 적힌 정확한 수식 — 조건부 확률의 분수 표현</h3>
+
+<p>교수님 필기 2페이지에 정확히 적힌 공식. C가 주어졌을 때 a 또는 b가 일어날 확률을 면적(area) 비율로 표현:</p>
+
+<div class="formula-block">
+P(X = a | Y = c) = A(a|c) / (A(a|c) + A(b|c))<br><br>
+P(X = b | Y = c) = A(b|c) / (A(a|c) + A(b|c))
+</div>
+
+<p>여기서 <code>A(a|c)</code>는 "c라는 조건이 주어진 상태에서 a 영역의 면적", 즉 <code>A ∩ C</code>에 해당.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7-A: 📜 교수님 필기 재현 — 조건부 확률 영역 분할</div>
+  <svg viewBox="0 0 750 280">
+    <!-- 외부 큰 원 (전체 공간) -->
+    <ellipse cx="300" cy="140" rx="180" ry="110" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <!-- a 영역과 b 영역의 경계 (사선) -->
+    <line x1="180" y1="60" x2="430" y2="240" stroke="#2c3e50" stroke-width="2"/>
+    <!-- C 영역 (안쪽 타원) -->
+    <ellipse cx="300" cy="140" rx="110" ry="70" fill="none" stroke="#2c3e50" stroke-width="2"/>
+
+    <!-- 라벨 -->
+    <text x="155" y="85" font-size="14" fill="#2c3e50" font-style="italic">a</text>
+    <line x1="170" y1="85" x2="220" y2="100" stroke="#2c3e50" stroke-width="1"/>
+
+    <text x="450" y="200" font-size="14" fill="#2c3e50" font-style="italic">b</text>
+    <line x1="445" y1="195" x2="395" y2="180" stroke="#2c3e50" stroke-width="1"/>
+
+    <text x="295" y="250" font-size="14" fill="#2c3e50" font-style="italic">c</text>
+
+    <!-- a|c 와 b|c 영역 라벨 (빨강) -->
+    <text x="235" y="140" font-size="13" fill="#e74c3c" font-weight="bold" font-style="italic">a|c</text>
+    <text x="335" y="145" font-size="13" fill="#e74c3c" font-weight="bold" font-style="italic">b|c</text>
+
+    <!-- 우측 수식 -->
+    <text x="500" y="85" font-size="13" fill="#2c3e50" font-family="SF Mono">P(X=a | Y=c) =</text>
+    <line x1="630" y1="70" x2="730" y2="70" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="680" y="65" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">A(a|c)</text>
+    <text x="680" y="90" text-anchor="middle" font-size="11" fill="#2c3e50" font-family="SF Mono">A(a|c) + A(b|c)</text>
+
+    <text x="500" y="190" font-size="13" fill="#2c3e50" font-family="SF Mono">P(X=b | Y=c) =</text>
+    <line x1="630" y1="175" x2="730" y2="175" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="680" y="170" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">A(b|c)</text>
+    <text x="680" y="195" text-anchor="middle" font-size="11" fill="#2c3e50" font-family="SF Mono">A(a|c) + A(b|c)</text>
+  </svg>
+  <div class="figure-caption">📜 교수님 필기 그대로. 사건 a, b가 사선으로 분할되고, 안쪽 타원이 조건 c. 조건부 확률은 "c 영역 안에서 a와 b가 차지하는 비율".</div>
+</div>
+
+<div class="key">
+조건부 확률의 핵심 직관: <strong>"전체 공간 → 조건 c 영역으로 축소"</strong>한 뒤, 그 안에서의 비율을 다시 계산.<br>
+일반 확률 P(X=a) = A(a) / 전체 면적<br>
+조건부 P(X=a | Y=c) = A(a|c) / <strong>c의 면적</strong>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 설명</span>
+  <span class="timestamp-inline">[32:01]</span>
+  <div class="english">"This can be defined with very similar concepts using the cardinality. So again, to define the conditional probability we should introduce two different decision boundaries... and these parts correspond to the C. So basically, bringing the bar notation — but usually we ignore that location, right? But you should know about the whole notation. Anyway, the conditional probability for A given C is similar."</div>
+  <div class="korean">"매우 비슷한 카디널리티 개념으로 정의할 수 있어요. 조건부 확률을 정의하려면 두 개의 영역이 필요해요... 그리고 이 부분이 C에 해당해요. 기본적으로 바(|) 표기법을 쓰는데, 보통은 그 위치를 무시하지만 — 전체 표기법은 알고 있어야 돼요. 어쨌든 P(A|C)는 비슷한 개념이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 조건부 확률은 그냥 면적 비율인데, 분모가 전체 S가 아니라 조건 C로 바뀐 것뿐.</span>
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. PDF (Probability Density Function) — 두 가지 조건과 Gaussian <span class="timestamp">33:57</span></h2>
+
+<h3>연속 확률변수의 등장</h3>
+
+<p>이산 확률변수는 사건 개수를 셀 수 있지만, 연속 확률변수(키, 온도 등)는 셀 수 없다. 그래서 <strong>확률 밀도(density)</strong>라는 개념이 필요하다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 설명</span>
+  <span class="timestamp-inline">[34:19]</span>
+  <div class="english">"For the continuous random variable, we usually use the probability density — so we call it probability density function. So for the continuous random variable, we use small p. Again, this is a small p."</div>
+  <div class="korean">"연속(continuous) random variable의 경우 보통 probability density를 써요 — 그래서 probability density function이라고 불러요. 연속 random variable에는 소문자 <code>p</code>를 써요."</div>
+  <span class="interpret">💬 풀어쓰면: 표기 규칙 — 대문자 P는 확률(probability), 소문자 p는 밀도(density). 이걸 헷갈리면 안 된다.</span>
+</div>
+
+<div class="key">
+표기 약속:<br>
+• 대문자 <code>P(X = x)</code>: <strong>확률</strong> (probability)<br>
+• 소문자 <code>p(x)</code>: <strong>확률 밀도</strong> (probability density)
+</div>
+
+<h3>PDF의 두 가지 필수 조건</h3>
+
+<div class="formula-block">
+① p(x) ≥ 0  (모든 x에 대해 음수가 아님)<br>
+② ∫ p(x) dx = 1  (전 구간 적분이 1)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 PDF 조건</span>
+  <span class="timestamp-inline">[34:49]</span>
+  <div class="english">"The constraint or the necessary conditions for the probability density function — for every x random variable, every event, the p(x) should be greater than zero. And if we integrate the p(x) for all x, it should be one. So those two are the constraints to define the probability density function."</div>
+  <div class="korean">"PDF의 필수 조건은 — 모든 x random variable, 모든 사건에 대해 p(x)는 0보다 커야 돼요(음수가 안 됨). 그리고 모든 x에 대해 p(x)를 적분하면 1이 돼야 해요. 이 두 가지가 PDF를 정의하는 조건이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 어떤 함수든 이 두 조건만 만족하면 PDF로 쓸 수 있다.</span>
+</div>
+
+<h3>📜 PDF 손글씨에 적힌 정확한 수식 — 적분 표기</h3>
+
+<p>교수님 필기 3페이지에 적힌 PDF의 두 조건과 적분 표기:</p>
+
+<div class="formula-block">
+① p(x) ≥ 0  for all x ∈ D &nbsp;&nbsp;(domain 위에서 음수가 없음)<br>
+② ∫_D p(x) dx = 1 &nbsp;&nbsp;(전체 적분이 1)<br><br>
+어떤 집합 Q에 대한 확률 = ∫_{x∈Q} p(x) dx = <strong>P(X ∈ Q)</strong> &nbsp; ← Capital P (확률)
+</div>
+
+<div class="key">
+<strong>소문자 p</strong>(밀도 함수) → 적분하면 → <strong>대문자 P</strong>(확률). 이게 교수님이 강조한 표기 약속.
+</div>
+
+<h3>가장 유명한 PDF — Gaussian Distribution</h3>
+
+<h3>📜 PDF 손글씨에 적힌 정확한 수식 — Gaussian의 완전한 형태</h3>
+
+<p>교수님 필기 3페이지에 적힌 Gaussian PDF의 정확한 수식 (정규화 상수 포함):</p>
+
+<div class="formula-block">
+p(x) = 𝒩(μ, σ²) = (1 / √(2πσ²)) · exp(- (x - μ)² / (2σ²))
+</div>
+
+<p>구성 요소:</p>
+<ul>
+  <li><code>1 / √(2πσ²)</code> — <strong>정규화 상수(normalization constant)</strong>. 이게 있어야 전체 적분이 1이 됨.</li>
+  <li><code>exp(- (x-μ)² / (2σ²))</code> — 종 모양(bell shape)을 만드는 핵심. x가 μ에서 멀어질수록 지수적으로 감소.</li>
+  <li><code>μ</code> — 평균(mean), 종의 꼭대기 위치</li>
+  <li><code>σ²</code> — 분산(variance), 종의 폭을 결정</li>
+</ul>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8-A: 📜 교수님 필기 재현 — Gaussian PDF 완전한 수식과 그래프</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <linearGradient id="gaussGradPDF" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="rgba(52,152,219,0.1)"/>
+        <stop offset="100%" stop-color="rgba(52,152,219,0.4)"/>
+      </linearGradient>
+      <marker id="arrPDF2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 좌측: Gaussian 곡선 -->
+    <text x="180" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">정규분포 곡선</text>
+
+    <!-- 곡선 -->
+    <line x1="50" y1="260" x2="350" y2="260" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M 60 255 Q 130 255 155 245 Q 180 220 195 80 Q 210 220 235 245 Q 260 255 340 255"
+          fill="url(#gaussGradPDF)" stroke="#3498db" stroke-width="2"/>
+
+    <!-- μ 라벨 -->
+    <line x1="195" y1="80" x2="195" y2="260" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="195" y="285" text-anchor="middle" font-size="14" fill="#c0392b" font-weight="bold" font-style="italic">μ</text>
+
+    <!-- σ 폭 표시 (양쪽 화살표) -->
+    <line x1="155" y1="190" x2="235" y2="190" stroke="#f39c12" stroke-width="1.5" marker-end="url(#arrPDF2)"/>
+    <line x1="195" y1="190" x2="155" y2="190" stroke="#f39c12" stroke-width="1.5" marker-end="url(#arrPDF2)"/>
+    <text x="195" y="175" text-anchor="middle" font-size="12" fill="#d68910" font-weight="bold">σ</text>
+
+    <!-- 우측: 수식 -->
+    <text x="430" y="60" font-size="16" fill="#2c3e50" font-family="SF Mono">p(x) = 𝒩(μ, σ²)</text>
+
+    <text x="430" y="120" font-size="16" fill="#2c3e50" font-family="SF Mono">=</text>
+
+    <!-- 분수 1 -->
+    <line x1="470" y1="115" x2="550" y2="115" stroke="#2c3e50" stroke-width="2"/>
+    <text x="510" y="108" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="SF Mono">1</text>
+    <text x="510" y="138" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="SF Mono">√(2πσ²)</text>
+
+    <!-- · exp -->
+    <text x="565" y="120" font-size="16" fill="#2c3e50" font-family="SF Mono">· exp(</text>
+    <text x="630" y="120" font-size="16" fill="#2c3e50" font-family="SF Mono">−</text>
+
+    <!-- 분수 2 -->
+    <line x1="650" y1="115" x2="745" y2="115" stroke="#2c3e50" stroke-width="2"/>
+    <text x="697" y="108" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="SF Mono">(x − μ)²</text>
+    <text x="697" y="138" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="SF Mono">2σ²</text>
+
+    <text x="750" y="120" font-size="16" fill="#2c3e50" font-family="SF Mono">)</text>
+
+    <!-- 라벨 설명 -->
+    <line x1="510" y1="155" x2="510" y2="190" stroke="#7f8c8d" stroke-width="1"/>
+    <text x="510" y="210" text-anchor="middle" font-size="11" fill="#7f8c8d">정규화 상수</text>
+    <text x="510" y="225" text-anchor="middle" font-size="10" fill="#7f8c8d">(∫=1을 만족시킴)</text>
+
+    <line x1="697" y1="155" x2="697" y2="190" stroke="#7f8c8d" stroke-width="1"/>
+    <text x="697" y="210" text-anchor="middle" font-size="11" fill="#7f8c8d">종 모양 만들기</text>
+    <text x="697" y="225" text-anchor="middle" font-size="10" fill="#7f8c8d">(μ에서 멀수록 감소)</text>
+  </svg>
+  <div class="figure-caption">📜 교수님 필기 3페이지의 Gaussian 정확한 수식. 정규화 상수와 지수 부분이 합쳐져 PDF의 두 조건(≥0, ∫=1)을 자동으로 만족.</div>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Gaussian Distribution (정규 분포) PDF</div>
+  <svg viewBox="0 0 700 300">
+    <defs>
+      <marker id="arrG2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+      <linearGradient id="gaussGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="rgba(52,152,219,0.1)"/>
+        <stop offset="100%" stop-color="rgba(52,152,219,0.5)"/>
+      </linearGradient>
+    </defs>
+
+    <!-- 축 -->
+    <line x1="60" y1="240" x2="640" y2="240" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrG2)"/>
+    <line x1="80" y1="260" x2="80" y2="40" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrG2)"/>
+    <text x="650" y="245" font-size="13" fill="#2c3e50">x</text>
+    <text x="60" y="35" font-size="13" fill="#2c3e50">p(x)</text>
+
+    <!-- Gaussian curve (μ=350, peak ~60) -->
+    <path d="M 80 235 Q 200 235 250 220 Q 320 180 350 60 Q 380 180 450 220 Q 500 235 620 235"
+          fill="url(#gaussGrad)" stroke="#3498db" stroke-width="2.5"/>
+
+    <!-- μ 표시 -->
+    <line x1="350" y1="60" x2="350" y2="240" stroke="#e74c3c" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="350" y="55" text-anchor="middle" font-size="16" fill="#c0392b" font-weight="bold">μ</text>
+    <text x="350" y="258" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">μ (평균)</text>
+
+    <!-- σ 표시 -->
+    <line x1="270" y1="160" x2="430" y2="160" stroke="#f39c12" stroke-width="2"/>
+    <line x1="270" y1="155" x2="270" y2="165" stroke="#f39c12" stroke-width="2"/>
+    <line x1="430" y1="155" x2="430" y2="165" stroke="#f39c12" stroke-width="2"/>
+    <text x="350" y="150" text-anchor="middle" font-size="13" fill="#d68910" font-weight="bold">2σ (분산 폭)</text>
+
+    <!-- 면적 라벨 -->
+    <text x="350" y="220" text-anchor="middle" font-size="11" fill="#1f618d" font-weight="bold">∫ p(x) dx = 1</text>
+  </svg>
+  <div class="figure-caption">Gaussian PDF는 두 파라미터 (μ, σ)만으로 완전히 결정된다. 모든 점에서 p(x) ≥ 0이고, 전체 적분은 1.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조</span>
+  <span class="timestamp-inline">[37:46]</span>
+  <div class="english">"Think about those two constraints represented above. So the Gaussian distribution satisfies those two conditions. Every y value is above the x axis, so every p(x) is greater than zero. And we know that under this curve, the result will be the size — if you integrate this region the result will be one. So those functions, the Gaussian distribution function, satisfy the constraint to define the probability density. That's why usually the Gaussian distribution is used to denote the probability function for the experiment."</div>
+  <div class="korean">"위에 있는 두 조건을 생각해 봐요. Gaussian distribution은 이 두 조건을 만족해요. 모든 y 값이 x 축 위에 있으니까 모든 p(x)가 0보다 크고, 곡선 아래 면적은 — 이 영역을 적분하면 결과가 1이 돼요. 그래서 Gaussian distribution function이 PDF의 조건을 만족하는 거예요. 그래서 보통 실험의 확률 함수를 표현할 때 Gaussian distribution을 쓰는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Gaussian은 PDF의 두 조건을 자연스럽게 만족해서 가장 자주 쓰이는 분포가 됐다.</span>
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. Measure Zero 문제 — 연속 확률변수의 한 점 확률은 0 <span class="timestamp">40:38</span></h2>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 부연</span>
+  <span class="timestamp-inline">[40:38]</span>
+  <div class="korean">"다 배웠던 거죠. 그냥 다시 복습하는 거예요. One interesting question might be: can you calculate or define some probability for the continuous random variable x at one point? 한 점에서 접근하는 게 가능한가요?"</div>
+  <span class="interpret">💬 풀어쓰면: 학생들에게 던지는 핵심 질문 — "연속 변수에서 점 하나의 확률은?"</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 답</span>
+  <span class="timestamp-inline">[41:26]</span>
+  <div class="english">"Actually, the result will be zero, right? So for the continuous random variable, you cannot integrate any point. To integrate, we should define some region for the variable. There will be no — so we call this situation as the measure zero problem. There is no measurable interval, so the result of integration is zero. So we cannot define some probability value for one point — for the continuous random variable, to define some probability, you should define some region."</div>
+  <div class="korean">"실제로 결과는 0이에요. 연속 random variable에서는 한 점에서 적분을 못 해요. 적분하려면 어떤 구간을 정의해야 돼요. 이런 상황을 <strong>measure zero problem</strong>이라고 불러요. 측정 가능한 구간이 없으니까 적분 결과가 0이에요. 그래서 한 점에 대해서는 확률 값을 정의할 수 없고, 연속 random variable의 확률을 정의하려면 어떤 구간을 정해야 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: P(X = 3.14) = 0이다. 점 하나는 폭이 0이라 적분값이 0. 대신 P(3 < X < 4) 같이 구간으로 물어야 0이 아닌 확률이 나온다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Measure Zero Problem — 점 vs 구간</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <linearGradient id="gauss2" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="rgba(52,152,219,0.1)"/>
+        <stop offset="100%" stop-color="rgba(52,152,219,0.5)"/>
+      </linearGradient>
+    </defs>
+
+    <!-- 좌측: 점 (확률 0) -->
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#c0392b">❌ 한 점의 확률</text>
+    <line x1="40" y1="220" x2="370" y2="220" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="60" y1="240" x2="60" y2="40" stroke="#2c3e50" stroke-width="2"/>
+    <!-- Gaussian -->
+    <path d="M 60 215 Q 130 215 160 200 Q 195 160 210 70 Q 225 160 260 200 Q 290 215 360 215"
+          fill="url(#gauss2)" stroke="#3498db" stroke-width="2"/>
+    <!-- 점 표시 -->
+    <line x1="210" y1="70" x2="210" y2="220" stroke="#e74c3c" stroke-width="2" stroke-dasharray="3,2"/>
+    <circle cx="210" cy="220" r="6" fill="#e74c3c"/>
+    <text x="210" y="245" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">X = 3.14</text>
+    <text x="200" y="275" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">P(X = 3.14) = 0</text>
+
+    <!-- 우측: 구간 (확률 > 0) -->
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#1e8449">✅ 구간의 확률</text>
+    <line x1="440" y1="220" x2="770" y2="220" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="460" y1="240" x2="460" y2="40" stroke="#2c3e50" stroke-width="2"/>
+    <!-- Gaussian with shaded interval -->
+    <path d="M 460 215 Q 530 215 560 200 Q 595 160 610 70 Q 625 160 660 200 Q 690 215 760 215"
+          fill="url(#gauss2)" stroke="#3498db" stroke-width="2"/>
+    <!-- 색칠된 구간 -->
+    <path d="M 565 215 L 565 199 Q 595 160 610 70 Q 625 160 655 199 L 655 215 Z" fill="rgba(39,174,96,0.5)" stroke="#27ae60" stroke-width="2"/>
+    <line x1="565" y1="225" x2="565" y2="215" stroke="#27ae60" stroke-width="2"/>
+    <line x1="655" y1="225" x2="655" y2="215" stroke="#27ae60" stroke-width="2"/>
+    <text x="565" y="245" text-anchor="middle" font-size="11" fill="#1e8449" font-weight="bold">a</text>
+    <text x="655" y="245" text-anchor="middle" font-size="11" fill="#1e8449" font-weight="bold">b</text>
+    <text x="610" y="275" text-anchor="middle" font-size="13" fill="#1e8449" font-weight="bold">P(a ≤ X ≤ b) = ∫ₐᵇ p(x) dx</text>
+  </svg>
+  <div class="figure-caption">연속 변수에서 한 점의 확률은 0(왼쪽). 의미 있는 확률을 얻으려면 구간으로 물어야 한다(오른쪽).</div>
+</div>
+
+<div class="formula-block">
+P(a ≤ X ≤ b) = ∫ₐᵇ p(x) dx
+</div>
+
+<h3>📜 PDF 손글씨에 적힌 정확한 수식 — Measure Zero를 적분으로 증명</h3>
+
+<p>교수님 필기 3페이지에 빨간 펜으로 강조된 식. 한 점에서의 확률이 0임을 적분의 정의로 보임:</p>
+
+<div class="formula-block">
+P(X = X₀) = ∫_{x = X₀} p(x) dx = 0
+</div>
+
+<p>왜 0인가? <strong>적분 구간의 폭이 0이기 때문</strong>. 적분 ∫ₐᵇ는 본질적으로 "(b - a) × 평균 밀도"인데, a = b = X₀이면 b - a = 0이므로 곱이 무조건 0.</p>
+
+<div class="warning">
+연속 변수에서 <code>P(X = c) = 0</code>이지만, 그렇다고 X = c가 "절대 안 일어남"은 아니다. "측정할 수 없다(measure zero)"는 뜻이지 "불가능"이 아니다.
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Expectation & Covariance — 가중합으로서의 기댓값 <span class="timestamp">42:19</span></h2>
+
+<h3>Expectation의 정의</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 정의</span>
+  <span class="timestamp-inline">[42:39]</span>
+  <div class="english">"To calculate the expectation, we should design some probability density function. So the expectation is something like the weighted sum, and the weight is defined from the probability. So the expectation is probability-related content. In terms of the function expectation, for each output of the function, we will assign some weights according to the probability."</div>
+  <div class="korean">"Expectation을 계산하려면 확률 밀도 함수를 디자인해야 돼요. Expectation은 일종의 <strong>가중합(weighted sum)</strong>이에요. 그리고 가중치는 확률에서 나와요. 그래서 expectation은 확률과 관련된 개념이에요. 함수의 expectation의 경우, 함수의 각 출력값에 대해서 확률에 따라 가중치를 부여해요."</div>
+  <span class="interpret">💬 풀어쓰면: 기댓값 = "값 × 그 값이 나올 확률"의 총합. "확률로 가중평균을 낸다"는 핵심.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: Expectation as Weighted Sum</div>
+  <svg viewBox="0 0 800 250">
+    <!-- 막대 그래프 (이산) -->
+    <text x="400" y="25" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">E[X] = Σ x · P(X = x)</text>
+
+    <!-- x축 -->
+    <line x1="80" y1="200" x2="720" y2="200" stroke="#2c3e50" stroke-width="2"/>
+
+    <!-- 막대 -->
+    <rect x="120" y="160" width="60" height="40" fill="#3498db"/>
+    <text x="150" y="220" text-anchor="middle" font-size="12" fill="#2c3e50">x=0</text>
+    <text x="150" y="155" text-anchor="middle" font-size="11" fill="#1f618d" font-weight="bold">P=0.1</text>
+
+    <rect x="220" y="100" width="60" height="100" fill="#3498db"/>
+    <text x="250" y="220" text-anchor="middle" font-size="12" fill="#2c3e50">x=1</text>
+    <text x="250" y="95" text-anchor="middle" font-size="11" fill="#1f618d" font-weight="bold">P=0.25</text>
+
+    <rect x="320" y="60" width="60" height="140" fill="#3498db"/>
+    <text x="350" y="220" text-anchor="middle" font-size="12" fill="#2c3e50">x=2</text>
+    <text x="350" y="55" text-anchor="middle" font-size="11" fill="#1f618d" font-weight="bold">P=0.35</text>
+
+    <rect x="420" y="100" width="60" height="100" fill="#3498db"/>
+    <text x="450" y="220" text-anchor="middle" font-size="12" fill="#2c3e50">x=3</text>
+    <text x="450" y="95" text-anchor="middle" font-size="11" fill="#1f618d" font-weight="bold">P=0.25</text>
+
+    <rect x="520" y="160" width="60" height="40" fill="#3498db"/>
+    <text x="550" y="220" text-anchor="middle" font-size="12" fill="#2c3e50">x=4</text>
+    <text x="550" y="155" text-anchor="middle" font-size="11" fill="#1f618d" font-weight="bold">P=0.05</text>
+
+    <!-- E[X] -->
+    <line x1="340" y1="40" x2="340" y2="200" stroke="#e67e22" stroke-width="3" stroke-dasharray="5,3"/>
+    <text x="650" y="100" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">E[X] = </text>
+    <text x="650" y="120" text-anchor="middle" font-size="11" fill="#d35400">0·0.1 + 1·0.25 +</text>
+    <text x="650" y="138" text-anchor="middle" font-size="11" fill="#d35400">2·0.35 + 3·0.25 +</text>
+    <text x="650" y="156" text-anchor="middle" font-size="11" fill="#d35400">4·0.05 = 2.0</text>
+  </svg>
+  <div class="figure-caption">기댓값은 각 값 × 확률의 합. "확률로 가중평균을 내는 것"이라는 핵심 직관.</div>
+</div>
+
+<div class="formula-block">
+이산: E[X] = Σₓ x · P(X = x)<br>
+연속: E[X] = ∫ x · p(x) dx<br>
+함수: E[g(X)] = ∫ g(x) · p(x) dx
+</div>
+
+<h3>📜 PDF 손글씨에 적힌 정확한 수식 — 차원까지 명시</h3>
+
+<p>교수님 필기 3페이지에 적힌 정확한 expectation 수식. 차원(dimension) 표기까지 포함:</p>
+
+<div class="formula-block">
+<strong>일반 함수의 기댓값:</strong><br>
+E[f] = ⟨f⟩ = ∫ f(x) p(x) dx<br><br>
+<strong>Mean (평균):</strong><br>
+E[X] = ∫ x · p(x) dx &nbsp;∈&nbsp; ℝᴰ &nbsp;&nbsp;← 벡터<br>
+(이산: Σ x · p(x))<br><br>
+<strong>Covariance (공분산 행렬):</strong><br>
+Σ = E[(x − ⟨x⟩)(x − ⟨x⟩)ᵀ]<br>
+&nbsp;&nbsp;= ∫ (x − ⟨x⟩)(x − ⟨x⟩)ᵀ · p(x) dx &nbsp;∈&nbsp; ℝᴰˣᴰ &nbsp;&nbsp;← 행렬
+</div>
+
+<div class="key">
+차원의 의미:<br>
+• 입력 벡터 x ∈ ℝᴰ (D차원)<br>
+• Mean ⟨x⟩ ∈ ℝᴰ — 벡터 (각 차원의 평균)<br>
+• Covariance Σ ∈ ℝᴰˣᴰ — D×D 행렬 (대각 = 각 차원의 분산, 비대각 = 두 차원의 공분산)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10-A: 📜 교수님 필기 재현 — Expectation의 세 형태와 차원</div>
+  <svg viewBox="0 0 800 280">
+    <!-- 상단 박스: 일반 형태 -->
+    <rect x="30" y="20" width="740" height="55" fill="#3498db" rx="8"/>
+    <text x="50" y="45" fill="white" font-weight="bold" font-size="13">⓪ 일반 형태</text>
+    <text x="180" y="55" fill="white" font-size="14" font-family="SF Mono">E[f] = ⟨f⟩ = ∫ f(x) p(x) dx</text>
+
+    <!-- Mean 박스 -->
+    <rect x="30" y="90" width="360" height="80" fill="#9b59b6" rx="8"/>
+    <text x="50" y="115" fill="white" font-weight="bold" font-size="13">① Mean (1차 모멘트)</text>
+    <text x="50" y="140" fill="white" font-size="14" font-family="SF Mono">E[X] = ∫ x · p(x) dx</text>
+    <text x="50" y="160" fill="#fef9e7" font-size="12">차원: ∈ ℝᴰ (D차원 벡터)</text>
+
+    <!-- Covariance 박스 -->
+    <rect x="410" y="90" width="360" height="80" fill="#e67e22" rx="8"/>
+    <text x="430" y="115" fill="white" font-weight="bold" font-size="13">② Covariance (2차 모멘트)</text>
+    <text x="430" y="140" fill="white" font-size="12" font-family="SF Mono">Σ = E[(x-⟨x⟩)(x-⟨x⟩)ᵀ]</text>
+    <text x="430" y="160" fill="#fef9e7" font-size="12">차원: ∈ ℝᴰˣᴰ (D×D 행렬)</text>
+
+    <!-- 시각화 -->
+    <text x="180" y="200" text-anchor="middle" font-size="12" fill="#7f8c8d">벡터 형태</text>
+    <rect x="100" y="210" width="40" height="40" fill="rgba(155,89,182,0.3)" stroke="#9b59b6"/>
+    <rect x="100" y="250" width="40" height="40" fill="rgba(155,89,182,0.3)" stroke="#9b59b6"/>
+    <text x="155" y="240" font-size="11" fill="#7f8c8d">↑ D개 행</text>
+
+    <text x="590" y="200" text-anchor="middle" font-size="12" fill="#7f8c8d">행렬 형태</text>
+    <rect x="510" y="210" width="40" height="40" fill="rgba(230,126,34,0.3)" stroke="#e67e22"/>
+    <rect x="550" y="210" width="40" height="40" fill="rgba(230,126,34,0.3)" stroke="#e67e22"/>
+    <rect x="510" y="250" width="40" height="40" fill="rgba(230,126,34,0.3)" stroke="#e67e22"/>
+    <rect x="550" y="250" width="40" height="40" fill="rgba(230,126,34,0.3)" stroke="#e67e22"/>
+    <text x="605" y="235" font-size="11" fill="#7f8c8d">D×D</text>
+    <text x="605" y="255" font-size="11" fill="#7f8c8d">대칭 행렬</text>
+  </svg>
+  <div class="figure-caption">📜 교수님 필기 3페이지 재현. Expectation은 같은 큰 틀에서 출발 — 어디에 적용하느냐에 따라 mean(벡터)과 covariance(행렬)이 나온다.</div>
+</div>
+
+<h3>Mean & Covariance</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 설명</span>
+  <span class="timestamp-inline">[44:56]</span>
+  <div class="english">"To reduce the length of notification — what is the covariance? Covariance is another expectation. (x - μx)(x - μx)ᵀ — that's the quantity, right? And we will assign some weight probability, integrate that. So the X is random variable, and the mean is just constant."</div>
+  <div class="korean">"표기를 줄여서 — covariance가 뭐예요? Covariance도 또 다른 expectation이에요. <code>(x - μx)(x - μx)ᵀ</code> — 그 양에 확률 가중치를 부여하고 적분하는 거예요. X는 random variable이고, mean은 그냥 상수예요."</div>
+  <span class="interpret">💬 풀어쓰면: 공분산도 결국 기댓값의 일종. "평균에서 얼마나 떨어졌는가"의 가중평균.</span>
+</div>
+
+<div class="formula-block">
+μ = E[X] = ∫ x · p(x) dx  &nbsp;(평균)<br>
+Σ = E[(X - μ)(X - μ)ᵀ]  &nbsp;(공분산 행렬)
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. Joint / Conditional / Marginal PDF 시각화 <span class="timestamp">47:14</span></h2>
+
+<p>두 개 이상의 random variable이 있을 때 세 가지 분포를 정의할 수 있다.</p>
+
+<h3>Joint PDF — 두 변수의 결합 분포</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 설명</span>
+  <span class="timestamp-inline">[47:37]</span>
+  <div class="english">"To define the joint PDF, we should consider more than two random variables. So for example X1 and X2, and both are continuous random variables. And the contour represents the contour of the probability function. So each contour connects the same probability. There is a minimum, the contour right? Think about — we can imagine those kinds of probability density functions for those random variables X1 and X2. So this is the joint PDF visualization."</div>
+  <div class="korean">"Joint PDF를 정의하려면 두 개 이상의 random variable이 필요해요. 예를 들어 X1과 X2 둘 다 연속 random variable이라고 해봐요. <strong>Contour(등고선)</strong>는 확률 함수의 등고선이에요. 각 contour는 같은 확률을 연결하는 선이에요. X1과 X2에 대한 확률 밀도 함수를 상상해 봐요. 이게 joint PDF visualization이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 산의 등고선처럼, 같은 확률 밀도를 가진 점들을 잇는 곡선이 contour. Joint PDF는 2D 산.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: Joint / Conditional / Marginal PDF</div>
+  <svg viewBox="0 0 800 480">
+    <defs>
+      <marker id="arrJ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+      <radialGradient id="contour" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="rgba(231,76,60,0.7)"/>
+        <stop offset="50%" stop-color="rgba(243,156,18,0.4)"/>
+        <stop offset="100%" stop-color="rgba(52,152,219,0.1)"/>
+      </radialGradient>
+    </defs>
+
+    <!-- 중앙: Joint PDF contour -->
+    <text x="320" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">Joint PDF: p(x₁, x₂)</text>
+    <rect x="150" y="50" width="340" height="280" fill="white" stroke="#2c3e50" stroke-width="2"/>
+    <!-- 축 -->
+    <line x1="150" y1="330" x2="490" y2="330" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="150" y1="330" x2="150" y2="50" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="500" y="335" font-size="13" fill="#2c3e50" font-weight="bold">x₁</text>
+    <text x="140" y="50" font-size="13" fill="#2c3e50" font-weight="bold" text-anchor="end">x₂</text>
+
+    <!-- Contour -->
+    <ellipse cx="320" cy="190" rx="100" ry="60" fill="rgba(52,152,219,0.15)" stroke="#3498db" stroke-width="1.5"/>
+    <ellipse cx="320" cy="190" rx="70" ry="42" fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="1.5"/>
+    <ellipse cx="320" cy="190" rx="40" ry="25" fill="rgba(243,156,18,0.5)" stroke="#f39c12" stroke-width="1.5"/>
+    <ellipse cx="320" cy="190" rx="18" ry="11" fill="rgba(231,76,60,0.7)" stroke="#e74c3c" stroke-width="1.5"/>
+    <circle cx="320" cy="190" r="3" fill="#c0392b"/>
+    <text x="335" y="195" font-size="11" fill="#c0392b" font-weight="bold">μ</text>
+
+    <!-- X2 = B 슬라이스 (가로선) -->
+    <line x1="150" y1="240" x2="490" y2="240" stroke="#27ae60" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <text x="500" y="245" font-size="12" fill="#1e8449" font-weight="bold">x₂ = B</text>
+
+    <!-- 우측: Conditional PDF -->
+    <text x="650" y="195" text-anchor="middle" font-weight="bold" font-size="13" fill="#1e8449">Conditional</text>
+    <text x="650" y="213" text-anchor="middle" font-size="12" fill="#1e8449">p(x₁ | x₂=B)</text>
+    <rect x="550" y="225" width="200" height="100" fill="rgba(39,174,96,0.05)" stroke="#27ae60" stroke-width="1.5"/>
+    <line x1="555" y1="320" x2="745" y2="320" stroke="#27ae60" stroke-width="1.5"/>
+    <line x1="555" y1="325" x2="555" y2="230" stroke="#27ae60" stroke-width="1.5"/>
+    <!-- 조건부 곡선 (1D Gaussian) -->
+    <path d="M 555 318 Q 600 318 615 305 Q 640 280 650 245 Q 660 280 685 305 Q 700 318 745 318"
+          fill="rgba(39,174,96,0.3)" stroke="#27ae60" stroke-width="2"/>
+    <text x="650" y="335" text-anchor="middle" font-size="11" fill="#1e8449">x₁ 함수</text>
+
+    <!-- 하단: Marginal PDF -->
+    <text x="320" y="395" text-anchor="middle" font-weight="bold" font-size="13" fill="#d68910">Marginal: p(x₁) = ∫ p(x₁, x₂) dx₂</text>
+    <rect x="150" y="400" width="340" height="60" fill="rgba(243,156,18,0.05)" stroke="#f39c12" stroke-width="1.5"/>
+    <line x1="155" y1="455" x2="485" y2="455" stroke="#f39c12" stroke-width="1.5"/>
+    <line x1="155" y1="458" x2="155" y2="405" stroke="#f39c12" stroke-width="1.5"/>
+    <!-- Marginal curve -->
+    <path d="M 155 453 Q 230 453 260 440 Q 300 415 320 405 Q 340 415 380 440 Q 410 453 485 453"
+          fill="rgba(243,156,18,0.3)" stroke="#f39c12" stroke-width="2"/>
+
+    <!-- 화살표 (joint → marginal: 적분) -->
+    <line x1="320" y1="340" x2="320" y2="395" stroke="#f39c12" stroke-width="2" marker-end="url(#arrJ)"/>
+    <text x="330" y="368" font-size="10" fill="#d68910">∫ dx₂</text>
+
+    <!-- 화살표 (joint → conditional: slice) -->
+    <line x1="495" y1="240" x2="545" y2="270" stroke="#27ae60" stroke-width="2" marker-end="url(#arrJ)"/>
+    <text x="503" y="265" font-size="10" fill="#1e8449">slice at x₂=B</text>
+  </svg>
+  <div class="figure-caption">중앙: 2D Joint PDF의 contour. 가로선으로 자르면 Conditional PDF(우측). 한 축으로 적분하면 Marginal PDF(아래쪽).</div>
+</div>
+
+<h3>Conditional PDF — 한 변수를 고정시킨 슬라이스</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 설명</span>
+  <span class="timestamp-inline">[50:14]</span>
+  <div class="english">"If we slice the joint PDF according to this — this is the conditional PDF visualization. And this is the function of X1, right? It will be — because X2 is fixed, X2 is a constant, right? So it's the fixed value B, right? So the conditional distribution variable is only one, it is the X1. So this is only X1-related function."</div>
+  <div class="korean">"Joint PDF를 이렇게 자르면 — 이게 conditional PDF visualization이에요. 그리고 이건 X1의 함수죠? 왜냐하면 X2는 고정됐고 — X2가 상수니까요 — 고정된 값 B예요. 그래서 conditional distribution의 변수는 하나뿐 — X1만이에요. 그래서 이건 X1만의 함수예요."</div>
+  <span class="interpret">💬 풀어쓰면: p(x₁ | x₂ = B)는 x₂를 B로 고정한 채 x₁만 변수로 본 1D 분포다.</span>
+</div>
+
+<h3>Marginal PDF — 한 변수로 적분해서 다른 변수만 남기기</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 설명</span>
+  <span class="timestamp-inline">[52:19]</span>
+  <div class="english">"From the bottom figure, I talked about the marginal PDF p(x1). So if we project the joint PDF along this side, then the two axes will be ignored or removed. So by definition, the marginal distribution is the integration of the joint PDF with respect to X2 variable. So I think you should know about this statement — those two are the function of X1; X2 is not a variable anymore even though the joint PDF is X1 and X2 related function."</div>
+  <div class="korean">"아래 그림에서 marginal PDF p(x1)을 설명했어요. Joint PDF를 이쪽 축으로 사영(project)하면 두 축 중 하나가 사라져요. 정의상 marginal distribution은 joint PDF를 X2 변수로 적분한 거예요. 이 명제를 알아야 돼요 — 이 두 가지(conditional, marginal)는 X1의 함수예요. 비록 joint PDF는 X1과 X2 둘 다의 함수지만, marginal에서는 X2가 더 이상 변수가 아니에요."</div>
+  <span class="interpret">💬 풀어쓰면: Marginal은 "다른 변수를 다 합쳐버린 1D 분포". p(x₁) = ∫ p(x₁, x₂) dx₂.</span>
+</div>
+
+<table>
+  <tr>
+    <th>분포 종류</th>
+    <th>표기</th>
+    <th>변수 개수</th>
+    <th>계산 방법</th>
+  </tr>
+  <tr>
+    <td>Joint PDF</td>
+    <td><code>p(x₁, x₂)</code></td>
+    <td>2개 (x₁, x₂)</td>
+    <td>2D 분포 그대로</td>
+  </tr>
+  <tr>
+    <td>Conditional PDF</td>
+    <td><code>p(x₁ | x₂ = B)</code></td>
+    <td>1개 (x₁만)</td>
+    <td>Joint를 x₂=B에서 슬라이스</td>
+  </tr>
+  <tr>
+    <td>Marginal PDF</td>
+    <td><code>p(x₁) = ∫ p(x₁, x₂) dx₂</code></td>
+    <td>1개 (x₁만)</td>
+    <td>x₂에 대해 적분 (사영)</td>
+  </tr>
+</table>
+
+<h3>📜 PDF 손글씨에 적힌 핵심 정리 — 세 PDF의 관계식</h3>
+
+<p>교수님 필기 4페이지에 적힌 세 가지 PDF가 한 묶음으로 정리된 부분:</p>
+
+<div class="formula-block">
+{<br>
+&nbsp;&nbsp;p(x₁, x₂) &nbsp;&nbsp; ← Joint (결합)<br>
+&nbsp;&nbsp;p(x₁ | x₂) &nbsp;&nbsp; ← Conditional (조건부)<br>
+&nbsp;&nbsp;p(x₁) = ∫ p(x₁, x₂) dx₂ &nbsp;&nbsp; ← Marginal (주변, 적분으로 유도)<br>
+}<br><br>
+PDF 정규화: ∫ p(x) dx = 1 &nbsp;⇒&nbsp; <strong>∫∫ p(x₁, x₂) dx₁ dx₂ = 1</strong>
+</div>
+
+<div class="key">
+2변수 결합 PDF도 PDF의 두 조건을 만족해야 함:<br>
+① p(x₁, x₂) ≥ 0<br>
+② <strong>이중 적분</strong> ∫∫ p(x₁, x₂) dx₁ dx₂ = 1
+</div>
+
+<h3>📜 PDF 손글씨에 적힌 혼합 변수 케이스 — 이산 × 연속</h3>
+
+<p>교수님 필기 4페이지 아래쪽에는 한쪽 변수만 이산이고 다른 쪽은 연속인 <strong>흥미로운 케이스</strong>가 그려져 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 흥미로운 예시</span>
+  <span class="timestamp-inline">[54:26]</span>
+  <div class="english">"And we can think about a very interesting PDF. Similarly, I have two random variables x and y — but y is the continuous random variable and x is the discrete random variable, which means I can have two different discrete values 1 and 2. But as y is the continuous random variable, then you can think about this kind of joint PDF. So for the case if I put one, there might be some continuous PDF... so those two lines, the combination of the two lines explain the PDF of those two random variables."</div>
+  <div class="korean">"또 매우 흥미로운 PDF를 생각할 수 있어요. 비슷하게 두 개의 random variable x, y가 있는데 — y는 continuous random variable이고 x는 discrete random variable이라 두 개의 값 1, 2를 가진다고 해봐요. y가 continuous random variable이니까 이런 종류의 joint PDF를 생각할 수 있어요. x=1이면 어떤 continuous PDF가 있고... 두 곡선의 조합이 두 random variable의 PDF를 설명해요."</div>
+  <span class="interpret">💬 풀어쓰면: 두 변수의 타입이 달라도 joint distribution을 정의할 수 있다. 이 예시는 X가 1 또는 2처럼 이산값을 갖고, 각 X값마다 연속 변수 y에 대한 별도의 PDF가 붙는 형태다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11-A: 📜 교수님 필기 재현 — 혼합 변수의 Joint PDF (X: 이산, y: 연속)</div>
+  <svg viewBox="0 0 800 410">
+    <defs>
+      <linearGradient id="curve1Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="rgba(52,152,219,0.4)"/>
+        <stop offset="100%" stop-color="rgba(52,152,219,0.1)"/>
+      </linearGradient>
+      <linearGradient id="curve2Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="rgba(231,76,60,0.4)"/>
+        <stop offset="100%" stop-color="rgba(231,76,60,0.1)"/>
+      </linearGradient>
+    </defs>
+
+    <!-- 축 -->
+    <line x1="80" y1="345" x2="720" y2="345" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="80" y1="345" x2="80" y2="45" stroke="#2c3e50" stroke-width="2"/>
+    <text x="720" y="370" text-anchor="end" font-size="14" font-weight="bold" fill="#2c3e50">y (continuous)</text>
+    <text x="8" y="34" font-size="14" font-weight="bold" fill="#2c3e50">X (discrete)</text>
+
+    <!-- X축이 아니라 세로축의 이산 상태: X=1, X=2 -->
+    <line x1="75" y1="282" x2="85" y2="282" stroke="#2c3e50" stroke-width="2"/>
+    <text x="60" y="287" font-size="14" font-weight="bold" fill="#2c3e50">1</text>
+    <line x1="75" y1="145" x2="85" y2="145" stroke="#2c3e50" stroke-width="2"/>
+    <text x="60" y="150" font-size="14" font-weight="bold" fill="#2c3e50">2</text>
+
+    <!-- 점선 (X=1, X=2 가이드라인) -->
+    <line x1="80" y1="282" x2="720" y2="282" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="80" y1="145" x2="720" y2="145" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- X=2에 놓인 y의 연속 density -->
+    <path d="M 110 145 C 170 136 225 104 285 78 C 345 50 415 66 470 103 C 530 132 580 142 635 145 L 635 145 L 110 145 Z"
+          fill="url(#curve1Grad)"/>
+    <path d="M 110 145 C 170 136 225 104 285 78 C 345 50 415 66 470 103 C 530 132 580 142 635 145"
+          fill="none" stroke="#3498db" stroke-width="2.5"/>
+    <rect x="150" y="52" width="225" height="44" rx="5" fill="#fdfdfd" opacity="0.9"/>
+    <text x="162" y="70" font-size="12" font-weight="bold" fill="#1f618d">p(y, X=2)</text>
+    <text x="162" y="88" font-size="11" fill="#1f618d">= P(X=2)p(y | X=2)</text>
+
+    <!-- X=1에 놓인 y의 연속 density -->
+    <path d="M 110 282 C 180 270 230 250 285 244 C 330 242 315 224 335 214 C 390 198 465 219 520 250 C 570 274 605 281 635 282 L 635 282 L 110 282 Z"
+          fill="url(#curve2Grad)"/>
+    <path d="M 110 282 C 180 270 230 250 285 244 C 330 242 315 224 335 214 C 390 198 465 219 520 250 C 570 274 605 281 635 282"
+          fill="none" stroke="#e74c3c" stroke-width="2.5"/>
+    <rect x="150" y="198" width="225" height="44" rx="5" fill="#fdfdfd" opacity="0.9"/>
+    <text x="162" y="216" font-size="12" fill="#c0392b" font-weight="bold">p(y, X=1)</text>
+    <text x="162" y="234" font-size="11" fill="#c0392b">= P(X=1)p(y | X=1)</text>
+
+    <!-- 막대 (y=a에서 슬라이스) -->
+    <line x1="390" y1="62" x2="390" y2="345" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="390" y="370" text-anchor="middle" font-size="13" fill="#1e8449" font-weight="bold">y = a</text>
+
+    <!-- y=a에서 X=1/2에 해당하는 joint mass-density 값 -->
+    <rect x="385" y="63" width="10" height="82" fill="rgba(39,174,96,0.35)" stroke="#27ae60"/>
+    <rect x="385" y="210" width="10" height="72" fill="rgba(39,174,96,0.35)" stroke="#27ae60"/>
+
+    <!-- 라벨 -->
+    <text x="560" y="188" font-size="13" font-weight="bold" fill="#1e8449">p(X | y = a)</text>
+    <text x="560" y="206" font-size="11" fill="#7f8c8d">연속값 y를 고정하면 X는 이산분포</text>
+    <text x="560" y="230" font-size="11" fill="#1e8449">X=2</text>
+    <rect x="596" y="219" width="82" height="12" rx="2" fill="rgba(39,174,96,0.45)" stroke="#27ae60"/>
+    <text x="560" y="256" font-size="11" fill="#1e8449">X=1</text>
+    <rect x="596" y="245" width="58" height="12" rx="2" fill="rgba(39,174,96,0.30)" stroke="#27ae60"/>
+
+    <!-- 우측: Joint p(X, y) -->
+    <text x="720" y="105" text-anchor="end" font-size="13" font-weight="bold" fill="#2c3e50">joint p(X, y)</text>
+    <text x="720" y="124" text-anchor="end" font-size="11" fill="#7f8c8d">= 두 가중 곡선의 조합</text>
+  </svg>
+  <div class="figure-caption">📜 교수님 필기 4페이지 아래쪽 도식 재현. X는 이산(1 또는 2)이고 y는 연속. X=1과 X=2 각각에 대해 y의 연속 PDF가 있으며, mixed joint는 p(y, X=k) = P(X=k)p(y | X=k)인 두 가중 곡선의 조합으로 보면 된다.</div>
+</div>
+
+<h3>📜 PDF 손글씨에 적힌 이산 × 이산 케이스 — PDF가 곧 테이블</h3>
+
+<p>교수님 필기 4페이지 가장 아래쪽에는 두 변수 모두 이산일 때의 PDF가 <strong>2×2 테이블</strong>로 그려져 있다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11-B: 📜 교수님 필기 재현 — 이산 × 이산 Joint PDF는 테이블</div>
+  <svg viewBox="0 0 700 280">
+    <!-- 테이블 (4페이지 그대로) -->
+    <line x1="80" y1="50" x2="80" y2="240" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="220" y1="50" x2="220" y2="240" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="400" y1="50" x2="400" y2="240" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="580" y1="50" x2="580" y2="240" stroke="#2c3e50" stroke-width="1.5"/>
+
+    <line x1="80" y1="50" x2="580" y2="50" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="80" y1="100" x2="580" y2="100" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="80" y1="170" x2="580" y2="170" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="80" y1="240" x2="580" y2="240" stroke="#2c3e50" stroke-width="1.5"/>
+
+    <!-- 헤더 (X₂값) -->
+    <text x="150" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">X₂</text>
+    <text x="310" y="80" text-anchor="middle" font-size="14" fill="#2c3e50">1</text>
+    <text x="490" y="80" text-anchor="middle" font-size="14" fill="#2c3e50">2</text>
+
+    <!-- X₁ 라벨 -->
+    <text x="40" y="135" font-size="14" font-weight="bold" fill="#2c3e50">X₁</text>
+    <text x="150" y="140" text-anchor="middle" font-size="14" fill="#2c3e50">1</text>
+    <text x="150" y="210" text-anchor="middle" font-size="14" fill="#2c3e50">2</text>
+
+    <!-- 셀 내용 -->
+    <text x="310" y="135" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">P(X₁=1,</text>
+    <text x="310" y="155" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">X₂=1)</text>
+
+    <text x="490" y="135" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">P(X₁=1,</text>
+    <text x="490" y="155" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">X₂=2)</text>
+
+    <text x="310" y="200" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">P(X₁=2,</text>
+    <text x="310" y="220" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">X₂=1)</text>
+
+    <text x="490" y="200" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">P(X₁=2,</text>
+    <text x="490" y="220" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">X₂=2)</text>
+
+    <!-- 설명 -->
+    <text x="350" y="265" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">이 테이블 자체가 PDF (각 셀이 joint 확률)</text>
+  </svg>
+  <div class="figure-caption">📜 교수님 필기 4페이지 가장 아래 테이블 재현. 두 이산 변수 X₁, X₂가 모두 {1, 2} 값을 가질 때 joint PDF는 4개 셀로 구성된 표.</div>
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. 이산 확률변수의 PDF — "이거 진짜 모르는 사람 많아요" <span class="timestamp">56:22</span></h2>
+
+<p>이 부분이 오늘 강의에서 교수님이 가장 강조한 부분이다.</p>
+
+<div class="prof-quote">
+  <span class="label">⭐ 교수님 강한 강조 (한국어)</span>
+  <span class="timestamp-inline">[56:22]</span>
+  <div class="korean">"이거 제가 학교 다닐 때 박사님들도 몰랐던 것 같아요. <strong>이거 제발 알았으면 좋겠어요.</strong> 내일 수업을 들어가겠습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 박사 학위 가진 사람들 중에서도 이걸 정확히 아는 사람이 드물 만큼 중요하고 자주 헷갈리는 포인트.</span>
+</div>
+
+<h3>핵심 질문: 이산 random variable의 PDF는 어떻게 생겼나?</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 발언</span>
+  <span class="timestamp-inline">[57:06]</span>
+  <div class="english">"If both random variables are discrete types, we cannot draw some function, right? But you can construct a table. So if there are two possible cases — events for both random variables — we usually construct this kind of table."</div>
+  <div class="korean">"두 random variable이 모두 이산 타입이면 함수를 그릴 수가 없죠? 근데 <strong>테이블(표)</strong>은 만들 수 있어요. 두 random variable이 각각 두 개의 가능한 사건을 가진다면, 보통 이런 테이블을 구성해요."</div>
+  <span class="interpret">💬 풀어쓰면: 연속 변수 PDF는 곡선이지만, 이산 변수의 PDF는 곡선이 아니라 <strong>테이블</strong>이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: 이산 확률변수의 PDF는 테이블이다</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 좌측: 연속 PDF (곡선) -->
+    <text x="180" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#1f618d">연속 변수: 곡선 함수</text>
+    <rect x="40" y="50" width="280" height="200" fill="white" stroke="#3498db" stroke-width="2" rx="6"/>
+    <line x1="60" y1="230" x2="310" y2="230" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="240" x2="60" y2="60" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- Gaussian -->
+    <path d="M 60 225 Q 130 225 155 215 Q 175 195 185 90 Q 195 195 215 215 Q 240 225 310 225"
+          fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="2"/>
+    <text x="180" y="280" text-anchor="middle" font-size="13" fill="#1f618d">p(x), 예: Gaussian</text>
+
+    <!-- 우측: 이산 PDF (테이블) -->
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#c0392b">이산 변수: 테이블 (행렬)</text>
+    <rect x="430" y="50" width="320" height="200" fill="white" stroke="#e74c3c" stroke-width="2" rx="6"/>
+
+    <!-- 테이블 그리기 -->
+    <text x="470" y="80" font-size="12" fill="#2c3e50" font-weight="bold">X₁ \ X₂</text>
+    <text x="565" y="80" font-size="12" fill="#2c3e50" font-weight="bold">X₂ = 1</text>
+    <text x="665" y="80" font-size="12" fill="#2c3e50" font-weight="bold">X₂ = 2</text>
+
+    <!-- 헤더 라인 -->
+    <line x1="440" y1="90" x2="740" y2="90" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="530" y1="55" x2="530" y2="240" stroke="#2c3e50" stroke-width="1.5"/>
+
+    <text x="475" y="120" font-size="12" fill="#2c3e50" font-weight="bold">X₁ = 1</text>
+    <rect x="540" y="100" width="90" height="30" fill="rgba(39,174,96,0.2)" stroke="#27ae60"/>
+    <text x="585" y="120" text-anchor="middle" font-size="13" fill="#1e8449" font-weight="bold">0.10</text>
+    <rect x="640" y="100" width="90" height="30" fill="rgba(39,174,96,0.2)" stroke="#27ae60"/>
+    <text x="685" y="120" text-anchor="middle" font-size="13" fill="#1e8449" font-weight="bold">0.25</text>
+
+    <text x="475" y="160" font-size="12" fill="#2c3e50" font-weight="bold">X₁ = 2</text>
+    <rect x="540" y="140" width="90" height="30" fill="rgba(39,174,96,0.2)" stroke="#27ae60"/>
+    <text x="585" y="160" text-anchor="middle" font-size="13" fill="#1e8449" font-weight="bold">0.30</text>
+    <rect x="640" y="140" width="90" height="30" fill="rgba(39,174,96,0.2)" stroke="#27ae60"/>
+    <text x="685" y="160" text-anchor="middle" font-size="13" fill="#1e8449" font-weight="bold">0.20</text>
+
+    <text x="475" y="200" font-size="12" fill="#2c3e50" font-weight="bold">X₁ = 3</text>
+    <rect x="540" y="180" width="90" height="30" fill="rgba(39,174,96,0.2)" stroke="#27ae60"/>
+    <text x="585" y="200" text-anchor="middle" font-size="13" fill="#1e8449" font-weight="bold">0.05</text>
+    <rect x="640" y="180" width="90" height="30" fill="rgba(39,174,96,0.2)" stroke="#27ae60"/>
+    <text x="685" y="200" text-anchor="middle" font-size="13" fill="#1e8449" font-weight="bold">0.10</text>
+
+    <text x="585" y="232" text-anchor="middle" font-size="10" fill="#7f8c8d">합 = 1.0</text>
+
+    <text x="595" y="280" text-anchor="middle" font-size="13" fill="#c0392b">"이 테이블 자체가 PDF"</text>
+  </svg>
+  <div class="figure-caption">연속 변수 PDF는 곡선(좌), 이산 변수 PDF는 <em>테이블 그 자체</em>(우). 각 셀이 해당 (X₁=a, X₂=b)일 확률.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 (한국어)</span>
+  <span class="timestamp-inline">[58:22]</span>
+  <div class="korean">"이산 변수(discrete random variable)에 대해서는 — 연속 분포 함수가 없잖아요. 각 경우에 대해서 확률을 카운트하거나 고려해야 돼요. 그 말은, 이산 random variable에 대해서는 <strong>이런 종류의 테이블을 구성하고, 그 테이블이 곧 PDF다</strong>라는 뜻이에요. 그래서 다음 강의에서는 PDF의 parameter estimation에 대해서 얘기할 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: "테이블 = PDF"라는 등식이 핵심. 이걸 잡고 다음 수업의 파라미터 추정으로 넘어간다.</span>
+</div>
+
+<details class="toggle-section">
+<summary>🔍 왜 "테이블 = PDF"라는 말이 그렇게 중요한가? <span class="toggle-hint">의미 + 파라미터 관점</span></summary>
+<div class="toggle-content">
+
+<p>이게 헷갈리는 이유: PDF라 하면 "곡선"을 떠올리는데, 이산에서는 곡선이 없으니 PDF가 무엇인지 명확하지 않다.</p>
+
+<h4>📍 1. 구체적 숫자 예시</h4>
+
+<p>두 동전 X₁, X₂를 던지는데, X₁ ∈ {앞=1, 뒤=2}, X₂ ∈ {앞=1, 뒤=2}. 가능한 사건 4가지에 대한 확률 테이블:</p>
+
+<table>
+  <tr><th>X₁ \ X₂</th><th>X₂=1</th><th>X₂=2</th><th>합 (marginal)</th></tr>
+  <tr><th>X₁=1</th><td>0.30</td><td>0.20</td><td>0.50</td></tr>
+  <tr><th>X₁=2</th><td>0.10</td><td>0.40</td><td>0.50</td></tr>
+  <tr><th>합 (marginal)</th><td>0.40</td><td>0.60</td><td>1.00 ✅</td></tr>
+</table>
+
+<p>이 표 자체가 joint PDF p(x₁, x₂)다. 각 칸 = P(X₁=a, X₂=b).</p>
+
+<h4>📍 2. PDF 조건 검증</h4>
+
+<p>① 모든 셀 ≥ 0 ✅<br>
+② 모든 셀의 합 = 1 ✅</p>
+
+<p>연속 변수에서 "적분 = 1"이었던 게, 이산에서는 "합 = 1"로 바뀐 것뿐.</p>
+
+<h4>📍 3. 직관적 비유 — 함수 vs 사전(dictionary)</h4>
+
+<p>연속 PDF는 "함수": 어떤 x 값을 넣어도 p(x)를 계산해서 반환.<br>
+이산 PDF는 "사전(dictionary)" 또는 "조회표": x 값을 키로 해서 미리 정해진 확률을 조회.</p>
+
+<p>둘 다 본질은 같다: "값 → 확률(밀도)"의 매핑.</p>
+
+<h4>📍 4. 파라미터 관점 — 다음 강의의 핵심 떡밥</h4>
+
+<p>가우시안의 파라미터: μ, σ (2개)<br>
+선형 함수의 파라미터: w, b (2개)<br>
+이산 변수의 파라미터: <strong>테이블의 각 셀 값들 (모두)</strong></p>
+
+<p>2×2 테이블이면 파라미터가 3개 (마지막 하나는 합=1에서 유도). 100×100 테이블이면 9999개. 이산은 파라미터 수가 기하급수적으로 늘어남.</p>
+
+<h4>📍 5. 한 줄 요약</h4>
+
+<div class="prof-quote">
+  <span class="label">한 줄 요약</span>
+  <div class="korean">"이산 확률변수의 PDF는 함수가 아니라 <strong>확률값 테이블 그 자체</strong>이고, 그 테이블의 모든 셀 값이 파라미터다."</div>
+  <span class="interpret">💬 이게 다음 시간 Bayesian Network, MRF의 출발점.</span>
+</div>
+
+<div class="toggle-close-wrap">
+  <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 토글 접기</button>
+</div>
+
+</div>
+</details>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. 파라미터의 의미 — Gaussian, Linear, Discrete의 통일된 관점 <span class="timestamp">59:06</span></h2>
+
+<p>강의의 마무리. 지금까지 배운 모든 모델은 <strong>"가설 함수 → 파라미터 → 데이터로 학습"</strong>이라는 같은 틀을 가진다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 통합 설명</span>
+  <span class="timestamp-inline">[59:06]</span>
+  <div class="english">"Let's consider the linear functions. To define the linear functions, we need two informations, right? W and b. So if we know W and b, then we know everything related to this linear function. That's the minimum of the parameters, right? To define the function you should know about that information. To know about the Gaussian distribution, we only need to know about two different information regarding μ and σ. If we know those two parameters, that's enough — we can define the Gaussian function corresponding to those two parameters. That's the meaning of the parameters."</div>
+  <div class="korean">"Linear function을 생각해 봐요. Linear function을 정의하려면 두 가지 정보가 필요하죠? <strong>W와 b</strong>. W와 b를 알면 이 linear function에 대한 모든 걸 알게 돼요. 그게 파라미터의 최소 정보예요. 함수를 정의하려면 그 정보를 알아야 돼요. Gaussian distribution도 마찬가지 — <strong>μ와 σ</strong>만 알면 Gaussian function을 완벽히 정의할 수 있어요. 그게 파라미터의 의미예요."</div>
+  <span class="interpret">💬 풀어쓰면: 파라미터 = "함수/분포를 결정하는 데 필요한 최소 정보 집합".</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: 세 모델의 파라미터 비교</div>
+  <svg viewBox="0 0 800 380">
+    <!-- 상단 제목 -->
+    <text x="400" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">"가설 함수/분포 → 파라미터 → 데이터로 학습" 통일된 틀</text>
+
+    <!-- 1. Linear Function -->
+    <rect x="30" y="60" width="240" height="280" fill="#fff3cd" stroke="#b8860b" stroke-width="2" rx="8"/>
+    <text x="150" y="85" text-anchor="middle" font-weight="bold" font-size="14" fill="#8b6914">① Linear Function</text>
+    <text x="150" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">(Discriminative)</text>
+    <!-- 함수 -->
+    <rect x="50" y="120" width="200" height="40" fill="#2c3e50" rx="4"/>
+    <text x="150" y="145" text-anchor="middle" fill="white" font-size="14" font-family="SF Mono">f(x) = wᵀx + b</text>
+    <!-- 그래프 -->
+    <line x1="60" y1="290" x2="240" y2="290" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="80" y1="305" x2="80" y2="180" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="60" y1="280" x2="240" y2="200" stroke="#b8860b" stroke-width="2.5"/>
+    <text x="150" y="320" text-anchor="middle" font-size="13" fill="#8b6914" font-weight="bold">파라미터: w, b</text>
+
+    <!-- 2. Gaussian -->
+    <rect x="290" y="60" width="240" height="280" fill="#d1ecf1" stroke="#0c5460" stroke-width="2" rx="8"/>
+    <text x="410" y="85" text-anchor="middle" font-weight="bold" font-size="14" fill="#0c5460">② Gaussian PDF</text>
+    <text x="410" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">(연속 변수)</text>
+    <!-- 함수 -->
+    <rect x="310" y="120" width="200" height="40" fill="#2c3e50" rx="4"/>
+    <text x="410" y="145" text-anchor="middle" fill="white" font-size="12" font-family="SF Mono">p(x) = 𝒩(μ, σ²)</text>
+    <!-- 그래프 -->
+    <line x1="320" y1="290" x2="500" y2="290" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="340" y1="305" x2="340" y2="180" stroke="#2c3e50" stroke-width="1"/>
+    <path d="M 340 285 Q 380 285 395 270 Q 410 240 415 195 Q 425 240 440 270 Q 455 285 495 285"
+          fill="rgba(12,84,96,0.25)" stroke="#0c5460" stroke-width="2"/>
+    <text x="410" y="320" text-anchor="middle" font-size="13" fill="#0c5460" font-weight="bold">파라미터: μ, σ</text>
+
+    <!-- 3. Discrete -->
+    <rect x="550" y="60" width="220" height="280" fill="#fdedec" stroke="#c0392b" stroke-width="2" rx="8"/>
+    <text x="660" y="85" text-anchor="middle" font-weight="bold" font-size="14" fill="#922b21">③ Discrete PDF</text>
+    <text x="660" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">(이산 변수)</text>
+    <!-- 테이블 -->
+    <rect x="570" y="130" width="180" height="120" fill="white" stroke="#922b21"/>
+    <line x1="570" y1="160" x2="750" y2="160" stroke="#922b21"/>
+    <line x1="630" y1="130" x2="630" y2="250" stroke="#922b21"/>
+    <line x1="690" y1="130" x2="690" y2="250" stroke="#922b21"/>
+    <line x1="570" y1="190" x2="750" y2="190" stroke="#922b21"/>
+    <line x1="570" y1="220" x2="750" y2="220" stroke="#922b21"/>
+
+    <text x="600" y="150" text-anchor="middle" font-size="10" fill="#922b21" font-weight="bold">X₁\X₂</text>
+    <text x="660" y="150" text-anchor="middle" font-size="10" fill="#922b21">1</text>
+    <text x="720" y="150" text-anchor="middle" font-size="10" fill="#922b21">2</text>
+    <text x="600" y="180" text-anchor="middle" font-size="10" fill="#922b21">1</text>
+    <text x="660" y="180" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">0.3</text>
+    <text x="720" y="180" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">0.2</text>
+    <text x="600" y="210" text-anchor="middle" font-size="10" fill="#922b21">2</text>
+    <text x="660" y="210" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">0.1</text>
+    <text x="720" y="210" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">0.4</text>
+    <text x="600" y="240" text-anchor="middle" font-size="10" fill="#922b21">...</text>
+    <text x="660" y="240" text-anchor="middle" font-size="10" fill="#922b21">...</text>
+    <text x="720" y="240" text-anchor="middle" font-size="10" fill="#922b21">...</text>
+
+    <text x="660" y="320" text-anchor="middle" font-size="13" fill="#922b21" font-weight="bold">파라미터: 테이블 모든 값</text>
+  </svg>
+  <div class="figure-caption">세 모델 모두 "가설 + 파라미터" 구조. Linear는 w, b 두 개. Gaussian은 μ, σ 두 개. 이산은 테이블 셀 전부.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">⭐ 교수님 마무리 강조 (한국어, 매우 중요)</span>
+  <span class="timestamp-inline">[1:01:47]</span>
+  <div class="korean">"오늘은 제가 지금 말한 걸 되게 클리어하게 설명하려고 영어로 되게 성심껏 얘기했거든요. <strong>이걸 정말 잘 이해하고 있어야 돼요.</strong> 물론 다음 시간에 제가 한 번 더 설명을 할 텐데, 제가 너무 제 주변 사람들을 팔아먹어서 그렇긴 하지만 — 그 박사 받았던 사람들 중에서도 이거를 모르는 사람이 진짜 많았어요. 근데 이걸 모르면 좀 — 저는 기본을 못 배웠다고 생각하거든요. 너무 들었죠? 아무튼 근데 우리는 이제 수업을 들었으니까 알아야 돼요. 그러니까 우리가 계속 얘기했던 게 — linear 함수 내가 만들고 싶어. Linear 함수를 가설로 세웠어. 이 linear 함수를 설명하는 데 필요한 정보가 뭐냐 — <strong>w랑 b</strong>예요. 그걸 만들면 — 똑같은 걸 계속 할 거예요. 나는 probability distribution의 모델을 하고 싶어요. 내가 가설을 세워. 그 가설이 포함하는 파라미터가 뭐냐 — Gaussian에 대해서는 <strong>μ랑 σ</strong>. 그럼 우리가 이 process를 할 거거든요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의의 핵심 — Discriminative이든 Generative이든 "가설 → 파라미터 → 데이터로 학습" 큰 틀은 똑같다. 다만 가설의 대상이 함수 vs 확률 분포로 다를 뿐.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 마무리 (이산 변수 강조)</span>
+  <span class="timestamp-inline">[1:02:40]</span>
+  <div class="korean">"근데 discrete(이산) 변수에 대해서는 Gaussian 같은 function을 쓸 수가 없잖아요. 이산 변수니까. 그러면 어떻게 해야 되나요? 이산 변수에 대해서는 <strong>저 확률 테이블 만드는 것 자체가 확률 분포를 학습하는 거예요</strong>. 그러면 저기에서 파라미터가 뭐냐 — 파라미터는 다시 얘기하면 함수를 결정하는 데 필요한 정보였는데, μ랑 σ를 알면 Gaussian 함수가 결정되고, w랑 b를 알면 linear 함수가 결정되니까 — 그럼 이 확률 테이블이 PDF인데, 확률 테이블을 결정하는 데 어떤 정보를 알아야 돼? <strong>여기 있는 element 다 알아야</strong> 하지만, 요거 하나는 몰라도 되겠지(합=1 제약). 어쨌든 여기 있는 정보를 다 알아요. 그래서 각각에 들어가는 정보를 다 알아내는 게 사람들이 좋다는 것이지. 근데 여기서 뒤에 계속 얘기할 얘기고, 요거를 정말 모르는 사람이 많아요. <strong>그래서 꼭 알았으면 좋겠어요.</strong>"</div>
+  <span class="interpret">💬 풀어쓰면: 이산 변수의 PDF는 테이블이고, 테이블의 모든 셀이 파라미터(단, 합=1 제약으로 마지막 하나는 종속). 다음 시간 parameter estimation으로 이어진다.</span>
+</div>
+
+<div class="warning">
+다음 주 화요일 강의에서 다룰 핵심 주제: <strong>Parameter Estimation</strong> — 데이터로부터 분포의 파라미터(μ, σ, 또는 테이블 셀 값)를 어떻게 학습할까? 그리고 <strong>Bayesian Network</strong>와 <strong>MRF (Markov Random Field)</strong>로 본격 진입.
+</div>
+
+<!-- ============ FINAL SUMMARY ============ -->
+<h2 id="summary">📌 최종 요약</h2>
+
+<div class="summary-box">
+<h3>오늘 강의의 큰 그림</h3>
+
+<p><strong>1. 두 갈래 길의 분기점</strong></p>
+<ul>
+  <li><strong>Discriminative</strong>: 분류기/회귀 — P(y|x) 또는 f(x)=y를 학습. "구분하기".</li>
+  <li><strong>Generative</strong>: 데이터 생성 — P(x, y)나 P(x)를 학습. "만들어내기". 더 어렵다.</li>
+</ul>
+
+<p><strong>2. Bayes Rule이 가르쳐주는 비대칭성</strong></p>
+<ul>
+  <li>Generative → Discriminative: 가능 (P(y|x) = P(x,y)/P(x))</li>
+  <li>Discriminative → Generative: 불가능 (P(x) 정보가 부족)</li>
+  <li>→ Generative가 더 많은 정보를 다루기 때문에 더 어려움</li>
+</ul>
+
+<p><strong>3. 확률 핵심 개념 정리</strong></p>
+<ul>
+  <li><strong>Random Variable</strong>: 사건 → 실수로 매핑하는 함수 (Ω → ℝ)</li>
+  <li><strong>Probability</strong>: 카디널리티의 비율 (또는 면적의 비율)</li>
+  <li><strong>PDF</strong>: p(x) ≥ 0 이고 ∫p(x)dx = 1을 만족하는 함수 (예: Gaussian)</li>
+  <li><strong>Measure Zero</strong>: 연속 변수에서 한 점의 확률은 0</li>
+  <li><strong>Expectation</strong>: 확률을 가중치로 한 가중합</li>
+  <li><strong>Joint / Conditional / Marginal</strong>: 다변량 분포의 세 가지 시각</li>
+</ul>
+
+<p><strong>4. 이산 vs 연속 — 그리고 파라미터 통일 관점</strong></p>
+<ul>
+  <li>연속 변수의 PDF = 함수 (Gaussian 등), 파라미터 = μ, σ</li>
+  <li>이산 변수의 PDF = <strong>테이블 그 자체</strong>, 파라미터 = 테이블 모든 셀 값</li>
+  <li>Linear function의 파라미터 = w, b</li>
+  <li>→ <strong>"가설 → 파라미터 → 데이터로 학습"이라는 큰 틀은 다 똑같다</strong></li>
+</ul>
+
+<p><strong>5. 다음 강의 예고</strong> — Parameter Estimation, Bayesian Network, MRF</p>
+</div>
+
+<div class="key">
+오늘 강의의 한 줄 핵심: <strong>지금까지의 머신러닝(함수 학습)도, 앞으로의 generative AI(분포 학습)도, "가설을 세우고 파라미터를 데이터로 학습한다"는 똑같은 틀의 변주일 뿐이다.</strong>
+</div>
+
+<!-- ============ PDF APPENDIX ============ -->
+<h2 id="pdf-appendix">📜 부록: 교수님 손글씨 필기 4페이지 한 페이지 정리</h2>
+
+<p>강의에서 사용하신 교수님의 손글씨 필기 4페이지의 핵심 수식과 그림을 한 페이지로 압축한 부록.</p>
+
+<h3>📜 1페이지: Discriminative vs Generative</h3>
+
+<div class="summary-box">
+  <h4>① 5가지 Discriminative Methods (지금까지 배운 것)</h4>
+  <p>Logistic Regression / FDA / Perceptron / NN / SVM</p>
+
+  <h4>② 데이터셋 표기</h4>
+  <div class="formula-block">D = {(xᵢ, yᵢ)}ᴺᵢ₌₁</div>
+
+  <h4>③ Discriminative의 목표 (두 가지 표기)</h4>
+  <div class="formula-block">P(y | x) &nbsp;&nbsp;|&nbsp;&nbsp; f: X → y</div>
+
+  <h4>④ Generative의 목표</h4>
+  <div class="formula-block">P(x, y) &nbsp;또는&nbsp; P(x)</div>
+
+  <h4>⑤ Bayes Rule로 방향 변환</h4>
+  <div class="formula-block">P(y|x) = P(x, y) / P(x) &nbsp;&nbsp;← Gen → Disc 변환 가능</div>
+
+  <h4>⑥ 대표 Generative Algorithm</h4>
+  <p>① BN (Bayesian Network) / MRF (Markov Random Field)</p>
+</div>
+
+<h3>📜 2페이지: Probability Review (Random Variable, Probability, Conditional)</h3>
+
+<div class="summary-box">
+  <h4>① Random Variable (사건 → 숫자 매핑 함수)</h4>
+  <div class="formula-block">
+    P(X = x) &nbsp;&nbsp; X: Ω → ℝ &nbsp;&nbsp; ω ↦ X(ω)
+  </div>
+
+  <h4>② 동전 던지기 예시 (이항 분포)</h4>
+  <div class="example">
+    ω = "HHTH" (4번 던지기)<br>
+    X(ω) := # of heads
+  </div>
+  <div class="formula-block">
+    P(X = 3) = (₃⁴) · (P_H)³ · (1 - P_H)¹
+  </div>
+
+  <h4>③ Probability — 카디널리티(면적) 비율</h4>
+  <div class="formula-block">
+    P(X = a) = A(a) / (A(a) + A(b))<br>
+    P(X = b) = A(b) / (A(a) + A(b))
+  </div>
+
+  <h4>④ Conditional Probability</h4>
+  <div class="formula-block">
+    P(X = a | Y = c) = A(a|c) / (A(a|c) + A(b|c))<br>
+    P(X = b | Y = c) = A(b|c) / (A(a|c) + A(b|c))
+  </div>
+</div>
+
+<h3>📜 3페이지: PDF vs Probability + Gaussian + Expectation</h3>
+
+<div class="summary-box">
+  <h4>① PDF의 두 가지 조건</h4>
+  <div class="formula-block">
+    ① p(x) ≥ 0  for all x ∈ D<br>
+    ② ∫_D p(x) dx = 1
+  </div>
+
+  <h4>② 적분으로 확률 얻기 (소문자 p → 대문자 P)</h4>
+  <div class="formula-block">
+    ∫_{x ∈ Q} p(x) dx = P(X ∈ Q) &nbsp; ← Capital P
+  </div>
+
+  <h4>③ Gaussian PDF (정규화 상수 포함 완전한 형태)</h4>
+  <div class="formula-block">
+    p(x) = 𝒩(μ, σ²) = (1 / √(2πσ²)) · exp(- (x - μ)² / (2σ²))
+  </div>
+
+  <h4>④ Measure Zero (한 점의 확률은 0) — 빨간 펜 강조</h4>
+  <div class="formula-block">
+    P(X = X₀) = ∫_{x = X₀} p(x) dx = 0
+  </div>
+
+  <h4>⑤ Expectation 일반 형태</h4>
+  <div class="formula-block">
+    E[f] = ⟨f⟩ = ∫ f(x) p(x) dx
+  </div>
+
+  <h4>⑥ Mean & Covariance (차원 명시)</h4>
+  <div class="formula-block">
+    Mean: E[X] = ∫ x · p(x) dx &nbsp;∈&nbsp; ℝᴰ<br><br>
+    Covariance: E[(x − ⟨x⟩)(x − ⟨x⟩)ᵀ] = ∫ (x − ⟨x⟩)(x − ⟨x⟩)ᵀ p(x) dx &nbsp;∈&nbsp; ℝᴰˣᴰ
+  </div>
+</div>
+
+<h3>📜 4페이지: Joint / Conditional / Marginal PDF + 혼합 변수</h3>
+
+<div class="summary-box">
+  <h4>① 세 PDF의 한 묶음 정리</h4>
+  <div class="formula-block">
+    Joint: &nbsp;&nbsp;&nbsp; p(x₁, x₂)<br>
+    Conditional: p(x₁ | x₂)<br>
+    Marginal: &nbsp; p(x₁) = ∫ p(x₁, x₂) dx₂
+  </div>
+
+  <h4>② 결합 PDF 정규화 조건</h4>
+  <div class="formula-block">
+    ∫ p(x) dx = 1 &nbsp;⇒&nbsp; ∫∫ p(x₁, x₂) dx₁ dx₂ = 1
+  </div>
+
+  <h4>③ 혼합 변수 케이스 (X: 이산, y: 연속)</h4>
+  <p>X ∈ {1, 2} 각 값마다 y에 대한 별도의 연속 PDF를 가짐. Joint distribution은 p(y, X=k) = P(X=k)p(y | X=k) 형태의 두 가중 곡선 조합.</p>
+
+  <h4>④ 두 변수 모두 이산일 때 — PDF가 곧 테이블</h4>
+  <table>
+    <tr><th>X₁ \ X₂</th><th>1</th><th>2</th></tr>
+    <tr><th>1</th><td>P(X₁=1, X₂=1)</td><td>P(X₁=1, X₂=2)</td></tr>
+    <tr><th>2</th><td>P(X₁=2, X₂=1)</td><td>P(X₁=2, X₂=2)</td></tr>
+  </table>
+  <p>각 셀이 joint 확률. 모든 셀의 합 = 1. <strong>이 테이블 자체가 이산 PDF다.</strong></p>
+</div>
+
+<h3>📜 PDF 노트의 핵심 흐름도</h3>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: 📜 PDF 4페이지의 핵심 흐름 한눈에 보기</div>
+  <svg viewBox="0 0 800 500">
+    <defs>
+      <marker id="arrFlow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 페이지 1 -->
+    <rect x="30" y="20" width="740" height="80" fill="#3498db" rx="8"/>
+    <text x="50" y="50" fill="white" font-weight="bold" font-size="14">📜 1페이지</text>
+    <text x="50" y="75" fill="white" font-size="13">Discriminative vs Generative — P(y|x) vs P(x,y)/P(x), Bayes rule</text>
+    <text x="50" y="92" fill="#eaf2f8" font-size="11">5가지 method: Logistic Reg / FDA / Perceptron / NN / SVM</text>
+
+    <!-- 화살표 -->
+    <line x1="400" y1="105" x2="400" y2="125" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow)"/>
+
+    <!-- 페이지 2 -->
+    <rect x="30" y="130" width="740" height="80" fill="#9b59b6" rx="8"/>
+    <text x="50" y="160" fill="white" font-weight="bold" font-size="14">📜 2페이지</text>
+    <text x="50" y="185" fill="white" font-size="13">Probability Review — Random Variable, Cardinality, Conditional Probability</text>
+    <text x="50" y="202" fill="#f4ecf7" font-size="11">X: Ω → ℝ / P(X=a) = A(a)/(A(a)+A(b)) / 동전 던지기 이항분포</text>
+
+    <!-- 화살표 -->
+    <line x1="400" y1="215" x2="400" y2="235" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow)"/>
+
+    <!-- 페이지 3 -->
+    <rect x="30" y="240" width="740" height="80" fill="#e67e22" rx="8"/>
+    <text x="50" y="270" fill="white" font-weight="bold" font-size="14">📜 3페이지</text>
+    <text x="50" y="295" fill="white" font-size="13">PDF 정의 (p≥0, ∫=1) — Gaussian 완전한 수식 — Measure Zero — Expectation/Mean/Covariance</text>
+    <text x="50" y="312" fill="#fdebd0" font-size="11">N(μ,σ²) = (1/√(2πσ²))·exp(-(x-μ)²/2σ²) / E[X]∈ℝᴰ, Σ∈ℝᴰˣᴰ</text>
+
+    <!-- 화살표 -->
+    <line x1="400" y1="325" x2="400" y2="345" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow)"/>
+
+    <!-- 페이지 4 -->
+    <rect x="30" y="350" width="740" height="80" fill="#16a085" rx="8"/>
+    <text x="50" y="380" fill="white" font-weight="bold" font-size="14">📜 4페이지</text>
+    <text x="50" y="405" fill="white" font-size="13">Joint / Conditional / Marginal PDF — 혼합변수 (Y 이산, x 연속) — 이산×이산 = 테이블</text>
+    <text x="50" y="422" fill="#d1f2eb" font-size="11">p(x₁) = ∫ p(x₁,x₂) dx₂ / 두 변수 모두 이산이면 PDF = 표</text>
+
+    <!-- 화살표 (다음 강의로) -->
+    <line x1="400" y1="435" x2="400" y2="455" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+
+    <!-- 다음 강의 -->
+    <rect x="30" y="460" width="740" height="35" fill="#c0392b" rx="8"/>
+    <text x="400" y="483" text-anchor="middle" fill="white" font-weight="bold" font-size="13">⇒ 다음 강의: Parameter Estimation + Bayesian Network + MRF</text>
+  </svg>
+  <div class="figure-caption">📜 교수님 필기 4페이지의 큰 흐름. 분류기 복습 → 확률 기초 → PDF 심화 → 다변량 PDF → 다음 시간 파라미터 추정으로 자연스럽게 이어진다.</div>
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+<p>📚 강의 정리: 5_14 인공지능 (Generative Methods 도입 & 확률 복습) | 강의자: 김은솔 교수님 | 학생: 조지훈 | 강의일: 2026.05.14</p>
+<p>📜 자료 출처: 강의 녹음 transcript + <strong>교수님 손글씨 필기 4페이지</strong> (1: Discriminative vs Generative / 2: Probability Review / 3: PDF·Gaussian·Expectation / 4: Joint·Conditional·Marginal PDF)</p>
+<p>💡 이 노트는 강의 녹음 + 손글씨 PDF 통합 정리. 교수님 직접 발언 인용 박스 18개 + 손글씨 필기 재현 도식 6개 포함.</p>
+</footer>
+
+</body>
+</html>

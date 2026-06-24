@@ -1,0 +1,531 @@
+﻿3/24 인공지능
+2026.03.24 화 오후 2:34 ・ 75분 52초
+조지훈
+
+
+참석자 1 00:05
+For example I want to use a G1 to represent the red function and g2x for the black function.
+So as those two functions are just the linear function if we assume a romota SW then we need two different notation W1 and W2
+
+참석자 1 01:02
+of of dysfunction represent G1 x greater than zero.
+If some data sets a below of this function the region representative
+
+참석자 1 01:25
+for my data points X1 I want to calculate that quantity and if this quantity is greater than zero then I would want to assign the
+
+참석자 1 01:42
+and if my data set if I apply the x prime onto that G1 eion and if that cond is less than and I want to assign these socle lab 제라 복지 and the performance measure will be we just want to compare the notations so those two examples will be assigned on that example the cross will be assigned right and if we compare these assignments with the grant's label those two will be added right that is our performance measure.
+Just compare the output of my function with the ground tus label
+
+참석자 1 02:30
+that is our performance measure.
+So in terms of motion learning algorithm and you can think about the diagram we discussed in the last lecture.
+So there was a hypothesis said and a training example.
+So this training examples are generated from the F function and there was one specific I want to sell like a very good hypoth very good function from my hypothetic set
+
+참석자 1 02:57
+and the goof function selecting a go function the process will be the machine learning algorithm and in terms of this schemat the diagram we want to compare those two functions in terms of the performance measure.
+So we want to in other words I want to minimize some error in this example the error error WINS the performance or the classification accuracy so I can define the measure I can introduce some function to define the classification of curacy
+
+참석자 1 03:35
+maybe I can use the L function no maybe E function error to represent the ER so error the performance measure can be formulated with some equation right so g of x
+
+참석자 1 03:56
+so this is the result of my training 어 my function right and this contate will be compared with Brunchers label.
+So if I use the i index to represent the index of this data and the y label correspond to this will be the i y i.
+So we can compare those two values and I want to minimize this content for every training day I if I have end number of data points we can calculate n number of error values as some
+
+참석자 1 04:39
+some of those old Herr values and I want to minimize this content and usually we should think about some secured value because I just want to make this error as positive value because if some is positive and some vs are negative and those two values will be canceled up but that is not what we want to achieve so we usually we have to think about the spirit value to make this consider as the positive value.
+So this is my complet A performance major.
+So in terms of this function
+
+참석자 1 05:20
+I want to select a very good function and the function is the g and the g is defined by this W vector right so inside of this G function there is my Model pula right So actually this is not a very concrete examples this example will be robustly solved in a minute.
+So this I just want to give you some brief introduction to give you some motivation about today's lecture.
+So there might be some
+
+참석자 1 06:04
+there is the partners who are the function which I want to find so according to theww we can think about infinite number of different delinear lines right So among those infinite number of linear lines I want to select a very good function in terms of this performance measure right So there are some parameters to represent introduced to represent my function have hypothetics which are WMB
+
+참석자 1 07:00
+ultimately I want to minimize this conflict.
+In other words I want to find a very good WW vector WW values to minimize this company How can you find?
+
+참석자 1 07:20
+This is a very simple optimization problem.
+I think you guys already learned in high school
+
+참석자 1 07:40
+complex function if I want to find the minimum value of this quadrontic function
+
+참석자 1 08:01
+if we take the derivative for this function we the respect to the input space
+
+참석자 1 08:43
+I want to minimize sum function I want to minimize sum function and I want to find some input x prime which makes this devative equal to zero which means at this point we will get the minimum value right so we will take the derivative with respect to what is the input so in this example we take the derivative with respect to the so we will take the derivative with respect to the W and W it says our parts so fundamentally to solve some machinelonning igorithm
+
+참석자 1 09:38
+very similar to the optimization problem.
+So in the first class I told you that if you want to solve some machine learning problem you have to define three different components right?
+You will define some tasks and you will collect some data set and you will define the performance measure and the side of your performance measure some parameters will be included and the parameters represent your function merchant lining function and to achieve very good
+
+참석자 1 10:22
+to get a very optimal value for my performance major So this is my performance medule right So in terms of this performance measure this is something like the EDER So I want to minimize this value So I want to minimize my performance measure which is the added function and ultimately I want to find my solution linear functions to minimize the set of function.
+So if I take the derivative this E function with respect to the WW vectors
+
+참석자 1 11:03
+and we can we can get the optimal value optimal linear functions to minimize this it to minimize this if have a function you understand so the solve the machine learning 하고 있는 usually represent the solve the optimization problem.
+So to define your optimization problem you should define your performance measure.
+That's why I told you that the performancy measure is very very important components.
+So once you define your performance measure you can solve your pionar neers as soon as you can.
+
+참석자 1 11:43
+So keepimization problem because usually nowadays you don't need to so re optimization problem numerically or by your hand because I will get is if you use the Park Groups library or the principle library like this you don't need to calculate the optimization you don't need to solve the optimization problem by your hand.
+So using that kind of the library you can solve your optimization problem automatically.
+
+참석자 1 12:15
+But in terms of from the course our lecture perspective you should understand what is optimization the meaning of this optimization step right So that's why I just want to give you some today's lecture which is about the derivative
+
+참석자 1 12:42
+감기가 걸렸는데 한 달 내내 안 나오셨네. 제가 중염이어가지고 귀가 엄청 먹먹하거든요.
+혹시 뭔가 소리가 이상하거나 발음이 좀 이상하면 알려주세요.
+So mainly we will talk about a derivative with respect to a vector as our first topic.
+Later we'll talk about a derivative with respect to a matrix.
+
+참석자 1 13:26
+Usually my performance measure will be represented by a scalar function which means the output is a scalar value.
+The input can be a vector or the matrix so actually this e function take the
+
+참석자 1 13:49
+according to DW the error will be so the efface something like the e face the performance measure.
+
+참석자 1 14:21
+So as our first example I will assume that our input is a vector not a matrix
+
+참석자 1 14:37
+will be some inputs so access AD디멘션al vector
+
+참석자 1 14:49
+Why is my output function output of my function f and why is just a skillar?
+
+참석자 1 15:03
+So the definition of the derivative of my function f scalar function f so a scalar function and x is a vector.
+The derivative of this function df DX is just sticking all the partial derivatives into one column which means the size of this vector size of this derivative will be d.
+So if you take the derivative with respect to the f and you will get the d dimensional vector so size of this derivative will be the same as the precise
+
+참석자 1 16:12
+there will be the number of elements.
+So this is another d dimensional vector
+
+참석자 1 16:49
+If I assume this function as the concat function
+
+참석자 1 17:26
+so maybe there might be the extra there is a scale of value f x 0 and there is another x and there is another scalar value x.
+And what is the meaning of the derivative act that is the gradient Do you know the meaning of the breakent factor?
+
+참석자 1 17:59
+So what is the meaning of the gradient?
+So for example if I think about this one at this point x2 maybe that will be he ought to do this and the derivative the gradient vector maybe this direction This is not a good example for the extrap.
+There is another brilliant victor if I project this gradient vector onto the input space so there is some projective vector x at x0 put so this vector represents
+
+참석자 1 18:56
+so the gradient is a just vector and this vector points the direction where the function increases most steeply.
+So if you're hiking up a mountain and the gradient tells you which direction is the steepest appeal slope because we are the comp function so the gradients represent the steepest opal slow direction all right So that is the meaning of the gradient 먼제 다 되고 다 고등학교 때 배웠잖아요.
+그래디언트가 뭐야 그냥 가장 크게 가파르게 변하는 방향인데 지금 리뷰 샘플에서는 f가
+
+참석자 1 19:44
+이게 별로이 원목이 아무튼 요런 혼수를 가정했으니까 가장 가파르게 올라가는 방향이 그레이디언트 그다음에 중요한 건 그레디언트 100.
+
+참석자 1 19:58
+So the gradient is a vector and we know that the size of the gradient will be same as the size of the input and the gradient vector is just stack so collecting the partial derivative.
+
+참석자 1 20:42
+So let's start with the simplest one a scalar function with a scalvan We are familiar with this kind of a function right?
+ex NATO vector just a scalar
+
+참석자 1 21:04
+This is just A and this matches with the previous definition.
+Can we think about a vector having only one value right?
+So this is same as the size of this vector is same as the size of the input and this is a Can you think about a partial derivative of this one right?
+So same theature can be applied to this color function.
+
+참석자 1 21:45
+Let's move to devectors one if the input is devector x not a keller x
+
+참석자 1 22:03
+ww is also devector annex is also vector So fw The fw is a d dimensional vector and x is also another d dimensional vector.
+
+참석자 1 22:21
+Do I think about the DFDX analysts You can guess the size of this right?
+As f is the scalar function and x is the vector we know that the derivative will have column vector shape vector right?
+And the size of this vector will be d because the x the input is the intimidal vector So this will be a dimentional vector at least you can you can think about the size of this directive
+
+참석자 1 23:03
+you can think about the solution of this one in detail.
+By definition this gradient the derivative will be a vector having the partial derivative as the elements So round the f round x one round the f round 2 will be the second elements and the last one will be the round the rounds It's deep and what is the e function So we can expand that function all right So extraordin there is a very simple vector form so we can expand that vector to
+
+참석자 1 24:06
+and now the partial derivative can be very easily calculated right So the first element will be W1 The second element is W2
+
+참석자 1 24:29
+It's very similar to this color what right Just think about the poisses.
+
+참석자 1 24:43
+So actually this is a very simple example so you don't need to think about this definition partial derivative definition But
+
+참석자 1 25:10
+what is the axis pair? Actually the x is the vector How can you calculate the axis pair?
+This is the public transport sex Actually the meaning of this is spare the length of the victim anyway So you can think about you can apply similar rule to calculate this all right So you can imagine that the result might be the two
+
+참석자 1 25:52
+or you can solve this servative from the definition So again it's another tox
+
+참석자 1 26:08
+So again this is the scalar and this is the d Dmendola vector so the derivative will be also the dmendola vector and each element will be the partial derivative.
+
+참석자 1 26:27
+So similar to the previous example you can derive some f function this one
+
+참석자 1 26:56
+it's deep and you can calculate this matrix multiplication and take the partial derivative in terms of the each input elements and you will get the same results to x.
+
+참석자 1 27:25
+So let me give you the last example
+
+참석자 1 28:02
+Can you say the df df 이것도 할 줄 알죠 했었지 So this is about the chain rule right So what is the chain rule?
+So the trend rule means first differentiate the outer function then multiply by the derivative of the inner function.
+So let's think about this as the out of function So take the derivative differentiate the outer function so the result will be two Something this is the out of function and take the derivative of the inno function so this is the
+
+참석자 1 28:52
+can function right so take the derivative of this with respect to DX it is the w.
+
+참석자 1 29:12
+So slightly more detail when you have a composition of a function composition of functions so if y is FGX this is the function composition.
+So if I want to calculate the dydx you don't differentiate all at once but you start with the outer function f right so differentiate the f function while keeping the inside x unchanged right and after that multiplied by the differentiation of the inna approach so the dy DX is equal to f
+
+참석자 1 29:58
+gx prime gx right So take the derivative of the output function while keeping the inut function unchanged so f primegx will be the result for the differentiation of the out function and take the derivative of the inner function So this is the meaning of the chain rule so you can think about this one as the inner function g and if we if I introduce another location maybe why so why spare the spare is the output function so take the think about the derivative of the spared function
+
+참석자 1 30:41
+I will keeping this why unchanged and take the derivative for the w.
+
+참석자 1 30:53
+But if you don't know about the chain rule then you can solve this problem from the definition of the derivative.
+So at least what we know is this is a scalar function and this is a d dimensional vector and the derivative will be the din of 컬럼부터 We know that at least the shape of this derivative and what I know is the each element of the derivative will be a just partial derivative right so you can expand this vectorphone equations into the
+
+참석자 1 31:33
+something like that having the eye notation.
+So this is the the image of the vector this will be the the summation of w1 x1 w2 x2 다다다 wd xd 마이너스 1 and take the scare I only think about the partial directive and you will get the same results.
+So the main what I want got the most important point over here.
+What I note here is you can you can think about the rule related to the differentiation or derivative
+
+참석자 1 32:12
+but if you don't know about some rules to apply to get something at this derivatives so if you don't know about the training rule then you can solve the partial derivative because we know the definition of the derivative and mist we know the trait and we know the definition of the derivatives just taking the partial derivatives.
+
+참석자 1 32:53
+So let's expand one of this examples to make sure it's clear
+
+참석자 1 33:14
+from the definition. So I want to skip this definition.
+How about this?
+
+참석자 1 33:26
+We reveal some rules Let's solve this derivative to calculate the derivative from the definition of the derivatives
+
+참석자 1 33:43
+just calculate the dice from cricks not apply some rules not apply the chamber
+
+참석자 1 33:58
+So this is slightly different from the previous one We have summation lion over here so this is very similar to the classification example All right in the first slide we talk about the credit approval system M.
+So this is something like the output of your function g and can you think about a label value so why is subtracted from the my function output right So this week we have any number of data points so I introduce the E function
+
+참석자 1 34:49
+as my performance measure for the credit approval system.
+So this is very similar to that example and actually this is different from the previous ones.
+In the previous slide there is no summation
+
+참석자 1 35:23
+Okay so another important point over here is this I want to calculate the derivative with respect to d n x right in the previous slide so we calculated DFD x but here I want to calculate that kind of So this is something like the classification problem classification error measurement performance measure.
+In other words I want to solve my credit approval system so WW is a normal vector of my linear function.
+I want to minimize the error in terms of DW.
+
+참석자 1 36:08
+I want to find a very good W vector which can minimize my So if you can solve this problem and you can solve the predictable problem so that's the same.
+Anyway you can apply the chain rule but if we assume that if we assume that we don't know about the chain rule how can we calculate this?
+
+참석자 1 36:36
+We will make our problem more robust.
+You have only one WW vector
+
+참석자 1 36:52
+d 디멘전 그렇다 and b is just a scalar right because dpose x is just a scalar so b should be a scalar.
+
+참석자 1 37:17
+So the first step is expand remove the vector form
+
+참석자 1 37:47
+terms inside of the summation.
+So wou transpose x1 minus b squared wou transpose x2 마us b square 플러스 다다다 w transpose xn
+
+참석자 1 38:12
+and fw and expectors expector is the dimensional vector.
+So we should introduce another notation
+
+참석자 1 39:24
+if we assume that we cannot apply the chain rule but we can solve this problem by definition.
+So df DW 요기 연화가 d 디멘더 너가 있어 and each element will be departled at the table this so the first element will be round f round W 1 right and actually we can easily calculate this partial derivative from this equation.
+Just think about
+
+참석자 1 40:08
+so for every day for every ww1 there is any number of x i right
+
+참석자 1 41:27
+I think you can calculate this by your hand as your homework.
+
+참석자 1 41:47
+Actually the channel is applied right Sorry but if you if you expand this care you can imagine that how can you explain this?
+
+참석자 2 42:15
+We got the two sigmas because at first we only had one
+
+참석자 1 42:31
+Yeah So second sigment represent this vector in a product right because this is the dimensional vector d dimensional vector The vector in the product can be represented with this signal because this is the skelet.
+
+참석자 1 42:58
+So for each partial derivative the same not same ocations are included so this one can be CP out
+
+참석자 1 43:26
+The speed will be remained and we know that this is just double transpose XI and this is MSD input dea So the results will be two public transpose XI minus b mxi So the result is the same as the chain rule right Okay So I think you can ignore the whole process Don't think about the chain role for this occasion So this might be the inner function So I want to introduce another mutation wide
+
+참석자 1 44:31
+If I take the navative with respect to DW we will get DW x spectrum right
+
+참석자 1 44:53
+So if you apply the train role you will get the same results from the solution from S propy definition.
+
+참석자 1 45:15
+So let's check the shape of the results.
+So by definition we know that the size of this vector will be d right because this is scalar and this is the div vector So let's check up let's do some sanity check.
+So
+
+참석자 1 45:37
+so double transpose is 1 by d row vector and this is the column vector So double transpose x is just scalar These is also scalar ne is the d dimensional vector right so this is a d dimensional vector so the shape is mixed.
+So after calculating your negative please check the shape because by definition we can infer the endless shape of the natives right?
+So the sent
+
+참석자 1 46:22
+so I will give you these maybe services the one year sample prepared for the matrix.
+So the derivative with respect to the matrix is very similar
+
+참석자 1 46:47
+of skilled function f With respect to the vector x we can define the shape of the derivative and each element is just a part of derivative right?
+So similar
+
+참석자 1 47:18
+I want to carefully the derivative DFTV
+
+참석자 1 47:46
+matrix multiplication obviously is just d by d matrix and what is the trace?
+If you add whole diagonal terms included in your matrix that is the trice right?
+So the trace returns only one skeleval so this is a skele.
+So you can think about the derivative of partial function f with respect to the B matrix and the same definition can be applied.
+The shape of this derivative will be d b the matrix and again the each element of this derivative is just a partial derivative So we can think of
+
+참석자 1 48:31
+you can calculate this directive actually you can define you can calculate this trace.
+이게 별게 아닌데 로테이션이 많아서 빨리 지는 Let's solve step by step Actually this is my favorite example.
+First of all what is the trace of the matrix M?
+The input should be the spared matrix for the trace right?
+So the diagonal ton How can it represent the diagonal tun of the matrix?
+This is very interesting tree.
+
+참석자 1 49:32
+If we assume the size is deep ID the index may be
+
+참석자 1 49:55
+if I think about only focus on the diolar ton the diolar ton represent the index row index and the column index.
+He say
+
+참석자 1 50:20
+내가 어디서 왔는지 알아 야 큰일 났다 이 갤럭시 탭을 줄 아는 사람 내가 가도 먹을 수 있을까?
+가
+
+참석자 1 51:15
+So we will add the number of biognlectrons so this is some equation to represent this trace of option very interesting right?
+So similar idea can be applied to the A matrix multiplication
+
+참석자 1 51:54
+through an NTH columns elements of this A matrix multiplication.
+How can you represent this?
+So
+
+참석자 1 52:14
+it will be considered and the end columns from the B second matrix will be considered right?
+
+참석자 1 52:57
+This is not a complex one just introduce new index notation even though they are there's so many index notations but the main idea is very very simple.
+I think you can easily follow that solutions similar to this one we can also think about the triple multiplication ABC multiplication and again I will just focus on one element of this matrix multiplication.
+
+참석자 1 53:40
+There is two matrices first one is the A matrix and the second one is C and what is the elements of the ABC matrix?
+Again we will think about the E row from the A matrix and N column from the C matrix right so same location
+
+참석자 1 54:15
+I want to introduce another notation M so CNN it will be applied and from here we will apply the result from the previous slide.
+
+참석자 1 54:56
+My function FB is just a trace So now we are ready to define my FB function which is the trace Abc.
+How can I represent this?
+The index of the row and columns should be same right to represent the dire moto to calculate the tricks right?
+So that means the foll index of the ABC metrix and last index for the ABC metrix should be same It's miss
+
+참석자 1 55:45
+B km C M and the lost index should be l.
+
+참석자 1 56:03
+Algebra We can just select the diagonal comes having the same row and column indices So you guys might not be familiar with those kind of the representations to represent the matrix multiplication but main argue is very very simple to think about only one element of the matrix multiplication.
+To represent one elements introduce additional index K right because the matrix multiplication is a collection of the inner product of two vectors
+
+참석자 1 56:45
+right? So to represent a inner product we need additional notation k iterator k right?
+So applying the additional iterator you can represent the matrix multiplication.
+One think very interesting trick is to represent the diagonal the index for the column and row should be said.
+That is another very interesting okay So now we are ready to calculate the derivative.
+
+참석자 1 57:26
+Of course I guess you already know about some rules can be applied to the matrix relatives you learned from the legal course.
+Maybe 아마 선형 대수 시간에 다 배웠을 거예요.
+이거 규칙을 아마 외웠을 수도 있는데 but if you don't know about the rules we can calculate
+
+참석자 1 58:01
+because this is the skelephion This is D by d matrix So the derivative will be also the DB d matrix and each element in the derivative will be the partial derivative of this F function.
+So round f round B in terms of sample index will be the partial derivatives and if we collect these cur elements then you will get the derivatives.
+So to calculate this derivative I will just focus on only one element of this derivative
+
+참석자 1 58:38
+so this derivative itself another D by d matrix I will focus on P through ancuse column elements
+
+참석자 1 59:08
+네 진짜 재미있는 소인데 so the calculation is very very simple.
+So this is the FB function The red box this is the FB function right
+
+참석자 1 59:38
+I will collect some terms including the p so the k equal to p and m equal to q sok should be equal to p and m should be equal to q
+
+참석자 1 1:00:16
+the PQ element of this partial derivative This derivative will be round f round b So we think about only one partial negative That's why I want to replace the k index to P an end to the cute because we will when we think about this element so the k will be replaced with the p and N will be replaced by the q.
+
+참석자 1 1:01:15
+So actually this is the result of this partial dmatic
+
+참석자 1 1:01:37
+and B PQ and CQL So only the B term is the variable so those two contor will be scalar.
+So if you take the derivative in terms of the B then you will get the alien as the POS.
+
+참석자 1 1:01:59
+Actually this is real but you can think about this equation is very similar to the vector in a product.
+
+참석자 1 1:02:33
+The first one should be the row vector and second one should be the column vector The new if there's a can I explain this?
+So to calculate the vectagle products those two index should be same not the first low and the last one do you understand?
+So let's think about this one from the A matrix multiplication the second index and first index should be the same but here those two are different but the first one and second one is the same which means if we think about the transpose of each term
+
+참석자 1 1:03:23
+then the order will be changed right so apl and cq right so L will be over here right then you can apply something like eect That's why I want to introduce a transpose Actually this is this can be the result of this derivative but I want to reduce this equation into more
+
+참석자 1 1:03:55
+as the each element is just a scalar we can apply the transport for each E.
+So now we know that this is something like the vector in the product or the matrix mult publication.
+So this is the air transpose c transpose and as the AD matrix So if you take the transpose this will be another divid matrix This is also the DVID matrix.
+
+참석자 1 1:04:36
+If you multiply those two matrix and the result of VD by the matrix which means this equation represents only one element of the matrix multiplication.
+So this is represent correspond to the p and QS elements or this matrix multiplication all right so the region is very very interesting or beautiful.
+So the PQTH element of this derivative is pquth element of this matrix.
+
+참석자 1 1:05:12
+So if you collect D by d elements in terms of the different p and q indexes you can construct the whole de D and DB.
+So the result will be DFDB is just a transpose D C transpose.
+
+참석자 1 1:05:38
+So maybe you will remember some rules related to this trace differentiation in terms of the matrix.
+If you don't remember the rule and you can solve you can get the derivative from scratch starting from the definition.
+Do you have any questions?
+이게 강의실이 좀 부어가지고 이게 좀 안 보일 수가 있는데 집에 가서 한 번 따라 해 보고 뭔가 이상하면은 다음 시간에 다시 알려 물어봐.
+I will give you some examples related to the functional directives right we talked about df DX an x might can be a vector or a matrix but df is just a scalar function.
+
+참석자 1 1:06:34
+So from the machine learning or AI perspective the act corresponds to the performance measure and the inclus pond to be my Model my Model right So for example for the target approval system our hypothesis that is a collection of the linear function in the two dimensional states.
+So my hole linear functions can be represented with some W vectors if they include the bias as the vector W vector right
+
+참석자 1 1:07:09
+So the W vector according to the different values of the W vector you can draw a different shape of the linear lines right?
+
+참석자 1 1:07:21
+In other words W is my new input.
+I want to find very good W which can minimize the performance measure.
+So to get the minimum value or the maximum value of my function F in terms of my input WW we have to calculate the derivative of my function with respect to that
+
+참석자 1 1:07:53
+and I gave you some examples and actually this is something like review for the lead algebra.
+The whole the contents discussed in today's lecture will be also might be also discussing the
+
+참석자 1 1:08:18
+readings or new chapters from our textbook but because this is just a review but I think if you can solve some problems related to this example that you can solve any motion learning problems.
+
+참석자 1 1:08:43
+Let's summarize our predit interbase system my function
+
+참석자 1 1:09:10
+and access the input and this F function contains W as the parameters.
+So W is my Model the request come to my Model so according to the the slope or the fires will be termin and access my input what is the age and the income of the customer right So ESS the input vector and after calculating this quantity after comp in this country we will be compared with the zero.
+So if this is greater than zero then the cluster would be plus one
+
+참석자 1 1:09:49
+another minus more It was our decision ro anyway So this will be my function in my performance measure L is does the error calculate the error number of errors
+
+참석자 1 1:10:16
+the output of my function and grounds label will be compared in this letter should be positive value so you will take these care and we will consider any number of different trend examples.
+So this is my performance measure and what I want to do is I want to minimize this L function according to the W.
+So I want to minimize this E function and specifically I want to find very good arguments were the polymeters he says W
+
+참석자 1 1:11:05
+which makes this elevention at the minimum value.
+So our main optimization problem is our fundamental problems will be solving emotional So I want to minimize this E function in terms of DW right where we will find very good WW vector and this good W vector we will minimize this performance metal function.
+So the input of this ER function is not
+
+참석자 1 1:11:52
+training in the samples are fixed x the training set is fixed right but according to the function the L will be measured calculated and for the other function the L value will be different right So the input of L performance measure is the plot of x 여분들이 ion of the input of the f is deep according to the x will calculate some value and according to that value the class label will be determined right So the input of F function is x but the performance measure the input is the double
+
+참석자 1 1:12:38
+and we will find a very good function and this function will be determined according to DW So we will minimize this with respect to DW 안 the optimal solution WW will be represented with this WW sta.
+
+참석자 1 1:13:09
+So this is the all of my machine learning LI and this is a very well defined problem.
+The L is defined and this is very simple for the function and inside of the L the wou is included so there is W so you can calculate the derivative of this one in with respect to the So this is the all of my marcelity problem well defined problem.
+So to get the WW star what should we do?
+Take the derivative DLTW we will calculate this derivative and if we can't find very good
+
+참석자 1 1:13:53
+W스타 veor which makes this derivative equal to zero will be D minimum 45.
+For example for this location take a derivative and set to zero and if you can find some good that correspond to the position right so this this notation represent correspond to this one so the w스타 makes this lit equal to zero So woul star is the optimal solution so this is the optimal solution So at this point the gradient will be zero This is the meaning of this cation.
+So this is the goal of my machine learning problem.
+
+참석자 1 1:14:38
+So this is my Model definition hypothesis definition which is the lenient linear function set up the linear function have we defined the performance measure and how can you find very good linear function?
+Take the derivative and said to zero let's go.
+So every motion mody problem can be explained in this framework.
+Define your performance measure and what is your parameter and then just take the derivative of your performance measure with respect to the parameter.
+
+참석자 1 1:15:13
+If you can find the solution equation if you can find close solution that you are probably solved
+
+참석자 1 1:15:28
+that's okay. That's why we discussed about the function derivative in this class and from the next lecture I will do more motion learning side examples from this perspective Okay I'll see you on Thursday.
+
+
+clovanote.naver.com

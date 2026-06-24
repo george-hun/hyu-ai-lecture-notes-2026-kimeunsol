@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>28</text></svg>">
+<title>인공지능 강의 노트 — 파라미터 수 줄이기와 Directed Graphical Model</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — 파라미터 수 줄이기 → Directed Graphical Model (Bayesian Network) 도입</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.28 (목) 오전 10:35 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 73분 (72분 39초)<br>
+    <strong>주제:</strong> Gaussian 모델은 파라미터가 몇 개나 필요한가 → 공분산 행렬 Σ의 자유도 → 독립·조건부 독립으로 파라미터 줄이기 → Directed Graphical Model(방향성 그래프 모델, Bayesian Network)·Chain Rule 분해·D-separation 세 패턴 도입<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript (Clova Note). 이번 강의는 손글씨 PDF 없이 음성 트랙만 정리한다.<br>
+    <strong>📊 다이어그램 18종 포함</strong> — 강의 로드맵, 공분산 구조, 차원의 저주 스케일, 파라미터↔데이터↔과적합, 대각/타원 등고선, 블록 대각 공분산, prior→inductive bias, generative method 위치, Chain Rule 분해, 조건부 독립 항 떨구기, 인과 그래프(DAG), 분해 규칙(그래프→공식), 세 가지 D-separation 패턴, 우는 아기 collider, 큰 그래프 분해, 파라미터 절감 비교, 6노드 종합 예제, 한 장 요약
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">복습 + 오늘의 질문 — Gaussian Model과 "파라미터 몇 개?"</a></li>
+    <li><a href="#sec2">파라미터 개수 세기 — μ의 D개와 공분산 Σ의 자유도</a></li>
+    <li><a href="#sec3">왜 파라미터를 줄여야 하나 — 차원의 저주와 과적합</a></li>
+    <li><a href="#sec4">특수 케이스 ① — 완전 독립이면 Σ는 대각행렬 (2D개)</a></li>
+    <li><a href="#sec5">특수 케이스 ② — 그룹으로 나누면 블록 대각 공분산</a></li>
+    <li><a href="#sec6">Prior Knowledge & Inductive Bias — 가정이 파라미터를 줄인다</a></li>
+    <li><a href="#sec7">Directed Graphical Model 도입 — Generative Method의 한 갈래</a></li>
+    <li><a href="#sec8">핵심 도구 ① — Chain Rule로 Joint 분해</a></li>
+    <li><a href="#sec9">왜 분해하나 — 조건부 독립으로 조건 항 떨구기</a></li>
+    <li><a href="#sec10">Causal Graph (인과 그래프) — Prior Knowledge를 방향성 그래프로</a></li>
+    <li><a href="#sec11">분해 규칙 — 각 노드를 부모로 조건화</a></li>
+    <li><a href="#sec12">세 가지 독립 패턴 (D-separation): Chain · Fork · Collider</a></li>
+    <li><a href="#sec13">Collider 직관 — "우는 아기" 예시 (Explaining Away)</a></li>
+    <li><a href="#sec14">D-separation으로 큰 그래프 분해 → 강력하고 단순한 규칙</a></li>
+    <li><a href="#sec15">분해의 이점 — 파라미터 절감 + Gaussian이면 조건부도 Gaussian</a></li>
+    <li><a href="#sec16">종합 예제 — 6노드 그래프 분해 & 조건부 Gaussian 파라미터</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 복습 + 오늘의 질문 — Gaussian Model과 "파라미터 몇 개를 추정해야 하나?" <span class="timestamp">00:07</span></h2>
+
+<p>오늘 강의는 지난 시간(5_26, MLE)에서 이어진다. 지난 강의에서 우리는 데이터의 분포를 <strong>Gaussian distribution(가우시안 분포)</strong>으로 모델링하고, 그 분포의 파라미터 μ(평균)와 Σ(공분산)를 <strong>maximum likelihood estimation(최대우도추정, MLE)</strong>으로 추정하는 법을 배웠다. 그런데 교수님은 강의 첫머리에서 오늘 강의 전체를 관통하는 한 가지 질문을 던진다 — <em>"그래서, 도대체 파라미터가 몇 개나 필요한 거죠?"</em> 이 질문이 오늘 강의의 동기(motivation)이자, 후반부의 <strong>graphical model(그래프 모델)</strong>로 가는 다리다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:07]</span>
+  <div class="english">"...a typical function as our model. And usually there are some challenges — we should estimate [the parameters]. And the popular PDF to use as the model in the generative method, the Gaussian is the most popular. So we discussed a lot about the Gaussian distribution — what are the characteristics, what are the mechanisms of using the Gaussian distribution function as our model. In the previous lecture we talked about that."</div>
+  <div class="korean">"...전형적인 함수를 우리 모델로 쓰죠. 보통 거기엔 풀어야 할 과제가 있어요 — 파라미터를 추정해야 한다는 거예요. Generative method에서 모델로 쓰는 대표적인 PDF 중 Gaussian이 제일 많이 쓰여요. 그래서 우리는 지난 시간에 Gaussian 분포에 대해 많이 얘기했죠 — Gaussian을 모델로 쓸 때 어떤 특성이 있고 어떤 메커니즘으로 동작하는지요."</div>
+  <span class="interpret">💬 풀어쓰면: "데이터를 Gaussian으로 모델링한다"는 건 곧 그 Gaussian의 μ와 Σ를 데이터로부터 알아맞히는 일이다. 지난 시간엔 "어떻게 추정하나(MLE)"를 배웠고, 오늘은 "몇 개를 추정해야 하나"를 따진다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[00:53]</span>
+  <div class="english">"So today's question is: given probability models, how many parameters should be estimated? That is the main question, the motivation. So today we will think about the number of parameters to be estimated."</div>
+  <div class="korean">"그래서 오늘의 질문은 이거예요. 확률 모델이 주어졌을 때, 파라미터를 몇 개나 추정해야 할까요? 그게 오늘의 핵심 질문이자 동기예요. 오늘은 추정해야 할 파라미터의 '개수'를 생각해 봅니다."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 주제는 "추정 방법"이 아니라 "추정 대상의 개수"다. 이 개수가 많아지면 어떤 문제가 생기고, 어떻게 줄일 수 있는지가 강의 전체의 줄거리.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 오늘 강의 로드맵 — "파라미터가 너무 많다" 에서 "그래프로 줄이자" 까지</div>
+  <svg viewBox="0 0 820 250">
+    <defs>
+      <marker id="arrRoad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="20" y="95" width="150" height="70" fill="#3498db" rx="8"/>
+    <text x="95" y="122" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① Gaussian Model</text>
+    <text x="95" y="142" text-anchor="middle" fill="#eaf2f8" font-size="11">𝒩(μ, Σ)</text>
+    <text x="95" y="158" text-anchor="middle" fill="#eaf2f8" font-size="10">파라미터 추정 대상</text>
+
+    <line x1="172" y1="130" x2="205" y2="130" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrRoad)"/>
+
+    <rect x="210" y="95" width="160" height="70" fill="#e74c3c" rx="8"/>
+    <text x="290" y="118" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② 문제: 너무 많다</text>
+    <text x="290" y="138" text-anchor="middle" fill="#fdedec" font-size="11">Σ는 ~D²/2 개</text>
+    <text x="290" y="155" text-anchor="middle" fill="#fdedec" font-size="10">데이터 폭증 · 과적합</text>
+
+    <line x1="372" y1="130" x2="405" y2="130" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrRoad)"/>
+
+    <rect x="410" y="95" width="160" height="70" fill="#e67e22" rx="8"/>
+    <text x="490" y="118" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ 독립 가정</text>
+    <text x="490" y="138" text-anchor="middle" fill="#fdebd0" font-size="11">대각 · 블록 대각</text>
+    <text x="490" y="155" text-anchor="middle" fill="#fdebd0" font-size="10">2D, 블록 단위로 축소</text>
+
+    <line x1="572" y1="130" x2="605" y2="130" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrRoad)"/>
+
+    <rect x="610" y="95" width="190" height="70" fill="#16a085" rx="8"/>
+    <text x="705" y="118" text-anchor="middle" fill="white" font-weight="bold" font-size="13">④ Graphical Model</text>
+    <text x="705" y="138" text-anchor="middle" fill="#d1f2eb" font-size="11">방향성 그래프 + chain rule</text>
+    <text x="705" y="155" text-anchor="middle" fill="#d1f2eb" font-size="10">조건부 독립으로 일반화</text>
+
+    <text x="410" y="40" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">"파라미터를 어떻게 줄일까?" — 오늘 강의를 관통하는 한 줄</text>
+    <text x="410" y="210" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">①②는 복습·동기, ③은 특수 케이스, ④가 오늘의 본론(Directed Graphical Model)</text>
+  </svg>
+  <div class="figure-caption">오늘 강의의 흐름. 끝에서 만나는 <em>Directed Graphical Model</em>은 ③의 독립 가정을 그래프로 일반화한 것이다.</div>
+</div>
+
+<div class="key">
+오늘의 질문 한 줄: <strong>"Gaussian 모델을 쓸 때 추정해야 할 파라미터(μ, Σ)는 몇 개이고, 그 개수를 어떻게 줄일 수 있는가?"</strong> — 답의 종착지가 <code>Directed Graphical Model</code>이다.
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. 파라미터 개수 세기 — μ의 D개와 공분산 Σ의 자유도 <span class="timestamp">01:25</span></h2>
+
+<p>D차원 데이터 <code>x ∈ ℝᴰ</code>를 하나의 다변량 Gaussian으로 모델링하면, 추정 대상은 평균 벡터 μ와 공분산 행렬 Σ 둘이다. 먼저 각각이 숫자를 몇 개나 품고 있는지 세어 보자. 여기서 Σ의 한 가지 성질 — <strong>대칭(symmetric)</strong>이고 <strong>positive (semi-)definite</strong> — 이 첫 번째 파라미터 절감을 만들어 준다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:25 ~ 02:43]</span>
+  <div class="english">"Think about the parameters included in this equation, which are μ and Σ. ...the second parameter is the covariance matrix Σ. Now what is this? So this is the matrix, right — a D×D matrix. Okay, so those two are the parameters to be estimated from our dataset. And the previous lecture, what did we discuss? We discussed the maximum likelihood estimation method, right? ...So we define the log-likelihood function as our objective function and we try to maximize it to get the optimal μ and Σ."</div>
+  <div class="korean">"이 식에 들어 있는 파라미터를 생각해 봐요. μ와 Σ죠. ...두 번째 파라미터는 공분산 행렬 Σ예요. 이게 뭐죠? 행렬이에요, D×D 행렬. 이 두 개가 우리 데이터셋에서 추정해야 할 파라미터예요. 지난 시간에 뭘 배웠죠? Maximum likelihood estimation(MLE)이었죠. ...log-likelihood 함수를 목적함수로 정의하고, 그걸 최대화해서 최적의 μ와 Σ를 얻는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 추정 대상은 딱 둘 — 평균 μ(벡터)와 공분산 Σ(행렬). μ는 D개의 숫자, Σ는 D×D = D²개의 칸. 문제는 이 D²이라는 숫자다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[03:44]</span>
+  <div class="english">"How many parameters do these have? Okay, then initially there is one advantage of the Σ. You know the characteristics about the Σ — do you remember? The Σ is a symmetric and positive (definite) matrix, right? So as this is a symmetric matrix... if I know the σ_{D1}, this is the same as σ_{1D}."</div>
+  <div class="korean">"이것들은 파라미터가 몇 개일까요? 자, 우선 Σ에는 한 가지 이점이 있어요. Σ의 특성 기억나요? Σ는 대칭(symmetric)이고 positive (definite) 행렬이죠. 대칭 행렬이니까... σ_{D1}을 알면 그게 곧 σ_{1D}와 같아요."</div>
+  <span class="interpret">💬 풀어쓰면: 공분산 행렬은 거울처럼 대각선을 기준으로 위·아래가 똑같다(σᵢⱼ = σⱼᵢ). 그러니 D²개를 다 추정할 필요 없이, 위쪽 삼각형(대각 포함)만 추정하면 된다 → D(D+1)/2개.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: 공분산 행렬 Σ의 구조 — 대각선 위 삼각형만 추정하면 된다</div>
+  <svg viewBox="0 0 760 320">
+    <defs>
+      <marker id="arrCov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 4x4 행렬 격자 -->
+    <text x="160" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">Σ (D×D, 여기선 D=4)</text>
+    <g font-family="SF Mono, monospace" font-size="13">
+      <!-- row/col labels -->
+      <!-- cells -->
+      <!-- diagonal: variance (green) -->
+      <rect x="60"  y="55"  width="60" height="55" fill="#d4edda" stroke="#2c3e50"/>
+      <rect x="120" y="55"  width="60" height="55" fill="#fdebd0" stroke="#2c3e50"/>
+      <rect x="180" y="55"  width="60" height="55" fill="#fdebd0" stroke="#2c3e50"/>
+      <rect x="240" y="55"  width="60" height="55" fill="#fdebd0" stroke="#2c3e50"/>
+
+      <rect x="60"  y="110" width="60" height="55" fill="#f2f2f2" stroke="#2c3e50"/>
+      <rect x="120" y="110" width="60" height="55" fill="#d4edda" stroke="#2c3e50"/>
+      <rect x="180" y="110" width="60" height="55" fill="#fdebd0" stroke="#2c3e50"/>
+      <rect x="240" y="110" width="60" height="55" fill="#fdebd0" stroke="#2c3e50"/>
+
+      <rect x="60"  y="165" width="60" height="55" fill="#f2f2f2" stroke="#2c3e50"/>
+      <rect x="120" y="165" width="60" height="55" fill="#f2f2f2" stroke="#2c3e50"/>
+      <rect x="180" y="165" width="60" height="55" fill="#d4edda" stroke="#2c3e50"/>
+      <rect x="240" y="165" width="60" height="55" fill="#fdebd0" stroke="#2c3e50"/>
+
+      <rect x="60"  y="220" width="60" height="55" fill="#f2f2f2" stroke="#2c3e50"/>
+      <rect x="120" y="220" width="60" height="55" fill="#f2f2f2" stroke="#2c3e50"/>
+      <rect x="180" y="220" width="60" height="55" fill="#f2f2f2" stroke="#2c3e50"/>
+      <rect x="240" y="220" width="60" height="55" fill="#d4edda" stroke="#2c3e50"/>
+
+      <text x="90"  y="88"  text-anchor="middle" fill="#1e6b3a">σ₁₁</text>
+      <text x="150" y="88"  text-anchor="middle" fill="#b8860b">σ₁₂</text>
+      <text x="210" y="88"  text-anchor="middle" fill="#b8860b">σ₁₃</text>
+      <text x="270" y="88"  text-anchor="middle" fill="#b8860b">σ₁₄</text>
+      <text x="90"  y="143" text-anchor="middle" fill="#95a5a6">σ₂₁</text>
+      <text x="150" y="143" text-anchor="middle" fill="#1e6b3a">σ₂₂</text>
+      <text x="210" y="143" text-anchor="middle" fill="#b8860b">σ₂₃</text>
+      <text x="270" y="143" text-anchor="middle" fill="#b8860b">σ₂₄</text>
+      <text x="90"  y="198" text-anchor="middle" fill="#95a5a6">σ₃₁</text>
+      <text x="150" y="198" text-anchor="middle" fill="#95a5a6">σ₃₂</text>
+      <text x="210" y="198" text-anchor="middle" fill="#1e6b3a">σ₃₃</text>
+      <text x="270" y="198" text-anchor="middle" fill="#b8860b">σ₃₄</text>
+      <text x="90"  y="253" text-anchor="middle" fill="#95a5a6">σ₄₁</text>
+      <text x="150" y="253" text-anchor="middle" fill="#95a5a6">σ₄₂</text>
+      <text x="210" y="253" text-anchor="middle" fill="#95a5a6">σ₄₃</text>
+      <text x="270" y="253" text-anchor="middle" fill="#1e6b3a">σ₄₄</text>
+    </g>
+
+    <!-- 대칭축 -->
+    <line x1="60" y1="55" x2="300" y2="275" stroke="#e74c3c" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="320" y="270" font-size="11" fill="#e74c3c" font-style="italic">대칭축</text>
+
+    <!-- 설명 -->
+    <line x1="330" y1="82" x2="380" y2="82" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCov)"/>
+    <rect x="385" y="60" width="350" height="48" fill="#d4edda" stroke="#1e6b3a" rx="5"/>
+    <text x="400" y="80" font-size="12" fill="#1e6b3a" font-weight="bold">대각(초록) = 분산 σᵢᵢ</text>
+    <text x="400" y="98" font-size="11" fill="#2c3e50">각 변수 자기 자신의 퍼짐 — D개</text>
+
+    <line x1="330" y1="143" x2="380" y2="143" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCov)"/>
+    <rect x="385" y="120" width="350" height="48" fill="#fdebd0" stroke="#b8860b" rx="5"/>
+    <text x="400" y="140" font-size="12" fill="#b8860b" font-weight="bold">위 삼각(주황) = 공분산 σᵢⱼ (i&lt;j)</text>
+    <text x="400" y="158" font-size="11" fill="#2c3e50">변수 쌍의 상관 — D(D−1)/2개</text>
+
+    <line x1="330" y1="225" x2="380" y2="225" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCov)"/>
+    <rect x="385" y="200" width="350" height="62" fill="#f2f2f2" stroke="#95a5a6" rx="5"/>
+    <text x="400" y="222" font-size="12" fill="#7f8c8d" font-weight="bold">아래 삼각(회색) = 위와 같음 (σⱼᵢ=σᵢⱼ)</text>
+    <text x="400" y="240" font-size="11" fill="#2c3e50">추정 불필요! 거울 복사일 뿐</text>
+    <text x="400" y="256" font-size="11" fill="#e74c3c" font-weight="bold">→ 자유 파라미터: D(D+1)/2개</text>
+  </svg>
+  <div class="figure-caption">공분산 행렬은 <em>대칭</em>이라 아래 삼각형은 위 삼각형의 복사본이다. 그래서 D²개가 아니라 <em>D(D+1)/2</em>개만 추정하면 된다.</div>
+</div>
+
+<p>표로 정리하면, 공분산을 어떻게 가정하느냐에 따라 추정해야 할 숫자의 개수가 확 달라진다. 이 표가 오늘 강의 전체의 "점수판"이다 — 뒤로 갈수록 이 개수를 어떻게 더 떨어뜨리는지를 본다.</p>
+
+<table>
+  <tr><th>가정</th><th>μ 파라미터</th><th>Σ 파라미터</th><th>전체 (D 차원)</th><th>스케일</th></tr>
+  <tr><td><strong>가정 없음 (full Σ, 비대칭이라 착각 시)</strong></td><td>D</td><td>D²</td><td>D + D²</td><td>O(D²)</td></tr>
+  <tr><td><strong>대칭만 사용 (full Σ, 정석)</strong></td><td>D</td><td>D(D+1)/2</td><td>D + D(D+1)/2</td><td>O(D²)</td></tr>
+  <tr><td><strong>완전 독립 (대각 Σ) → §4</strong></td><td>D</td><td>D</td><td>2D</td><td>O(D)</td></tr>
+  <tr><td><strong>블록 독립 (블록 대각 Σ) → §5</strong></td><td>D</td><td>Σₖ dₖ(dₖ+1)/2</td><td>그 사이</td><td>블록 크기에 의존</td></tr>
+</table>
+
+<div class="key">
+대칭성만으로도 Σ의 파라미터는 D²에서 <code>D(D+1)/2</code>로 거의 절반이 된다. 하지만 스케일은 여전히 <strong>O(D²)</strong> — 차원이 커지면 폭발한다. 진짜 절감은 §4부터의 <strong>독립 가정</strong>에서 나온다.</span>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 왜 대칭 행렬의 자유도가 D(D+1)/2인가 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>D×D 행렬에는 칸이 총 D²개 있다. 대각선 위의 칸(σᵢⱼ, i&lt;j)은 <code>D(D−1)/2</code>개, 대각선 칸(σᵢᵢ)은 <code>D</code>개다. 대칭 행렬은 아래 삼각형이 위 삼각형의 복사본이므로 독립적으로 정할 수 있는 칸은 "위 삼각형 + 대각선"뿐이다:</p>
+    <div class="formula-block">
+      D(D−1)/2 &nbsp;+&nbsp; D &nbsp;=&nbsp; D(D−1)/2 + 2D/2 &nbsp;=&nbsp; D(D+1)/2
+    </div>
+    <p>예를 들어 D=4면 4·5/2 = 10개. 그림 2에서 초록(4개) + 주황(6개) = 10개로 정확히 맞는다. D=100이면 100·101/2 = 5,050개. D=10⁴(100×100 이미지)이면 약 5×10⁷ ≈ 5천만 개다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. 왜 파라미터를 줄여야 하나 — 차원의 저주와 과적합 <span class="timestamp">05:43</span></h2>
+
+<p>"파라미터를 왜 굳이 줄이려 하는가?"가 이 섹션의 질문이다. 교수님은 두 가지 이유를 든다 — (1) 차원이 조금만 높아도 Σ의 파라미터가 폭발한다(차원의 저주), (2) 파라미터가 많으면 데이터도 많이 필요하고, 데이터가 부족하면 모델이 분포를 <em>배우지(learn)</em> 않고 그냥 <em>외워(memorize)</em> 버린다(과적합).</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[05:43 ~ 06:14]</span>
+  <div class="english">"Actually that might be a very huge number, right? That means we have very high-dimensional data. Maybe 100 by 100 you consider — then the number of pixels might be 10⁴, right? So you should deal with very high-dimensional space data. That is the [number of] parameters to be estimated. The numbers are very huge. So the main question or motivation of today's lecture is: can you reduce the number of parameters for the Gaussian distribution? That is today's motivation."</div>
+  <div class="korean">"사실 이게 엄청나게 큰 수가 될 수 있어요. 데이터 차원이 아주 높다는 뜻이죠. 100×100 이미지를 생각해 봐요 — 픽셀 수가 10⁴이 되잖아요. 그러니까 아주 고차원 공간의 데이터를 다뤄야 하는 거예요. 그게 추정해야 할 파라미터 수고요. 숫자가 엄청 커요. 그래서 오늘 강의의 핵심 질문·동기는 이거예요. Gaussian 분포의 파라미터 수를 줄일 수 있을까?"</div>
+  <span class="interpret">💬 풀어쓰면: 100×100짜리 작은 흑백 이미지 한 장도 픽셀이 1만 개(D=10⁴)다. 그 공분산 Σ는 자유 파라미터가 약 5천만 개. "이걸 다 추정한다고?" 라는 위기감이 오늘 강의의 출발점.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: 차원의 저주 — 이미지 한 장도 D가 1만, Σ는 5천만 개</div>
+  <svg viewBox="0 0 800 270">
+    <defs>
+      <marker id="arrDim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 작은 이미지 격자 -->
+    <text x="100" y="35" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">100 × 100 이미지</text>
+    <g stroke="#bdc3c7" stroke-width="0.5">
+      <rect x="40" y="50" width="120" height="120" fill="#d6eaf8"/>
+      <line x1="64" y1="50" x2="64" y2="170"/><line x1="88" y1="50" x2="88" y2="170"/>
+      <line x1="112" y1="50" x2="112" y2="170"/><line x1="136" y1="50" x2="136" y2="170"/>
+      <line x1="40" y1="74" x2="160" y2="74"/><line x1="40" y1="98" x2="160" y2="98"/>
+      <line x1="40" y1="122" x2="160" y2="122"/><line x1="40" y1="146" x2="160" y2="146"/>
+    </g>
+    <text x="100" y="190" text-anchor="middle" font-size="11" fill="#7f8c8d">픽셀 하나 = 변수 하나</text>
+
+    <line x1="170" y1="110" x2="210" y2="110" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrDim)"/>
+
+    <rect x="215" y="80" width="150" height="60" fill="#3498db" rx="6"/>
+    <text x="290" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="14">D = 10⁴</text>
+    <text x="290" y="125" text-anchor="middle" fill="#eaf2f8" font-size="11">= 10,000 차원</text>
+
+    <line x1="367" y1="110" x2="407" y2="110" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrDim)"/>
+
+    <rect x="412" y="55" width="170" height="50" fill="#27ae60" rx="6"/>
+    <text x="497" y="75" text-anchor="middle" fill="white" font-size="12">μ: D = 10⁴ 개</text>
+    <text x="497" y="93" text-anchor="middle" fill="#d4efdf" font-size="10">평균 벡터</text>
+
+    <rect x="412" y="115" width="170" height="60" fill="#e74c3c" rx="6"/>
+    <text x="497" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Σ: ≈ 5 × 10⁷ 개</text>
+    <text x="497" y="158" text-anchor="middle" fill="#fdedec" font-size="10">D(D+1)/2 ≈ 5천만</text>
+
+    <line x1="584" y1="145" x2="624" y2="145" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrDim)"/>
+    <rect x="629" y="110" width="150" height="75" fill="#c0392b" rx="6"/>
+    <text x="704" y="135" text-anchor="middle" fill="white" font-weight="bold" font-size="13">데이터 부족!</text>
+    <text x="704" y="155" text-anchor="middle" fill="#fadbd8" font-size="10">5천만 개를 추정할</text>
+    <text x="704" y="170" text-anchor="middle" fill="#fadbd8" font-size="10">데이터가 어디 있나</text>
+
+    <text x="400" y="235" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">차원 D가 선형으로 커져도 공분산 파라미터는 D²로 — 제곱으로 폭발한다.</text>
+    <text x="400" y="255" text-anchor="middle" font-size="11" fill="#7f8c8d">이것이 "차원의 저주(curse of dimensionality)"가 파라미터 수에서 드러나는 모습.</text>
+  </svg>
+  <div class="figure-caption">차원 D가 1만이면 Σ의 자유 파라미터는 약 5천만. <em>제곱 스케일</em>이라 차원이 조금만 높아도 감당 불가가 된다.</div>
+</div>
+
+<table>
+  <tr><th>차원 D</th><th>예시</th><th>Σ 자유 파라미터 D(D+1)/2</th><th>대각 가정 시 (2D)</th></tr>
+  <tr><td>2</td><td>키·몸무게</td><td>3</td><td>4</td></tr>
+  <tr><td>100</td><td>작은 특징 벡터</td><td>5,050</td><td>200</td></tr>
+  <tr><td>10⁴</td><td>100×100 이미지</td><td>≈ 5 × 10⁷ (5천만)</td><td>2 × 10⁴ (2만)</td></tr>
+</table>
+
+<p>두 번째 이유 — 파라미터가 많으면 필요한 데이터도 늘어난다. 단, 교수님은 "2배 늘면 데이터도 정확히 2배" 같은 깔끔한 규칙은 <strong>없다</strong>고 못 박는다. 다만 경향은 분명하다: 파라미터가 늘면 필요한 데이터는 보통 그보다 <em>더 빠르게</em> 늘어난다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[11:24]</span>
+  <div class="english">"So in general, when the number of parameters we need to estimate becomes larger, we also need more data. But there's no exact rule saying that the dataset must be a certain multiple of the number of parameters. But it is true that as the number of parameters increases, the amount of required data also tends to increase."</div>
+  <div class="korean">"일반적으로, 추정해야 할 파라미터 수가 커지면 데이터도 더 많이 필요해요. 그런데 '데이터셋이 파라미터 수의 몇 배여야 한다' 같은 정확한 규칙은 없어요. 다만 파라미터가 늘면 필요한 데이터양도 늘어나는 경향이 있는 건 사실이에요."</div>
+  <span class="interpret">💬 풀어쓰면: "파라미터 N개당 데이터 몇 개" 같은 공식은 없다. 하지만 파라미터↑ → 데이터 요구량↑은 확실하다. 그리고 데이터를 모으는 일은 비싸고 어렵다 — 그래서 파라미터를 줄이면 항상 이득.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[12:05]</span>
+  <div class="english">"So if I can reduce the number of parameters, it is okay with a small number of data. Otherwise, if my model contains a huge number of parameters, the model may simply memorize the training dataset instead of learning the underlying distribution. So always we should try to reduce the number of parameters included in my model."</div>
+  <div class="korean">"파라미터 수를 줄일 수 있으면 적은 데이터로도 괜찮아요. 안 그러면, 모델에 파라미터가 엄청 많을 때, 모델이 바탕 분포(underlying distribution)를 '배우는' 대신 트레이닝 데이터셋을 그냥 '외워' 버릴 수 있어요. 그러니 항상 모델의 파라미터 수를 줄이려고 해야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 파라미터가 너무 많으면 모델이 데이터를 통째로 암기(memorize)해 버린다 — 새 데이터엔 약한, 전형적인 과적합. 파라미터를 줄이면 데이터도 덜 들고 일반화도 좋아진다, 두 마리 토끼.</span>
+</div>
+
+<p>이 대목에서 교수님은 영어 설명을 끊고 한국어로 같은 핵심을 한 번 더 짚는다. 강의의 가장 중요한 직관이라 두 번 반복하신 셈이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[12:05 ~ 12:57]</span>
+  <div class="korean">"잘 이해했죠? 그러니까 파라미터를 오늘 줄이는 게 목표라고 했는데, 왜 파라미터를 줄이는 게 좋을까? ...왜냐면 파라미터가 늘어나면 보통 데이터도 늘어나요. 트레이닝 데이터요. 정확하게 몇 배가 필요하다고 얘기할 수는 없어요. 룰은 없어요. '파라미터가 2배 증가하면 데이터도 2배 증가해야 된다' 이런 룰은 없어요. 보통 더 하이오더로(higher-order) 늘어나야 되거든요 — 파라미터가 2배면 4배, 이렇게 늘어나야 되거든요. 어쨌든 파라미터가 늘어나면 데이터가 늘어나야 해요. 근데 데이터 모으는 게 어렵잖아요. 그러니까 파라미터를 줄일 수 있으면 항상 좋아요. 그리고 마지막으로, 파라미터가 너무 많으면 모델이 어떤 패턴을 찾으려고 하지 않고 메모라이즈를 하려고 해요. 그래서 파라미터를 줄일 수 있으면 훨씬 [좋아요]."</div>
+  <span class="interpret">💬 풀어쓰면: 교수님이 직접 "higher-order(고차)로 늘어난다 — 2배면 4배"라고 말한 게 핵심. 파라미터-데이터 관계는 선형이 아니라 더 가파르다. 그래서 파라미터 절감은 단순한 최적화가 아니라 학습 가능성 자체의 문제다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 파라미터 ↑ → 데이터 요구량 ↑ → (부족하면) 과적합</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arrOver" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="90" width="170" height="70" fill="#e74c3c" rx="8"/>
+    <text x="115" y="120" text-anchor="middle" fill="white" font-weight="bold" font-size="14">파라미터 많음</text>
+    <text x="115" y="142" text-anchor="middle" fill="#fdedec" font-size="11">예: Σ가 5천만 개</text>
+
+    <line x1="202" y1="125" x2="245" y2="125" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrOver)"/>
+
+    <rect x="250" y="90" width="180" height="70" fill="#e67e22" rx="8"/>
+    <text x="340" y="115" text-anchor="middle" fill="white" font-weight="bold" font-size="13">데이터 더 필요</text>
+    <text x="340" y="135" text-anchor="middle" fill="#fdebd0" font-size="11">2배 → 4배 (higher-order)</text>
+    <text x="340" y="152" text-anchor="middle" fill="#fdebd0" font-size="10">수집은 비싸고 어렵다</text>
+
+    <line x1="432" y1="125" x2="475" y2="125" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrOver)"/>
+
+    <rect x="480" y="60" width="290" height="55" fill="#27ae60" rx="8"/>
+    <text x="625" y="83" text-anchor="middle" fill="white" font-weight="bold" font-size="13">데이터 충분 → 분포를 "학습"</text>
+    <text x="625" y="103" text-anchor="middle" fill="#d4efdf" font-size="10">새 데이터에도 잘 일반화 ✓</text>
+
+    <rect x="480" y="135" width="290" height="55" fill="#c0392b" rx="8"/>
+    <text x="625" y="158" text-anchor="middle" fill="white" font-weight="bold" font-size="13">데이터 부족 → 그냥 "암기"</text>
+    <text x="625" y="178" text-anchor="middle" fill="#fadbd8" font-size="10">트레이닝만 맞추는 과적합 ✗</text>
+
+    <path d="M 460 125 Q 470 90 478 88" stroke="#27ae60" stroke-width="2" fill="none" marker-end="url(#arrOver)"/>
+    <path d="M 460 125 Q 470 160 478 162" stroke="#c0392b" stroke-width="2" fill="none" marker-end="url(#arrOver)"/>
+
+    <text x="400" y="225" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">파라미터를 줄이면 — 데이터도 덜 들고, 암기 대신 학습으로 — 양쪽 모두 이득.</text>
+  </svg>
+  <div class="figure-caption">파라미터를 줄이는 두 가지 보상: 데이터 요구량이 줄고, 과적합(memorize) 위험도 낮아진다.</div>
+</div>
+
+<div class="warning">
+"파라미터 N개 → 데이터 cN개" 같은 깔끔한 비례 규칙은 <strong>존재하지 않는다</strong>. 교수님이 분명히 부정했다. 다만 경향(파라미터↑ → 데이터 요구량은 그보다 더 가파르게↑)은 확실하니, 시험에서 "정확한 배수 규칙이 있다"는 선지는 함정이다.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 특수 케이스 ① — 완전 독립이면 Σ는 대각행렬 (2D개) <span class="timestamp">07:25</span></h2>
+
+<p>이제 본격적으로 파라미터를 줄여 보자. 첫 번째 도구는 <strong>독립(independence)</strong>이다. 두 변수가 서로 독립이면 그 둘 사이의 공분산은 0이다 — 즉 Σ의 해당 칸이 0으로 고정되어 추정할 필요가 없어진다. 가장 극단적인 가정은 "모든 변수가 서로 독립"이고, 그러면 Σ는 대각선만 남는 <strong>대각행렬(diagonal matrix)</strong>이 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[07:25]</span>
+  <div class="english">"If there is some positive correlation between two random variables X1 and X2, then the shape will be a meaningful covariance, right? ...But if there is no correlation — in other words if those two random variables are independent of each other — it will look like a circle, right? In the previous lecture related to the Gaussian distribution, we know that if those two random variables are independent of each other, then [the covariance is zero]."</div>
+  <div class="korean">"두 확률변수 X1과 X2 사이에 양의 상관(positive correlation)이 있으면, 분포 모양이 의미 있는 공분산을 갖죠(기울어진 타원). 그런데 상관이 없으면 — 다시 말해 두 변수가 서로 독립이면 — 모양이 원(circle)처럼 보여요. 지난 Gaussian 강의에서 봤듯이, 두 변수가 독립이면 공분산이 0이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 상관이 있으면 등고선이 기울어진 타원, 독립이면 축에 정렬된 원/타원. "독립 = 공분산 0 = Σ의 비대각 칸이 0"이라는 시각적 직관이 핵심.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: 상관 있음(기울어진 타원) vs 독립(축 정렬) — Σ 모양의 차이</div>
+  <svg viewBox="0 0 800 300">
+    <!-- 왼쪽: 상관 있음 -->
+    <text x="200" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">상관 있음 (σ₁₂ ≠ 0)</text>
+    <line x1="60" y1="250" x2="340" y2="250" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="80" y1="270" x2="80" y2="60" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="345" y="255" font-size="11" fill="#7f8c8d">x₁</text>
+    <text x="72" y="58" font-size="11" fill="#7f8c8d">x₂</text>
+    <!-- 기울어진 타원 (회전) -->
+    <g transform="rotate(-32 210 155)">
+      <ellipse cx="210" cy="155" rx="110" ry="45" fill="rgba(52,152,219,0.12)" stroke="#3498db" stroke-dasharray="4,3"/>
+      <ellipse cx="210" cy="155" rx="70" ry="28" fill="rgba(52,152,219,0.25)" stroke="#3498db"/>
+      <ellipse cx="210" cy="155" rx="32" ry="13" fill="rgba(52,152,219,0.45)" stroke="#3498db"/>
+    </g>
+    <text x="210" y="285" text-anchor="middle" font-size="11" fill="#2c3e50">x₁이 크면 x₂도 크다 — 비스듬한 타원</text>
+    <!-- 작은 Σ -->
+    <text x="250" y="80" font-family="SF Mono, monospace" font-size="12" fill="#e67e22">Σ=[σ₁₁ σ₁₂; σ₁₂ σ₂₂]</text>
+
+    <!-- 오른쪽: 독립 -->
+    <text x="600" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">독립 (σ₁₂ = 0)</text>
+    <line x1="460" y1="250" x2="740" y2="250" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="480" y1="270" x2="480" y2="60" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="745" y="255" font-size="11" fill="#7f8c8d">x₁</text>
+    <text x="472" y="58" font-size="11" fill="#7f8c8d">x₂</text>
+    <!-- 축 정렬 원 -->
+    <circle cx="600" cy="155" r="80" fill="rgba(39,174,96,0.10)" stroke="#27ae60" stroke-dasharray="4,3"/>
+    <circle cx="600" cy="155" r="52" fill="rgba(39,174,96,0.22)" stroke="#27ae60"/>
+    <circle cx="600" cy="155" r="24" fill="rgba(39,174,96,0.40)" stroke="#27ae60"/>
+    <text x="600" y="285" text-anchor="middle" font-size="11" fill="#2c3e50">x₁과 x₂ 무관 — 축에 정렬된 원</text>
+    <text x="640" y="80" font-family="SF Mono, monospace" font-size="12" fill="#27ae60">Σ=[σ₁₁ 0; 0 σ₂₂]</text>
+  </svg>
+  <div class="figure-caption">상관이 있으면 등고선이 <em>기울어진 타원</em>, 독립이면 <em>축에 정렬된 원/타원</em>. 후자는 비대각 칸이 0이라 추정할 게 적다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[08:19 ~ 08:49]</span>
+  <div class="english">"With this kind of intuition we can reduce the number of parameters. So the first special case will be: if all elements are independent of each other... as we think about the D-dimensional random variable x being independent of each other. So the μ will not be changed — okay, same μ will be in the D-dimensional space. But for the covariance, we know that every off-diagonal element will be zero."</div>
+  <div class="korean">"이 직관으로 파라미터를 줄일 수 있어요. 첫 번째 특수 케이스는 — 모든 원소가 서로 독립인 경우예요. D차원 확률변수 x의 각 성분이 서로 독립이라고 보는 거죠. 이때 μ는 안 변해요 — D차원 공간에 그대로 D개. 그런데 공분산은, 모든 비대각(off-diagonal) 원소가 0이 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 완전 독립을 가정하면 μ는 여전히 D개(평균은 못 줄인다), 하지만 Σ는 비대각이 전부 0이 되어 대각선의 D개(각 변수의 분산)만 남는다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[09:41]</span>
+  <div class="english">"So the number of parameters will be D from the μ and D from the covariance — so there will be 2D parameters. So that might be one intuition or consideration of today's lecture."</div>
+  <div class="korean">"그래서 파라미터 수는 μ에서 D개, 공분산에서 D개 — 총 2D개가 돼요. 그게 오늘 강의의 한 가지 직관이에요."</div>
+  <span class="interpret">💬 풀어쓰면: full Σ의 D(D+1)/2(≈D²/2)에서 단 D개로! D=10⁴이면 5천만 → 1만으로 떨어진다. μ까지 합쳐도 2D = 2만. 스케일이 O(D²)에서 O(D)로 바뀐 것이 핵심.</span>
+</div>
+
+<div class="formula-block">
+  완전 독립 가정: &nbsp; p(x) = ∏ᵢ₌₁ᴰ 𝒩(xᵢ ; μᵢ, σᵢ²) &nbsp;&nbsp;⟹&nbsp;&nbsp; 파라미터 = D (μ) + D (σᵢ²) = <strong>2D</strong>
+</div>
+
+<p>핵심은 "분포가 각 차원별 1차원 Gaussian의 곱으로 쪼개진다"는 것이다. 비대각이 0이면 다변량 Gaussian이 D개의 독립적인 1차원 Gaussian의 곱이 되고, 추정도 차원마다 따로 하면 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[13:51]</span>
+  <div class="english">"So the first case is an extremely special case, right? Every element is mutually independent of each other. But I think that is a very strong assumption."</div>
+  <div class="korean">"이 첫 번째 케이스는 극단적으로 특수한 경우예요. 모든 원소가 서로 독립이라는 거니까요. 근데 이건 아주 강한 가정(very strong assumption)이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 파라미터는 확 줄지만, "모든 변수가 완전 독립"은 현실에서 거의 성립하지 않는 과한 가정이다. 이미지 픽셀들이 서로 완전 무관할 리 없으니까. 그래서 §5의 더 부드러운 가정으로 넘어간다.</span>
+</div>
+
+<div class="key">
+완전 독립 → Σ는 대각행렬 → 파라미터 <code>2D</code>개. 스케일이 O(D²)에서 O(D)로 급감하지만, "모든 변수가 독립"은 너무 센 가정이라 현실성이 떨어진다.
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. 특수 케이스 ② — 그룹으로 나누면 블록 대각 공분산 <span class="timestamp">14:20</span></h2>
+
+<p>"전부 독립"은 너무 세다. 좀 더 현실적인 중간 단계는 변수를 <strong>두 그룹</strong>으로 나누고, <em>그룹끼리</em>만 독립이라고 가정하는 것이다. 그룹 안에서는 상관을 허용하되, 그룹 사이 상관만 0으로 둔다. 그러면 Σ는 <strong>블록 대각(block-diagonal)</strong> 모양이 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[14:20 ~ 14:48]</span>
+  <div class="english">"...if I divide the total random variable x into two parts. So if x1 and x2 are independent of each other, the joint distribution p(x) will be just p(x1)·p(x2)."</div>
+  <div class="korean">"전체 확률변수 x를 두 부분으로 나눈다고 해봐요. x1과 x2가 서로 독립이면, joint 분포 p(x)는 그냥 p(x1)·p(x2)가 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 여기서 x1, x2는 '스칼라 변수'가 아니라 '변수들의 묶음(그룹)'이다. 두 묶음이 독립이면 전체 분포가 두 묶음 분포의 곱으로 깨끗하게 쪼개진다 — 이게 뒤의 chain rule·그래프 분해의 씨앗이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[15:09 ~ 16:04]</span>
+  <div class="english">"In this case you can also reduce the number of parameters. Again the μ will contain D elements, so for the μ part you cannot reduce, but let's think about the Σ. So if x1 contains d1 elements, x2 contains d2 elements — of course d1 + d2 = D. And if x1 and x2 are independent of each other, can you guess the covariance matrix? So first, a d1 by d1 small block, can you consider? And also another small part you will consider."</div>
+  <div class="korean">"이 경우에도 파라미터를 줄일 수 있어요. μ는 여전히 D개라 못 줄이지만, Σ를 봅시다. x1이 d1개 원소, x2가 d2개 원소를 갖고, 당연히 d1 + d2 = D죠. x1과 x2가 독립이면 공분산 행렬이 어떻게 생겼을까요? 먼저 d1×d1짜리 작은 블록 하나, 그리고 또 다른 작은 블록(d2×d2) 하나를 생각하면 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: Σ가 큰 한 덩어리가 아니라, 좌상단 d1×d1 블록 + 우하단 d2×d2 블록 두 개로 쪼개진다. 그룹 사이를 잇는 비대각 블록(빨간 부분)은 전부 0.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 블록 대각 공분산 — 그룹 사이(빨강)는 0이라 추정 불필요</div>
+  <svg viewBox="0 0 760 300">
+    <defs>
+      <marker id="arrBlk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="180" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">Σ (블록 대각)</text>
+    <!-- 전체 박스 -->
+    <rect x="60" y="50" width="240" height="240" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <!-- block 1 (좌상단) -->
+    <rect x="60" y="50" width="120" height="120" fill="#d6eaf8" stroke="#3498db" stroke-width="2"/>
+    <text x="120" y="105" text-anchor="middle" font-size="13" fill="#2980b9" font-weight="bold">Σ₁ (d₁×d₁)</text>
+    <text x="120" y="128" text-anchor="middle" font-size="11" fill="#2c3e50">x₁ 그룹 내부</text>
+    <text x="120" y="146" text-anchor="middle" font-size="10" fill="#7f8c8d">d₁(d₁+1)/2 개</text>
+    <!-- block 2 (우하단) -->
+    <rect x="180" y="170" width="120" height="120" fill="#d4efdf" stroke="#27ae60" stroke-width="2"/>
+    <text x="240" y="225" text-anchor="middle" font-size="13" fill="#1e8449" font-weight="bold">Σ₂ (d₂×d₂)</text>
+    <text x="240" y="248" text-anchor="middle" font-size="11" fill="#2c3e50">x₂ 그룹 내부</text>
+    <text x="240" y="266" text-anchor="middle" font-size="10" fill="#7f8c8d">d₂(d₂+1)/2 개</text>
+    <!-- off blocks (빨강 0) -->
+    <rect x="180" y="50" width="120" height="120" fill="#fdedec" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="240" y="108" text-anchor="middle" font-size="22" fill="#e74c3c" font-weight="bold">0</text>
+    <text x="240" y="130" text-anchor="middle" font-size="10" fill="#c0392b">cov(x₁,x₂)=0</text>
+    <rect x="60" y="170" width="120" height="120" fill="#fdedec" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="120" y="232" text-anchor="middle" font-size="22" fill="#e74c3c" font-weight="bold">0</text>
+    <text x="120" y="254" text-anchor="middle" font-size="10" fill="#c0392b">대칭 복사</text>
+
+    <!-- 화살표 + 설명 -->
+    <line x1="310" y1="110" x2="350" y2="110" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBlk)"/>
+    <rect x="355" y="70" width="385" height="80" fill="#fff8e1" stroke="#e67e22" rx="6"/>
+    <text x="370" y="95" font-size="12" fill="#2c3e50" font-weight="bold">그룹 안(파랑·초록)은 상관 허용 → 추정함</text>
+    <text x="370" y="116" font-size="12" fill="#c0392b" font-weight="bold">그룹 사이(빨강)는 0 → 추정 안 함</text>
+    <text x="370" y="138" font-size="11" fill="#7f8c8d">전체 독립(§4)보다 부드럽고, full Σ보다 가벼운 중간 가정</text>
+
+    <line x1="310" y1="230" x2="350" y2="230" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBlk)"/>
+    <rect x="355" y="195" width="385" height="70" fill="#eef5fb" stroke="#3498db" rx="6"/>
+    <text x="370" y="220" font-size="12" fill="#2c3e50" font-weight="bold">파라미터(Σ) = d₁(d₁+1)/2 + d₂(d₂+1)/2</text>
+    <text x="370" y="242" font-size="11" fill="#2c3e50">+ μ는 그대로 D개. 두 큰 블록만 추정.</text>
+    <text x="370" y="258" font-size="10" fill="#7f8c8d">p(x) = p(x₁)·p(x₂) 로 분포가 곱으로 쪼개짐</text>
+  </svg>
+  <div class="figure-caption">두 그룹이 독립이면 Σ는 두 개의 대각 블록만 남는다. 그룹 사이를 잇는 빨간 블록이 통째로 0 — 추정 부담이 크게 준다.</div>
+</div>
+
+<p>학생이 이 대목에서 "symmetry matrix(대칭 행렬)"라고 짚어 주는데, 교수님이 그걸 받아 각 블록 안에서도 대칭 삼각형만 추정하면 된다고 정리한다.</p>
+
+<div class="prof-quote">
+  <span class="label">학생 발언</span>
+  <span class="timestamp-inline">[16:35]</span>
+  <div class="korean">(학생) "symmetry matrix(대칭 행렬)요."</div>
+  <span class="interpret">💬 풀어쓰면: 각 블록도 공분산 행렬이라 §2에서 본 대칭성이 또 적용된다. 그래서 블록마다 dₖ(dₖ+1)/2개만 세면 된다는 학생의 정확한 지적.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[16:38 ~ 17:58]</span>
+  <div class="english">"...to estimate those symmetric triangle parts, and for the second block also those parts should be estimated. ...Anyway we can reduce the parameters for these red parts, right? So we don't need to estimate the [off-block] part, so we reduce the number of parameters with some assumption or based on my prior knowledge related to my problem. So this statement 'X1 and X2 are independent' — this assumption comes from prior knowledge related to my task. If you have very strong prior knowledge related to your task, then you can reduce the number. But if you don't have any prior information or background knowledge related to your task, you cannot make any assumption like this."</div>
+  <div class="korean">"...각 블록의 대칭 삼각형 부분만 추정하면 되고, 두 번째 블록도 마찬가지예요. 어쨌든 이 빨간 부분(그룹 사이)의 파라미터를 줄일 수 있죠. 그 부분은 추정 안 해도 되니까, 어떤 가정 — 내 문제에 대한 prior knowledge(사전 지식) — 에 기대서 파라미터를 줄이는 거예요. 'X1과 X2가 독립'이라는 이 가정은 내 과제에 대한 사전 지식에서 나와요. 사전 지식이 강하면 파라미터를 줄일 수 있어요. 근데 과제에 대한 아무 사전 정보·배경 지식이 없으면, 이런 가정 자체를 할 수가 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: 파라미터 절감의 연료는 결국 <strong>prior knowledge(사전 지식)</strong>다. "이 변수 그룹과 저 그룹은 무관하다"고 말할 근거가 있어야 빨간 블록을 0으로 둘 수 있다. 근거가 없으면 함부로 0으로 둘 수 없다 — 이 통찰이 §6, §10의 인과 그래프로 곧장 이어진다.</span>
+</div>
+
+<table>
+  <tr><th>가정</th><th>Σ 모양</th><th>Σ 파라미터 수</th><th>강도</th></tr>
+  <tr><td>가정 없음</td><td>full (꽉 찬 대칭)</td><td>D(D+1)/2</td><td>가장 약함(가장 무거움)</td></tr>
+  <tr><td>블록 독립 (§5)</td><td>블록 대각</td><td>d₁(d₁+1)/2 + d₂(d₂+1)/2</td><td>중간</td></tr>
+  <tr><td>완전 독립 (§4)</td><td>대각</td><td>D</td><td>가장 강함(가장 가벼움)</td></tr>
+</table>
+
+<div class="key">
+변수를 그룹으로 나눠 그룹끼리만 독립이라 보면 Σ는 <strong>블록 대각</strong>이 된다. full과 완전 독립 사이의 절충이며, 이 모든 절감의 정당성은 <code>prior knowledge</code>에서 나온다.
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 블록 대각의 파라미터 수가 정말 더 적은지 숫자로 확인 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>D=100을 두 그룹 d₁=d₂=50으로 나눠 보자.</p>
+    <ul>
+      <li><strong>full Σ:</strong> 100·101/2 = 5,050개</li>
+      <li><strong>블록 대각:</strong> 50·51/2 + 50·51/2 = 1,275 + 1,275 = 2,550개 (약 절반)</li>
+      <li><strong>완전 대각:</strong> 100개</li>
+    </ul>
+    <p>그룹을 더 잘게(예: 10개 그룹 × 10차원) 나눌수록 블록 대각은 완전 대각에 가까워진다. 블록 수를 k, 각 블록 크기를 D/k로 두면 Σ 파라미터는 대략 <code>k · (D/k)(D/k+1)/2 ≈ D²/(2k)</code> — 그룹을 많이 나눌수록(k↑) 1/k로 줄어든다. 이 "어디까지 쪼갤 수 있나"의 일반 이론이 바로 §7부터의 그래프 모델이다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. Prior Knowledge & Inductive Bias — 가정이 파라미터를 줄인다 <span class="timestamp">18:15</span></h2>
+
+<p>§4~5의 두 특수 케이스는 모두 같은 정신을 공유한다 — "내가 문제에 대해 아는 게 있으면(prior knowledge), 그걸 가정(assumption)으로 모델에 넣어 파라미터를 줄인다". 머신러닝에서 이렇게 모델에 미리 심어 넣는 가정·편향을 <strong>inductive bias(귀납 편향)</strong>라 부른다. 교수님은 이 지점을 일반화의 출발점으로 삼아, 곧바로 <strong>graphical model</strong>을 예고한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[10:27 ~ 10:59]</span>
+  <div class="english">"...then I can make some inductive bias or assumption to my model. ...So if I have a very strong assumption [I can reduce more]."</div>
+  <div class="korean">"...그러면 내 모델에 어떤 inductive bias(귀납 편향)나 가정을 넣을 수 있어요. ...그래서 아주 강한 가정이 있으면 [더 많이 줄일 수 있죠]."</div>
+  <span class="interpret">💬 풀어쓰면: "inductive bias"는 모델이 데이터를 보기 전에 미리 갖고 들어가는 선입견이다. "변수들이 독립"이라는 가정도 일종의 inductive bias. 가정이 셀수록 파라미터는 더 줄지만, 틀린 가정이면 모델이 어긋난다 — 강도 조절이 관건.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[18:15]</span>
+  <div class="english">"Okay, so those two special cases may give you some intuitive idea to reduce the number of parameters. And from now on I will give you a more general explanation about the graphical model. So the main assumption of the graphical model is: if I have very strong prior knowledge related to my task, then how can I reduce the number of parameters? That is the main idea of the graphical model. And today's lecture we will talk about the directed graphical model."</div>
+  <div class="korean">"자, 이 두 특수 케이스가 파라미터를 줄이는 직관을 줬어요. 이제부터는 그래프 모델(graphical model)에 대한 더 일반적인 설명을 할 거예요. 그래프 모델의 핵심 가정은 이거예요 — '내 과제에 대한 강한 사전 지식이 있을 때, 파라미터를 어떻게 줄일 수 있을까?' 그게 그래프 모델의 핵심 아이디어예요. 그리고 오늘은 그중에서도 directed graphical model(방향성 그래프 모델)을 다룰 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: §4·§5는 특정 모양(대각/블록)에 묶인 특수 사례였다. graphical model은 "사전 지식 → 파라미터 절감"이라는 같은 원리를 임의의 독립 구조로 일반화한 틀이다. 오늘은 그중 '방향성(directed)' 버전 = Bayesian Network.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Prior Knowledge → Inductive Bias → 파라미터 절감 (그래프 모델로 일반화)</div>
+  <svg viewBox="0 0 800 230">
+    <defs>
+      <marker id="arrBias" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="20" y="80" width="175" height="75" fill="#9b59b6" rx="8"/>
+    <text x="107" y="108" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Prior Knowledge</text>
+    <text x="107" y="128" text-anchor="middle" fill="#f4ecf7" font-size="11">"이 변수들은 무관"</text>
+    <text x="107" y="145" text-anchor="middle" fill="#f4ecf7" font-size="10">문제에 대한 사전 지식</text>
+
+    <line x1="197" y1="117" x2="237" y2="117" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrBias)"/>
+
+    <rect x="242" y="80" width="175" height="75" fill="#e67e22" rx="8"/>
+    <text x="329" y="108" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Inductive Bias</text>
+    <text x="329" y="128" text-anchor="middle" fill="#fdebd0" font-size="11">독립 가정으로 변환</text>
+    <text x="329" y="145" text-anchor="middle" fill="#fdebd0" font-size="10">σᵢⱼ = 0 으로 고정</text>
+
+    <line x1="419" y1="117" x2="459" y2="117" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrBias)"/>
+
+    <rect x="464" y="80" width="175" height="75" fill="#16a085" rx="8"/>
+    <text x="551" y="108" text-anchor="middle" fill="white" font-weight="bold" font-size="13">파라미터 절감</text>
+    <text x="551" y="128" text-anchor="middle" fill="#d1f2eb" font-size="11">추정 대상 ↓</text>
+    <text x="551" y="145" text-anchor="middle" fill="#d1f2eb" font-size="10">데이터 ↓, 과적합 ↓</text>
+
+    <line x1="641" y1="117" x2="681" y2="117" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrBias)"/>
+    <rect x="686" y="75" width="100" height="85" fill="#2c3e50" rx="8"/>
+    <text x="736" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Graphical</text>
+    <text x="736" y="122" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Model</text>
+    <text x="736" y="142" text-anchor="middle" fill="#bdc3c7" font-size="10">일반 틀</text>
+
+    <text x="400" y="40" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">§4·§5의 특수 케이스를 하나의 원리로 묶기</text>
+    <text x="400" y="200" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">"아는 만큼 줄인다" — 그 '아는 것'을 어떤 독립 구조로든 표현하는 일반 도구가 graphical model</text>
+  </svg>
+  <div class="figure-caption">대각·블록 대각은 특정한 inductive bias였다. graphical model은 사전 지식을 임의의 독립 구조로 표현해 파라미터를 줄이는 일반 틀이다.</div>
+</div>
+
+<div class="key">
+파라미터 절감의 연료는 <strong>prior knowledge</strong>이고, 그걸 모델에 심는 형식이 <strong>inductive bias</strong>다. <code>Directed Graphical Model</code>(= Bayesian Network)은 이 원리를 방향성 그래프로 일반화한 도구.
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Directed Graphical Model 도입 — Generative Method의 한 갈래 <span class="timestamp">19:11</span></h2>
+
+<p>본론에 들어가기 전, 교수님은 graphical model의 정체를 분명히 한다 — 이것은 <strong>generative method(생성 방법)</strong>의 하나다. Generative method의 궁극 목표는 데이터의 <strong>joint distribution(결합분포)</strong> <code>p(x)</code>를 추정하는 것이고, directed graphical model도 바로 그 p(x)를 추정하기 위한 도구다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[19:11]</span>
+  <div class="english">"So basically this is one of the generative methods — that means we want to estimate the joint distribution p(x), right? That is the ultimate goal of the generative method. And the directed graphical model is one of the generative methods. So the goal of the directed graphical model is also to estimate p(x). Okay, so this is the goal of this model."</div>
+  <div class="korean">"기본적으로 이건 generative method(생성 방법) 중 하나예요 — 즉 우리는 joint distribution p(x)를 추정하고 싶은 거죠. 그게 generative method의 궁극적 목표예요. Directed graphical model도 generative method의 하나고요. 그래서 directed graphical model의 목표도 p(x)를 추정하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 지난 학기 후반 내내 깔린 큰 구도 복습 — discriminative는 p(y|x)(경계)만 보고, generative는 p(x) 또는 p(x,y)(분포 자체)를 본다. 오늘의 그래프 모델은 generative 진영, 목표는 p(x) 추정. 그리고 p(x)를 추정하려면 파라미터가 필요하니, 다시 "파라미터 줄이기" 문제로 돌아온다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Directed Graphical Model의 위치 — Generative 진영의 한 갈래</div>
+  <svg viewBox="0 0 800 290">
+    <defs>
+      <marker id="arrGen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="300" y="20" width="200" height="50" fill="#2c3e50" rx="8"/>
+    <text x="400" y="42" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Machine Learning</text>
+    <text x="400" y="60" text-anchor="middle" fill="#bdc3c7" font-size="11">데이터로 모델 학습</text>
+
+    <line x1="350" y1="70" x2="230" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGen)"/>
+    <line x1="450" y1="70" x2="570" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGen)"/>
+
+    <!-- Discriminative -->
+    <rect x="90" y="110" width="270" height="70" fill="#3498db" rx="8"/>
+    <text x="225" y="135" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Discriminative</text>
+    <text x="225" y="155" text-anchor="middle" fill="#eaf2f8" font-size="11">p(y|x) — 경계만</text>
+    <text x="225" y="172" text-anchor="middle" fill="#eaf2f8" font-size="10">SVM, MLP, Logistic Reg</text>
+
+    <!-- Generative -->
+    <rect x="440" y="110" width="270" height="70" fill="#27ae60" rx="8"/>
+    <text x="575" y="135" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Generative</text>
+    <text x="575" y="155" text-anchor="middle" fill="#d4efdf" font-size="11">p(x) 또는 p(x,y) — 분포 자체</text>
+    <text x="575" y="172" text-anchor="middle" fill="#d4efdf" font-size="10">Gaussian, GMM, Graphical Model</text>
+
+    <line x1="575" y1="180" x2="575" y2="215" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGen)"/>
+    <rect x="430" y="220" width="290" height="60" fill="#16a085" rx="8"/>
+    <text x="575" y="245" text-anchor="middle" fill="white" font-weight="bold" font-size="13">★ Directed Graphical Model</text>
+    <text x="575" y="265" text-anchor="middle" fill="#d1f2eb" font-size="11">= Bayesian Network — 목표는 p(x) 추정 (오늘)</text>
+
+    <text x="225" y="235" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">분류 잘하기엔 충분하지만</text>
+    <text x="225" y="255" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">데이터를 "생성"하진 못함</text>
+  </svg>
+  <div class="figure-caption">오늘 배우는 directed graphical model은 generative 진영에 속한다. 목표는 결합분포 <em>p(x)</em>를 추정(그리고 파라미터를 아끼며)하는 것.</div>
+</div>
+
+<div class="key">
+Directed Graphical Model(= Bayesian Network)은 <strong>generative method</strong>다. 목표는 결합분포 <code>p(x)</code>의 추정. 그리고 p(x) 추정에 드는 파라미터를 그래프 구조로 확 줄이는 것이 오늘의 본론.
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. 핵심 도구 ① — Chain Rule로 Joint 분해 <span class="timestamp">19:45</span></h2>
+
+<p>그래프 모델의 첫 번째 기계는 <strong>chain rule(연쇄 법칙)</strong>이다. 어떤 결합분포 p(x₁,…,x_D)든, 아무 가정 없이 조건부 확률들의 곱으로 쪼갤 수 있다. 이건 확률의 기본 법칙(Bayes rule)에서 곧장 나오는, <em>항상 참인</em> 항등식이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[19:45 ~ 20:24]</span>
+  <div class="english">"The random variable x contains D elements — in other words, x can be represented with a D-dimensional vector. Then if I have some prior knowledge, can I reduce the number of parameters? That's the main question of the directed [graphical model]. And the main idea of the directed graphical model is the chain rule, right? Chain rule is a very easy, popular rule. You can think about this decomposition of the joint distribution."</div>
+  <div class="korean">"확률변수 x는 D개 원소를 가져요 — 즉 x는 D차원 벡터로 표현되죠. 그럼 사전 지식이 있을 때 파라미터를 줄일 수 있을까? 그게 directed graphical model의 핵심 질문이에요. 그리고 그 핵심 아이디어가 바로 chain rule이에요. Chain rule은 아주 쉽고 유명한 규칙이죠. Joint 분포를 이렇게 분해(decomposition)하는 걸 생각해 봐요."</div>
+  <span class="interpret">💬 풀어쓰면: 거대한 결합분포 p(x)를 한 번에 다루는 대신, "한 변수씩 조건부로" 분해한다. chain rule은 이 분해를 정당화하는, 누구나 아는 기본 규칙이다.</span>
+</div>
+
+<div class="formula-block">
+  p(x₁, x₂, …, x_D) = p(x₁) · p(x₂ | x₁) · p(x₃ | x₁, x₂) · … · p(x_D | x₁, …, x_{D−1})
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Chain Rule — 결합분포를 조건부의 곱으로 한 변수씩 떼어내기</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arrChn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="270" y="30" width="260" height="55" fill="#2c3e50" rx="8"/>
+    <text x="400" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="14">p(x₁, x₂, x₃, x₄)</text>
+    <text x="400" y="74" text-anchor="middle" fill="#bdc3c7" font-size="11">거대한 결합분포 (한 덩어리)</text>
+
+    <line x1="400" y1="85" x2="400" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrChn)"/>
+    <text x="470" y="105" font-size="11" fill="#e67e22" font-style="italic">chain rule (항상 참)</text>
+
+    <rect x="40" y="120" width="160" height="60" fill="#3498db" rx="6"/>
+    <text x="120" y="148" text-anchor="middle" fill="white" font-weight="bold" font-size="13">p(x₁)</text>
+    <text x="120" y="167" text-anchor="middle" fill="#eaf2f8" font-size="10">조건 없음</text>
+
+    <text x="212" y="155" text-anchor="middle" font-size="20" fill="#2c3e50">·</text>
+
+    <rect x="225" y="120" width="160" height="60" fill="#5dade2" rx="6"/>
+    <text x="305" y="148" text-anchor="middle" fill="white" font-weight="bold" font-size="13">p(x₂ | x₁)</text>
+    <text x="305" y="167" text-anchor="middle" fill="#eaf2f8" font-size="10">x₁ 조건</text>
+
+    <text x="397" y="155" text-anchor="middle" font-size="20" fill="#2c3e50">·</text>
+
+    <rect x="410" y="120" width="170" height="60" fill="#85c1e9" rx="6"/>
+    <text x="495" y="148" text-anchor="middle" fill="#1f4e79" font-weight="bold" font-size="13">p(x₃ | x₁,x₂)</text>
+    <text x="495" y="167" text-anchor="middle" fill="#1f4e79" font-size="10">x₁,x₂ 조건</text>
+
+    <text x="592" y="155" text-anchor="middle" font-size="20" fill="#2c3e50">·</text>
+
+    <rect x="605" y="120" width="180" height="60" fill="#aed6f1" rx="6"/>
+    <text x="695" y="148" text-anchor="middle" fill="#1f4e79" font-weight="bold" font-size="12">p(x₄ | x₁,x₂,x₃)</text>
+    <text x="695" y="167" text-anchor="middle" fill="#1f4e79" font-size="10">앞 전부 조건</text>
+
+    <text x="400" y="215" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">뒤로 갈수록 조건이 길어진다 — 아직은 아무것도 줄지 않았다(가정 없음).</text>
+    <text x="400" y="235" text-anchor="middle" font-size="11" fill="#7f8c8d">절감은 다음 단계 — 이 긴 조건들을 "조건부 독립"으로 짧게 자르는 데서 나온다.</text>
+  </svg>
+  <div class="figure-caption">Chain rule은 결합분포를 조건부의 곱으로 분해한다. 이 자체는 가정이 없어 파라미터가 줄지 않는다 — 분해는 절감의 <em>준비</em>일 뿐.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[20:46 ~ 21:04]</span>
+  <div class="english">"This is always true — chain rule, or applying the Bayes rule, right? We don't make any assumption; that is always true using the Bayes rule or chain rule. So always it will be true. For the second term we can extract another conditional probability — maybe p(x2|x1) can be extracted from the second term, and then you can apply the chain rule or Bayes rule again, then the remaining parts will be [decomposed]."</div>
+  <div class="korean">"이건 항상 참이에요 — chain rule, 또는 Bayes rule을 적용한 거죠. 아무 가정도 안 했어요. Bayes rule이나 chain rule을 쓰면 그냥 항상 참이에요. 두 번째 항에서 또 다른 조건부 확률을 뽑아낼 수 있어요 — p(x2|x1) 같은 걸 뽑고, 거기에 또 chain rule이나 Bayes rule을 적용하면 나머지도 계속 분해돼요."</div>
+  <span class="interpret">💬 풀어쓰면: chain rule은 "공짜"다 — 어떤 분포에도, 어떤 순서로도 적용되고 항상 옳다. 가정이 0이라 정보 손실도 0, 하지만 파라미터 절감도 0. 지금은 그냥 분해해 둔 상태.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[22:01 ~ 23:22]</span>
+  <div class="english">"It's a very basic probability rule, and you can think about any other combination to apply the [Bayes] rule. ...According to your problem, maybe X2 can be extracted out first, and maybe X5 will be considered [later] — any combination, any decomposition can be made, because we don't need to derive this equation. No other assumption is required."</div>
+  <div class="korean">"아주 기본적인 확률 규칙이고, 어떤 다른 조합으로도 적용할 수 있어요. 문제에 따라 X2를 먼저 떼어낼 수도 있고, X5를 나중에 볼 수도 있고 — 어떤 조합, 어떤 분해든 가능해요. 이 식을 따로 유도할 필요도 없어요. 다른 가정이 전혀 필요 없거든요."</div>
+  <span class="interpret">💬 풀어쓰면: 분해 순서는 자유다. x₁→x₂→… 든, x₂→x₅→… 든 모두 같은 p(x)로 되돌아간다. 이 "순서 자유"가 §11에서 그래프의 위상 순서(topological order)와 만난다.</span>
+</div>
+
+<div class="key">
+Chain rule: <code>p(x) = p(x₁)·p(x₂|x₁)·p(x₃|x₁,x₂)···</code> 은 <strong>항상 참</strong>이며 분해 순서도 자유다. 단, 그 자체로는 파라미터가 줄지 않는다 — 절감은 §9의 조건부 독립에서 시작된다.
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. 왜 분해하나 — 조건부 독립으로 조건 항 떨구기 <span class="timestamp">23:58</span></h2>
+
+<p>그렇다면 왜 굳이 분해했을까? 분해해 두면, 사전 지식에서 나온 <strong>조건부 독립(conditional independence)</strong>을 각 조건부 항에 적용해 <em>조건 변수를 떨궈낼</em> 수 있기 때문이다. 조건이 짧아질수록 그 조건부 분포를 정의하는 데 드는 파라미터가 줄어든다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[23:58]</span>
+  <div class="english">"Why should we decompose the joint distribution into these conditional probability distributions? After decomposing the joint distribution into this set of functions, if I have some assumption or prior knowledge, we can reduce the number of [parameters]."</div>
+  <div class="korean">"왜 joint 분포를 이런 조건부 확률 분포들로 분해해야 할까요? joint를 이 함수 집합으로 분해해 두면, 어떤 가정이나 사전 지식이 있을 때 파라미터 수를 줄일 수 있기 때문이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 분해는 절감의 '발판'이다. 통짜 p(x)에는 가정을 끼워 넣을 자리가 없지만, 조건부 항들로 쪼개 두면 "이 항의 이 조건은 사실 필요 없다"고 가정을 하나씩 적용할 수 있다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[24:52 ~ 25:03]</span>
+  <div class="english">"If X1, X2, X3 — every element is mutually independent... So if X1 and X2 are independent of each other, please [write] p(x2|x1) as p(x2)."</div>
+  <div class="korean">"X1, X2, X3 — 모든 원소가 서로 독립이라면... X1과 X2가 독립이면, p(x2|x1)을 그냥 p(x2)로 쓰면 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 핵심 한 줄. "독립이면 조건을 떼어낸다." p(x₂|x₁)에서 x₁이 x₂에 영향을 안 준다면, 조건 x₁은 군더더기라 지워도 같다 → p(x₂).</span>
+</div>
+
+<div class="formula-block">
+  x₂ ⊥ x₁  ⟹  p(x₂ | x₁) = p(x₂) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; x₃ ⊥ x₁ | x₂  ⟹  p(x₃ | x₁, x₂) = p(x₃ | x₂)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: 조건부 독립으로 조건을 떨구면 파라미터가 준다</div>
+  <svg viewBox="0 0 800 240">
+    <defs>
+      <marker id="arrCInd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- before -->
+    <text x="200" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">분해만 (가정 없음)</text>
+    <rect x="40" y="55" width="320" height="55" fill="#aed6f1" rx="6"/>
+    <text x="200" y="82" text-anchor="middle" fill="#1f4e79" font-weight="bold" font-size="14">p(x₃ | x₁, x₂)</text>
+    <text x="200" y="100" text-anchor="middle" fill="#1f4e79" font-size="10">조건 2개 — 추정할 표가 큼</text>
+
+    <line x1="380" y1="82" x2="425" y2="82" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrCInd)"/>
+    <text x="402" y="72" text-anchor="middle" font-size="10" fill="#e67e22">x₃⊥x₁|x₂</text>
+
+    <text x="600" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">조건부 독립 적용 후</text>
+    <rect x="445" y="55" width="310" height="55" fill="#27ae60" rx="6"/>
+    <text x="600" y="82" text-anchor="middle" fill="white" font-weight="bold" font-size="14">p(x₃ | x₂)</text>
+    <text x="600" y="100" text-anchor="middle" fill="#d4efdf" font-size="10">조건 1개 — 표가 작아짐 ✓</text>
+
+    <!-- second row example -->
+    <rect x="40" y="135" width="320" height="55" fill="#aed6f1" rx="6"/>
+    <text x="200" y="162" text-anchor="middle" fill="#1f4e79" font-weight="bold" font-size="14">p(x₂ | x₁)</text>
+    <text x="200" y="180" text-anchor="middle" fill="#1f4e79" font-size="10">x₁이 영향을 준다면 유지</text>
+
+    <line x1="380" y1="162" x2="425" y2="162" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrCInd)"/>
+    <text x="402" y="152" text-anchor="middle" font-size="10" fill="#e67e22">x₂⊥x₁</text>
+
+    <rect x="445" y="135" width="310" height="55" fill="#27ae60" rx="6"/>
+    <text x="600" y="162" text-anchor="middle" fill="white" font-weight="bold" font-size="14">p(x₂)</text>
+    <text x="600" y="180" text-anchor="middle" fill="#d4efdf" font-size="10">조건 0개 — 가장 작음 ✓</text>
+
+    <text x="400" y="222" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">조건 변수가 하나 빠질 때마다 그 조건부 분포를 정의하는 파라미터가 줄어든다.</text>
+  </svg>
+  <div class="figure-caption">조건부 독립이 성립하면 "조건 변수"를 떼어낼 수 있다. 조건이 짧을수록 그 항의 파라미터가 적다 — 이것이 절감의 실제 메커니즘.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[28:52 ~ 29:11]</span>
+  <div class="english">"In general, if I don't have any assumption or prior knowledge related to my D-dimensional vector x, usually we need to estimate D + [many] small functions. And as I have some prior knowledge, we can apply some conditional independency to get smaller functions — that means we can reduce the number of [parameters]."</div>
+  <div class="korean">"일반적으로, 내 D차원 벡터 x에 대한 가정이나 사전 지식이 전혀 없으면 보통 D + [많은] 작은 함수들을 추정해야 해요. 그런데 사전 지식이 있으면 조건부 독립을 적용해 더 작은 함수들로 만들 수 있어요 — 즉 파라미터 수를 줄일 수 있는 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 가정이 전혀 없으면 chain rule의 뒤쪽 항들(조건이 잔뜩 붙은)이 그대로 남아 파라미터가 크다. 사전 지식(조건부 독립)이 많을수록 조건을 많이 떨궈 더 가벼워진다.</span>
+</div>
+
+<div class="key">
+분해해 두는 이유: 조건부 독립 <code>x₃ ⊥ x₁ | x₂ ⟹ p(x₃|x₁,x₂) = p(x₃|x₂)</code> 처럼 <strong>조건 변수를 떨궈</strong> 각 항의 파라미터를 줄이기 위해서다. "어떤 조건을 떨굴 수 있나"를 알려 주는 지도가 바로 §10의 인과 그래프.
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Causal Graph (인과 그래프) — Prior Knowledge를 방향성 그래프로 <span class="timestamp">29:36</span></h2>
+
+<p>"어떤 조건을 떨굴 수 있나"라는 사전 지식을 깔끔하게 담는 그릇이 <strong>causal graph(인과 그래프)</strong>다. 변수를 노드로, "X1이 X2를 일으킨다(causes)"는 인과 관계를 <strong>방향성 화살표(directed edge)</strong>로 그린 그래프다. 이 그래프가 주어지면, chain rule 분해 + 조건부 독립 적용이 한 세트로 돌아가 파라미터를 극적으로 줄인다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[29:36 ~ 30:18]</span>
+  <div class="english">"So actually that is another motivation, and we can generalize this idea to discuss the directed model. So the main idea of the directed graphical model is: if I have some prior knowledge — that means if you have some prior knowledge — then we can construct some causal graph."</div>
+  <div class="korean">"이게 또 다른 동기이고, 이 아이디어를 일반화해서 directed model을 얘기할 수 있어요. Directed graphical model의 핵심 아이디어는 이거예요 — 사전 지식이 있으면, 그걸로 causal graph(인과 그래프)를 만들 수 있다는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 머릿속의 "이 변수가 저 변수에 영향을 준다"는 지식을 그림으로 옮긴 것이 인과 그래프. 이 그림이 이후 모든 분해·절감의 설계도가 된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[30:18 ~ 30:45]</span>
+  <div class="english">"If you have some prior knowledge related to your problem or your input random variable, and if the relations can be represented with some directed [edges], that means there is some causality — so X1 causes X2, something like this. Based on your prior knowledge, if we can construct a directed graph, we will call this directed graph a causality graph."</div>
+  <div class="korean">"문제나 입력 확률변수에 대한 사전 지식이 있고, 그 관계를 방향성 화살표로 표현할 수 있으면, 그건 인과성(causality)이 있다는 뜻이에요 — 'X1이 X2를 일으킨다' 같은 거죠. 사전 지식을 바탕으로 방향성 그래프를 만들 수 있으면, 그 그래프를 causality graph(인과 그래프)라 불러요."</div>
+  <span class="interpret">💬 풀어쓰면: 화살표 X1→X2는 "X1이 X2의 원인"이라는 뜻. 방향이 있다는 게 directed graphical model의 'directed'. 무방향 버전(Markov Random Field)은 다음 주제라고 미뤄 둔다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: Causal Graph 예시 — 화살표는 "원인 → 결과" (방향성 비순환 그래프, DAG)</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrCau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 추상 그래프 (왼쪽) -->
+    <text x="200" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">변수 간 인과 그래프</text>
+    <!-- nodes -->
+    <circle cx="100" cy="80" r="26" fill="#3498db"/><text x="100" y="86" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₁</text>
+    <circle cx="230" cy="80" r="26" fill="#3498db"/><text x="230" y="86" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₃</text>
+    <circle cx="165" cy="170" r="26" fill="#3498db"/><text x="165" y="176" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₂</text>
+    <circle cx="100" cy="255" r="26" fill="#3498db"/><text x="100" y="261" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₄</text>
+    <circle cx="265" cy="255" r="26" fill="#3498db"/><text x="265" y="261" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₅</text>
+    <!-- edges -->
+    <line x1="115" y1="101" x2="150" y2="149" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCau)"/>
+    <line x1="215" y1="101" x2="180" y2="149" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCau)"/>
+    <line x1="150" y1="192" x2="115" y2="232" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCau)"/>
+    <line x1="185" y1="190" x2="248" y2="236" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCau)"/>
+    <text x="118" y="135" font-size="10" fill="#7f8c8d">causes</text>
+
+    <!-- 집값 예시 (오른쪽) -->
+    <text x="580" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">예: 집값 예측 (교수님 비유)</text>
+    <rect x="440" y="60" width="120" height="44" fill="#9b59b6" rx="6"/><text x="500" y="87" text-anchor="middle" fill="white" font-size="12">동네/입지</text>
+    <rect x="630" y="60" width="120" height="44" fill="#9b59b6" rx="6"/><text x="690" y="87" text-anchor="middle" fill="white" font-size="12">방 개수</text>
+    <rect x="535" y="150" width="120" height="44" fill="#e67e22" rx="6"/><text x="595" y="177" text-anchor="middle" fill="white" font-size="12">집 면적</text>
+    <rect x="535" y="235" width="120" height="44" fill="#16a085" rx="6"/><text x="595" y="262" text-anchor="middle" fill="white" font-size="12">집값</text>
+    <line x1="510" y1="104" x2="565" y2="146" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCau)"/>
+    <line x1="680" y1="104" x2="625" y2="146" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCau)"/>
+    <line x1="595" y1="194" x2="595" y2="231" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCau)"/>
+    <line x1="500" y1="104" x2="540" y2="234" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrCau)"/>
+  </svg>
+  <div class="figure-caption">왼쪽은 추상적 변수 그래프, 오른쪽은 "집값 예측" 예. 화살표는 사전 지식으로 그린 <em>원인→결과</em> 관계. 이 그래프가 분해의 설계도가 된다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[32:01 ~ 32:48]</span>
+  <div class="english">"So to discuss the directed graphical model, the causal graph should be given. If we have some causal graph, then we can reduce the number of parameters dramatically. And the basic idea here is: decompose the joint distribution into small conditional functions using the chain rule, and after decomposing, you can apply conditional independency based on this causal graph. That's the whole story about the directed model."</div>
+  <div class="korean">"Directed graphical model을 얘기하려면 causal graph가 주어져야 해요. 인과 그래프가 있으면 파라미터를 극적으로(dramatically) 줄일 수 있어요. 기본 아이디어는 이거예요 — chain rule로 joint 분포를 작은 조건부 함수들로 분해하고, 분해한 다음 이 인과 그래프에 근거해서 조건부 독립을 적용한다. 이게 directed model의 전체 이야기예요."</div>
+  <span class="interpret">💬 풀어쓰면: <strong>오늘 강의의 한 문장 요약</strong>이다. ① chain rule로 분해 → ② 인과 그래프가 알려 주는 조건부 독립으로 조건 떨구기. 단, 그래프 자체는 데이터가 주는 게 아니라 내가 사전 지식으로 '주는(given)' 것.</span>
+</div>
+
+<div class="warning">
+인과 그래프는 데이터에서 자동으로 튀어나오지 않는다. 내가 문제를 알아서(prior knowledge) <strong>직접 그려 넣는</strong> 입력이다. 그래서 directed graphical model에서 "그래프는 주어진다(given)"고 전제한다 — 그래프가 틀리면 절감도, 추정도 어긋난다.
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. 분해 규칙 — 각 노드를 부모로 조건화 <span class="timestamp">33:20</span></h2>
+
+<p>그래프가 주어졌을 때 분해는 놀랄 만큼 단순하다 — <strong>각 노드를 자기 부모 노드들로만 조건화</strong>하면 된다. 부모가 없는 노드는 그냥 주변분포(marginal), 부모가 있으면 그 부모들만 조건으로 붙인다. 이것이 Bayesian Network의 인수분해(factorization) 공식이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[33:20 ~ 34:04]</span>
+  <div class="english">"With the chain rule we can decompose this, but using this causal graph... I want to introduce a rule to decompose this into small ones. So think about the node without parents — so X1, there is no parent node to the X1 node, right? So first of all we think about p(x1) as the marginal distribution. [Also] X3 — for X3 there's no parent node, so [p(x3) is also] marginal."</div>
+  <div class="korean">"Chain rule로도 분해할 수 있지만, 이 인과 그래프를 쓰면... 작은 것들로 분해하는 규칙을 하나 소개할게요. 부모가 없는 노드를 생각해 봐요 — X1은 부모 노드가 없죠? 그러면 우선 p(x1)을 marginal distribution(주변분포)으로 봐요. X3도 부모 노드가 없으면 p(x3)도 marginal이고요."</div>
+  <span class="interpret">💬 풀어쓰면: 규칙의 절반 — "부모 없는 노드 = 조건 없는 주변분포 p(xᵢ)". 그래프의 뿌리(root) 노드들이 여기 해당한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[35:24 ~ 36:22]</span>
+  <div class="english">"And for [one] node there are two arrows, and for this node there is one arrow — simple like this. How can we decompose this directed distribution into those components? We apply some conditional independency. ...We know that x1 and x3 are independent of each other given x2 — from this graph we know that x1 and x3 are independent given x2."</div>
+  <div class="korean">"어떤 노드는 들어오는 화살표가 2개, 어떤 노드는 1개 — 이렇게 간단해요. 이 방향성 분포를 그 성분들로 어떻게 분해할까요? 조건부 독립을 적용하면 돼요. ...이 그래프에서 x1과 x3은 x2가 주어지면 서로 독립이라는 걸 알 수 있어요(x1 ⊥ x3 | x2)."</div>
+  <span class="interpret">💬 풀어쓰면: 들어오는 화살표(부모) 개수가 곧 그 노드의 조건 변수 개수다. 부모가 2개면 p(xᵢ | 부모1, 부모2). 그리고 그래프 구조에서 "x2를 알면 x1과 x3은 무관" 같은 조건부 독립이 읽힌다 — §12의 패턴으로 정식화된다.</span>
+</div>
+
+<div class="formula-block">
+  Bayesian Network 인수분해: &nbsp; p(x₁, …, x_D) = ∏ᵢ p( xᵢ | pa(xᵢ) ) &nbsp;&nbsp;&nbsp; (pa = 부모 노드 집합)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: 분해 규칙 — 그래프(왼쪽)를 보고 공식(오른쪽)을 바로 쓴다</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrRul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- graph -->
+    <circle cx="90" cy="70" r="24" fill="#3498db"/><text x="90" y="76" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₁</text>
+    <circle cx="240" cy="70" r="24" fill="#3498db"/><text x="240" y="76" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₃</text>
+    <circle cx="165" cy="170" r="24" fill="#e67e22"/><text x="165" y="176" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₂</text>
+    <circle cx="165" cy="260" r="24" fill="#16a085"/><text x="165" y="266" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₄</text>
+    <line x1="106" y1="88" x2="150" y2="151" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRul)"/>
+    <line x1="224" y1="88" x2="180" y2="151" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRul)"/>
+    <line x1="165" y1="194" x2="165" y2="234" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRul)"/>
+
+    <line x1="290" y1="160" x2="345" y2="160" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrRul)"/>
+    <text x="318" y="150" text-anchor="middle" font-size="11" fill="#e67e22">규칙 적용</text>
+
+    <!-- formula breakdown -->
+    <rect x="360" y="40" width="420" height="60" fill="#eef5fb" stroke="#3498db" rx="6"/>
+    <text x="375" y="65" font-size="12" fill="#2c3e50"><tspan font-weight="bold">x₁:</tspan> 부모 없음 → <tspan font-family="SF Mono, monospace" fill="#2980b9">p(x₁)</tspan></text>
+    <text x="375" y="88" font-size="12" fill="#2c3e50"><tspan font-weight="bold">x₃:</tspan> 부모 없음 → <tspan font-family="SF Mono, monospace" fill="#2980b9">p(x₃)</tspan></text>
+
+    <rect x="360" y="110" width="420" height="60" fill="#fff8e1" stroke="#e67e22" rx="6"/>
+    <text x="375" y="135" font-size="12" fill="#2c3e50"><tspan font-weight="bold">x₂:</tspan> 부모 = {x₁, x₃} → <tspan font-family="SF Mono, monospace" fill="#b8860b">p(x₂ | x₁, x₃)</tspan></text>
+    <text x="375" y="158" font-size="12" fill="#2c3e50"><tspan font-weight="bold">x₄:</tspan> 부모 = {x₂} → <tspan font-family="SF Mono, monospace" fill="#b8860b">p(x₄ | x₂)</tspan></text>
+
+    <rect x="360" y="195" width="420" height="80" fill="#16a085" rx="6"/>
+    <text x="570" y="225" text-anchor="middle" fill="white" font-size="12" font-weight="bold">p(x) =</text>
+    <text x="570" y="250" text-anchor="middle" fill="white" font-family="SF Mono, monospace" font-size="13">p(x₁)·p(x₃)·p(x₂|x₁,x₃)·p(x₄|x₂)</text>
+    <text x="570" y="268" text-anchor="middle" fill="#d1f2eb" font-size="10">각 노드를 "자기 부모"로만 조건화 — 끝!</text>
+  </svg>
+  <div class="figure-caption">분해 규칙은 기계적이다 — 노드마다 부모를 보고 <code>p(xᵢ | 부모)</code>를 곱한다. 부모가 없으면 그냥 주변분포. 그래프만 있으면 공식이 바로 나온다.</div>
+</div>
+
+<p>이 대목에서 교수님은 한국어로 전환해 "그래프는 어디서 오나"와 "분해 규칙이 왜 쉬운가"를 풀어 준다. 오늘 강의에서 가장 중요한 직관 정리라 길게 그대로 옮긴다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[36:58 ~ 38:29]</span>
+  <div class="korean">"그래서 컨디션(조건)이기 때문에... 어쨌든 핵심 아이디어는, 그래프가 있으면 아주 복잡한 joint 분포를 아주 작고 단순한 확률들로 분해할 수 있다는 거예요. 그리고 이 조건부 독립으로 어떻게 분포를 더 줄이는지는 다음 토픽이에요. 혹시 잘 이해했어요? 일단 이 그래프는 어디서 오는 거냐면, 내가 이미 알고 있어야 돼요. 예를 들어 우리가 집값을 예측한다고 했을 때, 방의 개수, 방의 면적 — 이런 게 우리가 가진 피처(feature)들인데, 그 피처들 사이의 어떤 관계를 내가 알아요. 그 관계를 만약 이런 방향성 그래프(directed graph)로 표현할 수 있으면, 이건 '주어지는' 거예요. 이걸 내가 알고 있다고 하면, 이 joint distribution을 요렇게 나눌 수가 있거든요. 근데 이렇게 나누는 건 — 왜 이렇게 되는지는 몰라도 — 이렇게 되면 우리가 쉽게 예상할 수 있죠. 되게 쉬워요. 그냥 모든 노드를 보면서, 그 노드에 부모 노드가 없으면 그냥 [marginal] x를 넣고, 부모 노드가 있으면 부모 노드를 조건(condition)으로 넣어 주고 — 결국 이렇게 하면 되거든요."</div>
+  <span class="interpret">💬 풀어쓰면: 두 가지를 못 박는다. (1) 그래프는 내 사전 지식이라 '주어진다'. (2) 분해 규칙은 "부모 없으면 marginal, 부모 있으면 부모로 조건화" — 기계적으로 쉽다. 집값 예시(방 개수·면적 → 집값)가 인과 그래프의 직관을 잡아 준다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[38:29 ~ 39:43]</span>
+  <div class="korean">"제가 joint를 예로 나눴어요. 이걸 나누는 건 chain rule(베이지 룰)을 써서 나누는 거예요. 그래서 아무런 가정(assumption) 없이, 그냥 확률에서 얻을 수 있는 걸 쓰면 — p(x)를 p(x₁)·p(x₂|x₁)·p(x₃|x₁,x₂)... 이렇게 쭉쭉 나눌 수 있잖아요. 앞 슬라이드에 썼던 것처럼, 거기엔 어떤 다른 가정이 없어요. 그냥 Bayes rule을 쓰면 돼요. 근데 이 그래프를 쓰고 나면 얘(조건부 항)가 바뀐다는 얘기예요. 원래는 베이지 룰만 쓰면 여기까지밖에 못 줄이는데, 그래프에 있는 어떤 정보를 활용하면 얘가 [더 줄어요]. 그러면 학생분들이 좀 먼저 액티브하게 생각해 보기를 원하는 건 — 이렇게 나누면 뭔가 이점이 있는가를 한번 잘 생각해 보세요. 수업 끝날 때쯤 얘기할게요. 왜 이렇게 나누려고 하는가, 나누면 뭐가 다른가 — 컨클루전(결론)이 되게 좋아요."</div>
+  <span class="interpret">💬 풀어쓰면: chain rule 분해(가정 0)와 그래프 기반 분해(조건부 독립 적용)의 차이를 다시 강조. 그리고 "왜 나누면 이득인가?"라는 숙제를 던져 두고 §15(결론)에서 회수한다 — 답은 "파라미터가 준다".</span>
+</div>
+
+<div class="key">
+분해 규칙(Bayesian Network 인수분해): <code>p(x) = ∏ᵢ p(xᵢ | pa(xᵢ))</code> — 각 노드를 자기 부모로만 조건화. 부모 없으면 주변분포. 그래프(=사전 지식)만 있으면 공식이 기계적으로 나온다.
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. 세 가지 독립 패턴 (D-separation): Chain · Fork · Collider <span class="timestamp">41:48</span></h2>
+
+<p>아무리 큰 방향성 그래프라도, 노드 셋이 이어지는 방식은 본질적으로 <strong>세 가지 패턴</strong>뿐이다. 이 세 패턴이 각각 어떤 조건부 독립을 만드는지 알면, 그래프에서 "어떤 조건을 떨굴 수 있나"를 읽어낼 수 있다. 이것을 <strong>D-separation(방향성 분리)</strong>이라 한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[41:48 ~ 42:06]</span>
+  <div class="english">"We can define three types of independences. ...Okay, so what does this graph mean?"</div>
+  <div class="korean">"세 가지 종류의 독립(independence)을 정의할 수 있어요. ...자, 이 그래프가 뭘 뜻하죠?"</div>
+  <span class="interpret">💬 풀어쓰면: 그래프 분석의 "알파벳"이 이 세 패턴이다 — Chain(직렬), Fork(분기/공통 원인), Collider(합류/공통 결과). 큰 그래프도 이 셋의 조합으로 해석된다.</span>
+</div>
+
+<h3>① Chain (직렬): X₁ → X₂ → X₃</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[42:06 ~ 43:11]</span>
+  <div class="english">"If x1's value increases then x2 will also increase, and x3 will also increase. So x1 causes x2 and x2 causes x3 — that is the meaning of the first causal [structure]. So all three random variables are related to each other, but we can define this conditional independence: if x2's value is fixed, then x3 and x1 are independent of each other. So if x2 is blocked, although x1's value increases, that's not [propagated to x3]."</div>
+  <div class="korean">"x1 값이 커지면 x2도 커지고, x3도 커져요. x1이 x2를 일으키고, x2가 x3을 일으키니까요 — 이게 첫 번째 인과 구조(직렬)의 뜻이에요. 세 변수 모두 서로 관련돼 있죠. 그런데 조건부 독립을 이렇게 정의할 수 있어요 — x2 값이 고정(fixed)되면, x3과 x1은 서로 독립이에요. x2가 막히면(blocked), x1 값이 커져도 그게 x3으로 전달이 안 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 직렬에서는 가운데(x₂)가 정보 통로다. x₂를 관측해 '막으면' 양 끝(x₁, x₃)은 더 주고받을 게 없어 독립. <strong>x₁ ⊥ x₃ | x₂</strong>.</span>
+</div>
+
+<h3>② Fork / Common Cause (분기, 공통 원인): X₂ ← X₁ → X₃</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[44:08 ~ 44:58]</span>
+  <div class="english">"From the second graph you can think about the relationship: if x1 increases, then x2 and x3 also increase. So again there's a relationship between those three random variables, but [if x1 is given] those two [x2, x3] will be independent of each other, right?"</div>
+  <div class="korean">"두 번째 그래프에서는 — x1이 커지면 x2도 커지고 x3도 커져요. 역시 세 변수 사이에 관계가 있죠. 그런데 x1이 주어지면(given) 그 둘(x2, x3)은 서로 독립이 돼요, 그렇죠?"</div>
+  <span class="interpret">💬 풀어쓰면: x₁이 x₂와 x₃의 '공통 원인'이다. x₂와 x₃이 같이 움직이는 건 순전히 x₁ 때문 — 그래서 x₁을 알면(given) 둘 사이 연결고리가 사라져 독립. <strong>x₂ ⊥ x₃ | x₁</strong>.</span>
+</div>
+
+<h3>③ Collider / Common Effect (합류, 공통 결과): X₁ → X₃ ← X₂</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[45:27 ~ 45:40]</span>
+  <div class="english">"...x1 and x2 are independent of each other, right? But what about this situation? If x3 is given, those two will be dependent on each other."</div>
+  <div class="korean">"...x1과 x2는 (원래) 서로 독립이에요, 그렇죠? 그런데 이 상황은 어떨까요? x3이 주어지면, 그 둘은 서로 의존(dependent)하게 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 앞의 둘과 정반대라 가장 헷갈린다. Collider(합류)에서는 원래 독립이던 두 원인(x₁, x₂)이, 공통 결과(x₃)를 관측하는 순간 <em>오히려 의존하게</em> 된다. 조건화가 독립을 만드는 게 아니라 깨뜨린다 — §13의 "우는 아기"로 직관을 잡는다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: 세 가지 D-separation 패턴 — 조건화(회색)가 만드는 독립이 정반대</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrCh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+      <marker id="arrFk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+      <marker id="arrCo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+
+    <!-- ① Chain -->
+    <rect x="20" y="40" width="240" height="300" fill="#eef5fb" stroke="#3498db" rx="8"/>
+    <text x="140" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#2980b9">① Chain (직렬)</text>
+    <circle cx="70" cy="120" r="22" fill="#3498db"/><text x="70" y="126" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x₁</text>
+    <circle cx="140" cy="120" r="22" fill="#95a5a6"/><text x="140" y="126" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x₂</text>
+    <circle cx="210" cy="120" r="22" fill="#3498db"/><text x="210" y="126" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x₃</text>
+    <line x1="93" y1="120" x2="115" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCh)"/>
+    <line x1="163" y1="120" x2="185" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCh)"/>
+    <text x="140" y="170" text-anchor="middle" font-size="11" fill="#7f8c8d">가운데 x₂ 관측(회색)</text>
+    <rect x="35" y="195" width="210" height="60" fill="white" stroke="#3498db" rx="6"/>
+    <text x="140" y="222" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">x₁ ⊥ x₃ | x₂</text>
+    <text x="140" y="243" text-anchor="middle" font-size="10" fill="#7f8c8d">통로를 막으면 양 끝 독립</text>
+    <text x="140" y="290" text-anchor="middle" font-size="10" fill="#16a085">조건화 → 독립 생김 ✓</text>
+    <text x="140" y="312" text-anchor="middle" font-size="10" fill="#7f8c8d">예: 원인→매개→결과</text>
+
+    <!-- ② Fork -->
+    <rect x="280" y="40" width="240" height="300" fill="#fef9e7" stroke="#e67e22" rx="8"/>
+    <text x="400" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#b8860b">② Fork (공통 원인)</text>
+    <circle cx="400" cy="105" r="22" fill="#95a5a6"/><text x="400" y="111" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x₁</text>
+    <circle cx="340" cy="170" r="22" fill="#e67e22"/><text x="340" y="176" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x₂</text>
+    <circle cx="460" cy="170" r="22" fill="#e67e22"/><text x="460" y="176" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x₃</text>
+    <line x1="387" y1="123" x2="353" y2="151" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFk)"/>
+    <line x1="413" y1="123" x2="447" y2="151" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFk)"/>
+    <text x="400" y="210" text-anchor="middle" font-size="11" fill="#7f8c8d">공통 원인 x₁ 관측(회색)</text>
+    <rect x="295" y="225" width="210" height="55" fill="white" stroke="#e67e22" rx="6"/>
+    <text x="400" y="252" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">x₂ ⊥ x₃ | x₁</text>
+    <text x="400" y="272" text-anchor="middle" font-size="10" fill="#7f8c8d">공통 원인을 알면 둘은 무관</text>
+    <text x="400" y="305" text-anchor="middle" font-size="10" fill="#16a085">조건화 → 독립 생김 ✓</text>
+    <text x="400" y="325" text-anchor="middle" font-size="10" fill="#7f8c8d">예: 키↔어휘력 (← 나이)</text>
+
+    <!-- ③ Collider -->
+    <rect x="540" y="40" width="240" height="300" fill="#fdedec" stroke="#e74c3c" rx="8"/>
+    <text x="660" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">③ Collider (공통 결과)</text>
+    <circle cx="600" cy="105" r="22" fill="#3498db"/><text x="600" y="111" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x₁</text>
+    <circle cx="720" cy="105" r="22" fill="#3498db"/><text x="720" y="111" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x₂</text>
+    <circle cx="660" cy="170" r="22" fill="#95a5a6"/><text x="660" y="176" text-anchor="middle" fill="white" font-weight="bold" font-size="12">x₃</text>
+    <line x1="613" y1="123" x2="647" y2="151" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCo)"/>
+    <line x1="707" y1="123" x2="673" y2="151" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCo)"/>
+    <text x="660" y="210" text-anchor="middle" font-size="11" fill="#7f8c8d">공통 결과 x₃ 관측(회색)</text>
+    <rect x="555" y="225" width="210" height="55" fill="white" stroke="#e74c3c" rx="6"/>
+    <text x="660" y="247" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">x₁, x₂ 원래 독립</text>
+    <text x="660" y="268" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">but x₃ 주면 의존!</text>
+    <text x="660" y="305" text-anchor="middle" font-size="10" fill="#c0392b">조건화 → 독립 깨짐 ✗</text>
+    <text x="660" y="325" text-anchor="middle" font-size="10" fill="#7f8c8d">예: 우는 아기(§13)</text>
+  </svg>
+  <div class="figure-caption">세 패턴의 결정적 차이: Chain·Fork는 가운데를 관측하면 <em>독립이 생기고</em>, Collider는 가운데(결과)를 관측하면 <em>독립이 깨진다</em>. 회색 노드 = 관측(조건화)된 변수.</div>
+</div>
+
+<table>
+  <tr><th>패턴</th><th>구조</th><th>가운데를 관측하면</th><th>조건부 독립</th><th>가운데가 하는 일</th></tr>
+  <tr><td><strong>① Chain (직렬)</strong></td><td>x₁ → x₂ → x₃</td><td>독립 <strong>생김</strong></td><td>x₁ ⊥ x₃ | x₂</td><td>정보 통로 (막힘)</td></tr>
+  <tr><td><strong>② Fork (공통 원인)</strong></td><td>x₂ ← x₁ → x₃</td><td>독립 <strong>생김</strong></td><td>x₂ ⊥ x₃ | x₁</td><td>공통 원인 (설명됨)</td></tr>
+  <tr><td><strong>③ Collider (공통 결과)</strong></td><td>x₁ → x₃ ← x₂</td><td>독립 <strong>깨짐</strong></td><td>x₁ ⊥ x₂ (조건 X), 의존 | x₃</td><td>공통 결과 (열림)</td></tr>
+</table>
+
+<div class="key">
+세 패턴 모두에서 "조건화하는 노드"가 핵심이다. Chain·Fork는 가운데를 관측하면 양옆이 <strong>독립</strong>해지고, Collider는 가운데(공통 결과)를 관측하면 양옆이 <strong>의존</strong>하게 된다 — 방향이 반대다.
+</div>
+
+<div class="warning">
+Collider는 직관에 반한다. "관측하면 독립" 이라는 Chain·Fork의 패턴을 Collider에 그대로 적용하면 <strong>정반대로 틀린다</strong>. Collider는 공통 결과를 관측할수록 원인들이 <em>얽힌다</em>. 시험 단골 함정.
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Collider 직관 — "우는 아기" 예시 (Explaining Away) <span class="timestamp">45:57</span></h2>
+
+<p>Collider가 왜 "관측하면 의존"인지, 교수님은 본인의 두 살배기 딸 이야기로 설명한다. 아기가 우는 데는 이유가 있다 — 배고프거나, 기저귀가 불편하거나. 이 두 원인은 평소엔 서로 무관하다. 그런데 "운다"는 공통 결과를 관측하면 둘 사이에 관계가 생긴다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[45:57 ~ 46:28]</span>
+  <div class="english">"An example to explain the third pattern. So I have a two-year-old daughter, and if my daughter is crying, there will be some reason. The reason might be: if she is hungry she would cry, or if she has some diaper problem she would cry. Those causes are usually independent of each other — there's no dependency between those causes, right? But if she is crying, and if I know that she is hungry, then the probability for the other parent cause will be decreased."</div>
+  <div class="korean">"세 번째 패턴을 설명할 예시예요. 저한테 두 살짜리 딸이 있는데, 딸이 울면 뭔가 이유가 있어요. 이유는 — 배가 고파서 울거나, 기저귀가 불편해서 울거나죠. 이 원인들은 보통 서로 독립이에요 — 두 원인 사이엔 의존성이 없죠, 맞죠? 그런데 만약 아기가 울고 있고, 내가 '얘가 배고프구나'를 알게 되면, 다른 원인(기저귀)일 확률은 내려가요."</div>
+  <span class="interpret">💬 풀어쓰면: 이게 그 유명한 <strong>"explaining away(설명해 버리기)"</strong>다. "울음"이라는 결과를 이미 관측한 상태에서, 한 원인(배고픔)이 확인되면 그게 울음을 '설명해 버려서' 다른 원인(기저귀)의 확률이 떨어진다. 두 원인이 음(−)의 관계로 얽힌 것.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: "우는 아기" Collider — 울음을 관측하면 배고픔↔기저귀가 얽힌다</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrBaby" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <!-- 왼쪽: 관측 전 -->
+    <text x="200" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">울음을 보기 전: 두 원인 독립</text>
+    <rect x="40" y="55" width="140" height="50" fill="#3498db" rx="8"/><text x="110" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">배고픔</text>
+    <rect x="240" y="55" width="140" height="50" fill="#3498db" rx="8"/><text x="310" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">기저귀 불편</text>
+    <rect x="140" y="180" width="140" height="50" fill="#ecf0f1" stroke="#7f8c8d" stroke-dasharray="4,3" rx="8"/><text x="210" y="210" text-anchor="middle" fill="#7f8c8d" font-weight="bold" font-size="13">울음 (미관측)</text>
+    <line x1="120" y1="107" x2="185" y2="176" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBaby)"/>
+    <line x1="300" y1="107" x2="235" y2="176" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBaby)"/>
+    <text x="210" y="135" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">배고픔 ⊥ 기저귀</text>
+    <text x="210" y="262" text-anchor="middle" font-size="11" fill="#7f8c8d">서로 상관없는 사건</text>
+
+    <!-- 오른쪽: 관측 후 -->
+    <text x="600" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">울음을 본 뒤: 두 원인 의존</text>
+    <rect x="440" y="55" width="140" height="50" fill="#3498db" rx="8"/><text x="510" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">배고픔 ↑</text>
+    <rect x="640" y="55" width="140" height="50" fill="#e74c3c" rx="8"/><text x="710" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="13">기저귀 ↓</text>
+    <rect x="540" y="180" width="140" height="50" fill="#f39c12" rx="8"/><text x="610" y="203" text-anchor="middle" fill="white" font-weight="bold" font-size="13">울음 (관측!)</text>
+    <text x="610" y="222" text-anchor="middle" fill="#fff8e1" font-size="10">+ 배고픔 확인</text>
+    <line x1="520" y1="107" x2="585" y2="176" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBaby)"/>
+    <line x1="700" y1="107" x2="635" y2="176" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBaby)"/>
+    <path d="M 580 80 Q 610 40 640 80" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrBaby)"/>
+    <text x="610" y="125" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">한쪽 ↑ → 다른쪽 ↓</text>
+    <text x="610" y="262" text-anchor="middle" font-size="11" fill="#c0392b">"배고픔이 울음을 설명" → 기저귀 확률 ↓</text>
+    <text x="610" y="282" text-anchor="middle" font-size="10" fill="#7f8c8d" font-style="italic">explaining away</text>
+  </svg>
+  <div class="figure-caption">공통 결과(울음)를 관측하면 독립이던 두 원인이 음의 관계로 얽힌다. 한 원인이 확인되면 다른 원인의 확률이 내려가는 것 — <em>explaining away</em>.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[47:22 ~ 48:35]</span>
+  <div class="korean">"무슨 [아기]가 울 때는 항상 이유가 뭔가 있어요. 이유 없이 울지는 않거든요. 근데 이제 이유를 내가 뭔지 알면, 다른 애들(원인)은 이유가 아닌 걸 알잖아요. '기저귀보다 아픈 거다'라고 알게 되면 — 원래는 배고프고 아프고 하는 건 서로 상관이 없는 사건인데, 만약에 얘(울음)가 관측이 되면 얘네들 셋 사이에 관계가 생겨요. 얘(울음)가 관측되면, 한 원인이 올라가면 다른 원인이 떨어지는 거고, 또 올라가면 떨어지는 거죠. 서로 관련이 생기는 거예요. 그래서 원래는 두 개가 서로 관련이 없는데, 얘(공통 결과)가 관찰이 되면 관련이 생기는 거예요. 오케이? Every large graph can be decomposed with those three small parts."</div>
+  <span class="interpret">💬 풀어쓰면: 한국어로 collider의 핵심을 다시 못 박는다 — "원래 무관하던 원인들이, 공통 결과를 관측하면 얽힌다." 그리고 곧바로 "모든 큰 그래프는 이 세 작은 패턴으로 분해된다"며 §14로 넘어간다.</span>
+</div>
+
+<div class="example">
+일상의 또 다른 collider: <strong>"재능"과 "노력"</strong>은 보통 무관하다. 그런데 "합격한 사람들"만 모아 놓고(공통 결과 관측) 보면, 재능이 적은 합격자는 노력이 많고 재능이 많은 합격자는 노력이 적은 <em>음의 상관</em>이 관측된다 — 합격이라는 결과가 둘을 얽었기 때문. 실제로는 인과가 없는데 데이터에서 상관이 보이는 흔한 착시(선택 편향)의 정체가 collider다.
+</div>
+
+<div class="key">
+Collider의 한 줄: <strong>공통 결과를 관측하면, 원래 독립이던 원인들이 의존하게 된다(explaining away).</strong> "우는 아기" — 배고픔과 기저귀는 무관하지만, 울음을 보고 배고픔을 확인하면 기저귀 확률이 떨어진다.
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. D-separation으로 큰 그래프 분해 → 강력하고 단순한 규칙 <span class="timestamp">48:35</span></h2>
+
+<p>세 패턴이 강력한 이유는, 아무리 복잡한 그래프도 결국 이 세 조각의 조합이기 때문이다. 그래서 그래프 전체에서 조건부 독립을 읽어내, 결합분포를 아주 작은 확률들의 곱으로 분해하는 <strong>단순한 규칙</strong>이 나온다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[48:35 ~ 48:51]</span>
+  <div class="english">"Every large graph can be decomposed with those three small parts. We now know that three different conditional independences can be observed from some directed graph."</div>
+  <div class="korean">"모든 큰 그래프는 그 세 작은 조각으로 분해할 수 있어요. 이제 우리는 방향성 그래프에서 세 가지 서로 다른 조건부 독립을 읽어낼 수 있다는 걸 알아요."</div>
+  <span class="interpret">💬 풀어쓰면: Chain·Fork·Collider 세 패턴이 그래프 해석의 '원자'다. 어떤 거대한 네트워크도 이 셋으로 분해해 독립 구조를 전부 파악할 수 있다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: 큰 그래프를 세 패턴으로 읽기 — 곳곳에 Chain·Fork·Collider</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrBig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <!-- nodes -->
+    <circle cx="120" cy="70" r="24" fill="#3498db"/><text x="120" y="76" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₁</text>
+    <circle cx="320" cy="70" r="24" fill="#3498db"/><text x="320" y="76" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₃</text>
+    <circle cx="220" cy="160" r="24" fill="#e67e22"/><text x="220" y="166" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₂</text>
+    <circle cx="120" cy="250" r="24" fill="#16a085"/><text x="120" y="256" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₄</text>
+    <circle cx="320" cy="250" r="24" fill="#16a085"/><text x="320" y="256" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₅</text>
+    <circle cx="520" cy="160" r="24" fill="#9b59b6"/><text x="520" y="166" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₆</text>
+    <!-- edges -->
+    <line x1="138" y1="88" x2="202" y2="142" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBig)"/>
+    <line x1="302" y1="88" x2="238" y2="142" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBig)"/>
+    <line x1="205" y1="180" x2="135" y2="232" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBig)"/>
+    <line x1="235" y1="180" x2="305" y2="232" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBig)"/>
+    <line x1="140" y1="240" x2="500" y2="173" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrBig)"/>
+    <line x1="340" y1="237" x2="503" y2="173" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arrBig)"/>
+
+    <!-- annotations -->
+    <rect x="580" y="55" width="200" height="44" fill="#fef9e7" stroke="#e67e22" rx="5"/>
+    <text x="590" y="73" font-size="11" fill="#b8860b" font-weight="bold">x₁→x₂←x₃ : Collider</text>
+    <text x="590" y="91" font-size="10" fill="#7f8c8d">x₂ 관측 시 x₁,x₃ 얽힘</text>
+    <rect x="580" y="140" width="200" height="44" fill="#eef5fb" stroke="#3498db" rx="5"/>
+    <text x="590" y="158" font-size="11" fill="#2980b9" font-weight="bold">x₄←x₂→x₅ : Fork</text>
+    <text x="590" y="176" font-size="10" fill="#7f8c8d">x₂ 관측 시 x₄⊥x₅</text>
+    <rect x="580" y="225" width="200" height="44" fill="#eafaf1" stroke="#16a085" rx="5"/>
+    <text x="590" y="243" font-size="11" fill="#138d75" font-weight="bold">x₄→x₆←x₅ : Collider</text>
+    <text x="590" y="261" font-size="10" fill="#7f8c8d">x₆ 관측 시 x₄,x₅ 얽힘</text>
+
+    <text x="350" y="305" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">한 그래프 안에 세 패턴이 동시에 — 각 노드를 부모로 조건화하면 분해 완료.</text>
+  </svg>
+  <div class="figure-caption">복잡한 그래프도 부분부분이 Chain·Fork·Collider다. 세 패턴의 독립 규칙으로 전체 조건부 독립을 읽고, 노드마다 부모로 조건화해 분해한다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[50:16 ~ 50:54]</span>
+  <div class="english">"Based on the [D-]separation or conditional independencies included in the directed graph, we can derive this very powerful, very simple rule to decompose the joint distribution into very small probabilities."</div>
+  <div class="korean">"방향성 그래프에 들어 있는 D-separation(조건부 독립)에 근거하면, joint 분포를 아주 작은 확률들로 분해하는 — 아주 강력하면서도 아주 단순한 규칙을 끌어낼 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: "powerful + simple"이 핵심 형용사다. 강력한 이유는 거대한 분포를 다룰 수 있어서, 단순한 이유는 규칙이 "부모로 조건화"한 줄이라서. 이 둘을 동시에 잡는 게 그래프 모델의 매력.</span>
+</div>
+
+<div class="key">
+모든 큰 그래프 = Chain·Fork·Collider의 조합. 그래프의 조건부 독립을 D-separation으로 읽어, <code>p(x) = ∏ᵢ p(xᵢ|pa(xᵢ))</code> 라는 <strong>강력하고 단순한</strong> 분해를 얻는다.
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. 분해의 이점 — 파라미터 절감 + Gaussian이면 조건부도 Gaussian <span class="timestamp">50:54</span></h2>
+
+<p>이제 §11에서 던진 숙제를 회수할 차례다 — "왜 분해하면 좋은가?" 답은 처음부터 일관됐다: <strong>파라미터가 줄어든다</strong>. 게다가 결합분포를 Gaussian으로 가정하면, 분해된 주변·조건부 분포가 <em>전부 다시 Gaussian</em>이라 추정이 깔끔하게 닫힌다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[50:54]</span>
+  <div class="english">"Okay, so now we know that we can decompose the joint distribution into smaller [pieces]. And why should we decompose this into the second one? Is there any advantage of decomposing the complex joint distribution into multiple conditional or marginal distributions? ...We can reduce the number of parameters — and can you count the number of parameters for the second one?"</div>
+  <div class="korean">"자, 이제 joint 분포를 더 작은 것들로 분해할 수 있다는 걸 알았어요. 그런데 왜 굳이 이 두 번째 형태로 분해해야 할까요? 복잡한 joint를 여러 조건부·주변 분포로 분해하면 이점이 있을까요? ...파라미터 수를 줄일 수 있어요 — 두 번째 형태의 파라미터 수를 한번 세어 볼래요?"</div>
+  <span class="interpret">💬 풀어쓰면: §11에서 "수업 끝날 때 얘기할게요"라던 그 질문의 답. 분해의 보상은 파라미터 절감이다. 통짜 Σ의 O(D²) 대신, 각 노드가 자기 부모(보통 소수)에만 의존하니 합이 훨씬 작다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[52:10]</span>
+  <div class="korean">"그래서 결론을 얻었어요 — 이거를 왜 나눠야 하는가? [답: 파라미터를 줄이려고.]"</div>
+  <span class="interpret">💬 풀어쓰면: 강의 내내 미뤄 둔 "왜?"에 대한 한 줄 결론. 분해의 목적은 처음부터 끝까지 파라미터 절감이었다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[52:56 ~ 53:17]</span>
+  <div class="english">"So for the general case to estimate the joint [distribution] — and once again my model is the Gaussian distribution — it is also the Gaussian distribution, right? x3 will be another Gaussian, because we know that if the joint is Gaussian, the marginal will also be Gaussian and the conditional will also be Gaussian. So every component will follow the Gaussian distribution. Okay, so that is good — another advantage of using the Gaussian distribution."</div>
+  <div class="korean">"일반적인 경우에 joint를 추정하는데 — 다시, 내 모델이 Gaussian 분포라고 하면 — 분해된 것도 Gaussian이에요. x3도 또 다른 Gaussian이 되죠. 왜냐면 joint가 Gaussian이면 marginal도 Gaussian이고 conditional도 Gaussian이거든요. 그래서 모든 성분이 Gaussian 분포를 따라요. 이게 좋은 점이에요 — Gaussian을 쓰는 또 다른 이점이죠."</div>
+  <span class="interpret">💬 풀어쓰면: Gaussian의 '닫힘(closure)' 성질. joint가 Gaussian이면 거기서 나오는 marginal p(xᵢ)도, conditional p(xᵢ|부모)도 모두 Gaussian. 그래서 각 항을 또 μ·Σ로만 표현할 수 있어 추정이 일관되게 굴러간다.</span>
+</div>
+
+<table>
+  <tr><th>성질</th><th>가정 없는 full Gaussian</th><th>그래프 분해 후</th></tr>
+  <tr><td>형태</td><td>p(x) = 𝒩(μ, Σ) 한 덩어리</td><td>∏ᵢ 𝒩(xᵢ | 부모) — 작은 Gaussian들의 곱</td></tr>
+  <tr><td>Σ 파라미터</td><td>D(D+1)/2 (≈ D²/2)</td><td>각 노드의 (부모 수)에만 의존 → 훨씬 작음</td></tr>
+  <tr><td>각 항의 분포</td><td>—</td><td>marginal·conditional 모두 Gaussian (닫힘)</td></tr>
+  <tr><td>정당성</td><td>—</td><td>인과 그래프의 조건부 독립(D-separation)</td></tr>
+</table>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 분해 전후 파라미터 — 통짜 Σ(O(D²)) vs 그래프 분해(부모 수에 비례)</div>
+  <svg viewBox="0 0 800 250">
+    <!-- before bar -->
+    <text x="180" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">분해 전 (full Σ)</text>
+    <rect x="60" y="55" width="240" height="60" fill="#e74c3c" rx="6"/>
+    <text x="180" y="80" text-anchor="middle" fill="white" font-weight="bold" font-size="14">≈ D² / 2 개</text>
+    <text x="180" y="100" text-anchor="middle" fill="#fdedec" font-size="11">모든 변수쌍의 공분산</text>
+    <text x="180" y="140" text-anchor="middle" font-size="11" fill="#c0392b">D=100 → 5,050 / D=10⁴ → 5천만</text>
+
+    <text x="600" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">분해 후 (그래프)</text>
+    <rect x="500" y="80" width="60" height="35" fill="#16a085" rx="4"/>
+    <rect x="565" y="90" width="50" height="25" fill="#16a085" rx="4"/>
+    <rect x="620" y="85" width="55" height="30" fill="#16a085" rx="4"/>
+    <rect x="680" y="95" width="45" height="20" fill="#16a085" rx="4"/>
+    <text x="600" y="140" text-anchor="middle" font-size="11" fill="#138d75">노드별 작은 Gaussian의 합 (부모 수에 비례)</text>
+    <text x="600" y="160" text-anchor="middle" font-size="11" fill="#7f8c8d">부모가 적은 sparse 그래프일수록 급감</text>
+
+    <text x="400" y="205" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">"왜 분해하나?" 의 답 — 같은 분포를 표현하는데 추정할 숫자가 훨씬 적다.</text>
+    <text x="400" y="227" text-anchor="middle" font-size="11" fill="#7f8c8d">단, 그래프가 sparse(부모가 적음)할수록 이득이 크다 — 그래서 좋은 사전 지식이 중요.</text>
+  </svg>
+  <div class="figure-caption">분해의 보상은 파라미터 수. 통짜 Σ는 O(D²)지만, 그래프 분해는 각 노드의 부모 수에만 비례한다. 부모가 적은 그래프(sparse)일수록 절감이 크다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[57:07]</span>
+  <div class="english">"For the blue part we don't need to estimate those parameters. Based on the conditional independencies from the directed graph... as a result, for the Σ part — the blue part — we don't need to estimate it, so we can reduce the number of parameters."</div>
+  <div class="korean">"파란 부분은 그 파라미터들을 추정할 필요가 없어요. 방향성 그래프에서 나온 조건부 독립 덕분에... 결과적으로 Σ에서 파란 부분은 추정 안 해도 되고, 그래서 파라미터 수를 줄일 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: §5의 "빨간 블록 = 0"과 같은 정신. 그래프가 말해 주는 조건부 독립 덕에 Σ의 어떤 칸(파란 부분)은 추정 대상에서 빠진다. 그래프 구조가 곧 "추정 안 해도 되는 칸"의 지도.</span>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 조건부 Gaussian의 평균·공분산 공식 (closure 성질) <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>결합분포가 Gaussian일 때, 변수를 두 묶음 a, b로 나누면 조건부 p(x_a | x_b)도 Gaussian이고 그 평균·공분산은 닫힌 형태로 계산된다. 결합을</p>
+    <div class="formula-block">
+      [x_a ; x_b] ~ 𝒩( [μₐ ; μᵦ] ,&nbsp; [[Σₐₐ, Σₐᵦ];[Σᵦₐ, Σᵦᵦ]] )
+    </div>
+    <p>로 쓰면,</p>
+    <div class="formula-block">
+      x_a | x_b ~ 𝒩( μₐ + Σₐᵦ Σᵦᵦ⁻¹ (x_b − μᵦ) ,&nbsp; Σₐₐ − Σₐᵦ Σᵦᵦ⁻¹ Σᵦₐ )
+    </div>
+    <p>즉 조건부 평균은 x_b의 값에 선형으로 끌려가고(Σₐᵦ Σᵦᵦ⁻¹), 조건부 공분산은 원래보다 줄어든다(− Σₐᵦ Σᵦᵦ⁻¹ Σᵦₐ). 이 공식이 있어, 그래프의 각 항 p(xᵢ | 부모)를 계산하려면 <strong>해당 변수와 부모에 걸리는 Σ의 부분 블록만</strong> 알면 된다 — §16의 "어떤 σ를 알아야 하나"가 바로 이 이야기다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="key">
+"왜 분해하나?"의 최종 답: <strong>파라미터가 준다.</strong> 게다가 joint가 Gaussian이면 분해된 주변·조건부도 모두 Gaussian(닫힘)이라, 각 항을 작은 μ·Σ로 일관되게 추정할 수 있다.
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. 종합 예제 — 6노드 그래프 분해 & 조건부 Gaussian 파라미터 <span class="timestamp">1:04:21</span></h2>
+
+<p>강의 끝부분, 교수님은 6개 노드짜리 그래프를 숙제 겸 예제로 던지고 직접 풀어 보인다. ① 그래프 → 분해 공식 → ② 각 항(조건부 Gaussian)을 추정하려면 Σ의 어떤 블록을 알아야 하는지까지 — 오늘 배운 전부가 한 흐름으로 모인다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[58:22 ~ 59:31]</span>
+  <div class="english">"I'll give you another example. How about this graph, as a takeaway message or as homework? Please think about this. ...Do you need more explanation to solve this decomposition? ...I will give you three minutes."</div>
+  <div class="korean">"또 다른 예제를 줄게요. 이 그래프는 어때요, 핵심 메시지 겸 숙제로요? 한번 생각해 보세요. ...이 분해를 풀려면 설명이 더 필요해요? ...3분 줄게요."</div>
+  <span class="interpret">💬 풀어쓰면: 학생에게 직접 그래프를 분해해 보게 하는 능동 학습. "별로 안 어렵죠?"라는 교수님 멘트대로, 규칙(부모로 조건화)만 알면 기계적으로 풀린다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:04:21 ~ 1:05:04]</span>
+  <div class="english">"Let's make the joint distribution. Any combination can be considered using the Bayes rule or chain rule — but using this directed graph we know the very simple decomposition rule. So just think about each node with its parent node. The first node will be p(x1) — there's no parent. For the second node p(x2), there's one parent node. And for x3, x1 is a parent node; x4 and x5...; and one critical node will be x6, because there are two parent nodes which are x4 and x5."</div>
+  <div class="korean">"Joint 분포를 만들어 봅시다. Bayes rule이나 chain rule로 어떤 조합이든 가능하지만 — 이 방향성 그래프를 쓰면 아주 단순한 분해 규칙을 알죠. 각 노드를 자기 부모 노드와 함께 생각하면 돼요. 첫 노드는 p(x1) — 부모가 없어요. 두 번째 노드 p(x2)는 부모가 하나 있고요. x3은 x1이 부모, x4와 x5는...; 그리고 핵심 노드 하나가 x6인데, 부모가 둘 — x4와 x5 — 이거든요."</div>
+  <span class="interpret">💬 풀어쓰면: 노드를 위상 순서대로 훑으며 "부모로 조건화"를 적용. x6은 부모가 둘(x4, x5)인 collider라 p(x6 | x4, x5)가 된다 — 그래서 "critical(주의할) 노드".</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 6노드 종합 예제 — 그래프에서 분해 공식 뽑기 (대표 재구성)</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrSix" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <!-- graph nodes -->
+    <circle cx="120" cy="70" r="26" fill="#3498db"/><text x="120" y="76" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₁</text>
+    <circle cx="300" cy="70" r="26" fill="#3498db"/><text x="300" y="76" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₂</text>
+    <circle cx="120" cy="180" r="26" fill="#e67e22"/><text x="120" y="186" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₃</text>
+    <circle cx="300" cy="180" r="26" fill="#e67e22"/><text x="300" y="186" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₄</text>
+    <circle cx="120" cy="300" r="26" fill="#16a085"/><text x="120" y="306" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₅</text>
+    <circle cx="300" cy="300" r="26" fill="#9b59b6"/><text x="300" y="306" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₆</text>
+    <!-- edges: x1->x3, x2->x4, x1->x2? keep: x1->x3, x3->x5, x2->x4, x4->x6, x5->x6 -->
+    <line x1="146" y1="70" x2="274" y2="70" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSix)"/>
+    <line x1="120" y1="96" x2="120" y2="154" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSix)"/>
+    <line x1="300" y1="96" x2="300" y2="154" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSix)"/>
+    <line x1="120" y1="206" x2="120" y2="274" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSix)"/>
+    <line x1="143" y1="294" x2="277" y2="294" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSix)"/>
+    <line x1="300" y1="206" x2="300" y2="274" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSix)"/>
+
+    <!-- decomposition panel -->
+    <rect x="400" y="40" width="380" height="120" fill="#eef5fb" stroke="#3498db" rx="6"/>
+    <text x="415" y="62" font-size="11" fill="#2c3e50"><tspan font-weight="bold">x₁:</tspan> 부모 없음 → p(x₁)</text>
+    <text x="415" y="82" font-size="11" fill="#2c3e50"><tspan font-weight="bold">x₂:</tspan> 부모 {x₁} → p(x₂|x₁)</text>
+    <text x="415" y="102" font-size="11" fill="#2c3e50"><tspan font-weight="bold">x₃:</tspan> 부모 {x₁} → p(x₃|x₁)</text>
+    <text x="415" y="122" font-size="11" fill="#2c3e50"><tspan font-weight="bold">x₄:</tspan> 부모 {x₂} → p(x₄|x₂)</text>
+    <text x="415" y="142" font-size="11" fill="#2c3e50"><tspan font-weight="bold">x₅:</tspan> 부모 {x₃} → p(x₅|x₃)</text>
+
+    <rect x="400" y="170" width="380" height="40" fill="#fef9e7" stroke="#e67e22" rx="6"/>
+    <text x="590" y="195" text-anchor="middle" font-size="12" fill="#b8860b" font-weight="bold">x₆: 부모 {x₄, x₅} → p(x₆ | x₄, x₅)  ← collider</text>
+
+    <rect x="400" y="225" width="380" height="115" fill="#16a085" rx="6"/>
+    <text x="590" y="252" text-anchor="middle" fill="white" font-size="12" font-weight="bold">p(x) =</text>
+    <text x="590" y="278" text-anchor="middle" fill="white" font-family="SF Mono, monospace" font-size="12">p(x₁) p(x₂|x₁) p(x₃|x₁)</text>
+    <text x="590" y="300" text-anchor="middle" fill="white" font-family="SF Mono, monospace" font-size="12">p(x₄|x₂) p(x₅|x₃) p(x₆|x₄,x₅)</text>
+    <text x="590" y="324" text-anchor="middle" fill="#d1f2eb" font-size="10">통짜 p(x₁..x₆) 대신 6개의 작은 (조건부) 분포로</text>
+  </svg>
+  <div class="figure-caption">노드를 부모로 조건화해 분해한 결과(대표 재구성). 통짜 6변수 결합분포가 6개의 작은 조건부/주변 분포의 곱이 된다. x₆은 부모가 둘인 collider.</div>
+</div>
+
+<div class="warning">
+위 그래프 위상은 ASR(자동 음성 인식)로는 정확히 복원되지 않아 <strong>대표 예시로 재구성</strong>한 것이다. 핵심은 토폴로지 자체가 아니라 규칙 — "각 노드를 부모로 조건화, 부모 둘이면 조건 둘(collider)". 실제 시험 그래프가 다르면 같은 규칙을 그 그래프에 적용하면 된다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:05:51 ~ 1:06:38]</span>
+  <div class="english">"After decomposing the joint into smaller ones, the components are very simple [Gaussian] distributions, right? So another assumption is that the joint distribution will follow the Gaussian model — and if we have a Gaussian joint, then every component will also follow the Gaussian. So the first marginal also follows the Gaussian distribution, and as it is a univariate Gaussian distribution there will be [just μ and σ² to estimate]."</div>
+  <div class="korean">"joint를 더 작은 것들로 분해한 뒤엔, 그 성분들이 아주 단순한 [Gaussian] 분포예요. 또 하나의 가정은 joint 분포가 Gaussian 모델을 따른다는 거고요 — joint가 Gaussian이면 모든 성분도 Gaussian을 따라요. 그래서 첫 marginal도 Gaussian이고, 그게 1변량(univariate) Gaussian이면 [추정할 건 μ와 σ²뿐이에요]."</div>
+  <span class="interpret">💬 풀어쓰면: 분해 + Gaussian 가정의 결합. 부모 없는 노드 p(x₁)은 1변량 Gaussian이라 μ₁, σ₁² 둘만 추정. 부모 있는 항은 조건부 Gaussian이라 §15 토글의 공식으로 계산된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:06:38 ~ 1:08:22]</span>
+  <div class="english">"By virtue of the Gaussian distribution's characteristics, we already know the equations to calculate the conditional mean and conditional covariance/variance. So we know this rule. To apply the rule we should know about μ2, σ1, σ12, σ22 — the first small triangular parts related to X1 and X2. ...For the second conditional distribution I should know those three values; for the third one the same rule applies."</div>
+  <div class="korean">"Gaussian 분포의 특성 덕분에, 조건부 평균과 조건부 공분산/분산을 계산하는 식을 우리는 이미 알고 있어요. 그 규칙을 적용하려면 μ2, σ1, σ12, σ22 — X1과 X2에 관련된 작은 삼각형 부분(Σ의 부분 블록)을 알아야 해요. ...두 번째 조건부 분포엔 그 세 값이 필요하고, 세 번째에도 같은 규칙이 적용돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 각 조건부 항 p(xᵢ|부모)를 계산하려면 Σ 전체가 아니라 <strong>그 변수와 부모에 걸리는 작은 부분 블록</strong>(예: σ₁, σ₁₂, σ₂₂)만 있으면 된다. 그래프가 "필요한 σ"와 "안 필요한 σ"를 갈라 주는 셈.</span>
+</div>
+
+<div class="example">
+6노드 예제의 마지막 항 <code>p(x₆ | x₄, x₅)</code>를 조건부 Gaussian으로 계산하려면, 전체 Σ가 아니라 인덱스 {4, 5, 6}에 걸리는 부분 공분산 — σ₄₄, σ₅₅, σ₆₆, σ₄₅, σ₄₆, σ₅₆ — 만 알면 된다. 나머지(예: x₁과 x₆ 사이) 칸은 그래프상 조건부 독립이라 추정 대상에서 빠진다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:11:15 ~ 1:11:57]</span>
+  <div class="english">"We decompose the joint distribution into the second one — the reason was we applied the conditional independency, the D-separation rule, from my causal graph. And if I assume the Gaussian for the joint, then the conditional will also follow the Gaussian, and we can apply some rules to estimate the parameters. From this equation we can check which parameters to estimate, or which parameters can be ignored."</div>
+  <div class="korean">"joint를 두 번째 형태로 분해하는 이유는 — 내 인과 그래프에서 나온 조건부 독립, 즉 D-separation 규칙을 적용했기 때문이에요. 그리고 joint를 Gaussian으로 가정하면 조건부도 Gaussian을 따르고, 그러면 파라미터를 추정할 규칙을 적용할 수 있어요. 이 식에서 어떤 파라미터를 추정해야 하는지, 또는 어떤 파라미터를 무시해도 되는지 확인할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의 전체를 한 호흡으로 묶는 마무리 — ① 인과 그래프 → ② D-separation으로 조건부 독립 → ③ chain rule 분해 → ④ Gaussian 가정으로 각 항을 닫힌 형태로 추정 → ⑤ "추정할 σ"와 "무시할 σ"를 식에서 직접 읽어낸다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[1:11:57 (마무리)]</span>
+  <div class="english">"So the main takeaway message will be: if you have some prior knowledge related to your elements/features, then — based on that — if you can draw some directed graph, then you can reduce the parameters. Okay, and see you next week."</div>
+  <div class="korean">"그래서 핵심 takeaway 메시지는 이거예요 — 여러분의 원소(피처)에 대한 사전 지식이 있으면, 그걸 바탕으로 방향성 그래프를 그릴 수 있으면, 파라미터를 줄일 수 있다. 자, 다음 주에 봐요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 한 줄. <strong>사전 지식 → 방향성 그래프 → 파라미터 절감.</strong> §1의 질문("파라미터 몇 개를 어떻게 줄이나?")에 대한 최종 답이 directed graphical model이었다.</span>
+</div>
+
+<div class="key">
+종합: 그래프 → <code>p(x)=∏p(xᵢ|pa(xᵢ))</code> 분해 → Gaussian 가정으로 각 항을 조건부 Gaussian으로 추정. 각 항엔 <strong>그 변수+부모의 부분 Σ 블록</strong>만 필요하고, 나머지는 무시 → 파라미터 절감.
+</div>
+
+<div class="quote">
+다음 강의 예고: 오늘은 그래프에서 조건부 독립을 "읽어" 분해하는 데까지 왔다. 다음 시간엔 이 조건부 독립으로 분포를 더 줄이는 방법, 그리고 무방향(undirected) 그래프 모델(Markov Random Field) 쪽으로 이어진다 ("...will be the next topic").
+</div>
+
+<h2 id="summary">📝 최종 요약 <span class="timestamp">1:11:15</span></h2>
+<p>오늘 강의는 "Gaussian 모델은 파라미터가 몇 개나 필요한가?"라는 질문에서 출발해, 그 개수를 줄이는 일반 도구인 <strong>Directed Graphical Model(Bayesian Network)</strong>까지 한 줄로 이어졌다. 핵심 줄거리를 한 장으로 정리한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 18: 오늘 강의 한 장 요약 — 파라미터 문제에서 그래프 분해까지</div>
+  <svg viewBox="0 0 800 430">
+    <defs>
+      <marker id="arrSm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <!-- 문제 -->
+    <rect x="250" y="20" width="300" height="55" fill="#e74c3c" rx="8"/>
+    <text x="400" y="44" text-anchor="middle" fill="white" font-weight="bold" font-size="14">문제: Σ는 D(D+1)/2 ≈ D²/2 개</text>
+    <text x="400" y="64" text-anchor="middle" fill="#fdedec" font-size="11">차원의 저주 + 데이터 폭증 + 과적합</text>
+    <line x1="400" y1="75" x2="400" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSm)"/>
+
+    <!-- 특수 케이스 -->
+    <rect x="80" y="105" width="300" height="70" fill="#e67e22" rx="8"/>
+    <text x="230" y="130" text-anchor="middle" fill="white" font-weight="bold" font-size="13">특수 케이스 (§4·§5)</text>
+    <text x="230" y="150" text-anchor="middle" fill="#fdebd0" font-size="11">완전 독립 → 대각 Σ (2D개)</text>
+    <text x="230" y="167" text-anchor="middle" fill="#fdebd0" font-size="11">블록 독립 → 블록 대각</text>
+
+    <rect x="420" y="105" width="300" height="70" fill="#9b59b6" rx="8"/>
+    <text x="570" y="130" text-anchor="middle" fill="white" font-weight="bold" font-size="13">일반화 (§6·§7)</text>
+    <text x="570" y="150" text-anchor="middle" fill="#f4ecf7" font-size="11">prior knowledge → inductive bias</text>
+    <text x="570" y="167" text-anchor="middle" fill="#f4ecf7" font-size="11">Directed Graphical Model (generative)</text>
+
+    <line x1="230" y1="175" x2="380" y2="205" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSm)"/>
+    <line x1="570" y1="175" x2="420" y2="205" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSm)"/>
+
+    <!-- 두 도구 -->
+    <rect x="120" y="210" width="560" height="60" fill="#16a085" rx="8"/>
+    <text x="400" y="234" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① Chain Rule 분해 (항상 참)  +  ② 인과 그래프의 조건부 독립</text>
+    <text x="400" y="256" text-anchor="middle" fill="#d1f2eb" font-size="11">p(x) = ∏ᵢ p(xᵢ | pa(xᵢ)) — 각 노드를 부모로만 조건화</text>
+    <line x1="400" y1="270" x2="400" y2="295" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSm)"/>
+
+    <!-- D-separation -->
+    <rect x="120" y="300" width="180" height="55" fill="#3498db" rx="6"/>
+    <text x="210" y="323" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Chain 직렬</text>
+    <text x="210" y="342" text-anchor="middle" fill="#eaf2f8" font-size="10">x₁⊥x₃|x₂</text>
+    <rect x="310" y="300" width="180" height="55" fill="#e67e22" rx="6"/>
+    <text x="400" y="323" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Fork 공통원인</text>
+    <text x="400" y="342" text-anchor="middle" fill="#fdebd0" font-size="10">x₂⊥x₃|x₁</text>
+    <rect x="500" y="300" width="180" height="55" fill="#c0392b" rx="6"/>
+    <text x="590" y="320" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Collider 공통결과</text>
+    <text x="590" y="338" text-anchor="middle" fill="#fadbd8" font-size="10">관측 시 의존! (explaining away)</text>
+    <text x="400" y="375" text-anchor="middle" font-size="11" fill="#7f8c8d">세 패턴(D-separation)으로 큰 그래프의 독립 구조를 전부 읽는다</text>
+
+    <!-- 결론 -->
+    <rect x="200" y="388" width="400" height="34" fill="#2c3e50" rx="8"/>
+    <text x="400" y="410" text-anchor="middle" fill="white" font-weight="bold" font-size="13">⇒ 사전 지식 → 방향성 그래프 → 파라미터 절감</text>
+  </svg>
+  <div class="figure-caption">파라미터 문제(빨강) → 특수 케이스·일반화 → 두 도구(분해+조건부 독립) → 세 패턴(D-separation) → 결론. 오늘 강의의 전체 골격.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 파라미터 절감과 Directed Graphical Model 핵심 정리</h3>
+
+  <h4>1. 오늘의 질문</h4>
+  <ul>
+    <li>Gaussian 모델 𝒩(μ, Σ)에서 추정 대상은 μ(D개)와 Σ(D×D).</li>
+    <li>Σ는 대칭이라 자유 파라미터가 <code>D(D+1)/2</code>개 — 하지만 여전히 O(D²)로 폭발한다.</li>
+    <li>핵심 질문: <strong>이 파라미터 개수를 어떻게 줄이나?</strong></li>
+  </ul>
+
+  <h4>2. 왜 줄여야 하나</h4>
+  <ul>
+    <li>차원의 저주: 100×100 이미지도 D=10⁴ → Σ ≈ 5천만 개.</li>
+    <li>파라미터↑ → 데이터 요구량↑ (정확한 배수 규칙은 없지만 보통 higher-order로).</li>
+    <li>파라미터가 너무 많으면 모델이 분포를 "학습"하지 않고 "암기"(과적합).</li>
+  </ul>
+
+  <h4>3. 특수 케이스 (독립 가정)</h4>
+  <ul>
+    <li><strong>완전 독립</strong> → Σ는 대각행렬 → 파라미터 <code>2D</code>개 (너무 강한 가정).</li>
+    <li><strong>블록 독립</strong> → Σ는 블록 대각 → 그룹 사이 공분산 0 (중간 가정).</li>
+    <li>모든 절감의 정당성은 <strong>prior knowledge(사전 지식)</strong>에서 나온다.</li>
+  </ul>
+
+  <h4>4. Directed Graphical Model (= Bayesian Network)</h4>
+  <ul>
+    <li>generative method의 하나 — 목표는 결합분포 <code>p(x)</code> 추정.</li>
+    <li>사전 지식을 <strong>인과 그래프(causal graph)</strong>로 표현 (그래프는 주어진다, given).</li>
+    <li>두 도구: <strong>① chain rule 분해(항상 참)</strong> + <strong>② 조건부 독립으로 조건 떨구기</strong>.</li>
+    <li>분해 규칙: <code>p(x) = ∏ᵢ p(xᵢ | pa(xᵢ))</code> — 각 노드를 부모로만 조건화.</li>
+  </ul>
+
+  <h4>5. 세 가지 독립 패턴 (D-separation)</h4>
+  <ul>
+    <li><strong>Chain</strong> (x₁→x₂→x₃): x₂ 관측 시 <code>x₁ ⊥ x₃ | x₂</code>.</li>
+    <li><strong>Fork</strong> (x₂←x₁→x₃): x₁ 관측 시 <code>x₂ ⊥ x₃ | x₁</code>.</li>
+    <li><strong>Collider</strong> (x₁→x₃←x₂): 평소 독립이나 <strong>x₃ 관측 시 의존</strong> — explaining away ("우는 아기": 배고픔·기저귀).</li>
+  </ul>
+
+  <h4>6. 분해의 이점 + Gaussian</h4>
+  <ul>
+    <li>분해하는 이유 = <strong>파라미터 절감</strong> (§11의 숙제에 대한 답).</li>
+    <li>joint가 Gaussian이면 marginal·conditional도 모두 Gaussian(닫힘).</li>
+    <li>각 항 <code>p(xᵢ|부모)</code>엔 그 변수+부모의 부분 Σ 블록만 필요 → 나머지는 무시.</li>
+  </ul>
+
+  <h4>7. 오늘의 한 줄 (Takeaway)</h4>
+  <ul>
+    <li><strong>사전 지식이 있으면 → 방향성 그래프를 그리고 → 파라미터를 줄인다.</strong></li>
+    <li>시험 함정: (a) 파라미터-데이터 "정확한 배수 규칙"은 없다, (b) Collider는 "관측하면 의존"으로 Chain·Fork와 반대.</li>
+  </ul>
+</div>
+
+<p style="color:#7f8c8d; font-style:italic; text-align:center; margin-top: 30px;">
+다음 강의: 조건부 독립으로 분포를 더 줄이는 방법 + 무방향 그래프 모델(Markov Random Field) →
+</p>
+
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 5_28 인공지능 | 강의자: 김은솔 교수님 | 강의일: 2026.05.28</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (Clova Note) 기반 자동 정리 노트. 교수님 직접 발언 인용 박스 50개 + 인라인 SVG 다이어그램 18종 포함.</p>
+</footer>
+
+</body>
+</html>

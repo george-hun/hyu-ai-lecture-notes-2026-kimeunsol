@@ -1,0 +1,475 @@
+﻿4/28 인공지능
+2026.04.28 화 오후 2:34 ・ 68분 18초
+조지훈
+
+
+참석자 1 00:00
+I will gly wrap that up and then we're going to go to this topic which is the K nurse never so basically so we are starting on the part 2 of our schedule right so starting today we mainly we will discuss about two topics.
+First one is the SVM a lot of much class fire and the second copy will be the probability method
+
+참석자 1 00:37
+for the final reason mainly three topics will be discussed the KM and the VM and probably method
+
+참석자 1 00:57
+this size okay so in the previous lecture before the midtime exam we discuss about the CNN algorithm convolution ET algorithm and I gave you some motivation of this algorithm.
+So the 양유컴 wanted to a image specific ET architecture because if we think about the fully connected neuralet algorithm each hiden user want to find some overall pattern right?
+So for example for the EF for example the each hidden neuron want to detect some patterns the top buttline or the bottom but line.
+
+참석자 1 01:50
+But in a real road problem usually our data set can be represented with very high dimitance space factors right?
+So for example our image data can spend 100 by 100 something like coloring something like this right?
+So if we want to do with the neural data set our folly connected mural networks should contain huge number of peters right because the input layer layer the connection depends on the number of the input vectors right
+
+참석자 1 02:27
+so if your input data is on a high deminous space then the primeters the number of prometers will be increased but at least for the image data set the small parents will be enough.
+So the semantics of the image can be detected of the composition of the small part of the text so that's the main idea of 한글로.
+So for each convolution filter or each parent or each common want to detect very small patterns
+
+참석자 1 03:12
+in the data set and the size will be reduced by applying the polling operator and again we want to detect the another slow patterns on that size and again the size will be reduced and the values or elements included in this very small patterns will be collected and another blue communic and elector will be introduced to calculate the output vector.
+So that was the structure of the algorithm and the most important point over here is
+
+참석자 1 03:49
+the kernels or the parents will be automatically trained all right so that me in this example I told you that this is a pattern or this is a tunnel and by convulsion operator we want to detect this pattern in my training minutes there right so for this reason we will calculate the inner product between this pattern or connel matrix and with the input and if this panel is included in this small region then the activation value will be very large 오케이
+
+참석자 1 04:38
+for this reservision there's no similar patterns in this reservision with this pite so the activation value is very low all right but the most important point over here this pattern is a petra ve so this will be automatically trained.
+So this is the goal of our training process of the SEN algorithm
+
+참석자 1 05:12
+this architecture. So in the convolution layers there are parameters and there's no parameters in the pulling layer right so this is just a deterministic operator so given some reason we will pick a representative value all right so there will be no tons but in the convolutional layer the filter is the pons itself and we want to train the product vendors.
+So in each convulsion layer there are palamchurs there's no plymchurs in the pooling layer
+
+참석자 1 05:51
+and as that is the fully connective middletook there will be the fully connection between those two layers.
+And so what is the loose function in the final in the top of our mutillect algorithm of course anthropy can be applied to define our lost function for the SEN algorithm so we are ready to train our design our training process.
+So similar to the folly connected with urlatal color
+
+참석자 1 06:34
+the pattern or the conno will be applied.
+So this feat format will be calculated and pulling and calculate faturep also again the calculating and FL so this is similar to the whole process of the fully connected meter network and at the top layer we can calculate the lost because each nodes represent the sigmoid functions sigmoid units so the term will represent the probability of being
+
+참석자 1 07:08
+the class label. So by comparing the loaded venues between the granders label we can define the loads at the top layer and we can apply the back propagation out mod to train our parameters which are included in the convolutional layers.
+
+참석자 1 07:32
+So this is the most interesting characteristics of the CNN algorithm where folly connected neurolectric problem.
+So in the previous our example to recognize the elf classes we visualize some palameters wave palameters for beingoler right so we introduce the two hidden neurons for the first hidden layer and as the size of the input vector is 64 so there will be 64 dimensional weight factor.
+And after training this neulectal algorithm the weight vector can be visualized and we
+
+참석자 1 08:23
+knew that our training motor want to protect those two parents right because by combining those two pairs you can recognize the label for the and the most interesting point over here is those two parents are automatically traded.
+We just trained our Model to minimize the first centropy or the MS means pure function right so we just solved the optimization problem to minimize the error function error value right so by optimizing our pitors to achieve the minimum most value
+
+참석자 1 09:12
+our 방구등 automatically detects two pairs.
+So that is the most interesting point of the muletal covered.
+So the traditional models of the pattern recombination so before the 20 10 or so around the eighty and 90 usually the motion learning architecture want to design some features so we call those kind of features as the handcrafted feature.
+So for example we detected some Gaussian function we designed some Gaussian function to detect the edge
+
+참석자 1 10:00
+with some Gausion function we can detect the add information so we should design some functions to detect some kind of the features.
+So after detecting some features we combine this information to get the class label of this input image.
+But in a dmloning or the neuraleto ER we don't need to design those kind of defeatures or ban functions.
+We can automatically detect some patterns by just optimizing the training loads which is the MSC loads or the percent.
+
+참석자 1 10:39
+So we call those kind of the paradigm end to end the learning because we don't need to design the the middle step we just design the input and output which is the loose function.
+So that's the meaning of the end to ends.
+We just need to define the input and output use function and those inner process will be automatically trained which means the features will be automatically trained.
+We don't need to design the exact perform of the function to detect some information on the image filters.
+
+참석자 1 11:18
+So this might be the very important points of the neural network algorithm
+
+참석자 1 12:12
+maybe two or three three students Okay so this is the Karist neighborhood algorithm is the one of the simplest.
+
+참석자 1 12:31
+I will explain about why this very simple algorithm is very powerful in terms of the base ever.
+So I think you know two two weeks later I will explain about the base error which is the optimal error or the optimal classifier of the neuralt 머신러닝.
+알거든
+
+참석자 1 13:03
+is the most popular algorithm the most timer algorithm if we can collect the infinite number of data set rather than the motion neuroletic algorithm or the ED.
+
+참석자 1 13:24
+So the method the KM method is extremely intriging.
+So I think with this very simple one figure you can understand the mechanism of the canon algorithm.
+So main idea of the can classification or the canon igorithm is to classify a new instance.
+So here we have a new termister but this is the same with the data points test data ports.
+So if my test data points is represented with this custom mark So if my test data points is over here
+
+참석자 1 14:02
+and how can I assign the class label for this unseen new data Folks you can expect the results with this figure for the test data points I will find the nearest neighborhood It is for this question mark this blue dot will be the nearest neighborhood and I will give you the same class label of my class near neighborhood to my Unsa.
+This makes sense this is the main idea the whole
+
+참석자 1 15:11
+this is a new quorry point and look at the new data points and this is this do that and assign the same label and in this example maybe we are so weak.
+So the final classification igorism it says the socle or spare so the son label of the xon will be this
+
+참석자 1 15:50
+second cording point which is the X2 The quest label for the X2 will be the
+
+참석자 1 16:07
+plus labels for the extra three will be correctly assigned predicted with the nearest neighborhood information OK how about this example?
+So instead of relying on just one neighborhood we can consider multiple neighbors too right So as you can see here in the previous slides if I
+
+참석자 1 16:50
+the prediction will be something like the Eder right so you might think about we should consider more multiple neighborhoods.
+So for example in this slice I'd want to find these three years neighbor group based on for my party points and examine the class label of my neighborhoods and think about the merger.
+So as there are three blue dots so the chorry points the class label of this corry point will be also the blue dots right
+
+참석자 1 17:51
+you can assign the correct class label using the three near neighborhood information okay so that is the this is about the career KN analysis that is the main idea whole idea for the King analy.
+So I can formalize this process with this very simple one slide because this is a very simple idea simple algorithm in an algorithm okay so the setting is we are given training data x at labels y
+
+참석자 1 18:32
+because we assume the pification problem we can solve we can apply the King algorithm to solve the regression algorithm.
+But in this slize I just want to assume a very simple situation which is classification 알고든 So we assume that our data set consists of this pair and x is the input feature so x might be the in the high d dimensional space and why is just a scalar value to represent president So this is our setting training data set and that is only one assumption and the process
+
+참석자 1 19:15
+is the 알gorithm is for a new data point qube we have to find the nearest neighborhood data place.
+So if you decided to find the three nears neighbors they have good nears neighbors and the number of training points if you have the number of data N number of data points and the number will be n and this V will be enumerated for the end times and we have to compute the distance between the current points and our ding points 오케이 and after computing the distance we hold training data points
+
+참석자 1 20:00
+we will find the three nears neighbors and check the class labels.
+And
+
+참석자 1 20:23
+and in the previous lectures I told you that to solve the problem with the marchinearning lorid든 we have to design some components.
+So first of all we should define our task and in this problem we assume the binary classification problem.
+So we define the task and we should collect the data and in this slice the data set is also defined.
+And another part was defining the training rules right where the performance measure
+
+참석자 1 21:00
+What is the performance measure for the caling algorithm?
+What is the loose function of the Calan algorithm?
+Do you have any idea? So one parts are missing You should design the three parts right Did you find your motion Lonning 알든 define your task define your data and select the data set right and define your performance measule or the training objective because the training objective will be optimized to get a very good pers.
+
+참석자 1 21:36
+So we should design the optimization problem or we should design the objective function.
+What is the objective function for decay in Librid Do you have any idea?
+So actually there's no training process.
+
+참석자 1 22:07
+King algorithm is just a inferece test time algorithm and we do need to design our training process.
+There's no explicitive training there's no punters you don't need to train okay So this is the whole process whatult to explain about the and igorithm So for a new car point just compute the distance between the C points to the every single training data set training data points right and
+
+참석자 1 22:49
+after comparing the distance find the new neighbors and check the class labels to determine the class label of the qualitys.
+Let's go for the canyons There's no training late to agree So there's no training method or training process for the pain
+
+참석자 1 23:20
+even though this is ALE algorithm but the performance is very powerful if you can assume the infinite number of DS in terms of debates of democracy by.
+So a minor thing is this luising can be used both for declassification or reversional or it can be used as genome prometry dion algorithm.
+So in a later part we will talk about genome permiting methods.
+So K an algorithm can be used as theromatic density estimate term symptomatic.
+So this is very simple but very powerful theoretically robust T
+
+참석자 1 24:11
+But we've discussed so far what do you think are some potential drawbacks or issues with KA of course what kinds of dewkness or problems do you think can might have 디텐 트레이닝 데이터
+
+참석자 1 24:40
+okay so we can think about multiple points of the training Akay I think you are right and I was thinking about more detail in a later.
+Do you have any other 액츠 케이스 예약할 거 어 What is the 내가 아웃 라이 surprise?
+So if you just consider the one news neighbor that might be very sensitive to the news right so we saw the example in the previous slides right?
+So here if we just consider one year's neighbor and the like the prediction will be not be correct right?
+
+참석자 1 25:41
+For each COY data points we should compute the distance to whole data points creaming data points right
+
+참석자 1 26:47
+so we should find a very good due vector might still be some optimization problem after getting very optimal W vector in our training place.
+Then in an inference time or the test time the decision group is very simple.
+Just calculate a double transport x prime plus d.
+This is very simple and quick equation computation right using the sign of this quantity.
+And if this swelling is greater than zero then plus label it will be as sign as 1 or minus 1 right?
+
+참석자 1 27:32
+So in a testing time the competition is will be very B even though this content requires some training place but for the King algorithm there's no training process but in a test time we should calculate the computation addistance calculate the odistance eulation.
+
+참석자 1 28:12
+So this project will be a result in the later the moments in the minutes in A
+
+참석자 1 28:34
+functions right? So in the previous slides I told you that for and for each chry data points we will calculate the distance between those two data points and various types of the distance function can be applied depending on your characteristics of your data set.
+So usually the pppler we can think about the very simple general Euclidan distance right?
+So Euclidian distance is very simple but we can generalize this Euclidian distance with the mean copy distance with the order p.
+
+참석자 1 29:15
+I think you don't need to remember the equation but this is the Micobsky distance contains the euclidistance.
+So depending on the value of the PA the different aspects of the distance information can be captured.
+So this is for the reida distance if you assume key equal to 1 and the
+
+참석자 1 29:52
+can be applied to compute the distance between two data points and according to your problem in some times rather than the distance information the angle or the post sine distance postsin mattery will be more valuable to determine the distance.
+그래서 we can measure the simulatory because the distance is partly related to the simulatory right So we can calculate the cosine simulatory between the code points and data point x.
+So for example usually if you consider the text data points
+
+참석자 1 30:45
+the cosine similarity will be applied to measure the similarity or the distance.
+So different kinds of discount information can be applied to determine the C nurse The nurse neighborhoods
+
+참석자 1 31:05
+direction between those two vectors are more valuable to determine the similarary than you can apply the cosine similary
+
+참석자 1 31:17
+or the pierce correlation can be also applied.
+If your problem highly correlated to the Renium combination of two variables then the pierce correlation can be but if every data points x and q are sent at the 0 or is a point then the first collation will be same with the
+
+참석자 1 31:46
+0에다가 샘플레이스 하면은 플스 콜레이션이랑 포나 셀레이트랑 같아서 가야죠 리니아 브레이스
+
+참석자 1 32:04
+But basically the meaning of decripolation is the linear communation of the variants Okay So I introduce three different kinds of distance major epit and distance or poston seminary or pierclations based on your problem or task characteristics will be a problem so you can select the proper scenario or difference functions but the most important point of A here is usually to calculate the Eucladium distance you should think about the normalization.
+
+참석자 1 32:46
+So let's think about this example if your data points X contains two information first one is the income and income the income value VaR 10 thousand to 1 million something like this.
+So for example
+
+참석자 1 33:14
+Exxon is two thousand and second elements represent the height then the value for the second element will be maybe 1 6 and X2 maybe the value might be 100 thousand and 1 7
+
+참석자 1 33:41
+I think you can expect the reason why you should normalize the feature vectors but the range of the each elements are very different.
+
+참석자 1 34:04
+Income the first element of this example may range from the thousands to millions where heights range only from the 1.5 to the 1.8 meter right then if we without normalization one feature which is about the income will dominate the dissidence all right so the distance for the second element the height will not be considered in terms of the distance right?
+But if you calculate the distance with eosine similarity
+
+참석자 1 34:46
+now you don't need to think about those kind of malization or the fierce collision something like this but for the nucleian distance measure you should think about the feature scale.
+If the range of each elements are very than the one element can eliminate the distance information in other words another information the height information cannot be applied.
+So the picture scaling or normalization is most important practical issue in a kan algorithm.
+
+참석자 1 35:38
+If you think about the high dimensional training data points how about the distance?
+
+참석자 1 35:56
+For example if we want to solve the image classification problem our training data set will be an image and usually the size of the image is very large so
+
+참석자 1 36:25
+thirty thousand fire breaks over 2 hundred over one hundred thousand 형 pixels
+
+참석자 1 36:39
+with this camgorithm and to calculate the distance between two images also the complication cost will be very very high right?
+And also if the be in a high diminous problem if the dimension already increases the distance will also increase so most of the distance value will be very large.
+That is the one aspect of the course of dimensional leave in a high dimensional space the distance
+
+참석자 1 37:26
+if I have any number of data sets we can calculate the distance between every pair included in our training data set then we can construct this and by and distance matrix and in a high dimensional space every value will be very large Why?
+
+참석자 1 37:54
+The two elements will be compared and there will be
+
+참석자 1 38:14
+then the distance will be also large and most of the distance will have a very large value.
+
+참석자 1 38:28
+So that is the most important drawbacks of the K in algorithm.
+The first one is the computational posts in a test time and second for the high dimensional data the distance the N if you put the distance does not give us very useful information.
+
+참석자 1 38:59
+Technics metric learning something like this at least from the knife can algorithm
+
+참석자 1 39:21
+do you listen Do you have any question?
+Is it clear?
+
+참석자 1 39:31
+Okay then another issue might be the K.
+What is the K? The number of news caps So we saw the two different setting K setting right in the previous slides We saw the 1 years neighbor example and we saw the three years neighbor example and for the 1 year snapor they might be very sensitive to the noise right because when you one year snaver information will consider so we should select very good cake.
+So how can you select the C?
+
+참석자 1 40:07
+We should consider the validation performance across various caries.
+So I I will explain about the meaning of the meditation performance in your later later slides but there's no
+
+참석자 1 40:26
+you should do multiple experiments according to the different K values.
+So your first experiments should be K1 setting and second experiment with the K3 and K5.
+And as a review about the LFD group we should consider the test performance right So according to the test performance for each different case setting and we should select very good K setting with the high validation performance or the test performance.
+But usually we can say that if the pain is too small
+
+참석자 1 41:03
+then they might be very sensitive or it can lead to oper filling.
+And also I explained about the meaning of the operating이라 meaning but in this in the slides we can think about if K is very small in the previous slides this will be very sensitive to the noise and if K is too large then we cannot capture the local air structure.
+So let me give you some examples visualization to explain about the effect of the cake.
+So
+
+참석자 1 41:47
+so similar to the previous example if we just consider the only one nears neighbor information then this will be very sensitive okay so this control represent the decision boundary So if our CIC points are over there then the plus label will be assigned as the blue that means the ER right So if we just consider one labor then this will be very sensitive to the noiseler and if we consider very loss okay then we can not consider the local data structure.
+But I think this is a good example to
+
+참석자 1 42:30
+explain about the local example.
+But if you think about very complex data distribution or configuration having some local distribution then we should select a small relatively small cake but we don't know the old room to select the cake because we don't know the groundures the distribution information right We don't know the underline distribution we just know the training data set information.
+So
+
+참석자 1 43:02
+we should do the multiple experiments with the various K values and measure the test performance or the validation performance according to that performance.
+We can select the final Model 오케이 and after finding the Ku's neighbor data points we should define we should assign the class label to our code data points based on the information of our owner's neighborhood's information.
+So
+
+참석자 1 43:40
+usually the two kinds of decision rules are used.
+First one is emerger reporting and second one is divation reporting.
+So I think you can understand the meaning of those two different classification rules.
+So the majority vote is we can classify a new data point as the major class of our near neighbors right and the weight to voting can consider the distance as our weight right so if the
+
+참석자 1 44:12
+we can give more weight to our first nearest neighbor data points and less weight to the platform than the first data points.
+So for example if my quarry data point is Q we found my nearest neighbor data points and those are the class labels and those are the distance.
+We can assign some weight to each neighbors depends on the distance that means
+
+참석자 1 44:56
+first neighbor the data points right and the distance was 1 We can normalize the distance to assign to define the weight
+
+참석자 1 45:12
+like the sum of the discount sand gives some fit.
+So basically the sum of the weight should be one after cplating one by the distance and I think some of those one over distance varriers and divide this one by the sum of the body and we can assign the weight.
+This is nerve anyway so if you want to apply the merger according to your location algorithm then the class label for the Q data points will be F right because mergery class is F right
+
+참석자 1 45:58
+but if you want to use the weighted botton then the weights the distance will be considered and the press label will be assigned at the end so we want to give more weight to the near C.
+The difference decision rule can be designed according your but usually those two decision rules are used.
+You can design your own decision lost
+
+참석자 1 46:45
+there's no training process so we call this lazy algorithm.
+We don't need to train this algorithm so that's the meaning of the lady's algorithm.
+
+참석자 1 47:14
+I will give you the clip about this in two weeks later and the limitations are the compution cost is very expensive right for each cring point we should calculate the distance to the WHO data training data points so the in front speed will be very slow.
+So you can talk about the notation if I have any number of data points in a D dimensional space then O MB will be our focus.
+
+참석자 1 48:01
+So do you have any questions?
+Actually this is not related to decay and lorism This is actually the someone's contents very minor contents but I just I really want to give you explanation about the generalization or the validation or the test performance.
+So I prepared the slides
+
+참석자 1 48:33
+I told you that the ultimate goal of the merchant learning or the AI system is to achieve good performance on the test data points that is the generalization ability Even though we only have the training data data points training data sets based on this training data set We want to build a very good 타겟 펑션 머신 러닝 말고 듯 The good means
+
+참석자 1 49:16
+good performance of the test data points and what is the test data points that is the unseen data points during the pet training there or for example you know chick algorithm I can ask my personal concern to my pic then the question cannot be included in the training data set.
+
+참석자 1 49:47
+How can I guarantee the performance of my algorithm to beat?
+So I explained about the whole things iniquality right so it depends on the number of Tina said and practically to achieve the good test performance we divide our data set into three parts so mainly usually main portion main ratio main most of the data points will be included in the training parts so those data points will be used to train your algorithm which is with this data points your parameters will be updated
+
+참석자 1 50:38
+and we assume that the rest of the parts data points will be considered as the test data points.
+In other words those data points should not be used to update your weight parameters This will be just used to check your performance performance will be your Merchen lonning 말 so those data points should not be used in your training face.
+In other words do stata points cannot be used to update your weight parameters to update your weight parameters the training data settle can be
+
+참석자 1 51:28
+apply only those data points can be used to update your WE parameters double parameters and with this data points so the performance can be checked examined
+
+참석자 1 52:08
+the size of the INT layer and output layer can be fixed very easily.
+The size of the input depends on the input data input size and this the size of the upper layer depends on the number of C labels right and what are the design choices in this algorithm?
+Maybe you can introduce two hidden ray layers keep two hidden neurons or do you just want to introduce one hidden layer with two hidden neurons
+
+참석자 1 53:09
+Model one contains 1, set of departs.
+In second Model the pons can be represented with this notation and you have some performance.
+So you can check the training performance which means with the training algorithm predict the upper labels and compare the labels with the prunctures label and you can calculate the errors or the performance on the training data set.
+The most important information is the error or the performance of the validation data points.
+
+참석자 1 53:49
+So using the validation data take the performance for the first and second Model and compare the performance that is the validation performance.
+So you can compare the validation performance and you can select the final Model here some that performance
+
+참석자 1 54:22
+you can think about this true are saying and usually we assume that this is a data points can be dealt with after the deployment in the service setting where after the deployment the users can ask some questions right so that is the test that oppones for that test NAT of points or the for that uncon nata points.
+You can calculate the performance of our Model in development space.
+Usually we think about those two different splits.
+So if you have 100 data points
+
+참석자 1 55:06
+and maybe 80 can be considered the training data points and those 80 training data points will be used to date or PLIC parameters.
+And after optimizing your whole models based on the training algorithm you can compare the performance of those two models based on the validation data house
+
+참석자 1 55:33
+with the limited data sets If you according to some problem for example for the clinical data set you can collect the large number of data points so maybe you only have 100 data points or 200 data points that the number of CS the sizes are very small right so we cannot split the data points into two parts training and validation parts.
+So we can think about the course validation setting so which means you can design the multiple exploring that experiments.
+
+참석자 1 56:14
+So in other words for example if I have only five data points then four data points will be used as the training dataset and the all data points will be used as the validation data set and this performance on that validation data set will be considered as the validation first validation performance and we can design the second pole which is are the second will be considered as the test validation set and the rest of the data set will be used as the training data set
+
+참석자 1 56:49
+and calculate the performance on the second test part and then we can get the five different validation performance and we can ease those five belegation performance as our world performance.
+So the course bealigation it's very useful in a very limited number of data set.
+
+참석자 1 57:39
+I just want to summarize in 다 이해했죠 이해 안 가는 거 있어요 케이딩이 진짜 간단하지만 굉장히 파워플하고 왜 파워플한지는 이제 피티 컬리 퍼브에서 진짜 멋있는 건데 이렇게 간단한 거를 이제 굳이 수업 시간에 얘기한 거는 이게 의미가 있기 때문에 제가 수업 시간에 얘기를 하는 거고 가끔 아직도 KNN 하는 사람이 있어 하고 무시하는 사람들도 많은데 사실 이론적으로는 k에이 진짜 로버스 알고리즘 그게 이제 왜 로버스트한지 아까 영어로도 얘기했지만 베이지 옵티멀 클래시파이어나 베이지 옵티멀 머신러닝 알고리즘 관점에서 유일하게 에이즈 오티멀 에러를 어칩 할 수 있다는 게 증명이 된 게 얘밖에 없어요.
+여러분들이 아는 LM 성능이 제일 좋은 최트 PT 이런 것도 베이조 트마 레블 워치로 할 수 있다고 알려져 있잖아.
+각 2주 뒤에 얘기를 할 테지만 머신 러닝에서 발성할 수 있는 최적의 에러가 정해져 있는 최적의 에러가 있는데
+
+참석자 1 58:48
+그 최적의 에러를 어치 할 수 있는 유일한 알고리즘이 케이는 이고 물론 이제 가정이 피는 벌게가 될 수가 있다고 가정을 해야지 되긴 하지만 그런 세팅에서도 증명되는 게 페이는 밖에 없어요.
+케이네이 진짜 유용한 알고리즘이거든요. 그래서 설명을 했고 근데 진짜 이주이티브 하잖아요.
+그냥 데이터를 그냥 뿌려놓고 그냥 데이터가 새로 들어올 때마다 가까운 애들 보고 그냥 주변 친구들의 정보로 새로 들어온 애의 클래스를 판단할 때 너무 간단하죠 근데 그렇게 생각해 보면 맞아요.
+그냥 내가 데이터 디스트리뷰션을 정확히 알 수 있다고 하면 근데 이제 그 데이터 디스트리뷰션을 케이에서는 지금 디스턴스 정보를 알겠다고 하는 건데 그 디스턴스가 정확한 정보이기만 하면 내 주변 애들이 진짜 맞는 주변 애들인 거거든요.
+그래서 디스턴스가 정확하면 그 디스턴스로 계산된 리얼스네이버는 좋은 리얼스가 정확한 정보이기 때문에 얘에 따라서 새로운 애를 판단하는 게 맞아요.
+
+참석자 1 59:49
+왜 로봇을 타는지 좀 알겠죠 그래서 여기서 중요한 건 디스턴스예요.
+리얼스 네이버를 결정하는 디스턴스를 어떻게 개선할 것인가 사실 이제 그게 이슈고 사실 이제 고급 테크닉으로는 그 디스턴스를 사실 트레이닝을 해요.
+머신러닝 하는 사람들은 데이터 디스트리뷰션에 따라서 뉴클리한 디스턴스를 계산을 안 하고 찍으러진 디스턴스를 계산을 하고 하거든요.
+이제 디스턴스가 이제 중요하기 때문에 디스턴스 트레이닝을 하기는 하지만 우리가 이제 학부 범위에서는 어떤 디스턴스 션 어떻게 디스턴스를 정의할 수 있을까를 생각을 해봤는데 가장 간단한 리콜리디한 디스턴스는 개선할 수 있고 아니면 이제 그냥 뭔가 거리보다는 그 벡터의 각도나 디렉션이 얼마나 비슷한지가 조금 더 유용한 수가 있죠.
+여러분들의 문제에 따라서 여러분들이 쓰는 문제라 폴라 코디네이을 쓴다고 하면은 그냥 각도가 더 중요할 수 있잖아.
+그런 데에서는 포산 시뮬러트를 계산하는 게 맞겠지
+
+참석자 1 1:00:47
+두 개 딱 이렇게 거리보다는 그 문제에 따라서 어떤 디스턴스를 정의를 하는가가 중요하고 디스턴스는 이제 반대로 얘기하면 이제 시뮬라리티랑 같은 거니까 어떤 시뮬레티 매력을 쓰는가가 어떤 리서치 캐스션이 될 수가 있어요.
+케이에게 있어서 그다음에 그 어떤 리미테이션이 있을지 물어봤을 때 대답을 너무 잘해줘서 너무 해피한데 얘기한 대로 가장 큰 리미테이션은 프리케이션 포스트로 네 역설적으로 아까 캐치를 했을 수도 있지만 제가 한 말에서 케이는이 로버스트 한 거는 이론적으로 로버스트 한 거는 데이터가 무한이 많을 때를 가정해요.
+이론적으로 가장 높았을 때 그럼 트레이닝 빅데이터가 엄청 많다고 가정하면 폴리 데이터로 들어올 때마다 인피닉 넘버 디스턴스를 다 계산해야 되잖아요.
+그러니까 거기 가 이게 잘 워킹하려면 데이터가 많아야 되는데 그러면 커퓨티 보시죠
+
+참석자 1 1:01:44
+퍼티 저널 포스트가 크다는 게 단점인데 요즘에 뭐 GPU 같은 걸로 동결 처리하면 되니까 사실 개선은 요즘은 큰 이슈는 아니라서 그렇게 요즘에 이렇게 할 수가 있고 그다음에 하이디멘전 스페이스에서는 디스턴스가 유플리디한 디스턴스가 큰 의미가 없어요.
+아까도 얘기했던 것처럼 파이 디맨드 스페이스에서 내가 리콜릭한 디스턴스를 계산한다고 하면 루트 안에 어떤 제곱이 계속 더해지는데 그 제곱이 디멘전 수만큼 나오는 거잖아요.
+디멘전마다 빼서 제곱해서 구하잖아. 데 하이 디멘전이라는 거는 그 디멘전이 많다는 거죠.
+그니까 루트 안에 너무 많은 톱이 들어가. 근데 이제 그게 어느 정도를 넘어가면은 그 값이 다 비슷해지거든요.
+그럼 하이 디멘더 스페이스에서는 거리를 다 계산을 해보면 다 비슷해요 하이 디맨드 스페이스에서는 거리가 큰 정보가 아니에요 좋은 정보가 아니에요.
+
+참석자 1 1:02:41
+아까 내가 거리가 제일 중요하다고 그랬잖아. 내 주변에 어떤 애들이 있는지를 정의하는 게 거리인데 그 거리가 제대로 정의가 되어야 좋은데 하이디멘전 스페이스에서는 다 거리가 다 크기 때문에 별로 의존을 안 줘요.
+그래서 그냥 나이브한 뉴클리지는 비스터스를 하이게이전에서 쓰면 큰 효과가 그 이제 그게 이미 정이라고 생각해서 그런 것들을 해결하는 그 스킬들이 있기는 한데 일단 우리 우리 수업 범위에서는 그런 게 이미테이션이고 근데 이제 이슈들이 있는데 아까 얘기했던 것처럼 이제 디스턴스 매드를 어떤 걸 쓸 것인가 본인들이 가지고 있는 데이터의 속성에 따라서 정의해야 되고 그다음에 뉴스 네이버 정보를 기반으로 클래스 레이블을 어떻게 결정할 것인가 티 보팅이나 티드 보팅 같은 거 할 수 있고 이런 건 아이디어 내기 좀 쉽죠 그냥 생각해 볼 수 있잖아요 그런 거 해볼 수 있다.
+
+참석자 1 1:03:32
+그다음에 케이를 어떻게 정할 것인가 가 이제 제일 짜증 나는 건데 이제 케이가 너무 작으면은 너무 노이즈 센서티브하고 키를 너무 크게 보면은 주변 정보를 그냥 뭉뚱 그리는 거기 때문에 로저 팅하는 거니까 마치 프리처럼 근데 주변에는 50개를 가지고 그냥 표면 되는 거여 가지고 주변에 뭔가 스페스틱한 정보를 넣고 있죠.
+근데 이제 어려운 거는 골드 룸이 맞는 방법이 없어요.
+k를 결정하는 정해진 룰이 없기 때문에 다양한 케이를 가지고 실험을 여러 개를 해보고 뭐가 더 좋은지를 계산을 해봐야 되는데 이제 뭐가 더 좋은지를 판단하는데 이런 밸리데이션 셋을 쓴다.
+내 모델의 퍼포먼스가 좋은지를 어떻게 판단하냐면 그건 이제 다시 우리 본질로 돌아가서 AI는 궁극적으로 테스트 데이터에 대해서 제널라이즈를 잘하는 게 목표니까 트레이닝 데이터에 대해서 이 높은 걸 원하는 게 아니고
+
+참석자 1 1:04:27
+처음 보는 테스트 데이터에 대해서 성능이 높기를 원하는 건데 사실 이제 그거를 해프딩 인플릭트를 얘기할 때는 했지만 이제 실제 인플리멘테이션이나 동이한 측면에서 프랙티컬한 관점에서 봤을 때는 딩스 니컬리티가 주는 게 그렇게 큰 그건 아니잖아요 고 실제로 이제 프리티컬링 하는 방향은 내가 이제 데이터가 1천 개가 주어져도 한 200 200개 정도는 내가 그냥 테스트 데이터처럼 생각을 하겠다는 거야.
+그러니까 테스트 데이터처럼 생각을 하겠다는 거는 제가 아까 영어로 여러 번 강조했는데 고 테스트 데이터는 절대 학습을 쓰지 않겠다는 거예요.
+더 스페시픽하게 말하면 학습에 쓰지 않는다는 거는 이 데이터는 절대 웨이트를 업데이트하는 데 쓰이면 안 돼요.
+까 기준이 그게 되는 거예요. w를 업데이트하는데 이런 데이터가 쓰였냐 안 쓰였냐 그거거든요.
+그래서 100 개가 주어졌을 때 800개만 가지고 모델을 학습을 한 다음에 예를 들어
+
+참석자 1 1:05:25
+네 내가 유라했던 커를 두 개를 디자인을 했는데 둘 다 트레이닝 오브젝트 트레이닝 퍼포먼스는 100%가 나올 수가 있어요.
+모델이 너무 둘 다 이제 100%가 나왔는데 그러면 뭐가 좋다고 얘기할 수가 없는데 그 기준이 돼야 되는 건 뭐냐면 밸리데이션 퍼포먼스 내가 밸리데이션이 테스트 데이터인 것처럼 가정하겠다고 해서 그 200개의 데이터만 가지고 한번 퍼포먼스를 체크를 해 보게 돼요.
+그러면 트레이닝 퍼포먼스는 100%였어도 밸리데이션은 50일 수 있고 트레이닝이 100%인데 베리제이션 치실일 수가 있으면 두 번째 걸 쓰게 그래서 내가 모델을 여러 개를 만들어놨을 때 뭘 결정할 것인가 그러니까 모델 셀렉션을 할 것인가가 밸리데이션한 퍼포먼스를 가지고 가정을 하면 되고 지금 우리 학부 수업에서 학부 수준에서는 밸리데이션이랑 테스트를 그냥 갔다고 일단 생각을 해도
+
+참석자 1 1:06:22
+이 나중에는 하이퍼 파라미터 셀렉션 하는데 밸리데이션을 쓰고 테스트는 그걸 가지고 또 모델 세션 하고 이런 건데 일단 우리 수업에서는 하이퍼 파라미터나 이런 걸 얘기를 안 했기 때문에 일단 밸리데이션이랑 테스트를 같게 생각하고 요 두 개의 퍼포먼스로 모델 설렉션을 왜냐하면 트레이닝을 할링 데이터에 대해서 퍼포먼스가 높은 거는 그렇게 큰 의미가 없고 처음 보는 데이터에 대해서 성능이 높기를 원하는데 사실 프랙티컬리 처음 보는 거를 우리가 가정할 수는 없으니까 데이터가 주어졌을 때 요만큼은 이제 이게 되게 중요해요.
+이거를 어기는 애들이 많고 학교에서도 저 200개를 절대 쓰면 안 되는데 저걸 쓰면 당연히 성능이 올라가겠지 밸리데이션 데이터를 써가지고 파라미터를 업데이트하면 당연히 성능이 올라가잖아.
+데 그거를 악용하는 응구증들이 있었고 그게 나중에 밝혀져서 학교에서 매장당하고 이런 일들이 많았어요.
+실제로 요즘에도 이게 펀더멘탈은 그런데 약간 약간 트릭을 써서
+
+참석자 1 1:07:28
+트레이닝에 사용하면 안 되는 것들을 트레이닝에 써서 프로젝터를 업데이트하는 한국 학생들도 많아.
+다른 학교에 이 원제가 터지면은 진짜 개망신 당하는 거거든.
+근데 다들 알아. 자기네들도 학생들한테 물어보면 어쩔 수 없대.
+요즘에는 경쟁이 너무 과해서 나는 이제 그거 진짜 큰일 나중에 밝혀지면 큰일 날 수도 있다고 생각해서 우리 학생들 절대 그렇게 못 하게 하는데 어쨌든 밸리데이션이나 테스트는 원칙적으로 w를 업데이트하는 데 절대 사용되지 않다.
+그게 나중에 밝혀지면 방식이.
+
+
+clovanote.naver.com

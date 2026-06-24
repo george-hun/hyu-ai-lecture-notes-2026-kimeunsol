@@ -1,0 +1,3028 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>7</text></svg>">
+<title>강의 노트 - 2026.05.07 (SVM: Large Margin Classifier & Dual Problem)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ecf0f1;
+  padding: 20px 26px;
+  border-radius: 10px;
+  text-align: center;
+  margin: 22px 0;
+  font-family: "SF Mono", "JetBrains Mono", "Consolas", monospace;
+  font-size: 1.15em;
+  line-height: 2.0;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px rgba(44, 62, 80, 0.2);
+  border-left: 4px solid #5dade2;
+}
+.formula-block .fline { display: block; padding: 3px 0; }
+.formula-block .fline-indent { padding-left: 56px; }
+.formula-block .fannot { display: block; font-size: 0.82em; margin-top: 10px; opacity: 0.95; }
+
+/* High-contrast highlight chips for use inside dark formula-block */
+.hl-y { background: #ffd54f; color: #1c2833; padding: 3px 9px; border-radius: 5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.hl-p { background: #ce93d8; color: #1c2833; padding: 3px 9px; border-radius: 5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.hl-b { background: #81d4fa; color: #1c2833; padding: 3px 9px; border-radius: 5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.hl-o { background: #ffb74d; color: #1c2833; padding: 3px 9px; border-radius: 5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.hl-g { background: #a5d6a7; color: #1c2833; padding: 3px 9px; border-radius: 5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.hl-r { background: #ef9a9a; color: #1c2833; padding: 3px 9px; border-radius: 5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.hl-pp { background: #b39ddb; color: #1c2833; padding: 3px 9px; border-radius: 5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+
+/* Small chips for inline labels below formulas */
+.chip-y, .chip-p, .chip-b, .chip-o, .chip-g, .chip-r, .chip-pp {
+  display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 0.85em; font-weight: 700;
+}
+.chip-y { background: #ffd54f; color: #1c2833; }
+.chip-p { background: #ce93d8; color: #1c2833; }
+.chip-b { background: #81d4fa; color: #1c2833; }
+.chip-o { background: #ffb74d; color: #1c2833; }
+.chip-g { background: #a5d6a7; color: #1c2833; }
+.chip-r { background: #ef9a9a; color: #1c2833; }
+.chip-pp { background: #b39ddb; color: #1c2833; }
+
+/* === KKT Case Cards (그림 4-3) === */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 22px 0; }
+.case-card {
+  background: white;
+  border-radius: 12px;
+  border: 2px solid;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+}
+.case-card.fail { border-color: #e57373; }
+.case-card.win  { border-color: #27ae60; border-width: 3px; box-shadow: 0 4px 16px rgba(39,174,96,0.18); }
+
+/* Header */
+.case-head {
+  padding: 13px 18px 11px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.case-card.fail .case-head { background: linear-gradient(to bottom, #ffebee 0%, #fff 100%); }
+.case-card.win  .case-head { background: linear-gradient(to bottom, #d4edda 0%, #fff 100%); }
+.case-num {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: white;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+.case-card.fail .case-num { background: #c0392b; }
+.case-card.win  .case-num { background: #27ae60; }
+.case-cond {
+  font-family: "SF Mono", "JetBrains Mono", Consolas, monospace;
+  font-size: 0.98em;
+  font-weight: 700;
+  color: #2c3e50;
+  letter-spacing: 0.2px;
+}
+
+/* Body — vertical step layout (label ABOVE content) */
+.case-body {
+  padding: 14px 18px 6px;
+  flex: 1;
+}
+.step { margin-bottom: 14px; }
+.step:last-child { margin-bottom: 8px; }
+.step-label {
+  display: inline-block;
+  padding: 2px 11px;
+  border-radius: 10px;
+  font-size: 0.72em;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.7px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.step.use   .step-label { background: #95a5a6; }
+.step.solve .step-label { background: #5dade2; }
+.step.check .step-label { background: #e67e22; }
+.step-content {
+  font-family: "SF Mono", "JetBrains Mono", Consolas, monospace;
+  font-size: 0.92em;
+  line-height: 1.85;
+  color: #34495e;
+  padding-left: 4px;
+}
+.step-content .ans,
+.step-content .ans-win,
+.step-content .ans-fail {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-weight: 700;
+  color: #1c2833;
+}
+.step-content .ans { background: #fff3cd; }
+.step-content .ans-win { background: #a5d6a7; box-shadow: 0 1px 3px rgba(39,174,96,0.2); }
+.step-content .ans-fail { background: #ef9a9a; }
+
+/* Verdict footer */
+.case-verdict {
+  padding: 12px 18px;
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.95em;
+  border-top: 1px solid #f0f0f0;
+}
+.case-card.fail .case-verdict { background: #ffebee; color: #c0392b; }
+.case-card.win  .case-verdict { background: #d4edda; color: #1e7d44; font-size: 1.06em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+
+/* === Why-Four Explanation Block (왜 후보가 4개인가) === */
+.why-four {
+  background: linear-gradient(135deg, #fffbf0 0%, #fff8e1 100%);
+  border: 2px solid #f0c674;
+  border-radius: 12px;
+  padding: 22px 26px 26px;
+  margin: 26px 0;
+  box-shadow: 0 3px 12px rgba(240, 198, 116, 0.18);
+}
+.why-four-title {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: #8b6914;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.why-four-badge {
+  background: #e67e22;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 0.78em;
+  letter-spacing: 0.5px;
+}
+.why-four-num {
+  background: #fff;
+  color: #c0392b;
+  padding: 1px 10px;
+  border-radius: 8px;
+  border: 2px solid #e67e22;
+  font-size: 0.95em;
+}
+.why-four-lead {
+  font-size: 1.02em;
+  color: #2c3e50;
+  background: #fff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 4px solid #e67e22;
+  margin: 12px 0 18px;
+}
+.why-four h4 {
+  font-size: 1.05em;
+  border: none;
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+/* Branch grid (제약마다 2갈래) */
+.branch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+.branch-card {
+  background: white;
+  border: 1px solid #e0c989;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.branch-head {
+  padding: 9px 14px;
+  font-weight: 700;
+  color: #8b6914;
+  font-size: 0.98em;
+  border-bottom: 1px solid #f0e0b0;
+}
+.branch-body {
+  padding: 12px 14px;
+}
+.branch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 6px 0;
+}
+.branch-tag {
+  flex-shrink: 0;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 0.88em;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.tag-inactive { background: #d6eaf8; color: #1f618d; border: 1px solid #aed6f1; }
+.tag-active   { background: #fadbd8; color: #922b21; border: 1px solid #f5b7b1; }
+.branch-meaning { font-size: 0.93em; color: #34495e; line-height: 1.55; }
+.branch-divider {
+  text-align: center;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: #95a5a6;
+  letter-spacing: 1px;
+  margin: 4px 0;
+  position: relative;
+}
+.branch-divider::before, .branch-divider::after {
+  content: "";
+  display: inline-block;
+  width: 30%;
+  height: 1px;
+  background: #e0e0e0;
+  vertical-align: middle;
+  margin: 0 8px;
+}
+
+/* 2x2 case combination table */
+.why-four-table {
+  background: white;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin: 14px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.why-four-table th, .why-four-table td {
+  border: 1px solid #e8d4a3;
+  padding: 12px 14px;
+  text-align: center;
+  vertical-align: middle;
+}
+.why-four-table thead th {
+  background: linear-gradient(to bottom, #f5e6b8, #f0d68a);
+  color: #6b4f0a;
+  font-size: 0.95em;
+}
+.why-four-table tbody th {
+  background: #fdf6dd;
+  color: #6b4f0a;
+  width: 18%;
+}
+.tag-inactive-mini, .tag-active-mini {
+  display: inline-block;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 0.85em;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.tag-inactive-mini { background: #d6eaf8; color: #1f618d; }
+.tag-active-mini   { background: #fadbd8; color: #922b21; }
+.th-sub { font-size: 0.78em; font-weight: 500; color: #888; font-style: italic; }
+.cell-case { background: #fefefe; }
+.cell-case.cell-fail { background: #fff5f5; }
+.cell-case.cell-win {
+  background: linear-gradient(135deg, #e8f8e8 0%, #d4edda 100%);
+  border-color: #27ae60 !important;
+  box-shadow: inset 0 0 0 2px #27ae60;
+}
+.cell-num {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+.cell-case.cell-win .cell-num { color: #1e7d44; }
+.cell-desc { font-size: 0.9em; color: #555; line-height: 1.5; }
+.cell-geo { display: block; margin-top: 4px; color: #16a085; font-style: italic; font-size: 0.92em; }
+
+/* Geometric meaning list */
+.geo-list { margin: 12px 0; }
+.geo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 10px 14px;
+  margin: 7px 0;
+  border-radius: 8px;
+  border-left: 4px solid #e0e0e0;
+}
+.geo-item.geo-winner {
+  background: linear-gradient(to right, #e8f8e8, #fff);
+  border-left-color: #27ae60;
+  box-shadow: 0 2px 6px rgba(39, 174, 96, 0.12);
+}
+.geo-num {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  font-size: 0.95em;
+}
+.case-c1 { background: #f39c12; }
+.case-c2 { background: #9b59b6; }
+.case-c3 { background: #3498db; }
+.case-c4 { background: #27ae60; }
+.geo-text { font-size: 0.96em; color: #34495e; line-height: 1.5; }
+
+/* TL;DR footer */
+.why-four-tldr {
+  margin-top: 18px;
+  background: linear-gradient(135deg, #fff 0%, #fffbf0 100%);
+  border: 2px dashed #e67e22;
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.tldr-label {
+  flex-shrink: 0;
+  background: #e67e22;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.tldr-body { font-size: 1.0em; color: #2c3e50; line-height: 1.7; }
+
+@media (max-width: 700px) {
+  .branch-grid { grid-template-columns: 1fr; }
+  .why-four-tldr { flex-direction: column; }
+}
+
+/* === Derivation toggle (∂L/∂w, ∂L/∂b 손계산) === */
+.derive-toggle {
+  background: white;
+  border: 2px solid #5dade2;
+  border-radius: 10px;
+  margin: 22px 0;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(93,173,226,0.12);
+}
+.derive-toggle > summary {
+  cursor: pointer;
+  padding: 14px 20px;
+  background: linear-gradient(to right, #d6eaf8, #ebf5fb);
+  font-weight: 700;
+  color: #1f618d;
+  font-size: 1.02em;
+  list-style: none;
+  user-select: none;
+}
+.derive-toggle > summary::-webkit-details-marker { display: none; }
+.derive-toggle > summary::before {
+  content: "▶";
+  font-size: 0.82em;
+  color: #2980b9;
+  display: inline-block;
+  margin-right: 10px;
+  transition: transform 0.2s;
+}
+.derive-toggle[open] > summary::before { transform: rotate(90deg); }
+.derive-toggle[open] > summary { border-bottom: 1px solid #aed6f1; }
+.derive-body { padding: 18px 26px 24px; }
+.derive-body > h4 { margin-top: 26px; color: #1f618d; }
+.derive-body > h4:first-child { margin-top: 4px; }
+.derive-body > p { margin: 10px 0; }
+.derive-step {
+  background: #f4f9fc;
+  border-left: 4px solid #85c1e9;
+  padding: 10px 14px;
+  margin: 10px 0;
+  border-radius: 4px;
+  font-size: 0.97em;
+  line-height: 1.6;
+}
+.derive-step .step-tag {
+  display: inline-block;
+  background: #5dade2;
+  color: white;
+  font-size: 0.78em;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 10px;
+  margin-right: 8px;
+  letter-spacing: 0.3px;
+  vertical-align: middle;
+}
+.derive-step .eq { font-family: "SF Mono","JetBrains Mono",Consolas,monospace; color: #2c3e50; }
+.derive-step .eq strong { color: #c0392b; }
+.derive-note {
+  margin-top: 6px;
+  font-size: 0.88em;
+  color: #5d6d7e;
+  font-style: italic;
+  padding-left: 4px;
+}
+.derive-body .formula-block.derive-result {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+  color: white;
+  border-left: 4px solid #d35400;
+  box-shadow: 0 3px 10px rgba(230,126,34,0.25);
+}
+.derive-pieces-row {
+  font-size: 1em;
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  justify-content: center;
+  font-family: "Cambria Math","Latin Modern Math","STIX Two Math","Times New Roman",Georgia,serif;
+  font-style: italic;
+  color: #1c2833;
+}
+.derive-pieces-row sub { font-size: 0.7em; }
+
+/* === Math typography (serif italic, color-coded variables) === */
+.derive-body .eq {
+  font-family: "Cambria Math","Latin Modern Math","STIX Two Math","Times New Roman",Georgia,serif;
+  font-style: italic;
+  font-size: 1.12em;
+  letter-spacing: 0.012em;
+  line-height: 1.7;
+  color: #1c2833;
+}
+.derive-body .eq sub { font-size: 0.68em; vertical-align: -0.18em; padding: 0 0.5px; }
+.derive-body .eq sup { font-size: 0.7em; }
+
+/* Variable colors — same hue used everywhere for the same letter */
+.derive-body .vw { color: #1f618d; font-weight: 700; }
+.derive-body .vb { color: #6c3483; font-weight: 700; }
+.derive-body .va { color: #c0392b; font-weight: 700; }
+.derive-body .vx { color: #117864; font-weight: 700; }
+.derive-body .vy { color: #b9770e; font-weight: 700; }
+.derive-body .vL { color: #2c3e50; font-weight: 700; }
+
+/* Operators (=, −, +, ·, etc.) — upright + gray, so they recede */
+.derive-body .op {
+  font-style: normal;
+  color: #7f8c8d;
+  font-weight: 500;
+  padding: 0 4px;
+}
+.derive-body .num { font-style: normal; color: #1c2833; }
+
+/* Display equation block — light, airy, easy to read */
+.derive-body .eq-block {
+  background: #ffffff;
+  border: 1px solid #d6dbdf;
+  border-left: 4px solid #5dade2;
+  padding: 18px 26px;
+  margin: 14px 0;
+  border-radius: 8px;
+  text-align: center;
+  font-family: "Cambria Math","Latin Modern Math","STIX Two Math","Times New Roman",Georgia,serif;
+  font-size: 1.28em;
+  letter-spacing: 0.015em;
+  line-height: 2.0;
+  color: #1c2833;
+}
+.derive-body .eq-block sub { font-size: 0.68em; vertical-align: -0.18em; padding: 0 0.5px; }
+.derive-body .eq-block sup { font-size: 0.7em; }
+.derive-body .eq-block.result {
+  background: linear-gradient(135deg, #fff5e6 0%, #fef9e7 100%);
+  border: 1px solid #f5cba7;
+  border-left: 4px solid #e67e22;
+  font-size: 1.4em;
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgba(230,126,34,0.15);
+}
+.derive-body .eq-block .therefore {
+  color: #e67e22;
+  font-style: normal;
+  font-weight: 700;
+  padding-right: 10px;
+}
+
+/* Step rows — equation typography */
+.derive-step .eq {
+  font-size: 1.1em;
+  display: inline;
+}
+.derive-step .answer {
+  display: inline-block;
+  background: #fef9e7;
+  border: 1px solid #f9e79f;
+  color: #b9770e;
+  padding: 1px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-style: italic;
+  margin-left: 6px;
+  font-family: "Cambria Math","Latin Modern Math","STIX Two Math",Georgia,serif;
+}
+.derive-step .answer sub { font-size: 0.68em; vertical-align: -0.18em; }
+
+/* Aligned multi-line derivation */
+.derive-body .eq-grid {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px 6px;
+  background: white;
+  border: 1px solid #d6dbdf;
+  border-left: 4px solid #5dade2;
+  padding: 18px 26px;
+  margin: 14px 0;
+  border-radius: 8px;
+  font-family: "Cambria Math","Latin Modern Math","STIX Two Math",Georgia,serif;
+  font-size: 1.2em;
+  letter-spacing: 0.015em;
+  font-style: italic;
+  color: #1c2833;
+}
+.derive-body .eq-grid .lhs { text-align: right; }
+.derive-body .eq-grid .eqs { text-align: center; color: #95a5a6; padding: 0 10px; font-style: normal; font-weight: 400; }
+.derive-body .eq-grid .rhs { text-align: left; }
+.derive-body .eq-grid sub { font-size: 0.68em; vertical-align: -0.18em; }
+
+/* Variable legend — at top, so reader knows which color = which letter */
+.derive-body .var-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  justify-content: center;
+  background: #f8f9fa;
+  border: 1px dashed #d6dbdf;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0 18px;
+  font-size: 0.92em;
+  font-family: "Cambria Math","Latin Modern Math",Georgia,serif;
+}
+.derive-body .var-legend .vchip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: white;
+  padding: 3px 10px;
+  border-radius: 14px;
+  border: 1px solid #e0e6e8;
+}
+.derive-body .var-legend .vchip .lbl { color: #5d6d7e; font-style: normal; font-size: 0.92em; }
+
+/* === Why-derivative explainer (왜 w, b로 미분?) === */
+.why-deriv {
+  background: linear-gradient(135deg, #f4f6f7 0%, #fbfcfc 100%);
+  border: 2px solid #aab7b8;
+  border-radius: 12px;
+  margin: 22px 0;
+  padding: 22px 26px 24px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.why-deriv-header {
+  font-size: 1.18em;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed #d5dbdb;
+}
+.why-deriv .vw, .why-deriv .vb, .why-deriv .va, .why-deriv .vx, .why-deriv .vy, .why-deriv .vL {
+  font-family: "Cambria Math","Latin Modern Math",Georgia,"Times New Roman",serif;
+  font-style: italic;
+  font-weight: 700;
+}
+.why-deriv .vw { color: #1f618d; }
+.why-deriv .vb { color: #6c3483; }
+.why-deriv .va { color: #c0392b; }
+.why-deriv .vx { color: #117864; }
+.why-deriv .vy { color: #b9770e; }
+.why-deriv .vL { color: #2c3e50; }
+.why-deriv .op { font-style: normal; color: #7f8c8d; padding: 0 3px; }
+
+/* Q-cards */
+.why-q {
+  background: white;
+  border: 1px solid #d5dbdb;
+  border-radius: 10px;
+  padding: 16px 22px 20px;
+  margin: 16px 0;
+}
+.why-q-tag {
+  display: inline-block;
+  background: #2c3e50;
+  color: white;
+  font-weight: 700;
+  font-size: 0.82em;
+  padding: 3px 13px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  letter-spacing: 0.6px;
+}
+.why-q-title {
+  font-size: 1.06em;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #ecf0f1;
+}
+.why-q p { margin: 10px 0; line-height: 1.75; }
+.why-q h5 {
+  margin: 20px 0 8px;
+  color: #2c3e50;
+  font-size: 1.0em;
+  font-weight: 700;
+}
+
+/* Equation blocks inside why-deriv */
+.why-deriv .eq-block {
+  background: #ffffff;
+  border: 1px solid #d6dbdf;
+  border-left: 4px solid #5dade2;
+  padding: 14px 22px;
+  margin: 12px 0;
+  border-radius: 8px;
+  text-align: center;
+  font-family: "Cambria Math","Latin Modern Math","STIX Two Math",Georgia,"Times New Roman",serif;
+  font-size: 1.18em;
+  letter-spacing: 0.012em;
+  line-height: 1.9;
+  color: #1c2833;
+}
+.why-deriv .eq-block sub { font-size: 0.7em; vertical-align: -0.18em; }
+.why-deriv .eq-block sup { font-size: 0.7em; }
+.why-deriv .eq-block.highlight {
+  background: linear-gradient(135deg, #fff5e6 0%, #fef9e7 100%);
+  border: 1px solid #f5cba7;
+  border-left: 4px solid #e67e22;
+  font-weight: 600;
+  font-size: 1.22em;
+}
+.why-deriv .eq-block.small { font-size: 1.05em; padding: 11px 18px; }
+
+/* min-max position diagram */
+.why-pos {
+  background: #fbfcfc;
+  border: 1px dashed #aed6f1;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 14px 0;
+}
+.why-pos-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 0;
+  font-size: 0.96em;
+}
+.why-pos-tag {
+  display: inline-block;
+  background: #aab7b8;
+  color: white;
+  font-weight: 700;
+  font-size: 0.76em;
+  padding: 3px 0;
+  border-radius: 10px;
+  width: 56px;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+.why-pos-tag.inside { background: #5dade2; }
+.why-pos-eq {
+  font-family: "Cambria Math","Latin Modern Math",Georgia,serif;
+  font-size: 1.16em;
+  font-weight: 600;
+  color: #2c3e50;
+  min-width: 100px;
+}
+.why-pos-eq sub { font-size: 0.65em; }
+
+.why-aside {
+  background: #fef9e7;
+  border-left: 3px solid #f1c40f;
+  padding: 8px 14px;
+  font-size: 0.93em;
+  color: #6e4c00;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+
+/* Bowl / line illustrations */
+.case-row {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 16px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+.case-figure { text-align: center; }
+.case-figure svg { width: 100%; max-width: 180px; height: auto; }
+.case-figure .cap { display: block; margin-top: 4px; font-size: 0.82em; color: #5d6d7e; font-style: italic; }
+@media (max-width: 600px) {
+  .case-row { grid-template-columns: 1fr; }
+}
+
+.bowl-pill, .line-pill {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.92em;
+}
+.bowl-pill { background: #d6eaf8; color: #1f618d; }
+.line-pill { background: #e8daef; color: #6c3483; }
+
+/* b-cases table */
+.b-cases {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  background: white;
+  font-size: 0.96em;
+}
+.b-cases th, .b-cases td {
+  border: 1px solid #d5dbdb;
+  padding: 9px 12px;
+  text-align: center;
+}
+.b-cases th { background: #34495e; color: white; font-size: 0.9em; font-weight: 700; }
+.b-cases tr.bad td { background: #fdf2f0; }
+.b-cases tr.ok td { background: #eafaf1; }
+.b-cases td.verdict-bad { color: #c0392b; font-weight: 700; }
+.b-cases td.verdict-ok { color: #1e7d44; font-weight: 700; }
+
+/* Punchline */
+.why-punchline {
+  background: linear-gradient(to right, #fff8e1, #fffbf0);
+  border-left: 5px solid #e67e22;
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-size: 1.0em;
+  color: #5d4037;
+  border-radius: 4px;
+  line-height: 1.7;
+}
+
+/* Final summary band */
+.why-summary {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ecf0f1;
+  padding: 16px 22px;
+  border-radius: 8px;
+  margin: 18px 0 0;
+  font-size: 0.98em;
+  line-height: 1.78;
+}
+.why-summary strong { color: #f1c40f; }
+.why-summary .vw { color: #85c1e9; }
+.why-summary .vb { color: #c39bd3; }
+.why-summary .va { color: #f5b7b1; }
+.why-summary .vx { color: #76d7c4; }
+.why-summary .vy { color: #f8c471; }
+.why-summary .vL { color: #ecf0f1; }
+
+/* === Sub-toggle inside Q-cards (deeper question, warmer color) === */
+.why-deriv .sub-toggle {
+  background: white;
+  border: 2px solid #f5cba7;
+  border-radius: 8px;
+  margin: 14px 0;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(230,126,34,0.10);
+}
+.why-deriv .sub-toggle > summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  background: linear-gradient(to right, #fef5e7, #fff8e1);
+  font-weight: 700;
+  color: #b9770e;
+  font-size: 0.98em;
+  list-style: none;
+  user-select: none;
+}
+.why-deriv .sub-toggle > summary::-webkit-details-marker { display: none; }
+.why-deriv .sub-toggle > summary::before {
+  content: "▶";
+  font-size: 0.78em;
+  color: #e67e22;
+  display: inline-block;
+  margin-right: 9px;
+  transition: transform 0.2s;
+}
+.why-deriv .sub-toggle[open] > summary::before { transform: rotate(90deg); }
+.why-deriv .sub-toggle[open] > summary { border-bottom: 1px solid #f5cba7; }
+.why-deriv .sub-body { padding: 16px 20px 18px; }
+.why-deriv .sub-body > p { margin: 10px 0; line-height: 1.75; }
+.why-deriv .sub-body > p:first-child { margin-top: 0; }
+.why-deriv .sub-body h6 {
+  margin: 18px 0 8px;
+  font-size: 0.98em;
+  color: #b9770e;
+  font-weight: 700;
+  border-bottom: 1px dashed #fdebd0;
+  padding-bottom: 4px;
+}
+
+/* Two boxes: misconception vs truth */
+.why-deriv .mis-box {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 8px 0;
+  font-size: 0.96em;
+  line-height: 1.65;
+}
+.why-deriv .mis-box.wrong {
+  background: #fdedec;
+  border-left: 4px solid #c0392b;
+}
+.why-deriv .mis-box.right {
+  background: #eafaf1;
+  border-left: 4px solid #1e7d44;
+}
+.why-deriv .mis-box .tag {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.85em;
+  padding: 1px 9px;
+  border-radius: 10px;
+  margin-right: 8px;
+  letter-spacing: 0.4px;
+}
+.why-deriv .mis-box.wrong .tag { background: #c0392b; color: white; }
+.why-deriv .mis-box.right .tag { background: #1e7d44; color: white; }
+
+/* "min_{w,b}" inline code chip */
+.why-deriv .mincode {
+  background: #34495e;
+  color: #ecf0f1;
+  font-family: "Cambria Math",Georgia,serif;
+  font-style: italic;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+.why-deriv .mincode sub { font-style: italic; font-size: 0.7em; }
+
+/* Two-meaning comparison table */
+.why-deriv .meaning-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  background: white;
+  font-size: 0.95em;
+}
+.why-deriv .meaning-table th, .why-deriv .meaning-table td {
+  border: 1px solid #d5dbdb;
+  padding: 9px 12px;
+}
+.why-deriv .meaning-table th { background: #34495e; color: white; font-size: 0.9em; text-align: center; }
+.why-deriv .meaning-table .row-A td { background: #fdf2f0; }
+.why-deriv .meaning-table .row-B td { background: #eafaf1; }
+.why-deriv .meaning-table td.tagcell {
+  font-weight: 700;
+  text-align: center;
+  width: 56px;
+  font-size: 1.1em;
+}
+.why-deriv .meaning-table .row-A .tagcell { color: #c0392b; }
+.why-deriv .meaning-table .row-B .tagcell { color: #1e7d44; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — SVM (Large Margin Classifier)</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.07 (목) 오전 10:33 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 70분 21초 | <strong>녹음:</strong> 조지훈<br>
+    <strong>주제:</strong> SVM (Support Vector Machine) — Large Margin Classifier, Margin 수학적 도출, Optimization with Constraint, KKT Condition, Lagrangian, Dual Problem, Kernel Trick 예고<br>
+    <strong>📊 다이어그램 12종 포함</strong> (5개 직선 중 best 고르기, Margin 정의, W vector projection, KKT 4가지 case, Feasible region, Primal vs Dual 비교, NN의 non-linear boundary, SVM 흐름도, Linear separable vs non-separable, Composition of linear functions, Kernel trick 컨셉, KKT 알고리즘 흐름도)
+  </div>
+</header>
+
+<div class="toc">
+<h3>📖 목차</h3>
+<ol>
+  <li><a href="#sec1">SVM 도입 동기 — 데이터가 적을 때 무엇을 쓸 것인가</a></li>
+  <li><a href="#sec2">SVM의 핵심 아이디어 — Maximum Margin</a></li>
+  <li><a href="#sec3">Linear Separable 가정과 정답 분류기들</a></li>
+  <li><a href="#sec4">Margin의 정의 — 가장 가까운 데이터까지의 거리</a></li>
+  <li><a href="#sec5">Margin의 수학적 도출 — W vector projection</a></li>
+  <li><a href="#sec6">Large Margin Classifier 정식화</a></li>
+  <li><a href="#sec7">Optimization with Constraint — 일반론</a></li>
+  <li><a href="#sec8">KKT Condition (Karush–Kuhn–Tucker)</a></li>
+  <li><a href="#sec9">예제로 보는 KKT — 2D 두 제약조건 문제</a></li>
+  <li><a href="#sec10">SVM의 Lagrangian 함수</a></li>
+  <li><a href="#sec11">Dual Problem 도출 — Inner Product의 등장</a></li>
+  <li><a href="#sec12">Primal vs Dual — 무엇이 다른가</a></li>
+  <li><a href="#sec13">왜 Dual로 가는가 — Non-linear Boundary 준비</a></li>
+  <li><a href="#sec14">Neural Network vs SVM의 Non-linear Boundary 디자인</a></li>
+  <li><a href="#sec15">Kernel Trick 예고</a></li>
+  <li><a href="#summary">최종 요약 + 면접 조언</a></li>
+</ol>
+</div>
+
+<!-- ============== SECTION 1 ============== -->
+<h2 id="sec1">1. SVM 도입 동기 — 데이터가 적을 때 무엇을 쓸 것인가 <span class="timestamp">00:00</span></h2>
+
+<p>강의는 "신경망(Neural Network)을 학습시킬 만큼 데이터가 충분하지 않을 때 어떻게 할 것인가?"라는 질문으로 시작한다. 데이터가 적으면 딥러닝 기반 알고리즘을 학습시킬 수 없고, 이때 <strong>SVM(Support Vector Machine)</strong>이 매우 유용한 솔루션이 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[00:00]</span>
+  <div class="english">"If your dataset has a very small number of data points and you can't solve your task with the [neural net]ING because you are limited number of data sets and you cannot train your own [model], you can never get [it]. So for those cases usually the SVM algorithm might be very helpful solution."</div>
+  <div class="korean">"여러분이 데이터셋이 굉장히 작아서 신경망(NN)으로는 task를 풀 수가 없을 때 — 즉 데이터 수가 한정되어 있어서 자기 모델을 학습시킬 수 없는 경우에는 — 보통 SVM 알고리즘이 굉장히 유용한 솔루션이 될 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 딥러닝이 안 되는 상황(데이터 부족)에서 SVM이 빛난다. 지금도 SVM이 살아있는 이유.</span>
+</div>
+
+<div class="key">SVM은 데이터가 적은 상황에서 신경망을 대체할 수 있는 강력한 알고리즘이다. 신경망이 풀 수 없는 문제들을 SVM으로 풀어왔기 때문에 지금도 매우 파워풀한 알고리즘으로 평가된다.</div>
+
+<!-- ============== SECTION 2 ============== -->
+<h2 id="sec2">2. SVM의 핵심 아이디어 — Maximum Margin <span class="timestamp">00:42</span></h2>
+
+<p>SVM의 본질적인 아이디어는 단 한 줄로 표현된다.</p>
+
+<div class="formula-block">SVM의 목표 = Margin을 최대화하는 분류기를 찾는 것</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[00:42]</span>
+  <div class="english">"So basically the main idea of the SVM algorithm is we wanted to maximize the margin. So in the last lecture we defined the margin — what was the margin and what was the [main idea]."</div>
+  <div class="korean">"그러니까 기본적으로 SVM 알고리즘의 핵심 아이디어는 margin을 최대화하는 거예요. 지난 강의에서 우리는 margin이 뭔지 정의했었죠."</div>
+  <span class="interpret">💬 풀어쓰면: SVM = "마진을 키우자" 한 줄로 요약 가능. 나머지는 이 한 줄을 수식으로 푸는 과정.</span>
+</div>
+
+<!-- ============== SECTION 3 ============== -->
+<h2 id="sec3">3. Linear Separable 가정과 정답 분류기들 <span class="timestamp">02:01</span></h2>
+
+<p>SVM의 출발점은 <strong>"Linearly Separable한 데이터"</strong>라는 강한 가정이다. 두 클래스를 직선(평면)으로 완벽하게 나눌 수 있는 상황이다. 그런데 이 가정 하에서도, training data를 100% 정확하게 분류하는 직선은 <strong>무한히 많이</strong> 존재한다.</p>
+
+<div class="figure">
+<div class="figure-title">📊 그림 1: 5개의 정답 직선 중 어떤 게 가장 좋은가?</div>
+<svg viewBox="0 0 700 380">
+  <!-- background -->
+  <rect x="40" y="30" width="620" height="320" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="1"/>
+  <!-- Class A (blue circles) - upper left -->
+  <circle cx="120" cy="80" r="9" fill="#3498db"/>
+  <circle cx="160" cy="120" r="9" fill="#3498db"/>
+  <circle cx="100" cy="140" r="9" fill="#3498db"/>
+  <circle cx="180" cy="80" r="9" fill="#3498db"/>
+  <circle cx="220" cy="100" r="9" fill="#3498db"/>
+  <circle cx="140" cy="170" r="9" fill="#3498db"/>
+  <!-- Class B (red squares) - lower right -->
+  <rect x="430" y="220" width="16" height="16" fill="#e74c3c"/>
+  <rect x="490" y="240" width="16" height="16" fill="#e74c3c"/>
+  <rect x="540" y="200" width="16" height="16" fill="#e74c3c"/>
+  <rect x="470" y="280" width="16" height="16" fill="#e74c3c"/>
+  <rect x="560" y="270" width="16" height="16" fill="#e74c3c"/>
+  <rect x="510" y="320" width="16" height="16" fill="#e74c3c"/>
+  <!-- 5 separating lines with varied slopes; ③ is max-margin (perpendicular bisector of closest A-B pair: (220,100)↔(446,236)) -->
+  <!-- ① vertical (slope = ∞) — too close to Class A, small margin -->
+  <line x1="250" y1="30" x2="250" y2="350" stroke="#9b59b6" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- ② mild negative slope -->
+  <line x1="350" y1="30" x2="240" y2="350" stroke="#27ae60" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- ③ optimal max-margin: passes through midpoint (333,168), perpendicular to A-B vector -->
+  <line x1="416" y1="30" x2="223" y2="350" stroke="#e67e22" stroke-width="3"/>
+  <!-- ④ mild positive slope (opposite tilt direction) -->
+  <line x1="290" y1="30" x2="370" y2="350" stroke="#16a085" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- ⑤ steep positive slope — too close to Class A on top, small margin -->
+  <line x1="220" y1="30" x2="430" y2="350" stroke="#7f8c8d" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- labels (positioned at line's top entry point; numbers don't follow strict left-to-right because slopes vary) -->
+  <text x="242" y="22" font-size="13" fill="#9b59b6" font-weight="bold">①</text>
+  <text x="342" y="22" font-size="13" fill="#27ae60" font-weight="bold">②</text>
+  <text x="408" y="22" font-size="14" fill="#e67e22" font-weight="bold">③ ★</text>
+  <text x="282" y="22" font-size="13" fill="#16a085" font-weight="bold">④</text>
+  <text x="212" y="22" font-size="13" fill="#7f8c8d" font-weight="bold">⑤</text>
+  <!-- highlight closest support vectors with subtle ring to show ③ is equidistant from them -->
+  <circle cx="220" cy="100" r="13" fill="none" stroke="#e67e22" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="427" y="217" width="22" height="22" fill="none" stroke="#e67e22" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.7"/>
+  <text x="80" y="60" font-size="14" fill="#3498db" font-weight="bold">Class A</text>
+  <text x="540" y="180" font-size="14" fill="#e74c3c" font-weight="bold">Class B</text>
+  <text x="350" y="375" font-size="13" fill="#2c3e50" text-anchor="middle">5개 직선 모두 training data 100% 정확 분류 → 어떤 걸 선택해야 robust할까?</text>
+</svg>
+<div class="figure-caption">5개의 직선 모두 training data를 완벽하게 분류한다. 그러나 test data에서는 ③번처럼 두 클래스의 "가운데"에 있는 직선이 가장 robust할 것이다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조</span>
+  <span class="timestamp-inline">[02:41]</span>
+  <div class="english">"The training errors / training performance are 100 percent. But if you want to achieve good test performance — so which one will be the best one you can choose from the [classifiers]? That was our main question from the previous lecture."</div>
+  <div class="korean">"Training error는 다 100% 정확해요. 근데 test data에서 좋은 성능을 내고 싶다면 — 어느 걸 best로 선택해야 할까요? 그게 지난 강의의 핵심 질문이었어요."</div>
+  <span class="interpret">💬 풀어쓰면: Training 100% ≠ Test 좋음. 진짜 좋은 분류기는 test에서도 잘하는 분류기다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명 (한국어)</span>
+  <span class="timestamp-inline">[1:00:47]</span>
+  <div class="korean">"Large Margin Classifier(라지 마진 클래시파이어)를 만들었던 사람들의 아이디어는 '뭔가 중간에 있으면 될 것 같아요'예요. 그리고 그냥 너무 당연한 인튜이션이잖아요. 최대한 매 클래시파이어가 두 클래스 distribution의 가운데에 있으면 robust할 거 같아요. 왜냐하면 이 데이터가 이렇게 있다는 거는 이 주변에, 이 근처로 우리가 test 데이터 포인트를 받을 확률이 있으니까, 걔네들을 robust하게 나누려면 한쪽으로 치우치면 안 되고 가운데에 있어야 될 것 같아요."</div>
+  <span class="interpret">💬 풀어쓰면: Training data 근처에서 test data가 나올 확률이 크다 → 한쪽으로 치우친 직선은 test에서 틀릴 위험이 크다 → 가운데에 있어야 robust하다. 이게 SVM 발명자들의 직관.</span>
+</div>
+
+<!-- ============== SECTION 4 ============== -->
+<h2 id="sec4">4. Margin의 정의 — 가장 가까운 데이터까지의 거리 <span class="timestamp">04:42</span></h2>
+
+<p>"가운데에 있어야 robust하다"는 직관을 수학적으로 표현하기 위해 <strong>Margin</strong>이라는 개념을 도입한다.</p>
+
+<div class="key">
+<strong>Margin의 정의</strong>: 분류 경계(classifier)와, 가장 가까운 데이터 포인트 사이의 거리. 양쪽 클래스 모두 같은 거리만큼 떨어져 있다고 가정하므로 한쪽 margin만 생각하면 된다.
+</div>
+
+<div class="figure">
+<div class="figure-title">📊 그림 2: Margin의 시각적 정의</div>
+<svg viewBox="0 0 720 340">
+  <rect x="20" y="20" width="680" height="300" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- Decision boundary (solid) -->
+  <line x1="360" y1="30" x2="360" y2="310" stroke="#2c3e50" stroke-width="3"/>
+  <text x="365" y="40" font-size="13" fill="#2c3e50" font-weight="bold">Decision Boundary: w·x − b = 0</text>
+  <!-- Margin lines (dashed) -->
+  <line x1="270" y1="30" x2="270" y2="310" stroke="#3498db" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="450" y1="30" x2="450" y2="310" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="195" y="40" font-size="12" fill="#3498db" font-weight="bold">w·x−b = +1</text>
+  <text x="455" y="40" font-size="12" fill="#e74c3c" font-weight="bold">w·x−b = −1</text>
+  <!-- Class A circles -->
+  <circle cx="180" cy="120" r="8" fill="#3498db"/>
+  <circle cx="220" cy="200" r="8" fill="#3498db"/>
+  <circle cx="270" cy="160" r="9" fill="#3498db" stroke="#1f4e79" stroke-width="2"/>
+  <circle cx="120" cy="180" r="8" fill="#3498db"/>
+  <circle cx="160" cy="240" r="8" fill="#3498db"/>
+  <!-- Class B squares -->
+  <rect x="540" y="100" width="14" height="14" fill="#e74c3c"/>
+  <rect x="500" y="170" width="14" height="14" fill="#e74c3c"/>
+  <rect x="450" y="190" width="14" height="14" fill="#e74c3c" stroke="#7f1d1d" stroke-width="2"/>
+  <rect x="600" y="220" width="14" height="14" fill="#e74c3c"/>
+  <rect x="550" y="260" width="14" height="14" fill="#e74c3c"/>
+  <!-- Margin arrow -->
+  <line x1="270" y1="280" x2="360" y2="280" stroke="#e67e22" stroke-width="2" marker-end="url(#arr2)" marker-start="url(#arr2start)"/>
+  <line x1="360" y1="280" x2="450" y2="280" stroke="#e67e22" stroke-width="2" marker-end="url(#arr2)" marker-start="url(#arr2start)"/>
+  <text x="315" y="270" font-size="13" fill="#e67e22" font-weight="bold" text-anchor="middle">margin</text>
+  <text x="405" y="270" font-size="13" fill="#e67e22" font-weight="bold" text-anchor="middle">margin</text>
+  <!-- support vectors arrows -->
+  <text x="285" y="180" font-size="11" fill="#1f4e79">Support Vector</text>
+  <text x="350" y="220" font-size="11" fill="#7f1d1d">Support Vector</text>
+  <defs>
+    <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <polygon points="0 0, 10 5, 0 10" fill="#e67e22"/>
+    </marker>
+    <marker id="arr2start" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <polygon points="10 0, 0 5, 10 10" fill="#e67e22"/>
+    </marker>
+  </defs>
+</svg>
+<div class="figure-caption">실선: Decision Boundary. 점선: 가장 가까운 데이터를 지나는 margin line. 진한 테두리: Support Vector(가장 가까운 점들). 두 점선 사이가 전체 margin. 한쪽만 보면 boundary와 support vector 사이의 거리가 margin이다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[05:12]</span>
+  <div class="english">"So the margin is the distance between our [classifier boundary] and the closest data points. Both cases it will be the same. So we can think about one side margin because the margin to the booth will be S — the length where these can [find] the line in to the closest point will be the margin."</div>
+  <div class="korean">"그러니까 margin은 우리 분류기 경계와 가장 가까운 데이터 포인트 사이의 거리예요. 양쪽 다 같으니까 한쪽 margin만 생각하면 돼요 — boundary에서 가장 가까운 점까지의 길이, 그게 margin이에요."</div>
+  <span class="interpret">💬 풀어쓰면: Margin은 한쪽만 봐도 충분하다 (대칭이니까).</span>
+</div>
+
+<!-- ============== SECTION 5 ============== -->
+<h2 id="sec5">5. Margin의 수학적 도출 — W vector projection <span class="timestamp">08:48</span></h2>
+
+<p>분류기는 단순한 linear function이다.</p>
+
+<div class="formula-block">f(x) = w·x − b = 0 (decision boundary)</div>
+
+<p>두 점선 (margin line)을 다음과 같이 잡는다 (정규화된 형태).</p>
+
+<div class="formula-block">w·x − b = +1   (Class A 쪽 margin line)<br>w·x − b = −1   (Class B 쪽 margin line)</div>
+
+<p>Margin은 다음과 같은 과정으로 계산된다:</p>
+<ol>
+  <li>Boundary 위의 한 점과, margin line 위의 한 점을 잡는다.</li>
+  <li>두 점을 잇는 벡터를 <strong>W vector(법선 벡터, normal vector)</strong>에 정사영(projection)한다.</li>
+  <li>그 정사영의 길이가 곧 margin이다.</li>
+</ol>
+
+<div class="figure">
+<div class="figure-title">📊 그림 3: W vector projection으로 margin 계산</div>
+<svg viewBox="0 0 720 320">
+  <rect x="20" y="20" width="680" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- boundary -->
+  <line x1="100" y1="270" x2="500" y2="60" stroke="#2c3e50" stroke-width="3"/>
+  <text x="510" y="60" font-size="12" fill="#2c3e50" font-weight="bold">w·x − b = 0</text>
+  <!-- margin line -->
+  <line x1="180" y1="290" x2="580" y2="80" stroke="#3498db" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="590" y="80" font-size="12" fill="#3498db" font-weight="bold">w·x − b = 1</text>
+  <!-- point on boundary -->
+  <circle cx="300" cy="165" r="6" fill="#2c3e50"/>
+  <text x="270" y="160" font-size="12" fill="#2c3e50">x₁ (on boundary)</text>
+  <!-- point on margin -->
+  <circle cx="380" cy="205" r="6" fill="#3498db"/>
+  <text x="395" y="210" font-size="12" fill="#3498db">x₂ (on margin)</text>
+  <!-- vector x2-x1 -->
+  <line x1="300" y1="165" x2="380" y2="205" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arr3)"/>
+  <text x="320" y="200" font-size="11" fill="#7f8c8d">x₂ − x₁</text>
+  <!-- W vector (normal) -->
+  <line x1="300" y1="165" x2="380" y2="205" stroke="none"/>
+  <line x1="200" y1="280" x2="240" y2="200" stroke="#e67e22" stroke-width="3" marker-end="url(#arr3o)"/>
+  <text x="160" y="225" font-size="13" fill="#e67e22" font-weight="bold">w (normal)</text>
+  <!-- projection -->
+  <line x1="300" y1="165" x2="380" y2="205" stroke="#27ae60" stroke-width="3" stroke-dasharray="3,2"/>
+  <text x="430" y="180" font-size="12" fill="#27ae60" font-weight="bold">projection = margin</text>
+  <text x="430" y="195" font-size="12" fill="#27ae60" font-weight="bold">= 1/‖w‖</text>
+  <defs>
+    <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#7f8c8d"/></marker>
+    <marker id="arr3o" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#e67e22"/></marker>
+  </defs>
+</svg>
+<div class="figure-caption">W는 boundary의 법선 벡터. Boundary 위의 점 x₁과 margin line 위의 점 x₂를 잇는 벡터를 W에 projection하면, 그 길이가 곧 margin이다.</div>
+</div>
+
+<div class="key">
+<strong>최종 결과</strong>: margin = 1/‖w‖
+<br>즉 W 벡터의 길이가 작을수록 margin이 커진다.
+</div>
+
+<div class="formula-block">margin = 1 / ‖w‖</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[08:48]</span>
+  <div class="english">"So the W is the normal vector of the classifier. I want to introduce two different points — one on the classifier and one on the margin-related line. And what I want to do is project this vector onto the W vector. If I [project] this vector onto the normal vector W, then we can calculate the length of the margin."</div>
+  <div class="korean">"그러니까 W는 분류기의 normal vector(법선 벡터)예요. 점 두 개를 잡을 거예요 — 하나는 분류기 위에, 하나는 margin line 위에. 그리고 그 두 점을 잇는 벡터를 W vector에 projection시킬 거예요. 그러면 margin의 길이를 계산할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 두 점 잇고 → W에 정사영 → 그 길이가 margin. 핵심 계산 트릭.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 부연 (한국어)</span>
+  <span class="timestamp-inline">[1:01:47]</span>
+  <div class="korean">"인터넷에 찾아보면은 이거 derivation은 엄청 많은데, 저도 Andrew Ng 코스도 보고 우리 책도 보고 했는데 항상 조금 헷갈렸거든요. 근데 제가 생각했을 때는 그냥 두 개의 점선을 wᵀx − b = +1, −1로 두고, 그냥 margin을 이렇게 정의하는 게 제일 쉬워요. 어쨌든 결론은 똑같거든요."</div>
+  <span class="interpret">💬 풀어쓰면: 교과서/Andrew Ng 강의도 봤지만 매번 헷갈렸음. 그냥 점선을 ±1로 두는 게 가장 쉬운 방식.</span>
+</div>
+
+<!-- ============== SECTION 6 ============== -->
+<h2 id="sec6">6. Large Margin Classifier 정식화 <span class="timestamp">10:05</span></h2>
+
+<p>Margin = 1/‖w‖이므로, "margin을 최대화"하는 것은 "‖w‖를 최소화"하는 것과 같다. 그러나 단순히 ‖w‖만 최소화하면 의미 없는 해(예: w=0)에 빠지므로, <strong>"correct classifier"</strong>라는 제약조건이 반드시 필요하다.</p>
+
+<div class="key">
+<strong>SVM의 최적화 문제 (Primal Form)</strong>
+<br>min ½ ‖w‖²  &nbsp; subject to &nbsp; yᵢ(w·xᵢ − b) ≥ 1, ∀i
+</div>
+
+<div class="formula-block">
+minimize:  ½ ‖w‖²<br>
+subject to: yᵢ(w·xᵢ − b) ≥ 1, &nbsp; for all i = 1, ..., N
+</div>
+
+<div class="warning">
+왜 ½ ‖w‖²인가? 결과는 ‖w‖ 최소화와 같지만, 나중에 미분할 때 식이 깔끔해진다. (제곱하면 미분 시 2가 나와 ½과 상쇄되어 깔끔.)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 부연 (한국어)</span>
+  <span class="timestamp-inline">[1:02:51]</span>
+  <div class="korean">"저 분수(1/‖w‖)를 maximize하는 게 아니라 분모를 minimize하면 되니까, 근데 그냥 ½‖w‖²을 minimize하는 게… 뭐 사실 그냥 ‖w‖를 바로 minimize해도 되는데, 뒤에서 어차피 우리가 이걸 미분을 할 거니까 제곱을 minimize하는 게 나중에 equation이 좀 더 예뻐지거든요. 근데 답은 어차피 안 바뀌니까."</div>
+  <span class="interpret">💬 풀어쓰면: ½‖w‖² 최소화 = ‖w‖ 최소화 = 1/‖w‖ 최대화. 답은 모두 같지만 미분할 때 식이 예뻐서 ½‖w‖²을 쓴다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조</span>
+  <span class="timestamp-inline">[10:47]</span>
+  <div class="english">"The fundamental assumption [is that] I want to choose the best one from the [correct] classifiers. So if I just minimize / maximize the margin, then our solution might be [meaningless]. There should be some constraints — for the red line the margin will be very [absurd]."</div>
+  <div class="korean">"기본 가정은 '정답 분류기들 중에서 best를 고르겠다'예요. 그래서 그냥 margin만 최대화하면 우리 솔루션이 말도 안 되는 게 나올 수 있어요. constraint(제약조건)가 있어야 돼요 — 예를 들어 빨간 선의 margin은 정말 어이없는 값이 될 수 있죠."</div>
+  <span class="interpret">💬 풀어쓰면: Constraint 없는 최적화는 위험. "정답이라는 조건" 안에서만 margin을 키워야 한다.</span>
+</div>
+
+<!-- ============== SECTION 7 ============== -->
+<h2 id="sec7">7. Optimization with Constraint — 일반론 <span class="timestamp">13:00</span></h2>
+
+<p>일반적인 미적분에서는 <code>f'(x) = 0</code>인 지점을 찾으면 global minimum을 얻을 수 있다. 그러나 <strong>제약조건이 있는 최적화</strong>는 이 방법만으로는 풀 수 없다.</p>
+
+<div class="figure">
+<div class="figure-title">📊 그림 4: Constraint가 있을 때의 최적화 — Feasible Region</div>
+<svg viewBox="0 0 720 340">
+  <rect x="20" y="20" width="680" height="300" fill="#fdfdfd" stroke="#bdc3c7"/>
+
+  <!-- ===== LEFT: 제약조건 없음 ===== -->
+  <text x="190" y="48" font-size="14" fill="#2c3e50" font-weight="bold" text-anchor="middle">제약조건 없음 (단순 미분)</text>
+  <rect x="50" y="60" width="280" height="240" fill="#fefefe" stroke="#d5dbdb"/>
+
+  <!-- 포물선: 양 끝(80,100)·(300,100), 꼭짓점(190,220) -->
+  <path d="M 80 100 Q 190 340 300 100" stroke="#3498db" stroke-width="3" fill="none"/>
+  <text x="305" y="108" font-size="11" fill="#3498db" font-style="italic">f(x)</text>
+
+  <!-- Global Min: 곡선 위의 정확한 vertex 위치 -->
+  <circle cx="190" cy="220" r="7" fill="#27ae60" stroke="#fff" stroke-width="2.5"/>
+  <text x="202" y="218" font-size="13" fill="#27ae60" font-weight="bold">Global Min</text>
+  <text x="202" y="235" font-size="11" fill="#27ae60">f'(x) = 0</text>
+
+  <!-- ===== RIGHT: 제약조건 있음 (x ≥ 3) ===== -->
+  <text x="540" y="48" font-size="14" fill="#2c3e50" font-weight="bold" text-anchor="middle">제약조건 있음 (x ≥ 3)</text>
+  <rect x="380" y="60" width="320" height="240" fill="#fefefe" stroke="#d5dbdb"/>
+
+  <!-- Forbidden region: SVG x &lt; 600 (= 수학적 x &lt; 3) -->
+  <rect x="380" y="60" width="220" height="240" fill="#e74c3c" fill-opacity="0.13"/>
+  <text x="490" y="92" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="bold">x &lt; 3 (금지)</text>
+
+  <!-- 같은 모양의 포물선: 꼭짓점(535, 220)이 forbidden 영역 내부에 위치 -->
+  <path d="M 410 100 Q 535 340 660 100" stroke="#3498db" stroke-width="3" fill="none"/>
+  <text x="665" y="108" font-size="11" fill="#3498db" font-style="italic">f(x)</text>
+
+  <!-- 제약조건 경계 x=3 (SVG x=600) -->
+  <line x1="600" y1="60" x2="600" y2="300" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <text x="606" y="76" font-size="12" fill="#c0392b" font-weight="bold">x = 3</text>
+
+  <!-- 옛 min: 포물선 vertex (forbidden 영역 안!) -->
+  <circle cx="535" cy="220" r="6" fill="#7f8c8d" stroke="#fff" stroke-width="2"/>
+  <line x1="478" y1="246" x2="528" y2="224" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="408" y="252" font-size="11" fill="#7f8c8d" font-weight="bold">옛 min (금지 ❌)</text>
+  <text x="408" y="266" font-size="10" fill="#7f8c8d" font-style="italic">— forbidden 안에 있음</text>
+
+  <!-- 새 min: 곡선과 boundary선이 만나는 점 (x=600에서의 곡선 y값 ≈ 188) -->
+  <circle cx="600" cy="188" r="8" fill="#e67e22" stroke="#fff" stroke-width="2.5"/>
+  <text x="612" y="186" font-size="13" fill="#e67e22" font-weight="bold">새 min</text>
+  <text x="612" y="202" font-size="11" fill="#e67e22">→ boundary 위!</text>
+
+  <!-- 옛→새 화살표 -->
+  <path d="M 543 213 Q 575 192 595 190" stroke="#e67e22" stroke-width="1.8" fill="none" stroke-dasharray="3,2" marker-end="url(#arrShift4)"/>
+
+  <defs><marker id="arrShift4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#e67e22"/></marker></defs>
+</svg>
+<div class="figure-caption">왼쪽: 제약조건 없으면 미분=0인 곳(곡선의 vertex)이 답. 오른쪽: 무제약 vertex가 forbidden 영역에 빠지면 → 답이 boundary 선 위(x=3과 곡선의 교점)로 "밀려난다". 화살표가 그 이동을 보여준다.</div>
+</div>
+
+<div class="key">
+<strong>제약조건 있는 최적화의 핵심 통찰</strong>: 답은 두 가지 경우 중 하나다.
+<ol>
+  <li><strong>Case 1</strong>: 원래 global minimum이 feasible region 안에 있으면 그것이 답.</li>
+  <li><strong>Case 2</strong>: 원래 global minimum이 feasible region 밖이면 → 답은 <strong>constraint의 boundary 위</strong>에 있다.</li>
+</ol>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[16:22]</span>
+  <div class="english">"So the main idea of this kind of optimization problem was — the solution will be on the boundary or on the global mean point. So we should check two cases. First case is the [global min itself], and after that we should check whether [it satisfies] the constraints."</div>
+  <div class="korean">"이런 최적화 문제의 핵심 아이디어는 — solution이 boundary 위에 있거나, global minimum 위에 있어요. 그러니까 두 케이스를 모두 체크해야 돼요. 첫 번째 케이스는 [global min 자체]이고, 그게 constraint를 만족하는지 검증한 다음에 [boundary case]도 체크해야 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: Constraint optimization = "Global min OR Boundary" 두 가능성을 모두 체크하는 것.</span>
+</div>
+
+<!-- ============== SECTION 8 ============== -->
+<h2 id="sec8">8. KKT Condition (Karush–Kuhn–Tucker) <span class="timestamp">27:34</span></h2>
+
+<p>여러 개의 제약조건이 있는 일반적인 경우를 체계적으로 풀기 위해 <strong>KKT condition</strong>이 사용된다. 핵심 아이디어는 <strong>Lagrange Multiplier(라그랑주 승수)</strong>를 도입해서, 목적함수와 제약함수를 하나의 식으로 합치는 것이다.</p>
+
+<div class="formula-block">
+L(x, λ₁, λ₂) = f(x) − λ₁·g₁(x) − λ₂·g₂(x)
+</div>
+
+<p>여기서 g₁, g₂는 제약함수, λ₁, λ₂는 각 제약에 대응하는 Lagrange multiplier다. (Minimization 문제이므로 <code>−</code>부호; Maximization이면 <code>+</code>.)</p>
+
+<div class="figure">
+<div class="figure-title">📊 그림 5: KKT의 4가지 case — 후보점이 feasible region과 만나는 위치</div>
+<svg viewBox="0 0 820 760" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">
+
+<!-- ========================== Case 1 (top-left) ========================== -->
+<g>
+  <rect x="20" y="20" width="380" height="350" fill="#fff8e1" stroke="#e67e22" stroke-width="2" rx="8"/>
+  <text x="210" y="48" font-size="15" fill="#e67e22" font-weight="bold" text-anchor="middle">Case 1: λ₁ = 0, λ₂ = 0</text>
+  <text x="210" y="68" font-size="11" fill="#2c3e50" text-anchor="middle">두 제약 모두 inactive → constraint 무시</text>
+
+  <!-- Axes -->
+  <line x1="55" y1="245" x2="385" y2="245" stroke="#bdc3c7" stroke-width="1"/>
+  <line x1="220" y1="100" x2="220" y2="320" stroke="#bdc3c7" stroke-width="1"/>
+  <text x="388" y="249" font-size="9" fill="#7f8c8d" font-style="italic">x₁</text>
+  <text x="225" y="103" font-size="9" fill="#7f8c8d" font-style="italic">x₂</text>
+
+  <!-- Feasible region -->
+  <polygon points="220,205 300,125 140,125" fill="#a5d6a7" fill-opacity="0.30" stroke="#27ae60" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="220" y="153" font-size="10" fill="#16a085" text-anchor="middle" font-weight="bold">Feasible</text>
+
+  <!-- g₁, g₂ both INACTIVE (faint) -->
+  <line x1="140" y1="285" x2="300" y2="125" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.45"/>
+  <text x="305" y="128" font-size="10" fill="#e67e22" opacity="0.7">g₁</text>
+  <line x1="300" y1="285" x2="140" y2="125" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.45"/>
+  <text x="125" y="128" font-size="10" fill="#9b59b6" opacity="0.7">g₂</text>
+
+  <!-- Candidate at origin (UNCONSTRAINED MIN) -->
+  <circle cx="220" cy="245" r="10" fill="#e74c3c" stroke="#fff" stroke-width="2.5"/>
+  <text x="220" y="251" font-size="14" fill="white" text-anchor="middle" font-weight="bold">×</text>
+  <text x="237" y="241" font-size="12" fill="#c0392b" font-weight="bold">x = (0, 0)</text>
+  <text x="237" y="256" font-size="9" fill="#7f8c8d" font-style="italic">∇f(x)=0인 점</text>
+
+  <!-- Verdict -->
+  <rect x="55" y="330" width="320" height="32" fill="#ffebee" stroke="#e74c3c" stroke-width="1.5" rx="4"/>
+  <text x="215" y="351" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="bold">
+    g₁(0,0) = −1 &lt; 0 ❌ → infeasible
+  </text>
+</g>
+
+<!-- ========================== Case 2 (top-right) ========================== -->
+<g>
+  <rect x="420" y="20" width="380" height="350" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="8"/>
+  <text x="610" y="48" font-size="15" fill="#3498db" font-weight="bold" text-anchor="middle">Case 2: λ₁ = 0, g₂(x) = 0</text>
+  <text x="610" y="68" font-size="11" fill="#2c3e50" text-anchor="middle">g₂만 active → 두 번째 제약의 boundary</text>
+
+  <!-- Axes -->
+  <line x1="455" y1="245" x2="785" y2="245" stroke="#bdc3c7" stroke-width="1"/>
+  <line x1="620" y1="100" x2="620" y2="320" stroke="#bdc3c7" stroke-width="1"/>
+  <text x="788" y="249" font-size="9" fill="#7f8c8d" font-style="italic">x₁</text>
+  <text x="625" y="103" font-size="9" fill="#7f8c8d" font-style="italic">x₂</text>
+
+  <!-- Feasible region -->
+  <polygon points="620,205 700,125 540,125" fill="#a5d6a7" fill-opacity="0.30" stroke="#27ae60" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="620" y="153" font-size="10" fill="#16a085" text-anchor="middle" font-weight="bold">Feasible</text>
+
+  <!-- g₁ inactive (faint) -->
+  <line x1="540" y1="285" x2="700" y2="125" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.45"/>
+  <text x="705" y="128" font-size="10" fill="#e67e22" opacity="0.7">g₁</text>
+  <!-- g₂ ACTIVE (solid, thick) -->
+  <line x1="700" y1="285" x2="540" y2="125" stroke="#9b59b6" stroke-width="3.5"/>
+  <text x="500" y="128" font-size="11" fill="#9b59b6" font-weight="bold">g₂ ●</text>
+
+  <!-- Candidate (½, ½) -->
+  <circle cx="640" cy="225" r="10" fill="#e74c3c" stroke="#fff" stroke-width="2.5"/>
+  <text x="640" y="231" font-size="14" fill="white" text-anchor="middle" font-weight="bold">×</text>
+  <text x="657" y="221" font-size="12" fill="#c0392b" font-weight="bold">(½, ½)</text>
+  <text x="657" y="236" font-size="9" fill="#7f8c8d" font-style="italic">on g₂ line</text>
+
+  <!-- Verdict -->
+  <rect x="455" y="330" width="320" height="32" fill="#ffebee" stroke="#e74c3c" stroke-width="1.5" rx="4"/>
+  <text x="615" y="351" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="bold">
+    g₁(½,½) = −1 &lt; 0 ❌ → g₁ 위반
+  </text>
+</g>
+
+<!-- ========================== Case 3 (bottom-left) ========================== -->
+<g>
+  <rect x="20" y="390" width="380" height="350" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="8"/>
+  <text x="210" y="418" font-size="15" fill="#3498db" font-weight="bold" text-anchor="middle">Case 3: g₁(x) = 0, λ₂ = 0</text>
+  <text x="210" y="438" font-size="11" fill="#2c3e50" text-anchor="middle">g₁만 active → 첫 번째 제약의 boundary</text>
+
+  <!-- Axes -->
+  <line x1="55" y1="615" x2="385" y2="615" stroke="#bdc3c7" stroke-width="1"/>
+  <line x1="220" y1="470" x2="220" y2="690" stroke="#bdc3c7" stroke-width="1"/>
+  <text x="388" y="619" font-size="9" fill="#7f8c8d" font-style="italic">x₁</text>
+  <text x="225" y="473" font-size="9" fill="#7f8c8d" font-style="italic">x₂</text>
+
+  <!-- Feasible region -->
+  <polygon points="220,575 300,495 140,495" fill="#a5d6a7" fill-opacity="0.30" stroke="#27ae60" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="220" y="523" font-size="10" fill="#16a085" text-anchor="middle" font-weight="bold">Feasible</text>
+
+  <!-- g₁ ACTIVE -->
+  <line x1="140" y1="655" x2="300" y2="495" stroke="#e67e22" stroke-width="3.5"/>
+  <text x="305" y="498" font-size="11" fill="#e67e22" font-weight="bold">g₁ ●</text>
+  <!-- g₂ inactive -->
+  <line x1="300" y1="655" x2="140" y2="495" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.45"/>
+  <text x="125" y="498" font-size="10" fill="#9b59b6" opacity="0.7">g₂</text>
+
+  <!-- Candidate (-½, ½) -->
+  <circle cx="200" cy="595" r="10" fill="#e74c3c" stroke="#fff" stroke-width="2.5"/>
+  <text x="200" y="601" font-size="14" fill="white" text-anchor="middle" font-weight="bold">×</text>
+  <text x="115" y="591" font-size="12" fill="#c0392b" font-weight="bold" text-anchor="end">(−½, ½)</text>
+  <text x="115" y="606" font-size="9" fill="#7f8c8d" font-style="italic" text-anchor="end">on g₁ line</text>
+  <line x1="120" y1="595" x2="190" y2="595" stroke="#c0392b" stroke-width="0.8" stroke-dasharray="2,2"/>
+
+  <!-- Verdict -->
+  <rect x="55" y="700" width="320" height="32" fill="#ffebee" stroke="#e74c3c" stroke-width="1.5" rx="4"/>
+  <text x="215" y="721" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="bold">
+    g₂(−½,½) = −1 &lt; 0 ❌ → g₂ 위반
+  </text>
+</g>
+
+<!-- ========================== Case 4 (bottom-right, WINNER) ========================== -->
+<g>
+  <rect x="420" y="390" width="380" height="350" fill="#d4edda" stroke="#27ae60" stroke-width="3" rx="8"/>
+  <text x="610" y="418" font-size="15" fill="#27ae60" font-weight="bold" text-anchor="middle">Case 4: g₁(x) = 0, g₂(x) = 0 ⭐</text>
+  <text x="610" y="438" font-size="11" fill="#2c3e50" text-anchor="middle">두 제약 모두 active → 두 boundary의 교점</text>
+
+  <!-- Axes -->
+  <line x1="455" y1="615" x2="785" y2="615" stroke="#bdc3c7" stroke-width="1"/>
+  <line x1="620" y1="470" x2="620" y2="690" stroke="#bdc3c7" stroke-width="1"/>
+  <text x="788" y="619" font-size="9" fill="#7f8c8d" font-style="italic">x₁</text>
+  <text x="625" y="473" font-size="9" fill="#7f8c8d" font-style="italic">x₂</text>
+
+  <!-- Feasible region (highlighted) -->
+  <polygon points="620,575 700,495 540,495" fill="#a5d6a7" fill-opacity="0.5" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="620" y="523" font-size="10" fill="#16a085" text-anchor="middle" font-weight="bold">Feasible</text>
+
+  <!-- BOTH active -->
+  <line x1="540" y1="655" x2="700" y2="495" stroke="#e67e22" stroke-width="3.5"/>
+  <text x="705" y="498" font-size="11" fill="#e67e22" font-weight="bold">g₁ ●</text>
+  <line x1="700" y1="655" x2="540" y2="495" stroke="#9b59b6" stroke-width="3.5"/>
+  <text x="500" y="498" font-size="11" fill="#9b59b6" font-weight="bold">g₂ ●</text>
+
+  <!-- Candidate (0, 1) at intersection — WINNER -->
+  <circle cx="620" cy="575" r="13" fill="#27ae60" stroke="#fff" stroke-width="3"/>
+  <text x="620" y="582" font-size="17" fill="white" text-anchor="middle" font-weight="bold">✓</text>
+  <text x="640" y="568" font-size="13" fill="#16a085" font-weight="bold">★ (0, 1)</text>
+  <text x="640" y="586" font-size="10" fill="#16a085" font-style="italic">두 line의 교점</text>
+
+  <!-- Verdict -->
+  <rect x="455" y="700" width="320" height="32" fill="#d4edda" stroke="#27ae60" stroke-width="2" rx="4"/>
+  <text x="615" y="721" font-size="12" fill="#16a085" text-anchor="middle" font-weight="bold">
+    λ₁ = λ₂ = 1 ≥ 0 ✓ → 정답!
+  </text>
+</g>
+
+</svg>
+<div class="figure-caption">제약 2개일 때 KKT는 4가지 case로 나뉜다. 같은 feasible region(연두색 V자) 위에서 각 case의 후보점이 어디에 위치하는지 비교: <strong>Case 1, 2, 3은 모두 feasible 영역 밖</strong>(❌)이고, <strong>Case 4 — 두 boundary가 만나는 V vertex만 정답</strong>(✓). 점선 = inactive 제약, 굵은 선 = active 제약.</div>
+</div>
+
+<div class="key">
+<strong>KKT 조건의 핵심 흐름</strong>:
+<ol>
+  <li>새로운 objective L(x, λ) 정의 (f − Σλᵢgᵢ)</li>
+  <li>각 변수에 대해 partial derivative = 0 (∂L/∂x = 0)</li>
+  <li>각 case (λ=0 vs g=0)별로 풀어보고, constraint 만족 여부 확인</li>
+  <li>여러 솔루션 중 constraint를 모두 만족하는 답을 채택</li>
+</ol>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[27:34]</span>
+  <div class="english">"You don't need to remember the exact [name] but KKT condition because this is very famous notation."</div>
+  <div class="korean">"정확한 이름은 외울 필요 없는데, KKT condition은 — 이건 굉장히 유명한 표기법이니까 알아두세요."</div>
+  <span class="interpret">💬 풀어쓰면: 외우려고 하지 말고, "이런 게 있다" 정도만 알면 된다. 면접에서 이름은 알고 가야 한다.</span>
+</div>
+
+<!-- ============== SECTION 9 ============== -->
+<h2 id="sec9">9. 예제로 보는 KKT — Homework 문제 풀이 (교수님 필기 기반) <span class="timestamp">18:13</span></h2>
+
+<p>교수님은 이해를 돕기 위해 2D 평면에서 두 개의 linear constraint를 가진 구체적인 homework 문제를 칠판에 풀이했다. 학생들에게 5분간 풀어보라는 시간이 주어졌다.</p>
+
+<div class="example">
+<strong>📝 Homework 문제 (교수님 칠판 필기)</strong>
+<div class="formula-block">
+minimize&nbsp; L(x) = x₁² + x₂², &nbsp;&nbsp; X = (x₁, x₂)<br>
+subject to:&nbsp; g₁(x) = x₂ − x₁ − 1 ≥ 0<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;g₂(x) = x₂ + x₁ − 1 ≥ 0
+</div>
+<strong>해석</strong>: 두 제약조건을 풀면 y ≥ x+1 이고 y ≥ −x+1 → 두 직선 위쪽의 V자 영역. 목적함수 x₁² + x₂²은 원점에서의 거리 제곱이므로, "feasible region 안에서 원점에 가장 가까운 점"을 찾는 문제.
+</div>
+
+<h3>Step 1️⃣ — Feasible Region 시각화</h3>
+
+<div class="figure">
+<div class="figure-title">📊 그림 4-2: Homework 문제의 Feasible Region (교수님 칠판 그림 재구성)</div>
+<svg viewBox="0 0 720 380" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">
+  <rect x="20" y="20" width="680" height="340" fill="#fdfdfd" stroke="#bdc3c7"/>
+
+  <!-- 좌표계 (origin at SVG (360, 280), scale 30 px/unit) -->
+  <line x1="360" y1="50" x2="360" y2="350" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrax42)"/>
+  <line x1="60" y1="280" x2="660" y2="280" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrax42)"/>
+  <text x="650" y="298" font-size="12" fill="#7f8c8d">x₁</text>
+  <text x="370" y="55" font-size="12" fill="#7f8c8d">x₂</text>
+
+  <!-- Feasible Region: V-shape opening upward (위로 무한히 확장) -->
+  <!-- V vertex at (360, 250) = math (0, 1); top corners at SVG y=70 -->
+  <polygon points="360,250 540,70 180,70" fill="#27ae60" fill-opacity="0.22" stroke="#27ae60" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="360" y="120" font-size="14" fill="#16a085" font-weight="bold" text-anchor="middle">Feasible Region</text>
+  <text x="360" y="138" font-size="10" fill="#16a085" text-anchor="middle">(g₁ ≥ 0 AND g₂ ≥ 0)</text>
+  <text x="360" y="155" font-size="10" fill="#16a085" text-anchor="middle" font-style="italic">↑ 위로 무한히 열림</text>
+
+  <!-- g₁ boundary: x₂ = x₁ + 1, 양의 기울기 (lower-left → upper-right) -->
+  <!-- math (-3.33, -2.33) → SVG (260, 350); math (6, 7) → SVG (540, 70) -->
+  <line x1="260" y1="350" x2="540" y2="70" stroke="#e67e22" stroke-width="2.5"/>
+  <text x="555" y="68" font-size="13" fill="#e67e22" font-weight="bold">x₂ = x₁ + 1</text>
+  <text x="555" y="84" font-size="10" fill="#e67e22">(g₁ boundary)</text>
+
+  <!-- g₂ boundary: x₂ = −x₁ + 1, 음의 기울기 (upper-left → lower-right) -->
+  <!-- math (-6, 7) → SVG (180, 70); math (3.33, -2.33) → SVG (460, 350) -->
+  <line x1="180" y1="70" x2="460" y2="350" stroke="#9b59b6" stroke-width="2.5"/>
+  <text x="40" y="68" font-size="13" fill="#9b59b6" font-weight="bold">x₂ = −x₁ + 1</text>
+  <text x="40" y="84" font-size="10" fill="#9b59b6">(g₂ boundary)</text>
+
+  <!-- 최단거리 화살표: 원점에서 V vertex로 (목적함수 x²+y²의 최단거리 시각화) -->
+  <line x1="360" y1="278" x2="360" y2="262" stroke="#8e44ad" stroke-width="2.5" stroke-dasharray="3,2" marker-end="url(#arrshort)"/>
+  <text x="345" y="270" font-size="10" fill="#8e44ad" font-weight="bold" text-anchor="end">최단거리</text>
+  <text x="345" y="282" font-size="9" fill="#8e44ad" text-anchor="end" font-style="italic">= 1</text>
+
+  <!-- 원점 (0, 0) — 무제약 min (infeasible!) -->
+  <circle cx="360" cy="280" r="5" fill="#fff" stroke="#7f8c8d" stroke-width="2"/>
+  <text x="372" y="298" font-size="11" fill="#7f8c8d" font-weight="bold">O = (0, 0)</text>
+  <text x="372" y="311" font-size="10" fill="#c0392b" font-style="italic">← 무제약 min (infeasible ❌)</text>
+
+  <!-- 정답점 (0, 1) — V vertex, 두 boundary의 교점 -->
+  <circle cx="360" cy="250" r="11" fill="#27ae60" stroke="#fff" stroke-width="3"/>
+  <text x="360" y="256" font-size="14" fill="white" text-anchor="middle" font-weight="bold">✓</text>
+  <text x="378" y="244" font-size="14" fill="#16a085" font-weight="bold">★ (0, 1) — 정답!</text>
+  <text x="378" y="262" font-size="10" fill="#16a085" font-style="italic">두 boundary 교점 = Case 4</text>
+
+  <defs>
+    <marker id="arrax42" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#7f8c8d"/></marker>
+    <marker id="arrshort" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#8e44ad"/></marker>
+  </defs>
+</svg>
+<div class="figure-caption">두 직선 x₂=x₁+1과 x₂=−x₁+1의 위쪽 영역이 Feasible Region. 원점에서 가장 가까운 feasible 점은 (0, 1) — 두 boundary의 교점. 이게 KKT의 Case 4가 답이 될 것임을 그림이 미리 알려준다.</div>
+</div>
+
+<h3>Step 2️⃣ — Lagrangian 함수 정의 (KKT)</h3>
+
+<p>Lagrange multiplier 두 개 <strong>λ₁, λ₂</strong>를 도입한다 (각 제약 g₁, g₂에 하나씩 대응).</p>
+
+<div class="formula-block">
+L'(x) = L(x) − λ₁ g₁(x) − λ₂ g₂(x) = x₁² + x₂² − λ₁(x₂ − x₁ − 1) − λ₂(x₂ + x₁ − 1)
+</div>
+
+<div class="warning">
+<strong>KKT 조건</strong>: λ₁ ≥ 0, λ₂ ≥ 0 (둘 다 음수 불가) — 칠판에 빨간색 박스로 강조.
+</div>
+
+<h3>Step 3️⃣ — 4개의 편미분 (Stationarity)</h3>
+
+<div class="formula-block" style="text-align: left;">
+  <span class="fline"><span class="chip-y">①</span> &nbsp; ∂L'/∂x₁ = 2x₁ − λ₁(−1) − λ₂(1) = <span class="hl-y">2x₁ + λ₁ − λ₂ = 0</span></span>
+  <span class="fline"><span class="chip-p">②</span> &nbsp; ∂L'/∂x₂ = 2x₂ − λ₁(1) − λ₂(1) = <span class="hl-p">2x₂ − λ₁ − λ₂ = 0</span></span>
+  <span class="fline"><span class="chip-b">③</span> &nbsp; ∂L'/∂λ₁ = −(x₂ − x₁ − 1) = 0 &nbsp;→&nbsp; <span class="hl-b">x₂ − x₁ − 1 = 0</span></span>
+  <span class="fline"><span class="chip-g">④</span> &nbsp; ∂L'/∂λ₂ = −(x₂ + x₁ − 1) = 0 &nbsp;→&nbsp; <span class="hl-g">x₂ + x₁ − 1 = 0</span></span>
+</div>
+
+<h3>Step 4️⃣ — 4가지 Case 검토</h3>
+
+<p>각 case에서 어떤 변수가 0인지에 따라 ①~④ 중 일부만 사용하고, 나머지로 검증한다.</p>
+
+<!-- ============================================================
+     🟡 왜 정확히 4개인가? — Complementary Slackness 해설 블록
+     ============================================================ -->
+<div class="why-four">
+  <div class="why-four-title">
+    <span class="why-four-badge">❓ WHY</span>
+    왜 후보가 정확히 <span class="why-four-num">4개</span>로 나오는가?
+  </div>
+
+  <p class="why-four-lead">
+    답은 KKT의 핵심 조건인 <strong>상보 여유 조건(Complementary Slackness)</strong>에 있다.
+    이 조건은 "각 제약마다 <strong>둘 중 하나는 반드시 0</strong>"이라는 OR 분기를 만들어낸다.
+  </p>
+
+  <div class="formula-block" style="font-size: 1.1em;">
+    <span class="fline">상보 여유 조건: &nbsp; <span class="hl-y">λᵢ · gᵢ(x) = 0</span> &nbsp; (i = 1, 2)</span>
+    <span class="fannot">곱이 0 → λᵢ = 0 이거나 gᵢ(x) = 0 (또는 둘 다)</span>
+  </div>
+
+  <h4 style="margin-top: 22px; color: #b8860b;">🔀 Step A — 각 제약마다 갈래가 2개씩 생긴다</h4>
+
+  <div class="branch-grid">
+    <div class="branch-card">
+      <div class="branch-head" style="background: #fff3cd;">제약 1 (g₁)</div>
+      <div class="branch-body">
+        <div class="branch-row">
+          <span class="branch-tag tag-inactive">λ₁ = 0</span>
+          <span class="branch-meaning">제약이 <strong>inactive</strong> — feasible 영역 안쪽에 있음 (제약을 무시해도 됨)</span>
+        </div>
+        <div class="branch-divider">또는</div>
+        <div class="branch-row">
+          <span class="branch-tag tag-active">g₁(x) = 0</span>
+          <span class="branch-meaning">제약이 <strong>active</strong> — 첫 번째 boundary 위에 정확히 붙어 있음</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="branch-card">
+      <div class="branch-head" style="background: #ce93d8; color: white;">제약 2 (g₂)</div>
+      <div class="branch-body">
+        <div class="branch-row">
+          <span class="branch-tag tag-inactive">λ₂ = 0</span>
+          <span class="branch-meaning">제약이 <strong>inactive</strong> — feasible 영역 안쪽에 있음</span>
+        </div>
+        <div class="branch-divider">또는</div>
+        <div class="branch-row">
+          <span class="branch-tag tag-active">g₂(x) = 0</span>
+          <span class="branch-meaning">제약이 <strong>active</strong> — 두 번째 boundary 위에 정확히 붙어 있음</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 style="margin-top: 22px; color: #b8860b;">🧮 Step B — 두 제약은 독립적이므로 2 × 2 = 4가지 조합</h4>
+
+  <p>두 제약이 각자 2가지 상태를 <strong>독립적으로</strong> 가질 수 있으므로, 가능한 모든 조합은:</p>
+
+  <table class="why-four-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th><span class="tag-inactive-mini">λ₂ = 0</span><br><span class="th-sub">g₂ inactive</span></th>
+        <th><span class="tag-active-mini">g₂(x) = 0</span><br><span class="th-sub">g₂ active</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th><span class="tag-inactive-mini">λ₁ = 0</span><br><span class="th-sub">g₁ inactive</span></th>
+        <td class="cell-case cell-fail">
+          <div class="cell-num">Case ①</div>
+          <div class="cell-desc">두 제약 모두 inactive<br><span class="cell-geo">→ 내부 점 (∇f = 0)</span></div>
+        </td>
+        <td class="cell-case cell-fail">
+          <div class="cell-num">Case ②</div>
+          <div class="cell-desc">g₂만 active<br><span class="cell-geo">→ 두 번째 boundary 면</span></div>
+        </td>
+      </tr>
+      <tr>
+        <th><span class="tag-active-mini">g₁(x) = 0</span><br><span class="th-sub">g₁ active</span></th>
+        <td class="cell-case cell-fail">
+          <div class="cell-num">Case ③</div>
+          <div class="cell-desc">g₁만 active<br><span class="cell-geo">→ 첫 번째 boundary 면</span></div>
+        </td>
+        <td class="cell-case cell-win">
+          <div class="cell-num">Case ④ ⭐</div>
+          <div class="cell-desc">두 제약 모두 active<br><span class="cell-geo">→ 두 boundary의 교점 (코너)</span></div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 style="margin-top: 22px; color: #b8860b;">📐 Step C — 기하학적 의미: "최적해가 있을 수 있는 위치"</h4>
+
+  <p>각 case는 단순한 수식 분기가 아니라, 최적해가 <strong>feasible 영역의 어느 부분에 위치하는지</strong>를 의미한다:</p>
+
+  <div class="geo-list">
+    <div class="geo-item">
+      <span class="geo-num case-c1">①</span>
+      <div class="geo-text"><strong>내부(Interior)</strong> — 제약을 신경 쓸 필요 없음. 그냥 무제약 최적화 (∇f(x) = 0).</div>
+    </div>
+    <div class="geo-item">
+      <span class="geo-num case-c2">②</span>
+      <div class="geo-text"><strong>면2 위(Face)</strong> — 한쪽 제약 경계에 붙은 상태에서 최적화.</div>
+    </div>
+    <div class="geo-item">
+      <span class="geo-num case-c3">③</span>
+      <div class="geo-text"><strong>면1 위(Face)</strong> — 다른 쪽 제약 경계에 붙은 상태에서 최적화.</div>
+    </div>
+    <div class="geo-item geo-winner">
+      <span class="geo-num case-c4">④</span>
+      <div class="geo-text"><strong>코너(Corner)</strong> — 두 boundary의 교점에 박힘. 가장 강하게 제약된 위치.</div>
+    </div>
+  </div>
+
+  <p style="margin-top: 14px;">
+    👉 즉, 제약이 2개인 최적화 문제의 해는 <strong>"내부 / 면1 / 면2 / 코너"</strong> 중 하나다.
+    이 4가지를 빠짐없이 검사하는 것이 KKT의 4-case 풀이다.
+  </p>
+
+  <h4 style="margin-top: 22px; color: #b8860b;">🎯 Step D — 후보를 만들 뿐, 답은 검증으로 가린다</h4>
+
+  <div class="key" style="margin: 12px 0;">
+    KKT는 후보를 <em>제시</em>할 뿐 답을 <em>지정</em>하지 않는다. 4개를 모두 풀어 본 뒤,
+    각 후보가 <strong>(a) 원래의 부등식 제약 gᵢ(x) ≥ 0</strong>과
+    <strong>(b) dual feasibility λᵢ ≥ 0</strong>을 만족하는지 검증해서 걸러낸다.
+  </div>
+
+  <p>
+    이번 예제에서는 Case ①·②·③이 모두 <strong>g₁ 또는 g₂ 위반(primal infeasible)</strong>으로 탈락하고,
+    Case ④만 모든 조건을 통과해서 정답이 된다 (다음 그림 참조).
+  </p>
+
+  <h4 style="margin-top: 22px; color: #b8860b;">📈 Step E — 일반화: 제약이 m개면 2ᵐ개 후보</h4>
+
+  <div class="formula-block" style="font-size: 1.05em;">
+    <span class="fline">제약 개수 m = 1 &nbsp;→&nbsp; <span class="hl-g">2¹ = 2</span> 가지 case</span>
+    <span class="fline">제약 개수 m = 2 &nbsp;→&nbsp; <span class="hl-y">2² = 4</span> 가지 case &nbsp;<span style="opacity:0.7;">(← 지금 문제)</span></span>
+    <span class="fline">제약 개수 m = 3 &nbsp;→&nbsp; <span class="hl-o">2³ = 8</span> 가지 case</span>
+    <span class="fline">제약 개수 m = N &nbsp;→&nbsp; <span class="hl-r">2ᴺ</span> 가지 case &nbsp;<span style="opacity:0.7;">(← 후보 폭발)</span></span>
+  </div>
+
+  <div class="warning" style="margin-top: 14px;">
+    제약이 많아지면 후보 수가 지수적으로 폭발하기 때문에, 실무에서는 모든 case를 손으로 풀지 않고
+    <strong>내부점법(interior-point method)</strong> 같은 다른 알고리즘을 쓴다.
+    하지만 KKT의 4-case 구조 자체는 SVM의 dual problem 유도에서 그대로 활용된다.
+  </div>
+
+  <div class="why-four-tldr">
+    <div class="tldr-label">📌 한 줄 요약</div>
+    <div class="tldr-body">
+      상보 여유 조건이 각 제약마다 <strong>"λ = 0 또는 g = 0"</strong>의 OR 분기를 만들기 때문에,
+      제약이 2개면 <strong>2² = 4</strong>가지 후보가 생긴다.
+    </div>
+  </div>
+</div>
+
+<div class="figure">
+<div class="figure-title">📊 그림 4-3: 4가지 Case 풀이 결과 (교수님 필기 기반)</div>
+
+<div class="case-grid">
+
+  <!-- ============ Case 1 ============ -->
+  <div class="case-card fail">
+    <div class="case-head">
+      <span class="case-num">Case ①</span>
+      <span class="case-cond">λ₁ = 0,&nbsp; λ₂ = 0</span>
+    </div>
+    <div class="case-body">
+      <div class="step use">
+        <div class="step-label">사용</div>
+        <div class="step-content">①, ② &nbsp;→&nbsp; 2x₁ = 0,&nbsp; 2x₂ = 0</div>
+      </div>
+      <div class="step solve">
+        <div class="step-label">풀이</div>
+        <div class="step-content"><span class="ans">x₁ = 0,&nbsp; x₂ = 0</span></div>
+      </div>
+      <div class="step check">
+        <div class="step-label">검증</div>
+        <div class="step-content">
+          g₁(0, 0) = 0 − 0 − 1 = <span class="ans-fail">−1</span><br>
+          −1 ≥ 0 &nbsp;❌
+        </div>
+      </div>
+    </div>
+    <div class="case-verdict">✗ 정답 아님 — 원점은 feasible 영역 밖</div>
+  </div>
+
+  <!-- ============ Case 2 ============ -->
+  <div class="case-card fail">
+    <div class="case-head">
+      <span class="case-num">Case ②</span>
+      <span class="case-cond">λ₁ = 0,&nbsp; g₂(x) = 0</span>
+    </div>
+    <div class="case-body">
+      <div class="step use">
+        <div class="step-label">사용</div>
+        <div class="step-content">①, ②, ④</div>
+      </div>
+      <div class="step solve">
+        <div class="step-label">풀이</div>
+        <div class="step-content">
+          2x₁ − λ₂ = 0,&nbsp; 2x₂ − λ₂ = 0 &nbsp;→&nbsp; x₁ = x₂<br>
+          x₂ + x₁ = 1 &nbsp;→&nbsp; <span class="ans">x₁ = x₂ = ½,&nbsp; λ₂ = 1</span>
+        </div>
+      </div>
+      <div class="step check">
+        <div class="step-label">검증</div>
+        <div class="step-content">
+          g₁(½, ½) = ½ − ½ − 1 = <span class="ans-fail">−1</span><br>
+          −1 ≥ 0 &nbsp;❌
+        </div>
+      </div>
+    </div>
+    <div class="case-verdict">✗ 정답 아님 — g₁ 위반</div>
+  </div>
+
+  <!-- ============ Case 3 ============ -->
+  <div class="case-card fail">
+    <div class="case-head">
+      <span class="case-num">Case ③</span>
+      <span class="case-cond">λ₂ = 0,&nbsp; g₁(x) = 0</span>
+    </div>
+    <div class="case-body">
+      <div class="step use">
+        <div class="step-label">사용</div>
+        <div class="step-content">①, ②, ③</div>
+      </div>
+      <div class="step solve">
+        <div class="step-label">풀이</div>
+        <div class="step-content">
+          2x₁ + λ₁ = 0,&nbsp; 2x₂ − λ₁ = 0 &nbsp;→&nbsp; x₂ = −x₁<br>
+          x₂ − x₁ = 1 &nbsp;→&nbsp; <span class="ans">x₁ = −½,&nbsp; x₂ = ½</span>
+        </div>
+      </div>
+      <div class="step check">
+        <div class="step-label">검증</div>
+        <div class="step-content">
+          g₂(−½, ½) = ½ − ½ − 1 = <span class="ans-fail">−1</span><br>
+          −1 ≥ 0 &nbsp;❌
+        </div>
+      </div>
+    </div>
+    <div class="case-verdict">✗ 정답 아님 — g₂ 위반</div>
+  </div>
+
+  <!-- ============ Case 4 (WINNER) ============ -->
+  <div class="case-card win">
+    <div class="case-head">
+      <span class="case-num">Case ④ ★</span>
+      <span class="case-cond">g₁(x) = 0,&nbsp; g₂(x) = 0</span>
+    </div>
+    <div class="case-body">
+      <div class="step use">
+        <div class="step-label">사용</div>
+        <div class="step-content">①, ②, ③, ④ &nbsp;(전체)</div>
+      </div>
+      <div class="step solve">
+        <div class="step-label">풀이</div>
+        <div class="step-content">
+          x₂ − x₁ = 1,&nbsp; x₂ + x₁ = 1 &nbsp;→&nbsp; (더하면)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="ans-win">x₁ = 0,&nbsp; x₂ = 1</span><br>
+          ①·②에 대입: λ₁ − λ₂ = 0,&nbsp; λ₁ + λ₂ = 2<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;→&nbsp; <span class="ans-win">λ₁ = λ₂ = 1</span>
+        </div>
+      </div>
+      <div class="step check">
+        <div class="step-label">검증</div>
+        <div class="step-content">λ₁ ≥ 0 ✓,&nbsp; λ₂ ≥ 0 ✓ &nbsp;(KKT 모두 만족)</div>
+      </div>
+    </div>
+    <div class="case-verdict">✓ 정답: (x₁, x₂) = (0, 1)</div>
+  </div>
+
+</div>
+
+<div class="figure-caption">4가지 case 중 ①, ②, ③은 모두 constraint 위반으로 탈락. ④번 (두 boundary의 교점)에서 x₁=0, x₂=1, λ₁=λ₂=1이 정답. 그림 4-2 위치(0,1)와 정확히 일치!</div>
+</div>
+
+<div class="key">
+<strong>최종 답</strong>: (x₁, x₂) = (0, 1), &nbsp; λ₁ = λ₂ = 1
+<br>이는 그림에서 본 "두 직선의 교점이자 원점에서 가장 가까운 feasible 점"과 정확히 일치한다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 — 학생 질문에 답</span>
+  <span class="timestamp-inline">[21:12]</span>
+  <div class="korean">"그림으로 그림으로 해도 되고 라그랑주 멀티플라이어 써도 되고."</div>
+  <span class="interpret">💬 풀어쓰면: 2D 문제는 그림으로 풀어도 되고, 식으로 풀어도 된다. 둘 다 같은 답이 나온다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 (한국어)</span>
+  <span class="timestamp-inline">[1:04:51]</span>
+  <div class="korean">"제가 3년 전에는 이거를 첫 번째 equation에서 두 번째 equation 가는 걸 손으로 다 유도를 했었거든요. 그런데 학생들이 그걸 수업 시간에 따라가다가 다 나가 떨어지더라고. 그게 중요한 게 아니라, 손으로 해보세요. 안 되면 갖고 오세요."</div>
+  <span class="interpret">💬 풀어쓰면: 손으로 직접 한 번 유도해 보는 게 진짜 공부. 어려우면 교수님께 가져와서 물어봐도 된다는 격려. (KKT 4-case 풀이는 정확히 이런 "손으로 해보세요" 연습 문제)</span>
+</div>
+
+<!-- ============== SECTION 10 ============== -->
+<h2 id="sec10">10. SVM의 Lagrangian 함수 (교수님 필기 기반) <span class="timestamp">37:55</span></h2>
+
+<p>이제 SVM 문제로 돌아가자. 우리는 N개의 데이터 포인트가 있고, 따라서 N개의 제약조건이 있다.</p>
+
+<h3>📋 교수님 칠판 필기 — Primal Setup</h3>
+
+<div class="formula-block">
+min ½ ‖w‖² &nbsp;&nbsp; s.t. &nbsp; yᵢ(wᵀxᵢ − b) ≥ 1, &nbsp;&nbsp; for all i ∈ {1, ..., N}
+</div>
+
+<p>각 제약조건마다 하나씩 N개의 Lagrange multiplier α₁, α₂, ..., α_N을 도입한다. (KKT 예제에서 λ₁, λ₂였던 것이 여기서는 αᵢ로 일반화됨 — 제약 개수가 2개에서 N개로 늘어났을 뿐 본질은 같음.)</p>
+
+<div class="formula-block">
+  <span class="fline">L(w, b) = ½ ‖w‖² &nbsp;−&nbsp; Σᵢ₌₁ᴺ αᵢ [ <span class="hl-o">yᵢ(wᵀxᵢ − b) − 1</span> ]</span>
+  <span class="fannot">
+    <span class="chip-o">↑ 이 부분이 gᵢ (i번째 제약함수)</span>
+  </span>
+</div>
+
+<div class="key">
+이제 우리의 변수는 w, b, α가 모두 들어 있는 새로운 함수 L이다. 이 L을 <strong>w, b로 미분</strong>해서 얻은 두 개의 식을 다시 원래 식에 대입할 것이다.
+</div>
+
+<div class="why-deriv">
+<div class="why-deriv-header">🤔 잠깐 — 왜 하필 <span class="vw">w</span>와 <span class="vb">b</span>로 미분해? 그리고 그렇게 해도 정답이라는 보장은 어디서 와?</div>
+
+<!-- ============ Q1 ============ -->
+<div class="why-q">
+<div class="why-q-tag">Q1</div>
+<div class="why-q-title">왜 하필 <span class="vw">w</span>와 <span class="vb">b</span>로? <span class="va">α</span>로는 왜 안 해?</div>
+
+<p><strong>"누가 누구의 변수인가"</strong> 부터 다시 봐야 한다. 원래 primal 문제를 적어 보면:</p>
+
+<div class="eq-block">
+min<sub><span class="vw">w</span>,<span class="vb">b</span></sub> &nbsp; <span class="op">½</span><span class="op">‖</span><span class="vw">w</span><span class="op">‖</span><sup>2</sup> &nbsp;&nbsp; <span class="op">s.t.</span> &nbsp; <span class="vy">y<sub>i</sub></span><span class="op">(</span><span class="vw">w</span><span class="op">·</span><span class="vx">x<sub>i</sub></span> <span class="op">+</span> <span class="vb">b</span><span class="op">)</span> <span class="op">≥</span> 1
+</div>
+
+<p>min 밑에 뭐가 적혀 있어? <strong><span class="vw">w</span>, <span class="vb">b</span></strong>. → 이 문제의 정답은 "<em><span class="vw">w</span>와 <span class="vb">b</span>를 찾는 것</em>"이라고 문제 자체가 명시. <span class="va">α<sub>i</sub></span>는 처음에 존재하지도 않았고 — <strong>나중에 우리가 제약을 다루려고 손으로 만들어 넣은 도우미</strong>(라그랑주 승수)일 뿐이다.</p>
+
+<details class="sub-toggle">
+<summary>🤔 더 깊은 의문 — <span class="vb">b</span>는 목적함수 ½‖<span class="vw">w</span>‖²에 안 들어가는데, 왜 최소화 대상이야?</summary>
+<div class="sub-body">
+
+<p>이게 진짜 함정이다. 핵심 오해부터 정정하자:</p>
+
+<div class="mis-box wrong">
+<span class="tag">오해 ✗</span> <span class="mincode">min<sub><span class="vw">w</span>,<span class="vb">b</span></sub></span> 가 "<span class="vb">b</span>를 작게 만들겠다"는 뜻이다.
+</div>
+
+<div class="mis-box right">
+<span class="tag">진짜 ✓</span> "(<span class="vw">w</span>, <span class="vb">b</span>) <strong>쌍</strong> 중에서, ½‖<span class="vw">w</span>‖² 을 최소로 만드는 쌍을 찾아라."
+</div>
+
+<p>즉 <span class="vb">b</span>는 그 자체로 최소화 대상이 <strong>아니다</strong>. 단지 <em>값을 정해야 하는 변수</em>일 뿐. 정답이 (<span class="vw">w</span>*, <span class="vb">b</span>*) 라는 <strong>2개의 변수 묶음</strong>으로 나와야 하니까 둘 다 min 아래에 적힐 뿐이다.</p>
+
+<h6>왜 <span class="vb">b</span>도 "결정해야 할 변수"인가</h6>
+
+<p>분류 초평면(직선)의 식을 보자:</p>
+
+<div class="eq-block small"><span class="vw">w</span> <span class="op">·</span> x <span class="op">+</span> <span class="vb">b</span> <span class="op">=</span> 0</div>
+
+<p>이 직선이 결정되려면:</p>
+<ul style="margin:8px 0 8px 20px;">
+<li><strong><span class="vw">w</span></strong> = 직선의 <strong>방향(기울기)</strong></li>
+<li><strong><span class="vb">b</span></strong> = 직선의 <strong>위치(절편)</strong></li>
+</ul>
+
+<p>둘 다 정해져야 직선이 하나로 결정된다. <span class="vw">w</span>만 정하면 직선이 어디 있는지 모름. → <strong>둘 다 우리가 찾아야 할 미지수</strong>. 그래서 min 밑에 같이 적어두는 것이다.</p>
+
+<h6>구체 예시 — 2점으로 직접 풀어보면 감이 옴</h6>
+
+<p>1차원 데이터 두 점:</p>
+<ul style="margin:8px 0 8px 20px;">
+<li><span class="vx">x<sub>1</sub></span> <span class="op">=</span> 1, <span class="vy">y<sub>1</sub></span> <span class="op">=</span> +1 (양성)</li>
+<li><span class="vx">x<sub>2</sub></span> <span class="op">=</span> −1, <span class="vy">y<sub>2</sub></span> <span class="op">=</span> −1 (음성)</li>
+</ul>
+
+<p>제약조건을 풀어 쓰면:</p>
+
+<div class="eq-block small">
+<span class="vy">y<sub>1</sub></span><span class="op">(</span><span class="vw">w</span><span class="op">·</span>1 <span class="op">+</span> <span class="vb">b</span><span class="op">)</span> <span class="op">≥</span> 1 &nbsp;→&nbsp; <span class="vw">w</span> <span class="op">+</span> <span class="vb">b</span> <span class="op">≥</span> 1<br>
+<span class="vy">y<sub>2</sub></span><span class="op">(</span><span class="vw">w</span><span class="op">·</span><span class="op">(</span>−1<span class="op">)</span> <span class="op">+</span> <span class="vb">b</span><span class="op">)</span> <span class="op">≥</span> 1 &nbsp;→&nbsp; <span class="vw">w</span> <span class="op">−</span> <span class="vb">b</span> <span class="op">≥</span> 1
+</div>
+
+<p>이걸 정리하면 <span class="vb">b</span>의 가능한 범위가 <span class="vw">w</span>에 따라 결정된다:</p>
+
+<div class="eq-block small">1 <span class="op">−</span> <span class="vw">w</span> <span class="op">≤</span> <span class="vb">b</span> <span class="op">≤</span> <span class="vw">w</span> <span class="op">−</span> 1</div>
+
+<p>½<span class="vw">w</span>² 을 최소화하려면 <span class="vw">w</span>가 작아야 하지만, 위 부등식에서 <span class="vw">w</span> <span class="op">≥</span> 1 이 강제됨. 그래서:</p>
+
+<div class="eq-block small">
+<span class="vw">w</span><span class="op">*</span> <span class="op">=</span> 1 &nbsp; → &nbsp; <span class="vb">b</span>의 범위 <span class="op">=</span> [0, 0] &nbsp; → &nbsp; <strong><span class="vb">b</span><span class="op">*</span> <span class="op">=</span> 0</strong>
+</div>
+
+<div class="why-punchline" style="margin: 12px 0;">
+<span class="vb">b</span><span class="op">*</span>가 "0" 이라는 <strong>구체적인 값</strong>으로 나왔다. 그냥 정해지는 게 아니라 <span class="vw">w</span><span class="op">*</span>와 함께 <strong>연립해서 풀어야</strong> 나오는 답. 그래서 <span class="vb">b</span>도 최적화 변수로 같이 다룬다. 만약 <span class="vb">b</span>를 결정변수에서 빼고 <span class="vw">w</span>만 풀면? 어떤 <span class="vb">b</span>를 쓸지 안 정해지니 답 자체가 미정.
+</div>
+
+<h6>두 가지 "최소화 대상"의 의미 구분</h6>
+
+<table class="meaning-table">
+<tr><th style="width:60px;">의미</th><th>설명</th><th>적용 변수</th></tr>
+<tr class="row-A"><td class="tagcell">A</td><td>값 자체를 작게 만들려는 변수</td><td>½‖<span class="vw">w</span>‖² 안의 <span class="vw">w</span> <strong>만</strong></td></tr>
+<tr class="row-B"><td class="tagcell">B</td><td>답을 찾기 위해 함께 결정할 변수 (decision variable)</td><td><span class="vw">w</span> <strong>와</strong> <span class="vb">b</span> 둘 다</td></tr>
+</table>
+
+<p><span class="mincode">min<sub><span class="vw">w</span>,<span class="vb">b</span></sub></span> 의 <span class="vb">b</span>는 <strong>(B) 의미</strong>. 너가 헷갈린 건 (A)로 해석해서다. 사실 <span class="vb">b</span>는 ½‖<span class="vw">w</span>‖² 안에 등장조차 안 하니 "<span class="vb">b</span>를 작게" 한다는 건 애초에 의미가 없다. <span class="vb">b</span>는 <strong>"제약을 만족시키면서 <span class="vw">w</span>를 가장 작게 만드는 데 동반되는 파트너 변수"</strong>일 뿐.</p>
+
+<h6>그러면 ∂<span class="vL">L</span>/∂<span class="vb">b</span> <span class="op">=</span> 0 은 뭐였나?</h6>
+
+<p><span class="vb">b</span>가 (B) 의미의 결정 변수니까, "<span class="vb">b</span>가 어떤 값일 때 <span class="vL">L</span>이 최소인가?"도 따져봐야 함. 그래서 ∂<span class="vL">L</span>/∂<span class="vb">b</span> <span class="op">=</span> 0 을 둠. 다만 <span class="vL">L</span>이 <span class="vb">b</span>에 대해 1차 함수라서(아래 Q2 참고) <strong>"<span class="vb">b</span>의 최적값"이 안 나오고 대신 "<span class="va">α</span>들이 만족해야 할 제약"이 튀어나오는 것</strong>. 결국 <span class="vb">b</span>는 처음부터 끝까지 <em>minimum 으로 만들 대상이 아니라 답에 포함될 변수</em> — 이것만 잡으면 더 이상 안 헷갈린다.</p>
+
+</div>
+</details>
+
+<p>Lagrangian을 만든 후엔 이런 정리가 성립한다:</p>
+
+<div class="eq-block highlight">
+min<sub><span class="vw">w</span>,<span class="vb">b</span></sub> &nbsp; max<sub><span class="va">α</span><span class="op">≥</span>0</sub> &nbsp; <span class="vL">L</span><span class="op">(</span><span class="vw">w</span><span class="op">,</span> <span class="vb">b</span><span class="op">,</span> <span class="va">α</span><span class="op">)</span> &nbsp; <span class="op">=</span> &nbsp; 원래 primal 문제
+</div>
+
+<p>이 식의 구조를 잘 보자. 위치마다 역할이 다르다:</p>
+
+<div class="why-pos">
+  <div class="why-pos-row">
+    <span class="why-pos-tag">바깥</span>
+    <span class="why-pos-eq">max<sub><span class="va">α</span></sub></span>
+    <span><span class="va">α</span>는 <strong>최대화 대상</strong></span>
+  </div>
+  <div class="why-pos-row">
+    <span class="why-pos-tag inside">안쪽</span>
+    <span class="why-pos-eq">min<sub><span class="vw">w</span>,<span class="vb">b</span></sub></span>
+    <span><span class="vw">w</span>, <span class="vb">b</span>는 <strong>최소화 대상</strong></span>
+  </div>
+</div>
+
+<p>지금 우리는 <strong>안쪽 min을 푸는 중</strong>이다. min을 풀려면 → "<strong>min의 변수에 대해 미분해서 0</strong>". 그게 <span class="vw">w</span>와 <span class="vb">b</span>인 이유.</p>
+
+<div class="why-aside"><span class="va">α</span>에 대해선? <span class="va">α</span>는 max 대상이고, 게다가 <span class="va">α</span> <span class="op">≥</span> 0 이라는 부등호 제약도 있어서 단순히 ∂/∂<span class="va">α</span> = 0 으론 안 풀린다. → <span class="va">α</span>는 <strong>나중에 dual 문제에서 따로</strong> 다룬다.</div>
+
+<details class="sub-toggle">
+<summary>🤔 Q1-extra — 그런데 <span class="va">α</span>는 <em>왜</em> max 대상이야? 굳이 최대화 변수로 두는 이유?</summary>
+<div class="sub-body">
+
+<p>한 줄로 답하면: <strong>max는 "제약조건 위반에 자동 처벌을 부과하는 트릭"</strong>이다. <span class="va">α</span>는 그 처벌을 결정하는 "심판" 역할을 한다.</p>
+
+<h6>1. max<sub><span class="va">α</span></sub> <span class="vL">L</span> 의 마법 — 제약이 자동으로 살아남</h6>
+
+<p>제약을 <span class="vL">g<sub>i</sub></span> <span class="op">:=</span> <span class="vy">y<sub>i</sub></span><span class="op">(</span><span class="vw">w</span><span class="op">·</span><span class="vx">x<sub>i</sub></span> <span class="op">+</span> <span class="vb">b</span><span class="op">)</span> <span class="op">−</span> 1 <span class="op">≥</span> 0 이라고 줄여서 부르자. Lagrangian:</p>
+
+<div class="eq-block small">
+<span class="vL">L</span> <span class="op">=</span> ½‖<span class="vw">w</span>‖<sup>2</sup> <span class="op">−</span> Σ<sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="op">·</span> <span class="vL">g<sub>i</sub></span>, &nbsp;&nbsp; <span class="va">α<sub>i</sub></span> <span class="op">≥</span> 0
+</div>
+
+<p>이제 (<span class="vw">w</span>, <span class="vb">b</span>)는 고정해 두고 <strong><span class="va">α</span>만 움직여서 max</strong> 를 취해 보자. 두 경우뿐:</p>
+
+<div class="mis-box right">
+<span class="tag">Case A</span> <strong>모든 제약이 만족됨</strong> &nbsp;(∀i, <span class="vL">g<sub>i</sub></span> <span class="op">≥</span> 0)<br>
+→ <span class="op">−</span><span class="va">α<sub>i</sub></span><span class="vL">g<sub>i</sub></span> <span class="op">≤</span> 0 (각 항이 음수). max는 이걸 0에 가깝게 만들고 싶음 → <strong><span class="va">α<sub>i</sub></span> = 0</strong> 선택.<br>
+<strong>결과: max<sub><span class="va">α</span></sub> <span class="vL">L</span> <span class="op">=</span> ½‖<span class="vw">w</span>‖²</strong> &nbsp;(원래 목적함수 그대로)
+</div>
+
+<div class="mis-box wrong">
+<span class="tag">Case B</span> <strong>어떤 제약이 위반됨</strong> &nbsp;(∃i, <span class="vL">g<sub>i</sub></span> <span class="op">&lt;</span> 0)<br>
+→ <span class="op">−</span><span class="va">α<sub>i</sub></span><span class="vL">g<sub>i</sub></span> <span class="op">=</span> <span class="va">α<sub>i</sub></span><span class="op">·</span>|<span class="vL">g<sub>i</sub></span>| <span class="op">&gt;</span> 0. max는 이걸 키우려 함 → <strong><span class="va">α<sub>i</sub></span> → +∞</strong>.<br>
+<strong>결과: max<sub><span class="va">α</span></sub> <span class="vL">L</span> <span class="op">=</span> +∞</strong> &nbsp;(무한 페널티)
+</div>
+
+<p>합치면:</p>
+
+<div class="eq-block highlight">
+max<sub><span class="va">α</span><span class="op">≥</span>0</sub> <span class="vL">L</span> <span class="op">=</span> { &nbsp;½‖<span class="vw">w</span>‖² <span style="color:#7f8c8d; font-size:0.85em; font-style:normal;">(제약 OK)</span> &nbsp;;&nbsp; <span class="op">+</span>∞ <span style="color:#7f8c8d; font-size:0.85em; font-style:normal;">(위반)</span> &nbsp;}
+</div>
+
+<p><strong>이게 핵심 트릭</strong>이다. max<sub><span class="va">α</span></sub> 가 자동으로 "<span style="background:#eafaf1;padding:1px 6px;border-radius:3px;">제약 만족 영역에선 원래 목적함수</span> <span class="op">+</span> <span style="background:#fdedec;padding:1px 6px;border-radius:3px;">위반 영역에선 +∞ 페널티</span>" 라는 함수를 만들어준다. 그 다음에 min<sub><span class="vw">w</span>,<span class="vb">b</span></sub> 를 씌우면 위반하는 (<span class="vw">w</span>, <span class="vb">b</span>)는 +∞ 라서 절대 안 뽑힘 → <strong>원래 제약 있는 문제와 정확히 동일</strong>해진다. 제약을 목적함수 안에 녹여 넣은 것!</p>
+
+<h6>2. 직관 — <span class="va">α</span>는 "심판" 또는 "가격"</h6>
+
+<p>min-max 를 게임처럼 보면 더 직관적이다:</p>
+
+<table class="meaning-table">
+<tr><th style="width:80px;">플레이어</th><th>목표</th><th>도구</th></tr>
+<tr class="row-B"><td class="tagcell" style="color:#1e7d44;">min<br>(나)</td><td>½‖<span class="vw">w</span>‖² 작게 만들기</td><td><span class="vw">w</span>, <span class="vb">b</span> 마음대로 결정</td></tr>
+<tr class="row-A"><td class="tagcell" style="color:#c0392b;">max<br>(상대)</td><td>min이 제약을 위반하면 즉시 처벌</td><td><span class="va">α</span> 마음대로 결정</td></tr>
+</table>
+
+<p>내가 잘못된 (<span class="vw">w</span>, <span class="vb">b</span>) 를 골라 제약을 위반하는 순간, 상대는 <span class="va">α<sub>i</sub></span>→∞ 로 무한 페널티 발사. 나는 처음부터 처벌 안 받을 (<span class="vw">w</span>, <span class="vb">b</span>) — 즉 모든 제약을 만족하는 답 — 만 고를 수밖에 없다. <strong>제약이 자동으로 강제되는 메커니즘.</strong></p>
+
+<p>경제학 비유로 보면 <span class="va">α<sub>i</sub></span> 는 "<strong>제약 i 의 가격(shadow price)</strong>" — 제약을 1만큼 위반할 때 지불하는 비용이고, max 는 시장이 그 가격을 균형값으로 정하는 행위. (실제로 라그랑주 승수 = shadow price 라는 건 미시경제학 정리이기도 하다.)</p>
+
+<h6>3. 왜 <span class="va">α</span> <span class="op">≥</span> 0 이어야 하지?</h6>
+
+<table class="meaning-table">
+<tr><th><span class="va">α<sub>i</sub></span> 부호</th><th>위반(<span class="vL">g<sub>i</sub></span> <span class="op">&lt;</span> 0) 시 항의 동작</th><th>결과</th></tr>
+<tr class="row-B"><td class="tagcell" style="color:#1e7d44;"><span class="op">≥</span> 0</td><td><span class="op">−</span><span class="va">α<sub>i</sub></span><span class="vL">g<sub>i</sub></span> <span class="op">&gt;</span> 0 &nbsp; max가 +∞ 페널티 발사</td><td>✓ 위반 차단됨</td></tr>
+<tr class="row-A"><td class="tagcell" style="color:#c0392b;"><span class="op">&lt;</span> 0 허용</td><td><span class="op">−</span><span class="va">α<sub>i</sub></span><span class="vL">g<sub>i</sub></span> <span class="op">&lt;</span> 0 &nbsp; max가 오히려 보상</td><td>✗ 위반을 권장하게 됨</td></tr>
+</table>
+
+<p>→ <span class="va">α</span> <span class="op">≥</span> 0 은 <strong>"처벌만 가능, 보상은 안 됨"</strong> 이라는 비대칭성을 보장한다. 부등호 제약(<span class="vL">g</span> <span class="op">≥</span> 0)에선 항상 <span class="va">α</span> <span class="op">≥</span> 0. <span style="font-size:0.92em; color:#7f8c8d;">(등호 제약 <span class="vL">g</span><span class="op">=</span>0 이면 양쪽으로 벗어나는 게 다 안 좋으니까 <span class="va">α</span> 부호 자유.)</span></p>
+
+<h6>4. 최종 그림 — 그래서 dual 이 뭐냐</h6>
+
+<div class="eq-block highlight">
+min<sub><span class="vw">w</span>,<span class="vb">b</span></sub> &nbsp; max<sub><span class="va">α</span><span class="op">≥</span>0</sub> &nbsp; <span class="vL">L</span><span class="op">(</span><span class="vw">w</span>, <span class="vb">b</span>, <span class="va">α</span><span class="op">)</span> &nbsp; <span class="op">=</span> &nbsp; 원래 primal 문제
+</div>
+
+<p>여기서 강쌍대성(SVM은 convex + Slater 조건 만족)이 보장하는 정리: <strong>min 과 max 순서를 바꿀 수 있다.</strong></p>
+
+<div class="eq-block">
+min<sub><span class="vw">w</span>,<span class="vb">b</span></sub> max<sub><span class="va">α</span></sub> <span class="vL">L</span> &nbsp; <span class="op">=</span> &nbsp; max<sub><span class="va">α</span></sub> min<sub><span class="vw">w</span>,<span class="vb">b</span></sub> <span class="vL">L</span>
+</div>
+
+<p>그러면:</p>
+<ul style="margin: 8px 0 8px 20px;">
+<li>안쪽 min<sub><span class="vw">w</span>,<span class="vb">b</span></sub> 은 ∂<span class="vL">L</span>/∂<span class="vw">w</span> <span class="op">=</span> 0, ∂<span class="vL">L</span>/∂<span class="vb">b</span> <span class="op">=</span> 0 으로 풀고 (앞 단계의 그 두 식)</li>
+<li>그 결과를 다시 <span class="vL">L</span>에 대입하면 <span class="vw">w</span>, <span class="vb">b</span> 가 통째로 사라진 — <span class="va">α</span> 만 남은 식이 됨</li>
+<li>그 식을 <span class="va">α</span>에 대해 max 로 푸는 게 <strong>dual 문제</strong></li>
+</ul>
+
+<p>→ 이게 <span class="va">α</span>가 max 변수인 이유의 끝판왕. dual 풀면 <span class="va">α<sub>i</sub></span>* 가 나오고, 거기서 <span class="vw">w</span>* <span class="op">=</span> Σ <span class="va">α<sub>i</sub></span>* <span class="vy">y<sub>i</sub></span> <span class="vx">x<sub>i</sub></span> 로 답을 복원.</p>
+
+<div class="why-punchline" style="margin-top: 14px;">
+<strong>한 줄 요약</strong> — <span class="va">α</span> 를 max 하는 건 <strong>"제약조건 위반에 자동 처벌을 부과하는 장치"</strong>다. 위반 시 <span class="va">α<sub>i</sub></span> <span class="op">→</span> +∞ 로 +∞ 페널티, 만족 시 <span class="va">α<sub>i</sub></span> <span class="op">=</span> 0 으로 원래 목적함수 그대로. <span class="va">α</span> <span class="op">≥</span> 0 은 "처벌만, 보상은 안 됨"의 부호 제약. <em>min<sub><span class="vw">w</span>,<span class="vb">b</span></sub> max<sub><span class="va">α</span></sub> <span class="vL">L</span></em> 한 줄에 제약 + 목적함수가 통째로 압축되어 있다.
+</div>
+
+</div>
+</details>
+</div>
+
+<!-- ============ Q2 ============ -->
+<div class="why-q">
+<div class="why-q-tag">Q2</div>
+<div class="why-q-title">미분해서 0 놓는 게 왜 "정답"이라고 보장돼?</div>
+
+<p>"미분 = 0" 은 사실 <em>극값 후보</em>를 찾는 도구일 뿐이다. 그게 진짜 <strong>최솟값</strong>이라는 보장은 함수가 <strong>convex(아래로 볼록)</strong>일 때만 나온다. 다행히 <span class="vL">L</span>은 (<span class="vw">w</span>, <span class="vb">b</span>)에 대해 convex. 단, <span class="vw">w</span>와 <span class="vb">b</span>의 convex 모양이 <strong>완전히 다르다</strong> — 그게 두 식이 다르게 나오는 이유.</p>
+
+<h5>🥣 <span class="vw">w</span> 방향 — 진짜 그릇 모양 (bowl)</h5>
+
+<div class="case-row">
+<div>
+<p><span class="va">α</span>를 고정하고 <span class="vw">w</span>만 변수로 보면:</p>
+<div class="eq-block small">
+<span class="vL">L</span><span class="op">(</span><span class="vw">w</span><span class="op">)</span> <span class="op">=</span> <span class="bowl-pill">½‖<span class="vw" style="color:#1f618d;">w</span>‖<sup>2</sup></span> <span class="op">−</span> <span class="line-pill"><span class="vw" style="color:#6c3483;">w</span><span class="op" style="color:#6c3483;">·</span><span class="op" style="color:#6c3483;">(</span>Σ <span class="va" style="color:#6c3483;">α<sub>i</sub></span><span class="vy" style="color:#6c3483;">y<sub>i</sub></span><span class="vx" style="color:#6c3483;">x<sub>i</sub></span><span class="op" style="color:#6c3483;">)</span></span> <span class="op">+</span> 상수
+</div>
+<ul style="margin: 8px 0;">
+<li><span class="bowl-pill">2차항</span> — 어딜 가도 ≥ 0, 멀리 갈수록 위로 발산. <strong>그릇 모양</strong>의 본체.</li>
+<li><span class="line-pill">1차항</span> — 그릇을 어느 한쪽으로 살짝 <strong>기울일 뿐</strong>, 그릇 모양은 안 망가뜨림.</li>
+</ul>
+<p>→ <strong>유일한 바닥</strong>이 존재한다. 거기가 ∂<span class="vL">L</span>/∂<span class="vw">w</span> <span class="op">=</span> 0. 의심 없이 진짜 minimum.</p>
+</div>
+<div class="case-figure">
+<svg viewBox="0 0 180 130">
+  <line x1="10" y1="110" x2="170" y2="110" stroke="#bdc3c7" stroke-width="1"/>
+  <line x1="90" y1="10" x2="90" y2="120" stroke="#bdc3c7" stroke-width="1"/>
+  <path d="M 25 25 Q 90 175 155 25" fill="none" stroke="#1f618d" stroke-width="3"/>
+  <circle cx="90" cy="100" r="5" fill="#e67e22"/>
+  <text x="90" y="125" font-size="11" fill="#e67e22" text-anchor="middle" font-weight="bold">∂L/∂w=0</text>
+  <text x="170" y="108" font-size="10" fill="#7f8c8d" text-anchor="end">w</text>
+  <text x="93" y="20" font-size="10" fill="#7f8c8d">L(w)</text>
+</svg>
+<span class="cap">위로 열린 그릇 — 바닥이 유일</span>
+</div>
+</div>
+
+<h5>📏 <span class="vb">b</span> 방향 — 직선 (line) <span style="color:#c0392b;">← 여기가 진짜 포인트</span></h5>
+
+<p><span class="vb">b</span> 만 변수로 보면:</p>
+
+<div class="eq-block small">
+<span class="vL">L</span><span class="op">(</span><span class="vb">b</span><span class="op">)</span> <span class="op">=</span> (<span class="vb">b</span> 없는 항들) <span class="op">−</span> <span class="op">(</span>Σ <span class="va">α<sub>i</sub></span><span class="vy">y<sub>i</sub></span><span class="op">)</span> <span class="op">·</span> <span class="vb">b</span>
+</div>
+
+<p><span class="vb">b</span>에 대해 <strong>1차 함수(직선)</strong>다. 그릇이 아니다. 그러면 두 가지 경우만 있다:</p>
+
+<table class="b-cases">
+<tr>
+  <th style="width:38%;">경우</th>
+  <th style="width:25%;"><span class="vL">L</span>(<span class="vb">b</span>)의 모양</th>
+  <th>min<sub><span class="vb">b</span></sub> <span class="vL">L</span></th>
+</tr>
+<tr class="bad">
+  <td>Σ <span class="va">α<sub>i</sub></span><span class="vy">y<sub>i</sub></span> <span class="op">≠</span> 0</td>
+  <td>기울어진 직선 <span style="font-size:1.3em;">↗</span></td>
+  <td class="verdict-bad"><span class="op">−</span>∞ &nbsp;(minimum 없음)</td>
+</tr>
+<tr class="ok">
+  <td>Σ <span class="va">α<sub>i</sub></span><span class="vy">y<sub>i</sub></span> <span class="op">=</span> 0</td>
+  <td>수평선 <span style="font-size:1.3em;">→</span></td>
+  <td class="verdict-ok">유한 (모든 <span class="vb">b</span>에서 같은 값)</td>
+</tr>
+</table>
+
+<div class="why-punchline">
+바깥의 max는 <em>유한한 값</em>을 찾아야 의미가 있다. min<sub><span class="vb">b</span></sub> <span class="vL">L</span> 이 <span class="op">−</span>∞ 로 안 가려면 <strong>Σ <span class="va">α<sub>i</sub></span><span class="vy">y<sub>i</sub></span> <span class="op">=</span> 0 이 반드시 성립</strong>해야 한다.
+</div>
+
+<p>→ ∂<span class="vL">L</span>/∂<span class="vb">b</span> <span class="op">=</span> 0 의 진짜 의미는 "<em><span class="vb">b</span>의 최적값을 찾았다</em>"가 아니라, "<strong><span class="va">α</span>들이 이 조건을 만족하지 않으면 문제 자체가 발산한다</strong>"는 <strong>제약조건</strong>이다. 그래서 <span class="vb">b</span>의 값 대신 <span class="va">α</span>들 사이의 관계가 튀어나오는 것. (수업에서 "왜 <span class="vb">b</span>의 값은 안 나와요?" 헷갈리는 지점이 정확히 여기.)</p>
+</div>
+
+<div class="why-summary">
+<strong>한 줄 요약</strong> &nbsp;— 원래 문제가 "min over (<span class="vw">w</span>, <span class="vb">b</span>)"여서 <span class="vw">w</span>, <span class="vb">b</span>가 최소화 대상이고, 그 둘에 대해서만 미분 = 0 이 의미가 있다. <span class="vL">L</span>이 <span class="vw">w</span>에 대해선 <strong>그릇</strong>이라 ∂/∂<span class="vw">w</span> = 0 이 <span class="vw">w</span>의 최적값(<span class="vw">w</span> = Σ <span class="va">α<sub>i</sub></span><span class="vy">y<sub>i</sub></span><span class="vx">x<sub>i</sub></span>)을 직접 주고, <span class="vb">b</span>에 대해선 <strong>직선</strong>이라 ∂/∂<span class="vb">b</span> = 0 이 <span class="vb">b</span> 값 대신 <em>발산 방지 제약</em>(Σ <span class="va">α<sub>i</sub></span><span class="vy">y<sub>i</sub></span> = 0)을 준다.
+</div>
+</div>
+
+<h3>📋 교수님 칠판 필기 — 두 개의 핵심 편미분</h3>
+
+<p>KKT의 stationarity condition을 적용한다.</p>
+
+<div class="figure">
+<div class="figure-title">📊 그림 7-2: w와 b에 대한 편미분 (교수님 칠판 필기)</div>
+<svg viewBox="0 0 760 240">
+  <rect x="20" y="20" width="720" height="200" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- ① -->
+  <text x="40" y="65" font-size="16" fill="#2c3e50" font-weight="bold">①</text>
+  <text x="70" y="65" font-size="15" fill="#2c3e50" font-style="italic">∂L/∂w = 0</text>
+  <line x1="200" y1="60" x2="240" y2="60" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrL)"/>
+  <text x="260" y="65" font-size="15" fill="#2c3e50">w − Σ αᵢ yᵢ xᵢ = 0</text>
+  <line x1="490" y1="60" x2="530" y2="60" stroke="#e67e22" stroke-width="2" marker-end="url(#arrLo)"/>
+  <rect x="540" y="35" width="200" height="50" fill="#fff3cd" stroke="#e67e22" stroke-width="2" rx="4"/>
+  <text x="640" y="68" font-size="16" fill="#b8860b" font-weight="bold" text-anchor="middle">w = Σ αᵢ yᵢ xᵢ</text>
+  <!-- ② -->
+  <text x="40" y="160" font-size="16" fill="#2c3e50" font-weight="bold">②</text>
+  <text x="70" y="160" font-size="15" fill="#2c3e50" font-style="italic">∂L/∂b = 0</text>
+  <line x1="200" y1="155" x2="240" y2="155" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrL)"/>
+  <text x="260" y="160" font-size="15" fill="#2c3e50">Σ αᵢ yᵢ = 0</text>
+  <line x1="490" y1="155" x2="530" y2="155" stroke="#e67e22" stroke-width="2" marker-end="url(#arrLo)"/>
+  <rect x="540" y="130" width="200" height="50" fill="#fff3cd" stroke="#e67e22" stroke-width="2" rx="4"/>
+  <text x="640" y="163" font-size="16" fill="#b8860b" font-weight="bold" text-anchor="middle">Σ αᵢ yᵢ = 0</text>
+  <defs>
+    <marker id="arrL" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    <marker id="arrLo" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#e67e22"/></marker>
+  </defs>
+</svg>
+<div class="figure-caption">두 편미분이 SVM의 모든 마법의 출발점. 특히 w가 "데이터의 weighted sum"으로 표현된다는 것이 핵심 — αᵢ ≠ 0인 데이터(=Support Vector)만 w에 기여한다.</div>
+</div>
+
+<details class="derive-toggle">
+<summary>🧮 이 두 식이 어떻게 나왔는지 — 손으로 직접 미분해 보기 (펼쳐서 보기)</summary>
+<div class="derive-body">
+
+<div class="var-legend">
+  <span class="lbl" style="font-style:normal; color:#5d6d7e; align-self:center;">색상 가이드:</span>
+  <span class="vchip"><span class="vw" style="font-family:Georgia,serif;font-style:italic;">w</span><span class="lbl">법선벡터</span></span>
+  <span class="vchip"><span class="vb" style="font-family:Georgia,serif;font-style:italic;">b</span><span class="lbl">편향</span></span>
+  <span class="vchip"><span class="va" style="font-family:Georgia,serif;font-style:italic;">α<sub>i</sub></span><span class="lbl">라그랑주 승수</span></span>
+  <span class="vchip"><span class="vx" style="font-family:Georgia,serif;font-style:italic;">x<sub>i</sub></span><span class="lbl">데이터</span></span>
+  <span class="vchip"><span class="vy" style="font-family:Georgia,serif;font-style:italic;">y<sub>i</sub></span><span class="lbl">레이블 ±1</span></span>
+</div>
+
+<h4>0️⃣ 출발점: 우리가 미분할 함수 L</h4>
+<p>제약조건이 있는 최적화 문제를 풀려고 라그랑주 승수 <span class="eq"><span class="va">α<sub>i</sub></span> <span class="op">≥</span> <span class="num">0</span></span> 을 도입한 함수가 L:</p>
+
+<div class="eq-block">
+<span class="vL">L</span><span class="op">(</span><span class="vw">w</span><span class="op">,</span> <span class="vb">b</span><span class="op">,</span> <span class="va">α</span><span class="op">)</span> <span class="op">=</span> <span class="num">½</span><span class="op">‖</span><span class="vw">w</span><span class="op">‖</span><sup>2</sup> <span class="op">−</span> <span class="op">Σ</span><sub><span class="op" style="color:#7f8c8d;">i</span></sub> <span class="va">α<sub>i</sub></span> <span class="op">[</span> <span class="vy">y<sub>i</sub></span><span class="op">(</span><span class="vw">w</span><span class="op">·</span><span class="vx">x<sub>i</sub></span> <span class="op">+</span> <span class="vb">b</span><span class="op">)</span> <span class="op">−</span> <span class="num">1</span> <span class="op">]</span>
+</div>
+
+<p>괄호를 풀어서 <strong>4개의 덩어리</strong>로 쪼개 보자. 이렇게 해 두면 미분할 때 한 덩어리씩 건드릴 수 있어서 절대 안 헷갈린다:</p>
+
+<div class="eq-block">
+<span class="vL">L</span> <span class="op">=</span> <span class="hl-y">A</span> <span class="op">−</span> <span class="hl-p">B</span> <span class="op">−</span> <span class="hl-b">C</span> <span class="op">+</span> <span class="hl-g">D</span>
+<div class="derive-pieces-row">
+  <span><span class="chip-y">A</span> <span class="op">=</span> <span class="num">½</span><span class="op">‖</span><span class="vw">w</span><span class="op">‖</span><sup>2</sup></span>
+  <span><span class="chip-p">B</span> <span class="op">=</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="op">(</span><span class="vw">w</span><span class="op">·</span><span class="vx">x<sub>i</sub></span><span class="op">)</span></span>
+  <span><span class="chip-b">C</span> <span class="op">=</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="vb">b</span></span>
+  <span><span class="chip-g">D</span> <span class="op">=</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span></span>
+</div>
+</div>
+
+<div class="key">
+<strong>왜 편미분 = 0?</strong> dual로 바꾸려면 안쪽의 min<sub>w,b</sub> L 을 풀어야 한다. <span class="eq"><span class="vw">w</span></span>와 <span class="eq"><span class="vb">b</span></span>는 자유 변수이므로 최솟값의 필요조건이 곧 그 변수에 대한 그래디언트 = 0 (KKT의 stationarity 조건). 그래서 <span class="eq">∂<span class="vL">L</span>/∂<span class="vw">w</span> <span class="op">=</span> 0</span>, <span class="eq">∂<span class="vL">L</span>/∂<span class="vb">b</span> <span class="op">=</span> 0</span> 을 둔다.
+</div>
+
+<h4>1️⃣ ∂L/∂w = 0 — w로 미분</h4>
+<p>L = A − B − C + D 의 4덩어리를 <strong><span class="eq"><span class="vw">w</span></span>로</strong> 한 개씩 미분.</p>
+
+<div class="derive-step">
+<span class="step-tag">A</span><span class="eq">∂/∂<span class="vw">w</span> <span class="op">(</span> <span class="num">½</span><span class="op">‖</span><span class="vw">w</span><span class="op">‖</span><sup>2</sup> <span class="op">)</span> <span class="op">=</span></span><span class="answer"><span class="vw">w</span></span>
+<div class="derive-note">스칼라일 때 d/dx (½x²) = x 와 똑같은 원리. 벡터로 확장된 것뿐.</div>
+</div>
+
+<div class="derive-step">
+<span class="step-tag">B</span><span class="eq">∂/∂<span class="vw">w</span> <span class="op">[</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="op">(</span><span class="vw">w</span><span class="op">·</span><span class="vx">x<sub>i</sub></span><span class="op">)</span> <span class="op">]</span> <span class="op">=</span></span><span class="answer"><span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="vx">x<sub>i</sub></span></span>
+<div class="derive-note">w 외에는 αᵢ, yᵢ, xᵢ 모두 상수(이미 데이터로 주어진 값). (w·xᵢ) 를 w로 미분하면 → xᵢ.</div>
+</div>
+
+<div class="derive-step">
+<span class="step-tag">C</span><span class="eq">∂/∂<span class="vw">w</span> <span class="op">[</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="vb">b</span> <span class="op">]</span> <span class="op">=</span></span><span class="answer"><span class="num">0</span></span>
+<div class="derive-note">w가 안 들어 있음 → 미분하면 0.</div>
+</div>
+
+<div class="derive-step">
+<span class="step-tag">D</span><span class="eq">∂/∂<span class="vw">w</span> <span class="op">[</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="op">]</span> <span class="op">=</span></span><span class="answer"><span class="num">0</span></span>
+<div class="derive-note">역시 w 없음.</div>
+</div>
+
+<p>합치면 (부호 주의: L = A <strong>−</strong> B − C + D 였으므로 B 앞에 마이너스):</p>
+
+<div class="eq-block">
+∂<span class="vL">L</span>/∂<span class="vw">w</span> <span class="op">=</span> <span class="vw">w</span> <span class="op">−</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="vx">x<sub>i</sub></span> <span class="op">−</span> <span class="num">0</span> <span class="op">+</span> <span class="num">0</span> <span class="op">=</span> <span class="num">0</span>
+</div>
+
+<div class="eq-block result">
+<span class="therefore">∴</span> <span class="vw">w</span> <span class="op" style="color:#d35400;">=</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="vx">x<sub>i</sub></span>
+</div>
+
+<h4>2️⃣ ∂L/∂b = 0 — b로 미분</h4>
+<p>똑같이 4덩어리를 <strong><span class="eq"><span class="vb">b</span></span>로</strong> 한 개씩 미분.</p>
+
+<div class="derive-step">
+<span class="step-tag">A</span><span class="eq">∂/∂<span class="vb">b</span> <span class="op">(</span> <span class="num">½</span><span class="op">‖</span><span class="vw">w</span><span class="op">‖</span><sup>2</sup> <span class="op">)</span> <span class="op">=</span></span><span class="answer"><span class="num">0</span></span>
+<div class="derive-note">w만 있고 b 없음.</div>
+</div>
+
+<div class="derive-step">
+<span class="step-tag">B</span><span class="eq">∂/∂<span class="vb">b</span> <span class="op">[</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="op">(</span><span class="vw">w</span><span class="op">·</span><span class="vx">x<sub>i</sub></span><span class="op">)</span> <span class="op">]</span> <span class="op">=</span></span><span class="answer"><span class="num">0</span></span>
+<div class="derive-note">(w·xᵢ) 안에는 b 없음.</div>
+</div>
+
+<div class="derive-step">
+<span class="step-tag">C</span><span class="eq">∂/∂<span class="vb">b</span> <span class="op">[</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="vb">b</span> <span class="op">]</span> <span class="op">=</span></span><span class="answer"><span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span></span>
+<div class="derive-note">b가 들어 있는 유일한 덩어리. b로 미분하면 b의 계수가 그대로 남는다.</div>
+</div>
+
+<div class="derive-step">
+<span class="step-tag">D</span><span class="eq">∂/∂<span class="vb">b</span> <span class="op">[</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="op">]</span> <span class="op">=</span></span><span class="answer"><span class="num">0</span></span>
+</div>
+
+<p>합치면 (L = A − B <strong>−</strong> C + D 였으므로 C 앞에 마이너스):</p>
+
+<div class="eq-block">
+∂<span class="vL">L</span>/∂<span class="vb">b</span> <span class="op">=</span> <span class="num">0</span> <span class="op">−</span> <span class="num">0</span> <span class="op">−</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="op">+</span> <span class="num">0</span> <span class="op">=</span> <span class="num">0</span>
+</div>
+
+<div class="eq-block result">
+<span class="therefore">∴</span> <span class="op">Σ</span><sub>i</sub> <span class="va">α<sub>i</sub></span> <span class="vy">y<sub>i</sub></span> <span class="op" style="color:#d35400;">=</span> <span class="num">0</span>
+</div>
+
+<h4>3️⃣ 이 두 식이 왜 "마법의 출발점"인가</h4>
+
+<div class="key">
+<strong>① w = Σᵢ αᵢ yᵢ xᵢ 의 의미</strong> — 우리가 학습으로 찾으려던 모델 파라미터 w가 결국 <strong>훈련 데이터 xᵢ들의 가중합</strong>으로 표현된다(가중치는 αᵢ yᵢ). 게다가 KKT의 complementary slackness에 의해 <strong>마진에 걸린 데이터(Support Vector)만 αᵢ ≠ 0</strong>, 나머지는 0. → w는 오직 Support Vector들로만 만들어진다. 이게 SVM이라는 이름의 진짜 이유.
+</div>
+
+<div class="key">
+<strong>② Σᵢ αᵢ yᵢ = 0 의 의미</strong> — b는 자유 변수라 ±∞ 어느 쪽으로도 갈 수 있다. L이 b에 대해 발산하지 않으려면 αᵢ yᵢ 들의 합이 정확히 0이어야 한다. 직관적으로는 <strong>양성 클래스 쪽 αᵢ들의 합 = 음성 클래스 쪽 αᵢ들의 합</strong> — 양쪽이 균형을 이룬다.
+</div>
+
+<div class="key">
+<strong>왜 dual로 가는 핵심이냐?</strong> 이 두 식을 원래 L에 도로 대입하면 w와 b가 통째로 사라지고 αᵢ만 남는 식이 나온다. 거기서 데이터는 오직 내적 (xᵢ·xⱼ) 형태로만 등장 → 이 자리에 커널 K(xᵢ, xⱼ)를 끼워넣으면 비선형 SVM이 즉시 작동한다. <strong>커널 트릭이 가능한 진짜 이유가 바로 이 두 편미분 식.</strong>
+</div>
+
+</div>
+</details>
+
+<div class="key">
+<strong>두 핵심 결과</strong>:
+<ul>
+  <li><strong>① w = Σᵢ αᵢ yᵢ xᵢ</strong> — w는 "데이터들의 weighted 합". αᵢ가 0이 아닌 데이터(Support Vector)만 w에 기여한다.</li>
+  <li><strong>② Σᵢ αᵢ yᵢ = 0</strong> — αᵢ들 사이의 제약. 이게 dual 문제의 constraint가 된다.</li>
+</ul>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조</span>
+  <span class="timestamp-inline">[42:23]</span>
+  <div class="english">"Again, you don't need to remember those equations [or] variation which will be introduced from now on. But please try to understand the flow of the [derivation]."</div>
+  <div class="korean">"다시 강조하지만, 지금부터 나오는 식들이나 변형은 외울 필요 없어요. 하지만 그 흐름은 꼭 이해하려고 노력하세요."</div>
+  <span class="interpret">💬 풀어쓰면: 식 외우기 X, 흐름 이해 O. 이게 시험 출제 시그널.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 흐름 안내</span>
+  <span class="timestamp-inline">[42:23]</span>
+  <div class="english">"So the long trick is — I derive two equations about W and α, and those two [equations] will be plugged into the original objective function."</div>
+  <div class="korean">"전체 트릭은 이거예요 — W와 α에 대한 두 개의 식을 유도하고, 그 두 식을 원래 objective function에 다시 대입하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 핵심은 "유도한 두 식을 원래 식에 대입(plug-in)"하는 것. 다음 섹션의 모든 계산이 이것 하나.</span>
+</div>
+
+<!-- ============== SECTION 11 ============== -->
+<h2 id="sec11">11. Dual Problem 도출 — 항별 전개 (교수님 필기 기반) <span class="timestamp">43:13</span></h2>
+
+<p>이제 두 식 (w = Σαᵢyᵢxᵢ, &nbsp; Σαᵢyᵢ = 0)을 원래 L에 다시 대입한다. 원래 L을 세 부분으로 나누어 각각 정리하면 <strong>매우 흥미로운 결과</strong>가 나온다.</p>
+
+<h3>📋 원래 L을 4개 항으로 분해</h3>
+
+<div class="formula-block" style="text-align: center;">
+  <span class="fline">L(w, b) = ½‖w‖² − Σᵢ αᵢ [yᵢ(wᵀxᵢ − b) − 1]</span>
+  <span class="fline" style="margin-top: 8px;">= <span class="hl-b">½‖w‖²</span> &nbsp;−&nbsp; <span class="hl-r">Σᵢ αᵢ yᵢ wᵀxᵢ</span> &nbsp;+&nbsp; <span class="hl-g">b·Σᵢ αᵢ yᵢ</span> &nbsp;+&nbsp; <span class="hl-pp">Σᵢ αᵢ</span></span>
+  <span class="fannot">
+    <span class="chip-b">Term 1</span> &nbsp;
+    <span class="chip-r">Term 2</span> &nbsp;
+    <span class="chip-g">Term 3</span> &nbsp;
+    <span class="chip-pp">Term 4</span>
+  </span>
+</div>
+
+<h3 style="color: #2980b9;"><span class="chip-b">Term 1</span> &nbsp; ‖w‖² 전개</h3>
+
+<p>w = Σαᵢyᵢxᵢ 를 ‖w‖² = wᵀw 에 대입.</p>
+
+<div class="formula-block">
+  <span class="fline">‖w‖² = wᵀw = (Σᵢ αᵢ yᵢ xᵢᵀ)(Σⱼ αⱼ yⱼ xⱼ)</span>
+  <span class="fline" style="margin-top: 10px;">= Σᵢ Σⱼ &nbsp;<span class="hl-y">αᵢ αⱼ yᵢ yⱼ</span>&nbsp; · &nbsp;<span class="hl-p">xᵢᵀ xⱼ</span></span>
+  <span class="fannot">
+    <span class="chip-y">scalar</span> &nbsp;&nbsp;
+    <span class="chip-p">inner product of two inputs ⭐</span>
+  </span>
+</div>
+
+<div class="why-deriv" style="background:none; border:none; box-shadow:none; padding:0; margin:14px 0;">
+<details class="sub-toggle">
+<summary>🤔 잠깐 — 왜 인덱스가 <em style="color:#1f618d;">i</em>, <em style="color:#c0392b;">j</em> 두 개로 쪼개진 거지?</summary>
+<div class="sub-body">
+
+<p><strong>핵심:</strong> 두 개의 "합"을 곱하면 → <strong>모든 교차항</strong>이 생긴다. 같은 합이라도 곱하는 두 복사본을 <em>구별</em>해야 하니까 인덱스 이름을 다르게(<span style="color:#1f618d; font-weight:700;">i</span>, <span style="color:#c0392b; font-weight:700;">j</span>) 쓰는 것뿐. 둘 다 그냥 <strong>더미 변수(dummy variable)</strong> — 의미는 같지만 이름을 달리해서 "왼쪽 합의 항"인지 "오른쪽 합의 항"인지 추적할 뿐이다.</p>
+
+<h6>1. 가장 단순한 분배법칙으로 워밍업</h6>
+
+<p>중학교에서 배운 그거:</p>
+
+<div class="eq-block small">
+(a<sub>1</sub> <span class="op">+</span> a<sub>2</sub>)(b<sub>1</sub> <span class="op">+</span> b<sub>2</sub>) <span class="op">=</span> a<sub>1</sub>b<sub>1</sub> <span class="op">+</span> a<sub>1</sub>b<sub>2</sub> <span class="op">+</span> a<sub>2</sub>b<sub>1</sub> <span class="op">+</span> a<sub>2</sub>b<sub>2</sub>
+</div>
+
+<p>→ <strong>4개의 교차항</strong>이 생김. 같은 인덱스끼리만 곱한 게 아니다. 이걸 시그마 기호로 쓰면:</p>
+
+<div class="eq-block small">
+<span class="op">(</span>Σ<sub style="color:#1f618d;">i</sub> a<sub style="color:#1f618d;">i</sub><span class="op">)</span> <span class="op">·</span> <span class="op">(</span>Σ<sub style="color:#c0392b;">j</sub> b<sub style="color:#c0392b;">j</sub><span class="op">)</span> <span class="op">=</span> Σ<sub style="color:#1f618d;">i</sub> Σ<sub style="color:#c0392b;">j</sub> &nbsp; a<sub style="color:#1f618d;">i</sub> b<sub style="color:#c0392b;">j</sub>
+</div>
+
+<p>왼쪽 합엔 <span style="color:#1f618d; font-weight:700;">i</span>, 오른쪽 합엔 <span style="color:#c0392b; font-weight:700;">j</span>. <strong>다른 이름을 줘야 모든 조합이 빠짐없이 나온다.</strong></p>
+
+<div class="mis-box wrong">
+<span class="tag">주의 ✗</span> 둘 다 <em>i</em> 로 쓰면 <code style="background:white;padding:1px 5px;border-radius:3px;">Σ<sub>i</sub> a<sub>i</sub>b<sub>i</sub></code> 가 되는데 이건 a<sub>1</sub>b<sub>1</sub> + a<sub>2</sub>b<sub>2</sub> 두 개뿐 — 교차항(a<sub>1</sub>b<sub>2</sub>, a<sub>2</sub>b<sub>1</sub>) 사라짐. <strong>완전히 다른 식.</strong>
+</div>
+
+<h6>2. SVM에 적용 — 2점 예시로 직접 손계산</h6>
+
+<p>데이터 2개로 줄여 보자:</p>
+
+<div class="eq-block small">
+<span class="vw">w</span> <span class="op">=</span> α<sub>1</sub><span class="vy">y<sub>1</sub></span><span class="vx">x<sub>1</sub></span> <span class="op">+</span> α<sub>2</sub><span class="vy">y<sub>2</sub></span><span class="vx">x<sub>2</sub></span>
+</div>
+
+<p>(원래 공식 <span class="vw">w</span> <span class="op">=</span> Σ <span class="va">α<sub>i</sub></span><span class="vy">y<sub>i</sub></span><span class="vx">x<sub>i</sub></span> 를 풀어 적은 것)</p>
+
+<p>이걸 <span class="vw">w</span>ᵀ<span class="vw">w</span> 에 대입:</p>
+
+<div class="eq-block small">
+<span class="vw">w</span>ᵀ<span class="vw">w</span> <span class="op">=</span> <span class="op">(</span>α<sub>1</sub><span class="vy">y<sub>1</sub></span><span class="vx">x<sub>1</sub></span>ᵀ <span class="op">+</span> α<sub>2</sub><span class="vy">y<sub>2</sub></span><span class="vx">x<sub>2</sub></span>ᵀ<span class="op">)</span> <span class="op">·</span> <span class="op">(</span>α<sub>1</sub><span class="vy">y<sub>1</sub></span><span class="vx">x<sub>1</sub></span> <span class="op">+</span> α<sub>2</sub><span class="vy">y<sub>2</sub></span><span class="vx">x<sub>2</sub></span><span class="op">)</span>
+</div>
+
+<p>분배법칙으로 전개하면 <strong>4개 항</strong>:</p>
+
+<table class="meaning-table" style="font-size:0.92em;">
+<tr>
+  <th>왼쪽 항 (<span style="color:#1f618d;">i</span>)</th>
+  <th>×</th>
+  <th>오른쪽 항 (<span style="color:#c0392b;">j</span>)</th>
+  <th>결과</th>
+</tr>
+<tr style="background: #fafafa;">
+  <td style="text-align:center;">α<sub>1</sub>y<sub>1</sub>x<sub>1</sub>ᵀ</td>
+  <td style="text-align:center; color:#7f8c8d;">×</td>
+  <td style="text-align:center;">α<sub>1</sub>y<sub>1</sub>x<sub>1</sub></td>
+  <td style="text-align:center; font-family:Georgia,serif;">α<sub>1</sub>α<sub>1</sub> · y<sub>1</sub>y<sub>1</sub> · x<sub>1</sub>ᵀx<sub>1</sub></td>
+</tr>
+<tr>
+  <td style="text-align:center;">α<sub>1</sub>y<sub>1</sub>x<sub>1</sub>ᵀ</td>
+  <td style="text-align:center; color:#7f8c8d;">×</td>
+  <td style="text-align:center;">α<sub>2</sub>y<sub>2</sub>x<sub>2</sub></td>
+  <td style="text-align:center; font-family:Georgia,serif;">α<sub>1</sub>α<sub>2</sub> · y<sub>1</sub>y<sub>2</sub> · x<sub>1</sub>ᵀx<sub>2</sub></td>
+</tr>
+<tr style="background: #fafafa;">
+  <td style="text-align:center;">α<sub>2</sub>y<sub>2</sub>x<sub>2</sub>ᵀ</td>
+  <td style="text-align:center; color:#7f8c8d;">×</td>
+  <td style="text-align:center;">α<sub>1</sub>y<sub>1</sub>x<sub>1</sub></td>
+  <td style="text-align:center; font-family:Georgia,serif;">α<sub>2</sub>α<sub>1</sub> · y<sub>2</sub>y<sub>1</sub> · x<sub>2</sub>ᵀx<sub>1</sub></td>
+</tr>
+<tr>
+  <td style="text-align:center;">α<sub>2</sub>y<sub>2</sub>x<sub>2</sub>ᵀ</td>
+  <td style="text-align:center; color:#7f8c8d;">×</td>
+  <td style="text-align:center;">α<sub>2</sub>y<sub>2</sub>x<sub>2</sub></td>
+  <td style="text-align:center; font-family:Georgia,serif;">α<sub>2</sub>α<sub>2</sub> · y<sub>2</sub>y<sub>2</sub> · x<sub>2</sub>ᵀx<sub>2</sub></td>
+</tr>
+</table>
+
+<p>각 항은 두 개의 인덱스(<strong>왼쪽, 오른쪽</strong>)를 가짐 — (1,1), (1,2), (2,1), (2,2) 의 4가지 조합. 두 인덱스를 따로 부르려면 다른 이름이 필요해. 왼쪽 = <span style="color:#1f618d; font-weight:700;">i</span>, 오른쪽 = <span style="color:#c0392b; font-weight:700;">j</span>:</p>
+
+<div class="eq-block highlight">
+<span class="vw">w</span>ᵀ<span class="vw">w</span> <span class="op">=</span> Σ<sub style="color:#1f618d;">i=1</sub><sup>2</sup> Σ<sub style="color:#c0392b;">j=1</sub><sup>2</sup> &nbsp; α<sub style="color:#1f618d;">i</sub>α<sub style="color:#c0392b;">j</sub> <span class="vy">y<sub style="color:#1f618d;">i</sub>y<sub style="color:#c0392b;">j</sub></span> &nbsp; <span class="vx">x<sub style="color:#1f618d;">i</sub>ᵀx<sub style="color:#c0392b;">j</sub></span>
+</div>
+
+<p>펼치면 (1,1) <span class="op">+</span> (1,2) <span class="op">+</span> (2,1) <span class="op">+</span> (2,2) <span class="op">=</span> <strong>4개 항 정확히 일치.</strong></p>
+
+<h6>3. 만약 <span style="color:#1f618d;"><em>i</em></span> 하나만 썼다면? — 잘못되는 이유</h6>
+
+<div class="mis-box wrong">
+<span class="tag">잘못 ✗</span>
+<code style="background:white;padding:2px 8px;border-radius:3px;">Σ<sub>i</sub> α<sub>i</sub><sup>2</sup> y<sub>i</sub><sup>2</sup> x<sub>i</sub>ᵀx<sub>i</sub></code>
+&nbsp;→ i=1 항 + i=2 항 = <strong>2개뿐</strong>. 교차항 (i=1, j=2) 와 (i=2, j=1) 이 사라진다.
+</div>
+
+<p>직관적으로:</p>
+<ul style="margin: 8px 0 8px 20px;">
+<li><span class="vw">w</span>ᵀ<span class="vw">w</span> <span class="op">=</span> ‖<span class="vw">w</span>‖² 은 "<span class="vw">w</span>의 모든 성분이 <strong>자기 자신과</strong>, <strong>그리고 다른 성분들과도</strong> 어떻게 상호작용하는가"</li>
+<li><strong>대각 성분</strong>(<em>i</em>=<em>j</em>: 자기끼리 곱) <strong>+</strong> <strong>비대각 성분</strong>(<em>i</em>≠<em>j</em>: 서로 다른 데이터끼리 곱) 둘 다 필요</li>
+</ul>
+<p><em>i</em> 만 쓰면 자기 자신과의 곱(대각 성분)만 합산 → ‖<span class="vw">w</span>‖² 가 아닌 <strong>완전히 다른 양</strong>이 됨.</p>
+
+<h6>4. 이게 SVM에서 진짜 중요한 이유 — 커널 트릭의 입구</h6>
+
+<p>인덱스를 <em>i</em>, <em>j</em> 두 개로 분리하면 식 안에 <strong>모든 데이터 쌍의 내적</strong> <span class="vx">x<sub>i</sub></span>ᵀ<span class="vx">x<sub>j</sub></span> 가 등장한다:</p>
+
+<div class="eq-block highlight">
+Σ<sub><span style="color:#1f618d;">i</span>,<span style="color:#c0392b;">j</span></sub> <span class="va">α<sub style="color:#1f618d;">i</sub>α<sub style="color:#c0392b;">j</sub></span> <span class="vy">y<sub style="color:#1f618d;">i</sub>y<sub style="color:#c0392b;">j</sub></span> &nbsp; <strong style="background:#fff8e1; padding:2px 8px; border-radius:4px;"><span class="vx">x<sub style="color:#1f618d;">i</sub>ᵀx<sub style="color:#c0392b;">j</sub></span></strong>
+</div>
+
+<p><em>N</em>개 데이터면 <em>N</em>×<em>N</em> 개의 내적이 모두 등장. → 이 자리에 <span class="vx">x<sub>i</sub></span>ᵀ<span class="vx">x<sub>j</sub></span> 대신 <strong>커널 K(<span class="vx">x<sub>i</sub></span>, <span class="vx">x<sub>j</sub></span>)</strong> 를 끼워 넣으면 비선형 SVM이 즉시 작동한다 (<strong>커널 트릭</strong>). ⭐ 표시된 "inner product of two inputs" 가 강조된 진짜 이유.</p>
+
+<div class="why-punchline" style="margin-top: 14px;">
+<strong>한 줄 요약</strong> — ‖<span class="vw">w</span>‖² <span class="op">=</span> (<span class="vw">w</span>의 합) <span class="op">×</span> (<span class="vw">w</span>의 합) 이라 분배법칙으로 풀면 <strong>모든 (i, j) 쌍의 곱</strong>이 다 살아남는다. 두 합의 항을 구별하려고 인덱스 이름을 <em>i</em>, <em>j</em> 로 다르게 줘야 함. <em>i</em> 하나만 쓰면 대각 성분만 남아 식이 완전히 달라진다(교차항 누락).
+</div>
+
+</div>
+</details>
+</div>
+
+<h3 style="color: #c0392b;"><span class="chip-r">Term 2</span> &nbsp; Σαᵢyᵢ wᵀxᵢ 전개</h3>
+
+<p>w = Σⱼ αⱼ yⱼ xⱼ 대입 후 정리.</p>
+
+<div class="formula-block">
+  <span class="fline">Σᵢ αᵢ yᵢ wᵀxᵢ &nbsp;=&nbsp; Σᵢ αᵢ yᵢ (Σⱼ αⱼ yⱼ xⱼᵀ) xᵢ</span>
+  <span class="fline" style="margin-top: 10px;">= Σᵢ Σⱼ αᵢ αⱼ yᵢ yⱼ &nbsp;<span class="hl-p">xⱼᵀ xᵢ</span>&nbsp; &nbsp;=&nbsp; &nbsp;Σᵢ Σⱼ αᵢ αⱼ yᵢ yⱼ &nbsp;<span class="hl-p">xᵢᵀ xⱼ</span></span>
+  <span class="fannot" style="color: #ffd54f;">↑ inner product는 대칭이라 인덱스 자유롭게 swap 가능</span>
+</div>
+
+<div class="warning">
+inner product는 대칭 (xⱼᵀxᵢ = xᵢᵀxⱼ)이므로 인덱스를 자유롭게 바꿀 수 있다. <strong>Term 1과 Term 2의 형태가 정확히 같아진다!</strong>
+</div>
+
+<h3>🟢 Term 3: b·Σαᵢyᵢ → 0</h3>
+
+<p>두 번째 편미분 결과 (Σαᵢyᵢ = 0)를 사용.</p>
+
+<div class="formula-block" style="font-size: 0.92em;">
+b · Σᵢ αᵢ yᵢ = b · 0 = <strong>0</strong>
+</div>
+
+<div class="key">
+b 항이 통째로 사라진다! 이래서 dual에는 b가 나타나지 않는다.
+</div>
+
+<h3>🟣 Term 4: Σαᵢ — 그대로 유지</h3>
+
+<p>이건 αᵢ들의 단순 합이라 변형 없이 남는다.</p>
+
+<h3>📋 모든 항 합치기 (교수님 칠판 최종 정리)</h3>
+
+<div class="figure">
+<div class="figure-title">📊 그림 8-2: 4개 항의 결합 — 항별 색상으로 추적</div>
+<svg viewBox="0 0 800 380" style="font-family: 'SF Mono', Consolas, monospace;">
+  <rect x="20" y="20" width="760" height="340" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- Step 1: Original L expansion -->
+  <text x="400" y="55" font-size="13" fill="#2c3e50" font-weight="bold" text-anchor="middle" font-family="-apple-system, sans-serif">Step 1: 4개 항으로 분해</text>
+  <text x="400" y="82" font-size="14" fill="#2c3e50" text-anchor="middle">
+    <tspan>L = </tspan>
+    <tspan fill="#0277bd" font-weight="bold">½‖w‖²</tspan>
+    <tspan> − </tspan>
+    <tspan fill="#c62828" font-weight="bold">Σαᵢyᵢwᵀxᵢ</tspan>
+    <tspan> + </tspan>
+    <tspan fill="#2e7d32" font-weight="bold">b·Σαᵢyᵢ</tspan>
+    <tspan> + </tspan>
+    <tspan fill="#6a1b9a" font-weight="bold">Σαᵢ</tspan>
+  </text>
+  <!-- Arrow down -->
+  <line x1="400" y1="100" x2="400" y2="130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrD)"/>
+  <text x="430" y="120" font-size="11" fill="#7f8c8d" font-style="italic" font-family="-apple-system, sans-serif">w, b 식 대입</text>
+  <!-- Step 2: After substitution -->
+  <text x="400" y="155" font-size="13" fill="#2c3e50" font-weight="bold" text-anchor="middle" font-family="-apple-system, sans-serif">Step 2: 대입 후 정리</text>
+  <text x="400" y="185" font-size="13" fill="#2c3e50" text-anchor="middle">
+    <tspan fill="#0277bd" font-weight="bold">½ΣΣ αᵢαⱼyᵢyⱼ xᵢᵀxⱼ</tspan>
+    <tspan> − </tspan>
+    <tspan fill="#c62828" font-weight="bold">ΣΣ αᵢαⱼyᵢyⱼ xᵢᵀxⱼ</tspan>
+    <tspan> + </tspan>
+    <tspan fill="#2e7d32" font-weight="bold">0</tspan>
+    <tspan> + </tspan>
+    <tspan fill="#6a1b9a" font-weight="bold">Σαᵢ</tspan>
+  </text>
+  <!-- Arrow down -->
+  <line x1="400" y1="200" x2="400" y2="230" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrD)"/>
+  <text x="430" y="220" font-size="11" fill="#e67e22" font-style="italic" font-weight="bold" font-family="-apple-system, sans-serif">½ − 1 = −½</text>
+  <!-- Combined final box -->
+  <rect x="80" y="250" width="640" height="60" fill="#fff8e1" stroke="#e67e22" stroke-width="2.5" rx="8"/>
+  <text x="400" y="288" font-size="18" fill="#1c2833" font-weight="bold" text-anchor="middle">L(α) = Σᵢ αᵢ − ½ ΣᵢΣⱼ αᵢαⱼ yᵢyⱼ (xᵢ · xⱼ)</text>
+  <!-- Note -->
+  <text x="400" y="335" font-size="13" fill="#c0392b" font-weight="bold" text-anchor="middle" font-family="-apple-system, sans-serif">⭐ 새 objective는 αᵢ들만의 함수! W, b는 사라졌다!</text>
+  <text x="400" y="354" font-size="12" fill="#6a1b9a" text-anchor="middle" font-family="-apple-system, sans-serif" font-weight="bold">그리고 inner product (xᵢ·xⱼ)가 등장 → Kernel Trick의 문이 열림</text>
+  <defs><marker id="arrD" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker></defs>
+</svg>
+<div class="figure-caption">4개의 항이 합쳐지며 ½ − 1 = −½ 계수와 inner product 형태가 자연스럽게 도출. b는 완전히 사라지고 w도 αᵢ들로 흡수됐다.</div>
+</div>
+
+<div class="key">
+<strong>최종 Dual Objective</strong>
+<div class="formula-block" style="margin-top: 12px;">
+  <span class="fline"><strong>maximize</strong> &nbsp; L(α) = Σᵢ αᵢ &nbsp;−&nbsp; ½ Σᵢ Σⱼ αᵢ αⱼ yᵢ yⱼ &nbsp;<span class="hl-p">(xᵢᵀ xⱼ)</span></span>
+  <span class="fline" style="margin-top: 8px;"><strong>subject to:</strong> &nbsp; αᵢ ≥ 0, &nbsp; Σᵢ αᵢ yᵢ = 0</span>
+  <span class="fannot">
+    <span class="chip-p">↑ 여기에 Kernel 끼울 자리 (다음 시간!)</span>
+  </span>
+</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 강조</span>
+  <span class="timestamp-inline">[47:00]</span>
+  <div class="english">"Now I have a very similar equation in the first [term]. And again, this is the most important point over here — we have inner product between two input vectors."</div>
+  <div class="korean">"이제 첫 번째 텀이 굉장히 비슷한 형태가 됐어요. 그리고 다시 — 여기서 가장 중요한 포인트는, 두 입력 벡터의 inner product가 등장한다는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Inner product (xᵢ·xⱼ)의 등장이 이 모든 derivation의 진짜 목적. 이게 kernel trick으로 가는 길을 연다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 — Dual의 의미</span>
+  <span class="timestamp-inline">[50:01]</span>
+  <div class="english">"Now this is our new objective function. Interestingly, there is no W and b — W and b were our parameters to represent our [classifier]. With some derivations [they're gone]."</div>
+  <div class="korean">"이제 이게 우리 새 objective function이에요. 흥미롭게도 W와 b가 없어요 — 원래 W와 b는 우리 분류기를 표현하는 parameter였는데, derivation을 거치면서 사라졌어요."</div>
+  <span class="interpret">💬 풀어쓰면: 신기하게도 분류기의 핵심 parameter였던 w, b가 dual에선 사라지고 αᵢ만 남는다. 데이터 개수 N이 새 변수의 개수.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 부연 (한국어)</span>
+  <span class="timestamp-inline">[1:08:27]</span>
+  <div class="korean">"그게 이제 다음 시간에 얘기하려고 하는 거고, 이제 kernel trick을 하려면 xᵀx가 필요해서 오늘 이런 지루한 derivation을 하는 거예요. 어쨌든 우리가 이제 준비가 됐고, 다음 시간에는 이것부터 시작을 해가지고, 얘를 Hilbert space(힐베르트 공간)로 올려서 non-linear boundary를 얻을 수 있는 아이디어를 얘기하겠습니다."</div>
+  <span class="interpret">💬 풀어쓰면: Kernel trick을 적용하려면 xᵢᵀxⱼ 형태가 필요했고, 그래서 오늘의 지루한 derivation을 한 것. 다음 시간엔 이 데이터를 high-dimensional Hilbert space로 올려서 non-linear boundary를 얻는 아이디어를 다룬다.</span>
+</div>
+
+<!-- ============== SECTION 12 ============== -->
+<h2 id="sec12">12. Primal vs Dual — 무엇이 다른가 <span class="timestamp">51:40</span></h2>
+
+<h3>📋 교수님 칠판 — 최종 Primal vs Dual 정리</h3>
+
+<div class="figure">
+<div class="figure-title">📊 그림 9-2: 교수님 칠판의 최종 비교 (변수 개수)</div>
+<svg viewBox="0 0 760 280">
+  <rect x="20" y="20" width="720" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- Title -->
+  <text x="380" y="50" font-size="14" fill="#2c3e50" font-weight="bold" text-anchor="middle">같은 문제, 두 가지 풀이 형태</text>
+  <!-- Vertical divider -->
+  <line x1="380" y1="70" x2="380" y2="240" stroke="#e74c3c" stroke-width="3"/>
+  <!-- Primal side -->
+  <text x="190" y="95" font-size="18" fill="#e74c3c" font-weight="bold" text-anchor="middle">Primal</text>
+  <text x="190" y="125" font-size="14" fill="#2c3e50" text-anchor="middle">min L(w, b)</text>
+  <text x="190" y="155" font-size="13" fill="#7f8c8d" text-anchor="middle">변수: w (D차원), b</text>
+  <rect x="100" y="175" width="180" height="50" fill="#fce5e0" stroke="#e74c3c" stroke-width="2" rx="6"/>
+  <text x="190" y="195" font-size="14" fill="#e74c3c" font-weight="bold" text-anchor="middle">D + 1 parameters</text>
+  <text x="190" y="213" font-size="11" fill="#c0392b" text-anchor="middle">(D = 입력 차원)</text>
+  <!-- Dual side -->
+  <text x="570" y="95" font-size="18" fill="#e74c3c" font-weight="bold" text-anchor="middle">Dual</text>
+  <text x="570" y="125" font-size="14" fill="#2c3e50" text-anchor="middle">max L(α₁, α₂, ..., α_N)</text>
+  <text x="570" y="155" font-size="13" fill="#7f8c8d" text-anchor="middle">변수: α₁, α₂, ..., α_N</text>
+  <rect x="480" y="175" width="180" height="50" fill="#fce5e0" stroke="#e74c3c" stroke-width="2" rx="6"/>
+  <text x="570" y="195" font-size="14" fill="#e74c3c" font-weight="bold" text-anchor="middle">N parameters</text>
+  <text x="570" y="213" font-size="11" fill="#c0392b" text-anchor="middle">(N = 데이터 개수)</text>
+</svg>
+<div class="figure-caption">교수님 칠판 그대로의 표현. Primal은 D+1개, Dual은 N개의 parameter. D &lt; N이면 Primal이 효율적, D &gt; N(고차원, 적은 데이터)이면 Dual이 효율적.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 — 두 form의 본질적 차이</span>
+  <span class="timestamp-inline">[54:33]</span>
+  <div class="english">"The objective function is to minimize the L with respect to W and B. Actually, for the [dual] problem, the objective function will be changed to actually maximization problem."</div>
+  <div class="korean">"Primal에서는 W와 B에 대해 L을 minimize하는 거예요. 그런데 dual 문제에서는, objective function이 실제로는 maximization 문제로 바뀝니다."</div>
+  <span class="interpret">💬 풀어쓰면: Primal = min, Dual = max. 부호 차이 때문에 자연스레 방향이 뒤집힌다.</span>
+</div>
+
+<p>SVM은 같은 문제를 두 가지 다른 형태로 풀 수 있다.</p>
+
+<table>
+<tr><th>구분</th><th>Primal Form</th><th>Dual Form</th></tr>
+<tr><td><strong>변수 (parameter)</strong></td><td>w, b</td><td>α₁, α₂, ..., α_N</td></tr>
+<tr><td><strong>변수 개수</strong></td><td>D + 1 (D는 입력 차원)</td><td>N (데이터 개수)</td></tr>
+<tr><td><strong>최적화 방향</strong></td><td>Minimization</td><td>Maximization</td></tr>
+<tr><td><strong>특징</strong></td><td>입력 차원에 비례</td><td>데이터 수에 비례, inner product 등장</td></tr>
+<tr><td><strong>유리한 상황</strong></td><td>D가 작을 때 (저차원)</td><td>D가 N보다 클 때 (고차원, 적은 데이터)</td></tr>
+<tr><td><strong>Kernel trick 가능?</strong></td><td>❌ 직접 불가</td><td>✅ inner product가 있어 가능</td></tr>
+</table>
+
+<div class="figure">
+<div class="figure-title">📊 그림 6: Primal vs Dual — 어느 쪽을 풀 것인가?</div>
+<svg viewBox="0 0 720 280">
+  <rect x="20" y="20" width="680" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- Primal box -->
+  <rect x="50" y="50" width="280" height="180" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="8"/>
+  <text x="190" y="80" font-size="15" fill="#3498db" font-weight="bold" text-anchor="middle">Primal</text>
+  <text x="190" y="105" font-size="12" fill="#2c3e50" text-anchor="middle">변수: w (D차원), b</text>
+  <text x="190" y="125" font-size="12" fill="#2c3e50" text-anchor="middle">총 (D + 1) 개 parameter</text>
+  <text x="190" y="155" font-size="11" fill="#555" text-anchor="middle">min ½‖w‖²</text>
+  <text x="190" y="172" font-size="11" fill="#555" text-anchor="middle">s.t. yᵢ(w·xᵢ − b) ≥ 1</text>
+  <text x="190" y="205" font-size="11" fill="#27ae60" text-anchor="middle" font-weight="bold">유리: D &lt; N (저차원, 많은 데이터)</text>
+  <!-- arrow -->
+  <text x="365" y="135" font-size="20" fill="#e67e22" text-anchor="middle">⇄</text>
+  <text x="365" y="155" font-size="10" fill="#e67e22" text-anchor="middle">Lagrangian</text>
+  <text x="365" y="170" font-size="10" fill="#e67e22" text-anchor="middle">+ 미분 + 대입</text>
+  <!-- Dual box -->
+  <rect x="400" y="50" width="280" height="180" fill="#fff8e1" stroke="#e67e22" stroke-width="2" rx="8"/>
+  <text x="540" y="80" font-size="15" fill="#e67e22" font-weight="bold" text-anchor="middle">Dual</text>
+  <text x="540" y="105" font-size="12" fill="#2c3e50" text-anchor="middle">변수: α₁, ..., α_N</text>
+  <text x="540" y="125" font-size="12" fill="#2c3e50" text-anchor="middle">총 N개 parameter</text>
+  <text x="540" y="155" font-size="11" fill="#555" text-anchor="middle">max Σαᵢ − ½ΣΣ αᵢαⱼyᵢyⱼ(xᵢ·xⱼ)</text>
+  <text x="540" y="175" font-size="11" fill="#555" text-anchor="middle">s.t. Σαᵢyᵢ = 0, αᵢ ≥ 0</text>
+  <text x="540" y="205" font-size="11" fill="#27ae60" text-anchor="middle" font-weight="bold">유리: D &gt; N (고차원, 적은 데이터)</text>
+  <text x="540" y="220" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">+ Kernel Trick 가능!</text>
+</svg>
+<div class="figure-caption">같은 SVM 문제를 두 가지 form으로 풀 수 있다. Dual form은 inner product를 포함하기 때문에 kernel trick으로 non-linear 확장 가능.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[53:21]</span>
+  <div class="english">"For the [primal] occasion, the number [of parameters] will be d plus 1. And for the [dual] problem, the second [equation has] parameters that are just lambda — we have N number of lambdas. So depending on your problem: if you have a bunch of data points, then [N] will be very large. If you have a problem in a high dimensional space, then D will be very large."</div>
+  <div class="korean">"Primal에서는 parameter 수가 D+1이에요. Dual에서는 parameter가 람다(α)인데 N개가 있어요. 그러니까 문제에 따라 다른 거예요 — 데이터가 엄청 많으면 N이 커지고, 입력 차원이 고차원이면 D가 커져요."</div>
+  <span class="interpret">💬 풀어쓰면: 어느 form이 좋은지는 문제에 따라 다름. 차원이 크면 dual, 데이터가 많으면 primal.</span>
+</div>
+
+<!-- ============== SECTION 13 ============== -->
+<h2 id="sec13">13. 왜 Dual로 가는가 — Non-linear Boundary 준비 <span class="timestamp">55:31</span></h2>
+
+<p>지금까지 우리는 <strong>linearly separable</strong>이라는 강한 가정 하에서 SVM을 유도했다. 그러나 실제 데이터는 대부분 직선으로 나눌 수 없다. 이 가정을 풀어주는 것이 다음 강의의 핵심이다.</p>
+
+<div class="figure">
+<div class="figure-title">📊 그림 7: Linearly Separable vs Non-linearly Separable</div>
+<svg viewBox="0 0 720 320">
+  <rect x="20" y="20" width="680" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- Left: linearly separable -->
+  <text x="180" y="50" font-size="14" fill="#27ae60" font-weight="bold" text-anchor="middle">✅ Linearly Separable (오늘까지의 가정)</text>
+  <rect x="50" y="60" width="280" height="220" fill="#fefefe" stroke="#d5dbdb"/>
+  <line x1="100" y1="270" x2="300" y2="80" stroke="#2c3e50" stroke-width="2"/>
+  <circle cx="120" cy="110" r="7" fill="#3498db"/>
+  <circle cx="160" cy="160" r="7" fill="#3498db"/>
+  <circle cx="100" cy="170" r="7" fill="#3498db"/>
+  <circle cx="180" cy="100" r="7" fill="#3498db"/>
+  <rect x="240" y="180" width="12" height="12" fill="#e74c3c"/>
+  <rect x="270" y="220" width="12" height="12" fill="#e74c3c"/>
+  <rect x="220" y="240" width="12" height="12" fill="#e74c3c"/>
+  <rect x="280" y="160" width="12" height="12" fill="#e74c3c"/>
+  <!-- Right: non-linearly separable (XOR-like) -->
+  <text x="540" y="50" font-size="14" fill="#e74c3c" font-weight="bold" text-anchor="middle">❌ Non-linearly Separable (다음 강의 주제)</text>
+  <rect x="400" y="60" width="280" height="220" fill="#fefefe" stroke="#d5dbdb"/>
+  <!-- XOR pattern -->
+  <circle cx="450" cy="110" r="7" fill="#3498db"/>
+  <circle cx="470" cy="135" r="7" fill="#3498db"/>
+  <circle cx="610" cy="220" r="7" fill="#3498db"/>
+  <circle cx="630" cy="240" r="7" fill="#3498db"/>
+  <rect x="600" y="100" width="12" height="12" fill="#e74c3c"/>
+  <rect x="620" y="125" width="12" height="12" fill="#e74c3c"/>
+  <rect x="450" y="220" width="12" height="12" fill="#e74c3c"/>
+  <rect x="470" y="240" width="12" height="12" fill="#e74c3c"/>
+  <!-- non-linear boundary -->
+  <path d="M 410 170 Q 480 200 540 170 Q 600 140 670 170" stroke="#9b59b6" stroke-width="2" fill="none" stroke-dasharray="4,3"/>
+  <text x="540" y="270" font-size="11" fill="#9b59b6" text-anchor="middle">곡선 boundary 필요!</text>
+</svg>
+<div class="figure-caption">왼쪽은 직선으로 나뉘는 단순한 경우. 오른쪽 같은 XOR 패턴은 어떤 직선으로도 나눌 수 없다. SVM은 다음 강의에 kernel trick으로 이걸 푼다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 부연 (한국어)</span>
+  <span class="timestamp-inline">[1:05:45]</span>
+  <div class="korean">"근데 여기까지만 하고 끝나면 너무 지루할 것 같아서, 하나 약간 예고를 한 거는 — SVM은 이제 뭘 하려고 하는 거냐면, 우리가 지금까지는 linearly separable 세팅을 생각을 했었는데, 그건 사실 너무 강한 assumption이에요. 우리는 실제 데이터로는 더 복잡한 configuration을 가지고 있기 때문에, non-linear한 boundary를 찾아야 되는데."</div>
+  <span class="interpret">💬 풀어쓰면: Linearly separable 가정은 너무 강함. 실제론 non-linear boundary가 필요. 그래서 SVM은 그 가정을 깨주는 알고리즘으로 발전한다.</span>
+</div>
+
+<!-- ============== SECTION 14 ============== -->
+<h2 id="sec14">14. Neural Network vs SVM의 Non-linear Boundary 디자인 <span class="timestamp">55:31</span></h2>
+
+<p>두 알고리즘이 non-linear boundary를 만드는 방식은 완전히 다르다. 이 차이를 이해하는 것이 시험과 면접에서 매우 중요하다.</p>
+
+<div class="figure">
+<div class="figure-title">📊 그림 8: Neural Network의 non-linear boundary — Activation function stack</div>
+<svg viewBox="0 0 760 220">
+  <rect x="20" y="20" width="720" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- Input -->
+  <rect x="40" y="80" width="60" height="60" fill="#3498db" rx="6"/>
+  <text x="70" y="115" font-size="12" fill="white" font-weight="bold" text-anchor="middle">x</text>
+  <!-- W1 -->
+  <line x1="100" y1="110" x2="140" y2="110" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrnn)"/>
+  <rect x="140" y="80" width="80" height="60" fill="#27ae60" rx="6"/>
+  <text x="180" y="105" font-size="11" fill="white" font-weight="bold" text-anchor="middle">W₁·x + b</text>
+  <text x="180" y="125" font-size="10" fill="white" text-anchor="middle">(linear)</text>
+  <!-- ReLU/Sigmoid -->
+  <line x1="220" y1="110" x2="260" y2="110" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrnn)"/>
+  <rect x="260" y="80" width="80" height="60" fill="#e67e22" rx="6"/>
+  <text x="300" y="105" font-size="11" fill="white" font-weight="bold" text-anchor="middle">σ(·)</text>
+  <text x="300" y="125" font-size="10" fill="white" text-anchor="middle">non-linear!</text>
+  <!-- W2 -->
+  <line x1="340" y1="110" x2="380" y2="110" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrnn)"/>
+  <rect x="380" y="80" width="80" height="60" fill="#27ae60" rx="6"/>
+  <text x="420" y="105" font-size="11" fill="white" font-weight="bold" text-anchor="middle">W₂·h + b</text>
+  <text x="420" y="125" font-size="10" fill="white" text-anchor="middle">(linear)</text>
+  <!-- Sigmoid -->
+  <line x1="460" y1="110" x2="500" y2="110" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrnn)"/>
+  <rect x="500" y="80" width="80" height="60" fill="#e67e22" rx="6"/>
+  <text x="540" y="105" font-size="11" fill="white" font-weight="bold" text-anchor="middle">σ(·)</text>
+  <text x="540" y="125" font-size="10" fill="white" text-anchor="middle">non-linear!</text>
+  <!-- Output -->
+  <line x1="580" y1="110" x2="620" y2="110" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrnn)"/>
+  <rect x="620" y="80" width="80" height="60" fill="#9b59b6" rx="6"/>
+  <text x="660" y="115" font-size="12" fill="white" font-weight="bold" text-anchor="middle">y</text>
+  <text x="380" y="180" font-size="12" fill="#2c3e50" text-anchor="middle" font-weight="bold">→ Linear와 Non-linear를 stack(쌓기)해서 non-linear boundary를 만든다</text>
+  <defs><marker id="arrnn" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker></defs>
+</svg>
+<div class="figure-caption">NN은 linear layer 사이마다 non-linear activation function (ReLU, Sigmoid 등)을 끼워넣어서 non-linear boundary를 얻는다.</div>
+</div>
+
+<div class="warning">
+<strong>중요한 통찰</strong>: Linear function 두 개를 합성해도 여전히 linear다! Linear ∘ Linear = Linear. 따라서 그냥 perceptron을 쌓는 것만으로는 non-linear boundary를 얻을 수 없다. <strong>중간에 non-linear activation을 반드시 끼워야 한다.</strong>
+</div>
+
+<div class="figure">
+<div class="figure-title">📊 그림 9: Linear 합성은 여전히 Linear</div>
+<svg viewBox="0 0 720 200">
+  <rect x="20" y="20" width="680" height="160" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- Top: linear o linear = linear -->
+  <text x="360" y="50" font-size="14" fill="#e74c3c" font-weight="bold" text-anchor="middle">❌ W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂) = W'x + b' &nbsp; ← 여전히 Linear!</text>
+  <line x1="80" y1="70" x2="640" y2="70" stroke="#bdc3c7" stroke-dasharray="3,3"/>
+  <!-- Bottom: with sigma -->
+  <text x="360" y="100" font-size="14" fill="#27ae60" font-weight="bold" text-anchor="middle">✅ W₂ · σ(W₁x + b₁) + b₂ &nbsp; ← σ가 있어야 non-linear!</text>
+  <text x="360" y="130" font-size="12" fill="#2c3e50" text-anchor="middle">σ가 없으면 100층을 쌓아도 그냥 linear classifier 한 개와 동일</text>
+  <text x="360" y="155" font-size="11" fill="#555" text-anchor="middle" font-style="italic">"퍼셉트론을 그냥 쌓는다고 non-linear가 되지 않는다" — 김은솔 교수님</text>
+</svg>
+<div class="figure-caption">Linear의 합성은 여전히 Linear. Non-linear activation σ(·)가 핵심.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 강조 (한국어)</span>
+  <span class="timestamp-inline">[1:07:37]</span>
+  <div class="korean">"Linear예요. W₁이랑 W₂의 composition이잖아요. 근데 W₁도 linear고 W₂도 linear인데, 두 개의 linear composition 해봤자 linear잖아요. Perceptron을 그냥 쌓는다고 해서 non-linear가 되는 게 아니죠, 절대로. 근데 우리가 중간중간에 ReLU나 sigmoid를 써주잖아요. 걔는 non-linear 함수잖아."</div>
+  <span class="interpret">💬 풀어쓰면: Linear 두 개의 합성은 여전히 linear. ReLU/Sigmoid 같은 non-linear activation을 끼워야 진짜 non-linear가 된다. 시험에 자주 나오는 핵심 포인트.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 부연 (한국어)</span>
+  <span class="timestamp-inline">[1:06:42]</span>
+  <div class="korean">"non-linearly separable한 걸 적용시키겠다. 그래서 그 조건(linearly separable 가정)을 이제 없애는 거예요. 그 없앤 게 SVM이거든요. 근데 그 없애는 아이디어를 요거는 잘 이해를 했으면 좋겠는데 — non-linear한 boundary를 찾기 위해서 SVM은 kernel trick이라는 걸 쓸 거예요. 그게 다음 시간에 얘기할 핵심이고."</div>
+  <span class="interpret">💬 풀어쓰면: SVM은 'linearly separable' 가정을 푸는 알고리즘. NN처럼 layer를 쌓지 않고, 대신 'Kernel Trick'을 쓴다. 이게 다음 시간 핵심.</span>
+</div>
+
+<!-- ============== SECTION 15 ============== -->
+<h2 id="sec15">15. Kernel Trick 예고 <span class="timestamp">58:03</span></h2>
+
+<p>Kernel trick의 작동 원리는 다음 시간에 자세히 다룬다. 미리보기:</p>
+
+<div class="figure">
+<div class="figure-title">📊 그림 10: Kernel Trick 컨셉 (예고)</div>
+<svg viewBox="0 0 720 320">
+  <rect x="20" y="20" width="680" height="280" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- Original 2D space -->
+  <text x="170" y="50" font-size="13" fill="#2c3e50" font-weight="bold" text-anchor="middle">원래 공간 (2D, non-linear)</text>
+  <rect x="40" y="60" width="260" height="220" fill="#fefefe" stroke="#d5dbdb"/>
+  <!-- circular pattern -->
+  <circle cx="170" cy="170" r="50" fill="none" stroke="#9b59b6" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="170" cy="170" r="6" fill="#3498db"/>
+  <circle cx="155" cy="155" r="6" fill="#3498db"/>
+  <circle cx="180" cy="160" r="6" fill="#3498db"/>
+  <circle cx="160" cy="180" r="6" fill="#3498db"/>
+  <rect x="100" y="100" width="12" height="12" fill="#e74c3c"/>
+  <rect x="230" y="100" width="12" height="12" fill="#e74c3c"/>
+  <rect x="100" y="230" width="12" height="12" fill="#e74c3c"/>
+  <rect x="230" y="230" width="12" height="12" fill="#e74c3c"/>
+  <text x="170" y="270" font-size="11" fill="#9b59b6" text-anchor="middle">직선으로 못 나눔</text>
+  <!-- arrow -->
+  <line x1="320" y1="170" x2="400" y2="170" stroke="#e67e22" stroke-width="3" marker-end="url(#arrk)"/>
+  <text x="360" y="160" font-size="11" fill="#e67e22" font-weight="bold" text-anchor="middle">Kernel Φ(x)</text>
+  <text x="360" y="185" font-size="10" fill="#e67e22" text-anchor="middle">고차원 매핑</text>
+  <!-- High-dim space -->
+  <text x="540" y="50" font-size="13" fill="#2c3e50" font-weight="bold" text-anchor="middle">고차원 공간 (linear separable!)</text>
+  <rect x="420" y="60" width="260" height="220" fill="#fefefe" stroke="#d5dbdb"/>
+  <!-- separated by plane -->
+  <line x1="450" y1="200" x2="650" y2="120" stroke="#2c3e50" stroke-width="3"/>
+  <circle cx="500" cy="220" r="6" fill="#3498db"/>
+  <circle cx="540" cy="240" r="6" fill="#3498db"/>
+  <circle cx="480" cy="250" r="6" fill="#3498db"/>
+  <circle cx="560" cy="200" r="6" fill="#3498db"/>
+  <rect x="540" y="100" width="12" height="12" fill="#e74c3c"/>
+  <rect x="600" y="120" width="12" height="12" fill="#e74c3c"/>
+  <rect x="580" y="80" width="12" height="12" fill="#e74c3c"/>
+  <rect x="640" y="100" width="12" height="12" fill="#e74c3c"/>
+  <text x="540" y="270" font-size="11" fill="#27ae60" text-anchor="middle">직선(평면)으로 나뉨!</text>
+  <defs><marker id="arrk" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#e67e22"/></marker></defs>
+</svg>
+<div class="figure-caption">Kernel trick: 원 공간에서는 non-linear인 데이터를 고차원 공간(Hilbert space)으로 매핑하면 linear하게 나뉜다. SVM의 Dual form에 inner product (xᵢ·xⱼ)가 있기 때문에 적용 가능하다.</div>
+</div>
+
+<div class="key">
+<strong>왜 Dual로 가는 derivation을 했나?</strong>
+<br>SVM Dual form에 등장한 <code>xᵢ · xⱼ</code> (inner product) 자리에 Kernel function K(xᵢ, xⱼ)를 끼워넣을 수 있다. 이를 통해 데이터를 고차원 공간으로 매핑한 효과를 얻을 수 있고, 거기에서 linear하게 분리한다. 이것이 SVM이 여전히 강력한 알고리즘으로 살아남은 이유다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[58:03]</span>
+  <div class="english">"Why do you [derive] these occasions? So after changing our objective function to the [dual] representation, inside of this [dual] objective function there is the inner product. As we have that term, we can apply the kernel trick."</div>
+  <div class="korean">"왜 이런 식들을 유도했냐면 — objective function을 dual로 바꾼 후에, 이 dual objective function 안에 inner product가 들어 있어요. 그 텀이 있기 때문에 우리는 kernel trick을 적용할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 모든 derivation은 단 하나의 목적, "inner product 만들기"를 위해서. 그 자리에 kernel을 끼울 것.</span>
+</div>
+
+<!-- ============== SECTION : SVM 흐름도 ============== -->
+<h3>📋 오늘 강의 전체 흐름도</h3>
+
+<div class="figure">
+<div class="figure-title">📊 그림 11: SVM 유도 흐름 한눈에 보기</div>
+<svg viewBox="0 0 800 460">
+  <rect x="20" y="20" width="760" height="420" fill="#fdfdfd" stroke="#bdc3c7"/>
+  <!-- Step 1 -->
+  <rect x="50" y="40" width="700" height="50" fill="#3498db" rx="6"/>
+  <text x="400" y="62" font-size="13" fill="white" font-weight="bold" text-anchor="middle">① 직관: 두 클래스 distribution의 가운데에 있는 직선이 가장 robust</text>
+  <text x="400" y="80" font-size="11" fill="white" text-anchor="middle">→ 한쪽으로 치우치면 test data에서 틀릴 위험이 큼</text>
+  <line x1="400" y1="90" x2="400" y2="110" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrf)"/>
+  <!-- Step 2 -->
+  <rect x="50" y="115" width="700" height="50" fill="#27ae60" rx="6"/>
+  <text x="400" y="137" font-size="13" fill="white" font-weight="bold" text-anchor="middle">② 정량화: Margin = boundary와 가장 가까운 데이터까지의 거리</text>
+  <text x="400" y="155" font-size="11" fill="white" text-anchor="middle">W vector projection으로 계산 → margin = 1 / ‖w‖</text>
+  <line x1="400" y1="165" x2="400" y2="185" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrf)"/>
+  <!-- Step 3 -->
+  <rect x="50" y="190" width="700" height="50" fill="#e67e22" rx="6"/>
+  <text x="400" y="212" font-size="13" fill="white" font-weight="bold" text-anchor="middle">③ 최적화 문제: min ½‖w‖² subject to yᵢ(w·xᵢ − b) ≥ 1</text>
+  <text x="400" y="230" font-size="11" fill="white" text-anchor="middle">"correct classifier 중에서 margin이 가장 큰 것"</text>
+  <line x1="400" y1="240" x2="400" y2="260" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrf)"/>
+  <!-- Step 4 -->
+  <rect x="50" y="265" width="700" height="50" fill="#9b59b6" rx="6"/>
+  <text x="400" y="287" font-size="13" fill="white" font-weight="bold" text-anchor="middle">④ KKT 조건 + Lagrangian: L = ½‖w‖² − Σαᵢ[yᵢ(w·xᵢ − b) − 1]</text>
+  <text x="400" y="305" font-size="11" fill="white" text-anchor="middle">w, b로 미분 → w = Σαᵢyᵢxᵢ, &nbsp; Σαᵢyᵢ = 0</text>
+  <line x1="400" y1="315" x2="400" y2="335" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrf)"/>
+  <!-- Step 5 -->
+  <rect x="50" y="340" width="700" height="50" fill="#e74c3c" rx="6"/>
+  <text x="400" y="362" font-size="13" fill="white" font-weight="bold" text-anchor="middle">⑤ Dual form 도출: max Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼ(xᵢ·xⱼ)</text>
+  <text x="400" y="380" font-size="11" fill="white" text-anchor="middle">→ inner product (xᵢ·xⱼ) 등장 → 다음 시간 Kernel Trick 가능!</text>
+  <line x1="400" y1="390" x2="400" y2="410" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrf)"/>
+  <!-- Next lecture -->
+  <rect x="200" y="412" width="400" height="25" fill="#2c3e50" rx="4"/>
+  <text x="400" y="430" font-size="13" fill="white" font-weight="bold" text-anchor="middle">⑥ 다음 시간: Kernel Trick으로 non-linear boundary</text>
+  <defs><marker id="arrf" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker></defs>
+</svg>
+<div class="figure-caption">SVM 유도의 6단계: 직관 → 정량화 → 최적화 → KKT → Dual → Kernel Trick</div>
+</div>
+
+<!-- ============== FINAL SUMMARY ============== -->
+<h2 id="summary">📝 최종 요약 + 면접 조언</h2>
+
+<div class="summary-box">
+<h3 style="margin-top: 0; border: none;">오늘 배운 것 한 줄로</h3>
+<p style="font-size: 1.1em;">"Linearly separable한 데이터 위에서 margin을 최대화하는 classifier를 찾는 문제를, KKT condition과 Lagrangian으로 dual form으로 변환하면 inner product가 등장하고, 이것이 다음 시간 kernel trick의 출발점이 된다."</p>
+
+<h3>핵심 용어 체크리스트</h3>
+<ul>
+  <li>✅ <strong>Margin</strong>: boundary와 가장 가까운 데이터 사이의 거리</li>
+  <li>✅ <strong>Large Margin Classifier</strong>: margin이 최대인 분류기 (SVM의 출발)</li>
+  <li>✅ <strong>Linearly Separable</strong>: 직선으로 두 클래스 완전 분리 가능 (강한 가정)</li>
+  <li>✅ <strong>Constraint Optimization</strong>: 제약조건 있는 최적화 문제</li>
+  <li>✅ <strong>Lagrange Multiplier (α, λ)</strong>: 목적함수와 제약함수를 합치기 위한 승수</li>
+  <li>✅ <strong>KKT Condition</strong>: Constraint optimization 풀기 위한 조건들</li>
+  <li>✅ <strong>Primal Form</strong>: 원래 형태 (변수 = w, b, D+1개)</li>
+  <li>✅ <strong>Dual Form</strong>: 변환된 형태 (변수 = α, N개, inner product 포함)</li>
+  <li>✅ <strong>Inner Product (xᵢ·xⱼ)</strong>: Dual form에 등장 → Kernel Trick의 핵심 단서</li>
+  <li>✅ <strong>Kernel Trick</strong>: 다음 시간 핵심 → 데이터를 고차원으로 매핑해 linear하게 분리</li>
+</ul>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 — 면접 조언 (한국어)</span>
+  <span class="timestamp-inline">[1:09:21]</span>
+  <div class="korean">"(KKT 모르면) 내가 잘못 가르친 거니까, 그래서 그거 알아야 돼서 얘기를 한 거긴 한데. 일단 더 큰 흐름을 알아야 돼요. Large Margin Classifier를 linear separable 세팅에서 정리를 했고, 거기에서 그 문제를 풀려면 KKT를 알아야 되고, 근데 걔를 이렇게 dual로 바꾸면 우리가 inner product related term을 얻을 수가 있는데, 이걸 기반으로 우리가 non-linear boundary를 찾겠다. 어, kernel trick. 그게 main 표현이 — 그게 SVM을 이해하는 main이에요. 그렇게 흐름을 알고 있다는 거를 어디 가서 면접에서 얘기할 수 있으면 나 같으면 뽑을. 요즘 그거 아는 사람이 많이 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: 면접 가서 "Large Margin Classifier → KKT → Dual → Inner Product → Kernel Trick"의 흐름을 설명할 수 있으면 채용 1순위. 요즘 이 흐름을 아는 사람이 드물다고 강조.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 — 정리 발언 (한국어)</span>
+  <span class="timestamp-inline">[58:39]</span>
+  <div class="korean">"제가 clear하게 설명하려고 엄청 노력을 해서 다 전달이 됐을 수도 있는데, 혹시 몰라서 다시 정리를 하자면 — 지난 시간에 결시한 학생들도 많아서 — 우리가 하려고 하는 거는 linear function 중에서 정답인 linear classifier 중에 제일 좋은 걸 찾는 거예요. 근데 그 제일 좋은 거의 기준은 test data에 대한 performance여야 되잖아요. 머신러닝이 하려고 하는 게 그거니까. Training data에 대해서 100%면 성능이… 나중에 내가 풀어야 되는 진짜 real problem인 test data point에 대해서 가장 좋은 걸 찾고 싶다. 그게 우리의 main idea였어요."</div>
+  <span class="interpret">💬 풀어쓰면: 핵심 한 줄 — "정답 분류기들 중에서 test data에서 가장 좋은 분류기를 찾자". 이게 SVM (Large Margin Classifier)의 영혼.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 — Dual의 진짜 이유 (한국어)</span>
+  <span class="timestamp-inline">[1:04:51]</span>
+  <div class="korean">"Gradient가 0이 되어야 되는 지점을 가지고 우리가 두 개의 추가 equation을 찾았고, 요거를 constraint로 하는 새로운 objective function을 찾았어요. Dual objective function을 찾았어요. 근데 이제 fundamental하게 왜 이 dual을 찾았는지는, SVM을 가기 위한 그냥 중간 단계예요. 그래서 일단 다음 시간에 SVM을 배울 건데, 지금은 Large Margin Classifier(라지 마진 클래시파이어)이고, 그 Large Margin Classifier 중에 하나가 SVM이에요."</div>
+  <span class="interpret">💬 풀어쓰면: Dual 도출은 단지 SVM(Kernel Trick)으로 가기 위한 중간 단계. 오늘은 Large Margin Classifier(LMC)까지, SVM(LMC + Kernel Trick)은 다음 시간.</span>
+</div>
+
+<h3>📚 다음 강의 예고</h3>
+<div class="example">
+<strong>다음 시간 (Tuesday) 핵심 주제</strong>:
+<ul>
+  <li>Kernel Trick의 작동 원리</li>
+  <li>데이터를 Hilbert Space (고차원)로 매핑하는 방법</li>
+  <li>Non-linearly separable 데이터에서 SVM 적용</li>
+  <li>오늘 도출한 Dual form의 inner product가 어떻게 kernel function으로 대체되는가</li>
+</ul>
+</div>
+
+<h3>🎯 시험/면접 대비 핵심 5가지</h3>
+<ol>
+  <li><strong>Margin = 1/‖w‖</strong> 도출 (W vector projection 사용)</li>
+  <li><strong>Primal Form</strong>: min ½‖w‖² s.t. yᵢ(w·xᵢ − b) ≥ 1</li>
+  <li><strong>KKT Condition</strong>의 4가지 case 의미 (각 λ가 0인지 / g가 boundary인지의 조합)</li>
+  <li><strong>Primal vs Dual</strong>: parameter 개수 차이 (D+1 vs N), 어느 게 유리한지</li>
+  <li><strong>Linear ∘ Linear = Linear</strong>: NN은 activation으로, SVM은 kernel로 non-linearity 부여</li>
+</ol>
+
+<hr>
+<footer style="text-align:center; color:#7f8c8d; margin-top: 40px; padding: 20px;">
+  <small>📚 인공지능 강의 노트 — 2026.05.07 (목)<br>
+  김은솔 교수님 / 작성 도움: Claude (강의 녹음 transcript 기반)<br>
+  💡 학습 팁: 각 timestamp는 원본 녹음의 위치이니, 의문이 생기는 부분은 해당 시점을 다시 들어보세요.</small>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>19</text></svg>">
+<title>5_19 인공지능 강의 노트 — Generative Method 도입</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.slide-embed { background: #fffaf0; border: 1px solid #e6c79c; border-left: 5px solid #d35400; border-radius: 8px; padding: 14px 16px 16px 16px; margin: 22px 0; box-shadow: 0 2px 8px rgba(211,84,0,0.08); }
+.slide-embed .slide-label { display: inline-block; background: #d35400; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; letter-spacing: 0.5px; }
+.slide-embed .slide-title { display: inline-block; margin-left: 8px; font-weight: bold; color: #2c3e50; font-size: 0.95em; }
+.slide-embed img { display: block; max-width: 100%; height: auto; margin: 10px auto; border: 1px solid #d5dbdb; border-radius: 4px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.slide-embed .slide-caption { margin-top: 8px; font-size: 0.88em; color: #6c3483; font-style: italic; text-align: center; line-height: 1.5; }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — Generative Method 도입 (역사 · 개념 · 샘플링)</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.19 (화) 오후 2:32 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 70분<br>
+    <strong>학생:</strong> 조지훈<br>
+    <strong>주제:</strong> Discriminative → Generative 패러다임 전환, 생성 모델의 역사(2006 DBN → 2024 Diffusion), 학습/샘플링 3단계 골격, CDF 역함수 샘플링의 원리<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript + 교수님 슬라이드 22페이지 (<code>generative_models.pdf</code>) — <em>각 슬라이드는 강의 흐름의 해당 위치에 직접 임베드</em>됨 (분홍 박스 📜)<br>
+    <strong>📊 SVG 다이어그램 17종 + 📜 임베디드 슬라이드 22장</strong> — §1 표지 · §2 DBN · §4 VAE/GAN · §5 DCGAN×2/SRGAN/CycleGAN/StyleGAN · §6 DVD-GAN/Char-RNN/GPT-2×2 · §7 결과 갤러리 + D vs G 비교 · §9 30개 점 + Likelihood-based · §13 p<sub>model</sub> + World Map · §14 Desiderata + Histogram · §16 Inverse CDF
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">1. 강의 도입 — 생성 메서드, 본격적으로 시작</a></li>
+    <li><a href="#sec2">2. 2006 DBN — Hinton의 생성 모델 시조</a></li>
+    <li><a href="#sec3">3. "Retrieval이 아니다" — 생성과 검색의 결정적 차이</a></li>
+    <li><a href="#sec4">4. 2013 VAE → 2014 GAN — 품질의 도약</a></li>
+    <li><a href="#sec5">5. GAN의 한계와 Diffusion으로의 전환</a></li>
+    <li><a href="#sec6">6. 텍스트 생성 — RNN → GPT-2</a></li>
+    <li><a href="#sec7">7. Discriminative vs Generative — 두 패러다임의 갈림</a></li>
+    <li><a href="#sec8">8. P(y|x) vs P(x, y) — 모델링 대상이 다르다</a></li>
+    <li><a href="#sec9">9. Underlying Distribution — AI의 근본 가정</a></li>
+    <li><a href="#sec10">10. 가우시안 가정 — 7개 점으로 분포 학습하기</a></li>
+    <li><a href="#sec11">11. 두 방법의 3단계 흐름 비교</a></li>
+    <li><a href="#sec12">12. 교수님 한국어 직관 정리 — 자석 vs 공통 패턴</a></li>
+    <li><a href="#sec13">13. Uniform 가정과 "World Map" — 가정이 틀리면 에러가 생긴다</a></li>
+    <li><a href="#sec14">14. 왜 Generative가 더 어려운가 — 1차원 히스토그램 예시</a></li>
+    <li><a href="#sec15">15. 샘플링의 본질 — 컴퓨터는 Uniform만 만들 수 있다</a></li>
+    <li><a href="#sec16">16. CDF 역함수 샘플링 — 균등분포에서 원하는 분포로</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+  <p style="margin-top:12px; font-size:0.88em; color:#6c3483; padding:8px 12px; background:#fffaf0; border-left:3px solid #d35400; border-radius:4px;">
+    📜 교수님 슬라이드 22페이지(<code>generative_models.pdf</code>)는 본문 각 섹션에 해당 위치마다 직접 임베드돼 있습니다 — 분홍 테두리 박스로 표시.
+  </p>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 강의 도입 — 생성 메서드, 본격적으로 시작 <span class="timestamp">00:00</span></h2>
+
+<p>오늘 강의는 지난 시간 후반에 살짝 꺼냈던 <strong>generative method</strong>(생성 메서드)를 본격적으로 다루기 위한 출발점이다. 지난 시간엔 "이 메서드의 main goal은 뭐냐"는 큰 그림과, 그것을 이해하기 위한 기초 확률(probability) 복습을 했고, 오늘은 그 두 가지 위에 올려놓을 <em>training / sampling / inference</em> 흐름과, 무엇보다 <strong>왜 생성이 어려운지</strong>를 본다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:00]</span>
+  <div class="english">"Actually in a previous lecture we talked about what is the main questions related to the generative method, or what is the main goal of the generative method, and to prepare us, last time I gave you some very basic probability review. So today I will give you the very interesting training or sampling or inference of the generative method."</div>
+  <div class="korean">"사실 지난 강의에서 우리는 generative method의 main question이 무엇인가, 그 main goal이 무엇인가에 대해 얘기했고, 그걸 준비하기 위해서 아주 기초적인 확률 복습을 했죠. 그래서 오늘은 정말 흥미로운 부분, generative method의 training과 sampling, 그리고 inference에 대해 다룰 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 지난 시간은 "왜?"였다면, 오늘은 "어떻게?". 학습·샘플링·추론의 3단계 골격을 처음으로 그려보는 시간이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[00:43]</span>
+  <div class="english">"As a starting question I can give you some question — can our perceptron or the FDA algorithm generate realistic images, videos or texts?"</div>
+  <div class="korean">"시작 질문으로 하나 던질게요. 우리가 배운 perceptron이나 FDA 알고리즘이 진짜 같은 이미지, 비디오, 텍스트를 만들어 낼 수 있을까요?"</div>
+  <span class="interpret">💬 풀어쓰면: 지금까지 우리가 배운 도구들(분류기)은 "나누는" 도구지 "만드는" 도구가 아니다. 그래서 새로운 도구가 필요하다는 얘기로 강의가 출발한다.</span>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 1</span>
+  <span class="slide-title">표지 — Generative Methods · Eun-Sol Kim</span>
+  <img src="slides/slide-01.jpg" alt="Slide 1: Generative Methods title slide by Eun-Sol Kim">
+  <div class="slide-caption">이번 학기 후반부의 새 주제 도입. 지금까지의 discriminative method에서 generative method로 전환되는 출발점.</div>
+</div>
+
+<div class="key">
+오늘 강의의 두 축: <strong>① 생성 모델의 역사(2006~2024)</strong>로 "생성"이 무엇인지 감 잡기 + <strong>② Discriminative vs Generative</strong>의 패러다임 차이를 학습/샘플링 단계에서 명확히 보기.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 생성 모델의 역사 (2006 → 현재)</div>
+  <svg viewBox="0 0 900 360">
+    <defs>
+      <marker id="arrHist" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <line x1="40" y1="180" x2="860" y2="180" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrHist)"/>
+    <text x="860" y="170" font-size="11" fill="#7f8c8d">time</text>
+
+    <line x1="120" y1="170" x2="120" y2="190" stroke="#2c3e50" stroke-width="2"/>
+    <text x="120" y="215" text-anchor="middle" font-size="11" fill="#2c3e50">2006</text>
+    <rect x="60" y="80" width="120" height="70" fill="#3498db" rx="6"/>
+    <text x="120" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="13">DBN</text>
+    <text x="120" y="125" text-anchor="middle" fill="white" font-size="11">Deep Belief Net</text>
+    <text x="120" y="140" text-anchor="middle" fill="#eaf2f8" font-size="10">Hinton (Nobel '24)</text>
+
+    <line x1="280" y1="170" x2="280" y2="190" stroke="#2c3e50" stroke-width="2"/>
+    <text x="280" y="215" text-anchor="middle" font-size="11" fill="#2c3e50">2013</text>
+    <rect x="225" y="220" width="110" height="60" fill="#9b59b6" rx="6"/>
+    <text x="280" y="245" text-anchor="middle" fill="white" font-weight="bold" font-size="13">VAE</text>
+    <text x="280" y="265" text-anchor="middle" fill="#f4ecf7" font-size="10">Variational AE</text>
+
+    <line x1="420" y1="170" x2="420" y2="190" stroke="#2c3e50" stroke-width="2"/>
+    <text x="420" y="215" text-anchor="middle" font-size="11" fill="#2c3e50">2014</text>
+    <rect x="365" y="80" width="110" height="70" fill="#e67e22" rx="6"/>
+    <text x="420" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="13">GAN</text>
+    <text x="420" y="125" text-anchor="middle" fill="white" font-size="11">Goodfellow</text>
+    <text x="420" y="142" text-anchor="middle" fill="#fdebd0" font-size="10">G vs D</text>
+
+    <line x1="560" y1="170" x2="560" y2="190" stroke="#2c3e50" stroke-width="2"/>
+    <text x="560" y="215" text-anchor="middle" font-size="11" fill="#2c3e50">2019</text>
+    <rect x="505" y="220" width="110" height="60" fill="#16a085" rx="6"/>
+    <text x="560" y="245" text-anchor="middle" fill="white" font-weight="bold" font-size="13">GPT-2</text>
+    <text x="560" y="265" text-anchor="middle" fill="#d1f2eb" font-size="10">OpenAI</text>
+
+    <line x1="720" y1="170" x2="720" y2="190" stroke="#2c3e50" stroke-width="2"/>
+    <text x="720" y="215" text-anchor="middle" font-size="11" fill="#2c3e50">2020+</text>
+    <rect x="660" y="80" width="120" height="70" fill="#c0392b" rx="6"/>
+    <text x="720" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Diffusion</text>
+    <text x="720" y="125" text-anchor="middle" fill="white" font-size="11">DDPM / SD</text>
+    <text x="720" y="142" text-anchor="middle" fill="#fadbd8" font-size="10">today's standard</text>
+
+    <text x="60" y="40" font-size="13" fill="#2c3e50" font-weight="bold">생성 품질 진화:</text>
+    <text x="60" y="58" font-size="11" fill="#7f8c8d">MNIST(흐릿) → 얼굴(어색) → 고해상도 사진 → 멀티모달 영상</text>
+  </svg>
+  <div class="figure-caption">2006년 DBN 이후 약 20년간의 생성 모델 패러다임 변천. 각 마일스톤마다 <em>생성 품질이 비약</em>했다.</div>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. 2006 DBN — Hinton의 생성 모델 시조 <span class="timestamp">01:21</span></h2>
+
+<p>"생성 모델"이라는 말이 처음 학계에 충격을 준 사건은 2006년 Geoffrey Hinton의 <strong>Deep Belief Network(DBN)</strong> 논문이다. <em>Science</em>에 실린 이 논문에서 처음으로 신경망이 손글씨 숫자(MNIST)를 "그럴듯하게" 생성해 보였다. Hinton은 2024년 노벨물리학상을 수상한 그 인물이다.</p>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 2</span>
+  <span class="slide-title">Generate Images — DBN (Hinton, Osindero, Teh, 2006)</span>
+  <img src="slides/slide-02.jpg" alt="Slide 2: DBN 2006 generated MNIST digits">
+  <div class="slide-caption">교수님이 첫 번째로 보여준 생성 결과 — Hinton 등의 DBN이 만든 손글씨 숫자. 흐릿하지만 학습 데이터에 없던 새로운 0~9.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:21]</span>
+  <div class="english">"These are the samples generated by Deep Belief Nets proposed by Hinton who won the Nobel Prize previous year in 2024. Hinton suggested the Deep Belief Network algorithm in Science Journal in 2006, and in that journal they show those examples — those are generally examples generated images. So at that time, generating realistic images using machine learning algorithm or neural networks was extremely difficult."</div>
+  <div class="korean">"이건 Hinton 교수님이 제안한 Deep Belief Net으로 생성된 샘플들이에요. 작년에 노벨상도 받으셨죠. Hinton 교수님이 2006년 Science 저널에 Deep Belief Network 알고리즘을 제안하셨는데, 그 논문에 이런 예시들이 실려 있어요. 머신러닝 알고리즘이나 신경망으로 진짜 같은 이미지를 만드는 건 그때만 해도 <strong>극도로 어려운</strong> 일이었어요."</div>
+  <span class="interpret">💬 풀어쓰면: 분류는 이미 잘 됐지만(SVM이 90%대 정확도), "생성"은 학계의 큰 미해결 문제였다. DBN은 그 문턱을 처음 넘은 알고리즘.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[02:04]</span>
+  <div class="english">"The performance of the classification algorithm or the SVM algorithm was quite good — we achieved 90% classification accuracy. But rather than classification, generating some images or texts was very very very difficult."</div>
+  <div class="korean">"분류 알고리즘이나 SVM 알고리즘의 성능은 이미 꽤 좋았어요. 90%대 분류 정확도를 달성했죠. 하지만 분류가 아니라 <strong>이미지나 텍스트를 생성</strong>하는 건 정말정말정말 어려웠어요."</div>
+  <span class="interpret">💬 풀어쓰면: 분류(90%대)와 생성(거의 불가능)의 난이도 격차가 컸다는 점이 강의 전체의 motivation. 뒤에서 "왜 그렇게 어려운지" 수학적으로 짚어준다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: MNIST — DBN이 처음 도전한 생성 문제</div>
+  <svg viewBox="0 0 800 280">
+    <rect x="30" y="40" width="740" height="200" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <text x="400" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">MNIST: 28×28 흑백, 0~9 손글씨 숫자, 클래스당 6,000장 × 10클래스 = 60,000장</text>
+    <g font-family="Georgia" font-size="38" fill="#2c3e50">
+      <rect x="60" y="70" width="60" height="60" fill="#ecf0f1" stroke="#bdc3c7"/>
+      <text x="78" y="118">0</text>
+      <rect x="135" y="70" width="60" height="60" fill="#ecf0f1" stroke="#bdc3c7"/>
+      <text x="156" y="118">1</text>
+      <rect x="210" y="70" width="60" height="60" fill="#ecf0f1" stroke="#bdc3c7"/>
+      <text x="227" y="118">2</text>
+      <rect x="285" y="70" width="60" height="60" fill="#ecf0f1" stroke="#bdc3c7"/>
+      <text x="303" y="118">3</text>
+      <rect x="360" y="70" width="60" height="60" fill="#ecf0f1" stroke="#bdc3c7"/>
+      <text x="378" y="118">4</text>
+      <text x="445" y="115" font-size="20" fill="#7f8c8d">. . .</text>
+      <rect x="495" y="70" width="60" height="60" fill="#ecf0f1" stroke="#bdc3c7"/>
+      <text x="513" y="118">9</text>
+    </g>
+    <text x="400" y="170" text-anchor="middle" font-size="12" fill="#2c3e50">DBN이 학습 → 새로운 0~9 숫자를 <tspan font-weight="bold" fill="#c0392b">생성</tspan></text>
+    <text x="400" y="195" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">생성된 이미지가 학습 데이터에 <tspan font-weight="bold">없는</tspan> 새로운 손글씨여야 함 — retrieval ❌, generation ✅</text>
+    <rect x="595" y="70" width="160" height="60" fill="#fff8e1" stroke="#e67e22" stroke-width="2"/>
+    <text x="675" y="95" text-anchor="middle" font-size="12" fill="#2c3e50">DBN 생성 결과</text>
+    <text x="675" y="115" text-anchor="middle" font-size="11" fill="#7f8c8d">→ 흐릿하지만 "0~9 같은" 새 숫자</text>
+  </svg>
+  <div class="figure-caption">MNIST는 작고 단순한 데이터셋이지만, 2006년 시점에서는 <em>이런 흐릿한 결과조차 마일스톤</em>이었다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[03:27]</span>
+  <div class="english">"That problem was extremely difficult even though it was very small and very simple. So this was a major milestone because the model learned a probability distribution over the digits. The Deep Belief Network was trained on more than 60 thousand images of digits — for each class, more than 6 thousand images. The DBN algorithm tried to figure out some patterns over those 60,000 images. The patterns can be represented with some probability distribution model, and according to the model the DBN generated those kind of realistic images."</div>
+  <div class="korean">"이미지가 매우 작고 단순한데도 그 문제는 극도로 어려웠어요. 이게 큰 마일스톤이었던 이유는, 모델이 숫자에 대한 <strong>확률 분포(probability distribution)</strong>를 학습했기 때문이에요. DBN은 6만 장 넘는 손글씨 이미지로 학습됐어요. 클래스(0~9) 하나당 6천 장 이상. DBN 알고리즘은 그 6만 장 안에서 어떤 패턴을 찾아내려고 했고, 그 패턴이 확률 분포 모델로 표현되면 그 모델로부터 진짜 같은 이미지를 생성한 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: "패턴 → 확률 분포 → 새 샘플". 이게 모든 generative method의 공통 골격이고, DBN이 처음 시연해 보였다.</span>
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. "Retrieval이 아니다" — 생성과 검색의 결정적 차이 <span class="timestamp">04:23</span></h2>
+
+<p>여기서 강의의 핵심 전환점이 등장한다. "생성"은 "학습 데이터에 있는 것을 그대로 꺼내 보여주기(retrieval)"가 <strong>절대 아니다</strong>. 이 구별이 잘 안 잡히면 ChatGPT가 Google과 무엇이 다른지조차 흐릿해진다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[05:15]</span>
+  <div class="english">"If our algorithm memorize something, that's similar to the retrieval algorithm. Machine learning is not the retrieval algorithm. Those are not in our training data set. All of those images are generated according to some probability distribution. The important point is that the model is not memorizing some images — all of the examples are generated."</div>
+  <div class="korean">"만약 알고리즘이 어떤 걸 그냥 외워두는 거라면, 그건 retrieval 알고리즘과 같아요. 머신러닝은 retrieval 알고리즘이 아니에요. 이 이미지들은 우리의 training data set 안에 들어있는 게 아니에요. 전부 다 <strong>확률 분포에 따라 생성된 것</strong>이에요. 중요한 점은 모델이 이미지를 외우고 있는 게 아니라는 거. 이 예시들 전부가 generate 된 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 시험에 잘 나오는 헷갈림 — "DB에서 가장 비슷한 것 꺼내기"는 generation이 아니다. 학습 데이터엔 없는 새 점을 만들어야 generation.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[06:01]</span>
+  <div class="english">"In a previous lecture I told you that what I want to do with generative method is — I want to generate some new data points nearby my training data set. So if I have two sets of images, there are some circle class data points, I want to generate new data points nearby the training data points, but I don't want to retrieve or restore the training examples. That is not our goal. I want to generate a new sample. Imagine ChatGPT — it can generate new responses corresponding to your new questions, right? The responses from ChatGPT do not contain the training data."</div>
+  <div class="korean">"지난 시간에 얘기했죠. Generative method로 하고 싶은 건, <strong>training data set 근처에서 새로운 데이터 포인트</strong>를 만들어내는 거예요. 동그라미 클래스 데이터 점들이 있을 때, 그 근처에 새 점을 만들어내고 싶지, 학습 점 자체를 꺼내 오고 싶은 게 아니에요. 그건 우리 goal이 아니에요. 새 sample을 만드는 거. ChatGPT를 상상해 봐요. 여러분이 새 질문을 던지면 새 답변을 만들어내잖아요. ChatGPT의 응답은 training data 안에 있는 게 아니에요."</div>
+  <span class="interpret">💬 풀어쓰면: 학습 점 <em>근처</em>에 새 점을 만든다. "근처"의 의미가 곧 <strong>확률이 높은 영역</strong>이라는 건 뒤에서 다시 나온다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[06:44]</span>
+  <div class="english">"That is the big difference between Google search and the ChatGPT algorithm. So we call ChatGPT a generative method because they can generate new answers or new texts similar to that. Those images are generated images, not in the training data set. So those are not search algorithms — they can generate new images."</div>
+  <div class="korean">"그게 바로 Google과 ChatGPT의 큰 차이예요. 그래서 ChatGPT를 generative method라고 부르는 거예요. 새로운 답이나 새로운 텍스트를 만들어낼 수 있으니까. 이 이미지들도 generate 된 거지, training data set 안에 있는 게 아니에요. 검색 알고리즘이 아니에요. 새로운 이미지를 만들어내는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Google = retrieval(이미 있는 것 찾기), ChatGPT = generation(새것 만들기). 같은 "AI"라도 패러다임이 다르다.</span>
+</div>
+
+<div class="key">
+"학습 데이터에 없던 새로운 샘플을, 학습 데이터의 패턴을 따라서 만든다." — 이게 generative method의 한 줄 정의. 검색이 아니라 <strong>합성</strong>이다.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: Retrieval vs Generation — 결정적 차이</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrRG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">🔍 Retrieval (Google)</text>
+    <rect x="30" y="50" width="340" height="240" fill="#fdedec" stroke="#e74c3c" rx="6"/>
+    <text x="200" y="80" text-anchor="middle" font-size="12" fill="#2c3e50">학습/저장된 DB</text>
+    <rect x="60" y="100" width="50" height="50" fill="#3498db"/>
+    <rect x="120" y="100" width="50" height="50" fill="#9b59b6"/>
+    <rect x="180" y="100" width="50" height="50" fill="#e67e22"/>
+    <rect x="240" y="100" width="50" height="50" fill="#16a085"/>
+    <rect x="300" y="100" width="50" height="50" fill="#c0392b"/>
+    <text x="200" y="180" text-anchor="middle" font-size="11" fill="#2c3e50">쿼리 → 가장 비슷한 것 꺼내기</text>
+    <line x1="200" y1="195" x2="200" y2="225" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRG)"/>
+    <rect x="170" y="230" width="60" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+    <text x="200" y="280" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">DB에 있던 것 그대로</text>
+
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">✨ Generation (ChatGPT/GAN)</text>
+    <rect x="430" y="50" width="340" height="240" fill="#eafaf1" stroke="#27ae60" rx="6"/>
+    <text x="600" y="80" text-anchor="middle" font-size="12" fill="#2c3e50">학습 패턴 → 확률 분포</text>
+    <path d="M 470 150 Q 530 100 600 100 Q 670 100 730 150" stroke="#3498db" stroke-width="2.5" fill="rgba(52,152,219,0.15)"/>
+    <text x="600" y="135" text-anchor="middle" font-size="11" fill="#2980b9" font-style="italic">P(x) 분포</text>
+    <text x="600" y="175" text-anchor="middle" font-size="11" fill="#2c3e50">분포에서 새 점 뽑기 (sampling)</text>
+    <line x1="600" y1="190" x2="600" y2="225" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRG)"/>
+    <text x="565" y="248" font-size="24" fill="#27ae60" font-weight="bold">★</text>
+    <text x="595" y="248" font-size="24" fill="#27ae60" font-weight="bold">★</text>
+    <text x="625" y="248" font-size="24" fill="#27ae60" font-weight="bold">★</text>
+    <text x="600" y="280" text-anchor="middle" font-size="11" fill="#27ae60" font-weight="bold">학습 데이터엔 없던 새 샘플</text>
+  </svg>
+  <div class="figure-caption">왼쪽은 <em>저장된 것을 꺼낸다</em>, 오른쪽은 <em>분포에서 새로 뽑는다</em>. ChatGPT가 검색엔진과 다른 본질적 이유.</div>
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 2013 VAE → 2014 GAN — 품질의 도약 <span class="timestamp">07:46</span></h2>
+
+<p>2006 DBN 이후 다음 큰 변곡점은 2013년 VAE(Variational AutoEncoder), 그리고 2014년 <strong>GAN</strong>(Generative Adversarial Networks)이다. GAN은 생성 품질을 단번에 끌어올린 결정적 분기점이었다.</p>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 3</span>
+  <span class="slide-title">VAE — Kingma & Welling, 2013</span>
+  <img src="slides/slide-03.jpg" alt="Slide 3: VAE 2013 generated faces (blurry)">
+  <div class="slide-caption">VAE로 만든 얼굴 — DBN보다 형태는 잡혔지만 여전히 흐릿하다(blurry). VAE의 구조적 한계.</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 4</span>
+  <span class="slide-title">GAN — Goodfellow et al., 2014</span>
+  <img src="slides/slide-04.jpg" alt="Slide 4: GAN 2014 generated images">
+  <div class="slide-caption">GAN의 첫 결과. VAE의 흐릿함에 비해 디테일이 살아 있어 학계에 큰 충격을 주었다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[07:46]</span>
+  <div class="english">"Those images are generated by the VAE algorithm. You don't need to remember the exact name of the algorithms, but I just wanted to give you some progress and the trend from the early 2000s. Those are the results from 2013."</div>
+  <div class="korean">"이건 VAE 알고리즘으로 생성된 이미지들이에요. 알고리즘 이름을 정확히 외울 필요는 없어요. 그냥 2000년대 초부터의 발전 흐름과 트렌드를 보여주고 싶은 거예요. 이건 2013년 결과예요."</div>
+  <span class="interpret">💬 풀어쓰면: 시험 대비로 "VAE = 2013, Variational AutoEncoder" 정도면 충분. 핵심은 알고리즘 이름이 아니라 "2006 → 2024 동안 품질이 비약했다"는 거시 흐름.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[08:33]</span>
+  <div class="english">"Our portions of the generated images are similar to the previous one, but those are blurry ones. That is the characteristic of these examples. But how about this one? Those things started to be generated with the GAN algorithm. GAN was another very big milestone. The performance was very very good — the GAN algorithm dramatically improved the image quality compared to previous ones."</div>
+  <div class="korean">"VAE로 생성된 이미지들도 이전 결과와 비슷한데, 흐릿한(blurry) 게 특징이에요. 근데 이건요? 이게 GAN 알고리즘으로 만들어지기 시작한 거예요. GAN이 또 다른 큰 마일스톤이었죠. 성능이 정말 좋았어요. GAN 알고리즘이 이전 것들보다 이미지 품질을 <strong>극적으로</strong> 향상시켰어요."</div>
+  <span class="interpret">💬 풀어쓰면: VAE는 평균을 잘 맞추지만 디테일이 흐릿. GAN은 디테일까지 살린 "선명한" 이미지를 처음으로 만든 알고리즘.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: GAN — Generator와 Discriminator의 경쟁 구조</div>
+  <svg viewBox="0 0 800 340">
+    <defs>
+      <marker id="arrGAN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <circle cx="80" cy="160" r="35" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2"/>
+    <text x="80" y="155" text-anchor="middle" font-size="12" fill="#2c3e50">noise</text>
+    <text x="80" y="172" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">z</text>
+
+    <line x1="120" y1="160" x2="180" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGAN)"/>
+    <rect x="190" y="120" width="140" height="80" fill="#3498db" rx="8"/>
+    <text x="260" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Generator</text>
+    <text x="260" y="178" text-anchor="middle" fill="#eaf2f8" font-size="11">G(z)</text>
+
+    <line x1="335" y1="160" x2="395" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGAN)"/>
+    <rect x="405" y="125" width="80" height="70" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+    <text x="445" y="155" text-anchor="middle" font-size="11" fill="#2c3e50">fake</text>
+    <text x="445" y="175" text-anchor="middle" font-size="11" fill="#2c3e50">x' = G(z)</text>
+
+    <rect x="405" y="40" width="80" height="60" fill="#d1f2eb" stroke="#16a085" stroke-width="2"/>
+    <text x="445" y="65" text-anchor="middle" font-size="11" fill="#2c3e50">real</text>
+    <text x="445" y="85" text-anchor="middle" font-size="11" fill="#2c3e50">x</text>
+
+    <line x1="490" y1="80" x2="550" y2="130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGAN)"/>
+    <line x1="490" y1="160" x2="550" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGAN)"/>
+    <rect x="560" y="120" width="140" height="80" fill="#e67e22" rx="8"/>
+    <text x="630" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Discriminator</text>
+    <text x="630" y="178" text-anchor="middle" fill="#fdebd0" font-size="11">D(x) ∈ [0, 1]</text>
+
+    <line x1="700" y1="160" x2="755" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGAN)"/>
+    <text x="758" y="155" font-size="11" fill="#2c3e50">real?</text>
+    <text x="758" y="175" font-size="11" fill="#2c3e50">fake?</text>
+
+    <path d="M 630 200 Q 630 290 260 290 Q 260 290 260 210" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,3" fill="none" marker-end="url(#arrGAN)"/>
+    <text x="445" y="315" text-anchor="middle" font-size="11" fill="#c0392b" font-style="italic">G 학습: D를 속이는 방향</text>
+  </svg>
+  <div class="figure-caption">Generator는 가짜를 진짜처럼 만들려 하고, Discriminator는 둘을 구분하려 한다. <em>두 네트워크의 minimax 게임</em>.</div>
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. GAN의 한계와 Diffusion으로의 전환 <span class="timestamp">09:09</span></h2>
+
+<p>GAN은 강력했지만 한 가지 큰 한계가 있었다 — <strong>한 이미지에 한 객체만</strong>. 침대 한 개, 개 한 마리, 얼굴 한 명. 복잡한 장면을 만드는 건 어려웠다. 그리고 2020년대 들어 Diffusion이 그 자리를 차지한다.</p>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 5</span>
+  <span class="slide-title">DCGAN — Radford, Metz, Chintala, 2015</span>
+  <img src="slides/slide-05.jpg" alt="Slide 5: DCGAN 2015 generated images">
+  <div class="slide-caption">DCGAN = Deep Convolutional GAN. CNN을 GAN과 결합해 학습 안정성과 해상도를 크게 끌어올렸다.</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 6</span>
+  <span class="slide-title">DCGAN (계속) — 침실 등 단일 장면</span>
+  <img src="slides/slide-06.jpg" alt="Slide 6: DCGAN bedroom generations">
+  <div class="slide-caption">DCGAN의 또 다른 예 — 침실 이미지. 교수님이 강조한 "한 이미지 한 객체" 한계가 잘 보이는 사례.</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 7</span>
+  <span class="slide-title">SRGAN — Ledig, Theis, Huszár et al., 2017</span>
+  <img src="slides/slide-07.jpg" alt="Slide 7: SRGAN 2017 super-resolution">
+  <div class="slide-caption">Super-Resolution GAN. 저해상도 입력을 고해상도로 복원 — generative method가 응용 문제에 쓰인 대표 사례.</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 8</span>
+  <span class="slide-title">CycleGAN — Zhu, Park, Isola, Efros, 2017</span>
+  <img src="slides/slide-08.jpg" alt="Slide 8: CycleGAN 2017 image translation">
+  <div class="slide-caption">Unpaired image-to-image translation (말↔얼룩말, 여름↔겨울 등). 짝지어진 데이터 없이도 도메인을 옮긴다.</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 9</span>
+  <span class="slide-title">StyleGAN — Karras, Laine, Aila, 2018</span>
+  <img src="slides/slide-09.jpg" alt="Slide 9: StyleGAN 2018 high-resolution faces">
+  <div class="slide-caption">GAN의 정점. 고해상도 얼굴 생성의 표준. "이 사람은 존재하지 않습니다" 사이트들의 기반 기술.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[09:09]</span>
+  <div class="english">"GAN was thought as a very powerful breakthrough in terms of the image generation problems. It was a very popular algorithm, but nowadays we use the diffusion-based algorithm to generate images. Before diffusion, GAN was the most powerful and popular algorithm to generate images."</div>
+  <div class="korean">"GAN은 이미지 생성 문제에서 정말 강력한 돌파구로 여겨졌어요. 매우 인기 있는 알고리즘이었죠. 그런데 요즘은 <strong>diffusion 기반 알고리즘</strong>을 써서 이미지를 생성해요. Diffusion 이전에는 GAN이 가장 강력하고 인기 있는 알고리즘이었어요."</div>
+  <span class="interpret">💬 풀어쓰면: GAN(2014~2020) → Diffusion(2020~) 패러다임 전환. Stable Diffusion, DDPM 등이 이 새 시대의 대표선수.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[09:47]</span>
+  <div class="english">"As you may expect, GAN algorithm can generate an image having only one object. So all of those images, there is only one face in each image. Also in the previous image, the image contains only one bed or one bedroom — there's no other object."</div>
+  <div class="korean">"여러분이 짐작하듯이, GAN 알고리즘은 <strong>객체 하나만</strong> 들어 있는 이미지를 생성할 수 있어요. 모든 이미지에 얼굴이 하나씩만 있죠. 이전 이미지도 마찬가지로, 침대 한 개나 침실 하나만 있어요. 다른 객체는 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: GAN으로는 "거실에 고양이 두 마리, 창밖엔 노을, 책상 위엔 노트북" 같은 복잡한 장면이 어렵다. Diffusion + Text Conditioning이 이 한계를 깼다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[10:33]</span>
+  <div class="english">"But let's think about the images generated with Nano Banana or such algorithms — you can generate very complex images nowadays. That is another big difference between today's algorithms and the traditional ones. But the image quality achieved by GAN-based algorithms was very powerful — dramatically improved. I remember that the pixels in those 300 images were over 1 million pixels, so we can generate very high-resolution images using GAN-based algorithms."</div>
+  <div class="korean">"근데 요즘 Nano Banana 같은 알고리즘으로 생성된 이미지는요? 정말 <strong>복잡한 이미지</strong>를 만들 수 있어요. 그게 요즘 알고리즘과 전통적인 것의 큰 차이예요. 하지만 GAN 기반 알고리즘이 달성한 이미지 품질도 매우 강력했어요. 극적으로 향상됐죠. 그 300장의 이미지 픽셀이 100만 픽셀 넘었던 게 기억나요. GAN 기반 알고리즘으로 매우 고해상도 이미지를 생성할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: "Nano Banana"는 Google Gemini의 이미지 생성 코드네임. 즉 현대(2024+) 멀티모달 생성 모델 = 복잡한 장면 가능.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: 생성 이미지 품질의 진화 (2006 → 2024)</div>
+  <svg viewBox="0 0 800 240">
+    <rect x="30" y="40" width="120" height="120" fill="#ecf0f1" stroke="#7f8c8d"/>
+    <text x="90" y="105" text-anchor="middle" font-size="40" fill="#bdc3c7" font-family="Georgia">3</text>
+    <text x="90" y="180" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">2006 DBN</text>
+    <text x="90" y="200" text-anchor="middle" font-size="11" fill="#7f8c8d">MNIST 흐릿</text>
+
+    <rect x="180" y="40" width="120" height="120" fill="#fdebd0" stroke="#7f8c8d"/>
+    <circle cx="240" cy="90" r="25" fill="#fadbd8" stroke="#7f8c8d"/>
+    <circle cx="230" cy="85" r="3" fill="#2c3e50"/>
+    <circle cx="250" cy="85" r="3" fill="#2c3e50"/>
+    <path d="M 230 100 Q 240 110 250 100" stroke="#2c3e50" stroke-width="1" fill="none"/>
+    <text x="240" y="180" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">2014 GAN</text>
+    <text x="240" y="200" text-anchor="middle" font-size="11" fill="#7f8c8d">저해상도 얼굴</text>
+
+    <rect x="330" y="40" width="120" height="120" fill="#d6eaf8" stroke="#7f8c8d"/>
+    <circle cx="390" cy="90" r="30" fill="#fadbd8" stroke="#2c3e50" stroke-width="0.5"/>
+    <circle cx="380" cy="85" r="3" fill="#2c3e50"/>
+    <circle cx="400" cy="85" r="3" fill="#2c3e50"/>
+    <path d="M 378 100 Q 390 112 402 100" stroke="#2c3e50" stroke-width="1" fill="none"/>
+    <path d="M 365 75 Q 390 65 415 75" stroke="#5d4037" stroke-width="6" fill="none"/>
+    <text x="390" y="180" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">2019 StyleGAN</text>
+    <text x="390" y="200" text-anchor="middle" font-size="11" fill="#7f8c8d">고해상도 얼굴</text>
+
+    <rect x="480" y="40" width="290" height="120" fill="#d1f2eb" stroke="#7f8c8d"/>
+    <text x="625" y="80" text-anchor="middle" font-size="13" fill="#2c3e50">"sunset over Seoul,</text>
+    <text x="625" y="100" text-anchor="middle" font-size="13" fill="#2c3e50">photorealistic"</text>
+    <text x="625" y="125" text-anchor="middle" font-size="11" fill="#16a085" font-style="italic">→ 실사 사진 / 동영상</text>
+    <text x="625" y="180" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">2024 Diffusion</text>
+    <text x="625" y="200" text-anchor="middle" font-size="11" fill="#7f8c8d">텍스트→복합 장면</text>
+
+    <line x1="30" y1="225" x2="770" y2="225" stroke="#2c3e50" stroke-width="2"/>
+  </svg>
+  <div class="figure-caption">18년 동안 생성 모델은 <em>흐릿한 손글씨 숫자</em>에서 <em>텍스트 프롬프트로 실사 영상</em>을 만드는 수준까지 발전했다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>🎓 [심화] Diffusion이 GAN을 대체한 이유 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>강의에선 깊이 들어가지 않았지만, 정리하면 다음과 같다:</p>
+    <ul>
+      <li><strong>학습 안정성</strong>: GAN은 G와 D의 균형이 깨지면 학습이 망가짐(mode collapse). Diffusion은 단순한 supervised regression이라 학습이 훨씬 안정적.</li>
+      <li><strong>다양성</strong>: GAN은 같은 모드만 자꾸 만들기 쉽고, Diffusion은 분포 전체에 잘 퍼진다.</li>
+      <li><strong>조건부 생성</strong>: 텍스트 조건(CLIP embedding) 결합이 Diffusion에서 훨씬 자연스럽게 됨.</li>
+      <li><strong>고품질 + 고해상도</strong>: Latent Diffusion(Stable Diffusion)에서 1024×1024 이상 가능.</li>
+    </ul>
+    <div class="figure">
+      <div class="figure-title">📊 그림 5b: Diffusion — 노이즈 추가와 역과정</div>
+      <svg viewBox="0 0 900 280">
+        <defs>
+          <marker id="arrDiff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+          </marker>
+        </defs>
+        <text x="30" y="40" font-size="12" fill="#2c3e50" font-weight="bold">Forward (학습 시): 점진적으로 노이즈 추가</text>
+        <rect x="40" y="60" width="80" height="80" fill="#3498db"/>
+        <text x="80" y="155" text-anchor="middle" font-size="11" fill="#2c3e50">t=0 (원본)</text>
+        <line x1="120" y1="100" x2="160" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrDiff)"/>
+        <rect x="170" y="60" width="80" height="80" fill="#5dade2" opacity="0.7"/>
+        <text x="210" y="155" text-anchor="middle" font-size="11" fill="#2c3e50">t=T/4</text>
+        <line x1="250" y1="100" x2="290" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrDiff)"/>
+        <rect x="300" y="60" width="80" height="80" fill="#aed6f1" opacity="0.6"/>
+        <text x="340" y="155" text-anchor="middle" font-size="11" fill="#2c3e50">t=T/2</text>
+        <line x1="380" y1="100" x2="420" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrDiff)"/>
+        <rect x="430" y="60" width="80" height="80" fill="#d6eaf8" opacity="0.4"/>
+        <text x="470" y="155" text-anchor="middle" font-size="11" fill="#2c3e50">t=3T/4</text>
+        <line x1="510" y1="100" x2="550" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrDiff)"/>
+        <rect x="560" y="60" width="80" height="80" fill="#ecf0f1" stroke="#7f8c8d" stroke-dasharray="3,2"/>
+        <text x="600" y="155" text-anchor="middle" font-size="11" fill="#2c3e50">t=T (노이즈)</text>
+
+        <text x="30" y="190" font-size="12" fill="#c0392b" font-weight="bold">Reverse (생성 시): 노이즈에서 점진적으로 복원 ← 네트워크 학습 대상</text>
+        <path d="M 600 220 Q 320 235 80 220" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6,3" fill="none" marker-end="url(#arrDiff)"/>
+        <text x="340" y="255" text-anchor="middle" font-size="11" fill="#c0392b" font-style="italic">한 스텝씩 노이즈 제거: pθ(xₜ₋₁ | xₜ)</text>
+      </svg>
+      <div class="figure-caption">Forward는 단순 노이즈 추가(학습 불필요). Reverse가 학습 대상 — <em>노이즈에서 원본을 복원하는 함수</em>.</div>
+    </div>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. 텍스트 생성 — RNN → GPT-2 <span class="timestamp">11:55</span></h2>
+
+<p>이미지뿐만 아니라 텍스트와 비디오도 같은 generative 패러다임으로 풀린다. 2015년경 RNN으로 셰익스피어풍 문장을 생성한 사례가 화제였고, 2019년 OpenAI GPT-2가 텍스트 생성의 새 장을 열었다.</p>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 10</span>
+  <span class="slide-title">Generate Video — DVD-GAN (Clark, Donahue, Simonyan, 2019)</span>
+  <img src="slides/slide-10.jpg" alt="Slide 10: DVD-GAN video generation">
+  <div class="slide-caption">DVD-GAN — Adversarial Video Generation. 단일 프레임이 아니라 짧은 비디오 시퀀스 자체를 생성. 이미지 → 비디오로 확장된 첫 시도.</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 11</span>
+  <span class="slide-title">Generate Text — Char-RNN 셰익스피어 (Karpathy, 2015)</span>
+  <img src="slides/slide-11.jpg" alt="Slide 11: Char-RNN Shakespeare-style text generation">
+  <div class="slide-caption">PANDARUS, Second Senator, DUKE VINCENTIO — RNN이 캐릭터 단위로 학습해 만든 셰익스피어풍 대사. <em>문법은 완벽하지 않지만 문체와 분위기를 잡아냈다.</em></div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 12</span>
+  <span class="slide-title">Generate Text — GPT-2 핵물질 도난 뉴스 (OpenAI, 2019)</span>
+  <img src="slides/slide-12.jpg" alt="Slide 12: GPT-2 generated fake news about nuclear material theft">
+  <div class="slide-caption">Prompt 한 줄에서 GPT-2가 만든 가짜 뉴스 — 일관된 인물명·기관·인용까지 자연스럽게 합성. 2019년 시점에서 충격적이었던 결과.</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 13</span>
+  <span class="slide-title">Generate Text — GPT-2 "Recycling is bad" (OpenAI, 2019)</span>
+  <img src="slides/slide-13.jpg" alt="Slide 13: GPT-2 generated argument against recycling">
+  <div class="slide-caption">강한 주장을 길게 일관된 논리로 전개. ChatGPT가 보여주는 능력의 직계 조상. <em>"AI의 본질 = 생성"</em>이라는 교수님 메시지의 결정적 증거.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[11:55]</span>
+  <div class="english">"Until 2020 we usually used GAN algorithm for generation. Actually those are videos — we can generate some videos having some sequence of frames. We could generate some videos using GAN-based algorithms, and we can also generate some text using generative methods. Traditionally we used RNN algorithm, but we did not discuss about the RNN algorithm."</div>
+  <div class="korean">"2020년까지는 보통 GAN 알고리즘을 생성에 썼어요. 사실 이건 비디오들인데요. 프레임 시퀀스로 비디오를 생성할 수 있어요. GAN 기반 알고리즘으로 비디오를 만들 수 있었죠. 그리고 generative method로 텍스트도 생성할 수 있어요. 전통적으론 <strong>RNN 알고리즘</strong>을 썼는데, 우린 이 알고리즘은 다루지 않았죠."</div>
+  <span class="interpret">💬 풀어쓰면: CNN이 이미지를 다루듯 RNN은 텍스트(순차 데이터)를 다룬다. 이 강의에서는 깊이 안 들어가지만, 시험에는 "RNN = 텍스트/시계열" 정도 알면 OK.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[12:42]</span>
+  <div class="english">"CNN algorithm is used to model the image data — image domain — but the RNN algorithm is designed to solve the text modeling. So we did not discuss about this one, but you don't need to remember the exact name of the algorithm. In 2015, actually the performance was very good. Even though the grammar is imperfect — there are some grammatical errors — it figured out the Shakespeare style."</div>
+  <div class="korean">"CNN 알고리즘은 이미지 데이터, 이미지 도메인을 모델링하는 데 쓰이고, RNN 알고리즘은 텍스트 모델링을 풀기 위해 설계됐어요. 우린 이걸 다루진 않았어요. 알고리즘 이름을 정확히 외울 필요는 없어요. 2015년에 사실 성능이 꽤 좋았어요. 문법은 완벽하지 않고 grammatical error도 있었지만, <strong>셰익스피어 문체</strong>를 잡아냈죠."</div>
+  <span class="interpret">💬 풀어쓰면: AI가 "스타일"을 학습할 수 있다는 첫 시연. 2015 셰익스피어 RNN → 2019 GPT-2 → 2022 ChatGPT의 출발점.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[14:08]</span>
+  <div class="english">"From the OpenAI company, they proposed the GPT series — generative methods. So even seven years ago, the GPT-2 algorithm was announced. Compared to the recent algorithm, the performance at that time in 2019 was very amazing. It can generate very long sentences with very similar consistencies. The answer was very correct. So the performance was very amazing at that time."</div>
+  <div class="korean">"OpenAI에서 GPT 시리즈를 제안했어요. <strong>generative method</strong>죠. 7년 전에 GPT-2 알고리즘이 발표됐어요. 요즘 알고리즘에 비하면 그렇지만, 2019년 당시로서는 성능이 정말 놀라웠어요. 매우 긴 문장도 생성할 수 있었고, 일관성(consistency)도 비슷하게 유지됐어요. 답변도 매우 정확했죠. 그 당시로서는 정말 놀라웠어요."</div>
+  <span class="interpret">💬 풀어쓰면: GPT-2(2019)는 ChatGPT의 조상. "G"는 Generative, "P"는 Pre-trained, "T"는 Transformer. 모두 이번 강의의 큰 우산 안에 있다.</span>
+</div>
+
+<div class="key">
+GAN(이미지) / RNN→GPT(텍스트) / Diffusion(이미지·영상). 매체는 달라도 <strong>"확률 분포에서 새 샘플을 뽑는다"</strong>는 골격은 동일.
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Discriminative vs Generative — 두 패러다임의 갈림 <span class="timestamp">15:24</span></h2>
+
+<p>역사 정리는 끝났고, 이제 본론. 지금까지 이 수업에서 배운 KNN, FDA, 퍼셉트론, SVM, MLP는 모두 <strong>discriminative method</strong>다. 오늘부터 다룰 generative method는 그것과 본질적으로 다른 목표를 가진다.</p>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 14</span>
+  <span class="slide-title">생성 결과 갤러리 — StyleGAN 얼굴 + CIFAR 다양체</span>
+  <img src="slides/slide-14.jpg" alt="Slide 14: StyleGAN faces and CIFAR-10 mosaic">
+  <div class="slide-caption">왼쪽 4명 얼굴은 StyleGAN 생성 결과(실존 인물 아님). 오른쪽은 CIFAR-10 클래스 모자이크. <em>"이 결과 뒤의 이론적 차이가 뭔지 다음 페이지부터 본다."</em></div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[15:24]</span>
+  <div class="english">"Until now we focused on the discriminative method. All of the algorithms discussed in the previous lectures are examples of the discriminative method. So we want to solve some classification problems — we want to directly find those hyperplanes to separate the data points into some categories. We want to directly find those lines. We want to find some good function that can separate the data points into perfect categories. So we focused on the decision boundaries — which is the red line — and if we have a bunch of examples, the power of the classifier will also be increased."</div>
+  <div class="korean">"지금까지 우리는 <strong>discriminative method</strong>에만 집중해 왔어요. 이전 강의에서 다룬 모든 알고리즘이 discriminative method의 예시들이에요. 우리는 classification 문제를 풀고 싶었죠. 데이터 점들을 카테고리로 분리하는 <strong>hyperplane을 직접 찾고</strong> 싶었어요. 그 선들을 직접 찾고 싶었던 거예요. 데이터 점들을 완벽한 카테고리로 분리할 수 있는 좋은 함수를 찾고 싶었어요. 그래서 decision boundary, 즉 빨간 선에 집중했죠. 예시가 많아지면 분류기의 성능도 좋아져요."</div>
+  <span class="interpret">💬 풀어쓰면: KNN, SVM, MLP의 공통점 — "어떻게 나눌까"에만 집중. 데이터가 "어떻게 분포돼 있는가"는 신경 안 씀.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[16:43]</span>
+  <div class="english">"But the main goal of the generative method is — I want to find some probabilistic model of each class. As you can see here, we have two different classes, and what I want to do is find a very good function which can describe the characteristics of each class. That is the goal of the generative method."</div>
+  <div class="korean">"하지만 generative method의 main goal은요, <strong>각 클래스의 확률적 모델</strong>을 찾는 거예요. 여기 두 클래스가 있는데, 제가 하고 싶은 건 각 클래스의 특성을 잘 묘사하는 좋은 함수를 찾는 거예요. 그게 generative method의 목표예요."</div>
+  <span class="interpret">💬 풀어쓰면: discriminative = "두 클래스를 가르는 선", generative = "각 클래스가 어떻게 흩어져 있는지". 후자가 훨씬 많은 정보다.</span>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 15</span>
+  <span class="slide-title">Discriminative vs Generative Classifier — 비교 정리</span>
+  <img src="slides/slide-15.jpg" alt="Slide 15: Discriminative vs Generative classifier bullet point comparison">
+  <div class="slide-caption">강의의 가장 핵심 슬라이드. <strong>Generative</strong>는 각 클래스의 "probabilistic model"을 찾고(위 빨간 점선 타원), <strong>Discriminative</strong>는 decision boundary에 집중(아래 빨간 점선 직선). Generative는 unlabeled data 활용 가능 + supervised/unsupervised 모두 OK.</div>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 같은 데이터를 보는 두 관점</div>
+  <svg viewBox="0 0 800 320">
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">Discriminative — 경계만</text>
+    <rect x="40" y="50" width="320" height="240" fill="#fdedec" stroke="#e74c3c" rx="6"/>
+    <circle cx="100" cy="130" r="6" fill="#3498db"/>
+    <circle cx="130" cy="155" r="6" fill="#3498db"/>
+    <circle cx="115" cy="185" r="6" fill="#3498db"/>
+    <circle cx="155" cy="210" r="6" fill="#3498db"/>
+    <text x="240" y="135" font-size="20" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="275" y="160" font-size="20" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="255" y="195" font-size="20" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="290" y="225" font-size="20" fill="#c0392b" font-weight="bold">✕</text>
+    <line x1="80" y1="260" x2="320" y2="100" stroke="#16a085" stroke-width="3" stroke-dasharray="6,4"/>
+    <text x="200" y="280" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">decision boundary</text>
+
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">Generative — 분포 자체</text>
+    <rect x="440" y="50" width="320" height="240" fill="#eafaf1" stroke="#27ae60" rx="6"/>
+    <ellipse cx="510" cy="160" rx="70" ry="55" fill="rgba(52,152,219,0.2)" stroke="#3498db" stroke-dasharray="3,3"/>
+    <ellipse cx="510" cy="160" rx="40" ry="32" fill="rgba(52,152,219,0.4)" stroke="#3498db"/>
+    <circle cx="500" cy="150" r="5" fill="#3498db"/>
+    <circle cx="520" cy="165" r="5" fill="#3498db"/>
+    <circle cx="505" cy="175" r="5" fill="#3498db"/>
+    <text x="555" y="155" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="585" y="155" font-size="10" fill="#27ae60" font-style="italic">새 샘플</text>
+    <ellipse cx="680" cy="220" rx="65" ry="50" fill="rgba(231,76,60,0.2)" stroke="#e74c3c" stroke-dasharray="3,3"/>
+    <ellipse cx="680" cy="220" rx="38" ry="28" fill="rgba(231,76,60,0.4)" stroke="#e74c3c"/>
+    <text x="665" y="215" font-size="16" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="695" y="230" font-size="16" fill="#c0392b" font-weight="bold">✕</text>
+    <text x="710" y="195" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="600" y="280" text-anchor="middle" font-size="11" fill="#27ae60" font-weight="bold">★ = 학습된 분포에서 새로 생성</text>
+  </svg>
+  <div class="figure-caption">왼쪽은 <em>경계선만 알면 충분</em>. 오른쪽은 <em>데이터가 어떻게 흩어져 있는지(분포)</em>를 알아야 새 점을 만들어낼 수 있다.</div>
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. P(y|x) vs P(x, y) — 모델링 대상이 다르다 <span class="timestamp">17:19</span></h2>
+
+<p>두 패러다임의 차이를 가장 정확히 보여주는 한 줄. <strong>Discriminative는 P(y|x)</strong>, <strong>Generative는 P(x, y) 또는 P(x)</strong>를 모델링한다. 같은 데이터를 두고도 모델이 추정하려는 대상이 다르다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[17:19]</span>
+  <div class="english">"For discriminative methods, usually I want to find the function — it is a mapping function from the data points, the input space, to the label space. If you try to introduce the probabilistic model to solve the discriminative method, I want to model this conditional probability P(y|x). From the generative perspective, I want to find a joint distribution of training data points — the joint distribution of x and label. So I want to know about the distribution for my data points."</div>
+  <div class="korean">"Discriminative method에서 보통 저는 함수 f를 찾고 싶어요. 그건 데이터 점들, 즉 input space에서 label space로 가는 mapping 함수예요. Discriminative method를 풀기 위해 확률적 모델을 도입한다면, 저는 이 <strong>조건부 확률 P(y|x)</strong>를 모델링하고 싶은 거예요. 반면 generative 관점에서는 학습 데이터의 <strong>joint distribution</strong>, 즉 x와 label의 joint distribution을 찾고 싶어요. 저는 제 데이터 점들의 분포를 알고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: discriminative = "x가 주어졌을 때 y는?", generative = "x와 y가 같이 어떻게 분포돼 있는가?". 후자가 더 많은 걸 알아야 함.</span>
+</div>
+
+<div class="formula-block">
+  Discriminative: 모델링 대상 = <strong>P(y | x)</strong>  &nbsp;&nbsp;|&nbsp;&nbsp; "x가 주어졌을 때 y의 확률"<br><br>
+  Generative: 모델링 대상 = <strong>P(x, y)</strong> 또는 <strong>P(x)</strong>  &nbsp;&nbsp;|&nbsp;&nbsp; "데이터 자체가 어떻게 흩어져 있나"
+</div>
+
+<table>
+  <tr><th>관점</th><th>Discriminative</th><th>Generative</th></tr>
+  <tr><td><strong>모델링 대상</strong></td><td><code>P(y|x)</code></td><td><code>P(x, y)</code> 또는 <code>P(x)</code></td></tr>
+  <tr><td><strong>핵심 함수</strong></td><td>경계선 <code>f(x) → y</code></td><td>분포 <code>p(x; θ)</code></td></tr>
+  <tr><td><strong>대표 알고리즘</strong></td><td>KNN, FDA, Perceptron, SVM, MLP</td><td>DBN, VAE, GAN, GPT, Diffusion</td></tr>
+  <tr><td><strong>주요 출력</strong></td><td>class label (y ∈ {0, 1, ...})</td><td>new sample (x' ∈ ℝᴰ)</td></tr>
+  <tr><td><strong>난이도</strong></td><td>상대적으로 쉬움</td><td>훨씬 어려움 (분포 자체를 알아야)</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[18:45]</span>
+  <div class="english">"According to the distribution, you can introduce different kinds of probability model. As for the example samples in our slides, reasonably we can think about some Gaussian distribution to represent each class. So the goal is different. The goal of the discriminative method is to find the decision boundary, so focus on the decision boundary. But with the generative method we want to find some patterns — common patterns over the training data points."</div>
+  <div class="korean">"분포에 따라 다른 종류의 probability model을 도입할 수 있어요. 슬라이드의 예시 샘플에 대해서는, 각 클래스를 표현하기 위해 합리적으로 <strong>Gaussian distribution</strong>을 생각해 볼 수 있죠. 그래서 목표가 달라요. Discriminative method의 목표는 decision boundary를 찾는 것, 그러니까 decision boundary에 집중하는 거예요. 하지만 generative method로는 학습 데이터 점들 사이의 <strong>공통 패턴(common patterns)</strong>을 찾고 싶어요."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터 분포가 종 모양이면 → Gaussian. 분포가 다르면 다른 모델. 모델의 "form"을 우리가 가정으로 박아 넣어야 한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[19:36]</span>
+  <div class="english">"Using the discriminative method we want to discriminate or separate, distinguish some data points from the others. So those are the main differences between those two algorithms. So let's think about this example: you have some data points — how many data points are included in this slide? Maybe we can say that we have 30 data points in our slide and we visualize them in two-dimensional space. The key question in generative modeling is: what distribution generated these points?"</div>
+  <div class="korean">"Discriminative method로는 어떤 데이터 점들을 다른 점들과 <strong>분리(discriminate, distinguish)</strong>하고 싶은 거예요. 그게 두 알고리즘의 주요 차이예요. 이 예시를 생각해 봐요. 슬라이드에 데이터 점이 몇 개 있어요? 30개 정도 있다고 해볼게요. 2차원 공간에 시각화돼 있어요. <strong>Generative modeling의 핵심 질문</strong>은요... <em>"어떤 분포가 이 점들을 생성했을까?"</em>예요."</div>
+  <span class="interpret">💬 풀어쓰면: 강의에서 두 번 반복한 핵심 한 줄. "What distribution generated these points?" — 이 질문을 외워두면 generative의 전부.</span>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 16</span>
+  <span class="slide-title">What distribution generated these points?</span>
+  <img src="slides/slide-16.jpg" alt="Slide 16: 2D scatter of about 30 points">
+  <div class="slide-caption">교수님이 칠판 대신 띄운 핵심 사고실험. 2D 좌표 (x₁, x₂)에 점 30개. <em>"우리에게 주어진 정보 = 점뿐. 나머지(분포)는 추정해야 한다."</em> (출처: O'Reilly Generative Deep Learning ch.01)</div>
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. Underlying Distribution — AI의 근본 가정 <span class="timestamp">20:27</span></h2>
+
+<p>왜 우리는 "어떤 분포가 이 점들을 만들었을까"를 물을 수 있는가? 그것은 AI 전체가 깔고 있는 가장 기본 가정 — <strong>"데이터를 만든 underlying distribution이 존재한다"</strong>는 믿음 위에 서 있기 때문이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[20:27]</span>
+  <div class="english">"What distribution generated these points? This is the main question from the generative method perspective. I have the data points — that's all information that I have. Based on this data information configuration, I want to find some distribution or some probabilistic function to describe this distribution configuration. So: what distribution generated those points?"</div>
+  <div class="korean">"<strong>어떤 분포가 이 점들을 생성했을까?</strong> 이게 generative method 관점의 main question이에요. 저는 데이터 점만 가지고 있어요. 그게 제가 가진 정보의 전부예요. 이 데이터 정보, 즉 데이터의 configuration을 보고 저는 이 분포 configuration을 묘사할 수 있는 어떤 distribution, 어떤 확률 함수를 찾고 싶어요. 그래서 — 어떤 분포가 이 점들을 만들었을까?"</div>
+  <span class="interpret">💬 풀어쓰면: 우리는 점만 보고 그 뒤의 "보이지 않는 규칙"을 역추적하는 거다. 그게 generative learning이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[21:17]</span>
+  <div class="english">"In other words, I want to estimate the underlying probability distribution of the data. The fundamental assumption of the machine learning AI system is — we believe that there is an underlying distribution or underlying functions used to generate our training data set. We believe that there should be some underlying functions or underlying distributions related to our training data. If there's no underlying distribution or some rules, we cannot do anything — you cannot solve anything. So that is the fundamental assumption of the AI system."</div>
+  <div class="korean">"다시 말해, 저는 데이터의 <strong>underlying probability distribution</strong>을 추정하고 싶어요. 머신러닝 AI 시스템의 근본 가정은요 — 우리의 학습 데이터를 생성한 underlying distribution, 즉 underlying function이 존재한다고 믿는 거예요. 우리 학습 데이터에 관련된 어떤 underlying function, 어떤 underlying distribution이 있을 거라고 믿는 거죠. 만약 underlying distribution이나 어떤 rule이 없다면, 우리는 <strong>아무것도 할 수 없어요</strong>. 아무 문제도 풀 수 없어요. 그게 AI 시스템의 근본 가정이에요."</div>
+  <span class="interpret">💬 풀어쓰면: "데이터에 패턴이 있다"는 믿음이 AI의 출발점. 패턴이 없는 순수 노이즈에선 머신러닝이 할 일이 없다.</span>
+</div>
+
+<div class="key">
+머신러닝의 근본 가정: <strong>"우리가 보는 데이터는 어떤 underlying distribution p(x)에서 i.i.d.로 뽑힌 것이다."</strong> Generative method는 바로 그 p(x)를 추정하려고 한다.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Underlying Distribution — 우리는 점만 보고 분포를 역추적한다</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrUnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="160" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">우리가 보는 것 (점 30개)</text>
+    <rect x="40" y="50" width="240" height="220" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <circle cx="100" cy="120" r="4" fill="#3498db"/>
+    <circle cx="130" cy="100" r="4" fill="#3498db"/>
+    <circle cx="160" cy="115" r="4" fill="#3498db"/>
+    <circle cx="180" cy="140" r="4" fill="#3498db"/>
+    <circle cx="155" cy="150" r="4" fill="#3498db"/>
+    <circle cx="120" cy="155" r="4" fill="#3498db"/>
+    <circle cx="200" cy="125" r="4" fill="#3498db"/>
+    <circle cx="220" cy="155" r="4" fill="#3498db"/>
+    <circle cx="135" cy="180" r="4" fill="#3498db"/>
+    <circle cx="170" cy="195" r="4" fill="#3498db"/>
+    <circle cx="195" cy="175" r="4" fill="#3498db"/>
+    <circle cx="105" cy="165" r="4" fill="#3498db"/>
+    <circle cx="240" cy="190" r="4" fill="#3498db"/>
+    <circle cx="80" cy="200" r="4" fill="#3498db"/>
+    <circle cx="225" cy="125" r="4" fill="#3498db"/>
+    <circle cx="148" cy="135" r="4" fill="#3498db"/>
+    <circle cx="115" cy="135" r="4" fill="#3498db"/>
+    <circle cx="175" cy="160" r="4" fill="#3498db"/>
+    <circle cx="200" cy="200" r="4" fill="#3498db"/>
+    <circle cx="155" cy="170" r="4" fill="#3498db"/>
+    <text x="160" y="290" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">우리가 가진 정보 = 점들의 위치뿐</text>
+
+    <line x1="295" y1="155" x2="335" y2="155" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrUnd)"/>
+    <text x="315" y="145" text-anchor="middle" font-size="10" fill="#2c3e50">역추적</text>
+    <text x="315" y="170" text-anchor="middle" font-size="10" fill="#2c3e50">(learning)</text>
+
+    <text x="510" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">우리가 추정하려는 것 (분포)</text>
+    <rect x="350" y="50" width="320" height="220" fill="#eafaf1" stroke="#27ae60"/>
+    <ellipse cx="510" cy="155" rx="120" ry="80" fill="rgba(52,152,219,0.15)" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3"/>
+    <ellipse cx="510" cy="155" rx="80" ry="55" fill="rgba(52,152,219,0.25)" stroke="#3498db" stroke-width="2"/>
+    <ellipse cx="510" cy="155" rx="40" ry="28" fill="rgba(52,152,219,0.45)" stroke="#3498db" stroke-width="2"/>
+    <text x="510" y="160" text-anchor="middle" font-size="14" fill="#1f4e79" font-weight="bold">p(x)</text>
+    <text x="510" y="290" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">"이 점들을 만든" underlying probability distribution</text>
+
+    <text x="700" y="30" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">새 샘플</text>
+    <line x1="635" y1="155" x2="685" y2="155" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arrUnd)"/>
+    <text x="660" y="145" text-anchor="middle" font-size="9" fill="#c0392b">sample</text>
+    <rect x="690" y="60" width="80" height="200" fill="#fdedec" stroke="#c0392b"/>
+    <text x="730" y="120" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="730" y="160" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="730" y="200" font-size="20" fill="#27ae60" font-weight="bold">★</text>
+    <text x="730" y="240" font-size="11" fill="#c0392b">new x</text>
+  </svg>
+  <div class="figure-caption">학습 = 점 → 분포(역추적). 생성 = 분포 → 새 점(순방향). 두 방향 모두 <em>"분포가 존재한다"는 가정</em> 위에 있다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[22:33]</span>
+  <div class="english">"There should be some underlying distribution, some underlying probability distribution, and I want to find that underlying distribution or underlying rules used to generate our training data points. But we don't know the solution — we want to approximate the underlying distribution function. All right, do you have any idea about this probability distribution? So maybe one very simple answer might be the uniform distribution."</div>
+  <div class="korean">"어떤 underlying distribution, 어떤 underlying probability distribution이 있어야 해요. 저는 학습 데이터 점들을 생성한 그 underlying distribution이나 underlying rule을 찾고 싶어요. 하지만 우리는 정답을 몰라요. 우리는 underlying distribution function을 <strong>approximate</strong>(근사)하고 싶은 거예요. 자, 이 확률 분포에 대한 아이디어 있나요? 가장 간단한 답 하나는 <strong>uniform distribution</strong>일 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 정답은 모르지만 "비슷한 것"을 만들겠다 = approximation. 가장 단순한 가설(Uniform)부터 시작해 보자는 흐름.</span>
+</div>
+
+<div class="example">
+점 30개가 작은 사각형 영역에 모여 있다 → "그 사각형 안에서는 어디든 같은 확률로 점이 나온다"고 가정 = Uniform distribution. 가장 게으른 가설이지만 시작점으로는 OK.
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 19</span>
+  <span class="slide-title">Likelihood-based models — 형식적 정의</span>
+  <img src="slides/slide-19.jpg" alt="Slide 19: Likelihood-based models — problems we solve and what the model allows">
+  <div class="slide-caption">왼쪽 — generative method가 푸는 3가지 문제: <em>생성 · 압축 · 이상치 탐지</em>. 오른쪽 분홍 박스 — 샘플 x⁽¹⁾, …, x⁽ⁿ⁾ ~ p<sub>data</sub>(x)에서 분포 p를 학습하면 (1) 임의 x에 대해 p(x) 계산, (2) x ~ p(x) 샘플링이 가능하다.</div>
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. 가우시안 가정 — 7개 점으로 분포 학습하기 <span class="timestamp">24:07</span></h2>
+
+<p>Uniform보다 한 단계 더 풍부한 가설은 <strong>Gaussian</strong>(정규분포)이다. 종 모양으로 가운데가 두껍고 양 끝이 얇은 분포. 단 두 개의 파라미터(μ, σ²)로 정의된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[24:07]</span>
+  <div class="english">"And those examples share some patterns with the training examples. So generative methods try to capture some sharing patterns over the training points. For example, I have some training points for the circle class — I have seven data points, and I assume that I can introduce the Gaussian distribution to represent those seven circle class labels."</div>
+  <div class="korean">"그리고 생성된 예시들은 학습 예시들과 어떤 패턴을 공유해요. 그래서 generative method는 학습 점들 사이의 <strong>공통 패턴(sharing patterns)</strong>을 잡아내려고 해요. 예를 들어 동그라미 클래스에 학습 점 7개가 있다고 해봐요. 저는 이 7개 동그라미 클래스 라벨을 표현하기 위해 <strong>Gaussian distribution</strong>을 도입한다고 가정해요."</div>
+  <span class="interpret">💬 풀어쓰면: 7개 점 → Gaussian 가정 → μ, σ² 추정 → 그 Gaussian에서 새 점 생성. 이게 generative method의 가장 기본형.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[24:51]</span>
+  <div class="english">"So those are the training points — this is the result of the training process. I assume some probability distribution. The Gaussian distribution is my own assumption — that is my hypothesis — and I assume that those 7 data points will follow the Gaussian distribution. That is my hypothesis, or that is my model, and my model contains some parameters which are the μ and σ."</div>
+  <div class="korean">"그게 학습 점들이고, 이게 training process의 결과예요. 저는 어떤 probability distribution을 가정해요. Gaussian distribution은 <strong>제 자신의 가정(my own assumption)</strong>이에요. 그게 제 hypothesis예요. 저는 이 7개 데이터 점이 Gaussian distribution을 따를 거라고 가정해요. 그게 제 hypothesis고, 제 model이에요. 그리고 제 model은 <strong>μ와 σ라는 파라미터</strong>를 포함해요."</div>
+  <span class="interpret">💬 풀어쓰면: "model = 가정". 데이터가 Gaussian을 따른다는 건 우리가 박아 넣는 prior이지, 데이터가 알려주는 게 아니다.</span>
+</div>
+
+<div class="formula-block">
+  Gaussian PDF: &nbsp; p(x; μ, σ²) = (1 / √(2πσ²)) · exp( −(x − μ)² / (2σ²) )<br><br>
+  파라미터 2개: <strong>μ</strong>(평균, 위치) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>σ²</strong>(분산, 퍼짐)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[25:27]</span>
+  <div class="english">"Only two parameters are needed to estimate the Gaussian distribution. If I know μ and σ, then we can determine the shape of the Gaussian distribution. I can infer every information related to that Gaussian distribution. So μ and σ are necessary conditions to estimate the Gaussian distribution. That is the training part."</div>
+  <div class="korean">"Gaussian distribution을 추정하는 데 필요한 파라미터는 <strong>딱 두 개</strong>예요. μ와 σ만 알면 Gaussian distribution의 모양을 결정할 수 있어요. 그 Gaussian distribution에 관한 모든 정보를 추론할 수 있죠. 그러니까 μ와 σ가 Gaussian distribution 추정의 <strong>필요조건</strong>이에요. 그게 training part예요."</div>
+  <span class="interpret">💬 풀어쓰면: "분포 형태"는 무한히 많은 정보 같지만, Gaussian이라는 가정 하에선 μ와 σ² 두 숫자로 완전히 압축된다. 강력한 prior의 힘.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[26:37]</span>
+  <div class="english">"After that, what I want to do is generate new samples following this distribution. For example, if I want to generate 100 data points based on that Gaussian distribution, then near the mean we can generate maybe fifty percent — 50 data points near μ. And over there there is a very small probability, so there might be a very small number of data points for that region. So most of the data points will be generated nearby this μ position."</div>
+  <div class="korean">"그다음에 제가 하고 싶은 건, 이 distribution을 따르는 새 sample을 generate하는 거예요. 예를 들어, 이 Gaussian distribution을 바탕으로 100개의 데이터 점을 생성한다고 하면, <strong>평균 근처에서 약 50개</strong>가 생성될 거예요. μ 근처에 50개요. 저쪽 끝에는 확률이 매우 작으니까 그 영역에는 데이터 점이 아주 적게 생성되겠죠. 그래서 대부분의 데이터 점이 μ 근처에서 만들어질 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: "확률이 높은 곳 = 샘플이 많이 나오는 곳". 이 직관이 곧 CDF 역함수 샘플링(섹션 16)의 핵심이 된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: 7개 점 → Gaussian 가정 → 새 샘플 생성</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="130" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">① 학습 점 7개</text>
+    <rect x="30" y="50" width="200" height="220" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="40" y1="245" x2="220" y2="245" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="130" y1="245" x2="130" y2="60" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="2,2"/>
+    <circle cx="100" cy="200" r="5" fill="#3498db"/>
+    <circle cx="115" cy="180" r="5" fill="#3498db"/>
+    <circle cx="125" cy="195" r="5" fill="#3498db"/>
+    <circle cx="135" cy="170" r="5" fill="#3498db"/>
+    <circle cx="145" cy="185" r="5" fill="#3498db"/>
+    <circle cx="155" cy="200" r="5" fill="#3498db"/>
+    <circle cx="170" cy="210" r="5" fill="#3498db"/>
+
+    <line x1="245" y1="160" x2="285" y2="160" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrG)"/>
+    <text x="265" y="150" text-anchor="middle" font-size="10" fill="#2c3e50">학습</text>
+    <text x="265" y="178" text-anchor="middle" font-size="10" fill="#2c3e50">(μ, σ²)</text>
+
+    <text x="395" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">② Gaussian 가정</text>
+    <rect x="295" y="50" width="200" height="220" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="305" y1="245" x2="485" y2="245" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M 305 245 Q 345 245 365 200 Q 385 80 395 80 Q 405 80 425 200 Q 445 245 485 245" stroke="#e67e22" stroke-width="2.5" fill="rgba(230,126,34,0.2)"/>
+    <line x1="395" y1="245" x2="395" y2="80" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="400" y="100" font-size="11" fill="#c0392b" font-weight="bold">μ</text>
+    <text x="395" y="265" text-anchor="middle" font-size="11" fill="#2c3e50">중심 = μ, 폭 = σ</text>
+
+    <line x1="510" y1="160" x2="550" y2="160" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrG)"/>
+    <text x="530" y="150" text-anchor="middle" font-size="10" fill="#2c3e50">샘플링</text>
+    <text x="530" y="178" text-anchor="middle" font-size="10" fill="#2c3e50">100개</text>
+
+    <text x="660" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">③ 새 점 100개</text>
+    <rect x="560" y="50" width="200" height="220" fill="#eafaf1" stroke="#27ae60"/>
+    <line x1="570" y1="245" x2="750" y2="245" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="660" y1="245" x2="660" y2="60" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="2,2"/>
+    <g fill="#27ae60">
+      <text x="620" y="225" font-size="11">★</text>
+      <text x="635" y="220" font-size="11">★</text>
+      <text x="645" y="215" font-size="11">★</text>
+      <text x="650" y="200" font-size="11">★</text>
+      <text x="655" y="180" font-size="11">★</text>
+      <text x="660" y="170" font-size="11">★</text>
+      <text x="665" y="165" font-size="11">★</text>
+      <text x="668" y="180" font-size="11">★</text>
+      <text x="672" y="195" font-size="11">★</text>
+      <text x="678" y="210" font-size="11">★</text>
+      <text x="685" y="220" font-size="11">★</text>
+      <text x="700" y="230" font-size="11">★</text>
+    </g>
+    <text x="660" y="265" text-anchor="middle" font-size="11" fill="#27ae60" font-weight="bold">μ 근처 ≈ 50개, 가장자리 ≈ 적음</text>
+  </svg>
+  <div class="figure-caption">7개 점에서 (μ, σ²)를 추정 → 그 Gaussian에서 100개를 뽑으면 평균 근처에 가장 많이 모인다. <em>확률 높은 곳 = 샘플 많은 곳</em>.</div>
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. 두 방법의 3단계 흐름 비교 <span class="timestamp">27:15</span></h2>
+
+<p>이제 큰 그림. Discriminative든 Generative든 머신러닝 알고리즘은 <strong>같은 3단계 골격</strong>을 따른다. ① 모델(가설) 설계 → ② 파라미터 학습 → ③ 추론(분류 또는 생성). 차이는 ①에서 어떤 가설을, ③에서 어떤 작업을 하느냐일 뿐.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[27:15]</span>
+  <div class="english">"For the discriminative method — for the classification problem — let's assume the linear classifier. The process, the main flow, is very similar. For the classification problem we assume some models. If my goal is to find some class decision boundary, we should introduce some model. One very simple model will be the linear classifier. So linear classifier is my assumption, my model."</div>
+  <div class="korean">"Discriminative method, 즉 classification 문제에 대해서, linear classifier를 가정해 봐요. process, 즉 main flow가 매우 비슷해요. classification 문제에서 우리는 어떤 model을 가정해요. 제 목표가 class decision boundary를 찾는 거라면, 어떤 model을 도입해야 해요. 가장 간단한 model은 <strong>linear classifier</strong>예요. 그래서 linear classifier가 제 가정이고, 제 model이에요."</div>
+  <span class="interpret">💬 풀어쓰면: discriminative의 model = "선형 함수 f(x) = wᵀx − b". 이게 가정이고, 학습은 (w, b)를 데이터에서 찾는 일.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[28:34]</span>
+  <div class="english">"So based on my training data points, we want to find very good w and b parameters. After that, what I want to do is — for the newly entered test data points — I want to give you some class label for the test data points. If my test data point is x', we will calculate this condition with the trained w and estimated b. After calculating wᵀx' + b, if the sign is greater than zero then the class label will be 1, if the sign is less than zero the class label will be minus one."</div>
+  <div class="korean">"학습 데이터를 바탕으로 좋은 w와 b 파라미터를 찾고 싶어요. 그다음에는, 새로 들어온 test 데이터에 대해 class label을 부여하고 싶어요. 만약 test 데이터가 x'면, 학습된 w와 추정된 b로 wᵀx' + b를 계산해요. 그 부호가 0보다 크면 class label은 1, 0보다 작으면 -1로 할당해요. <strong>이게 decision rule이에요.</strong>"</div>
+  <span class="interpret">💬 풀어쓰면: discriminative의 ③번 단계 = 단순한 산술 + 부호 판정. 이 단순함이 generative와의 결정적 차이.</span>
+</div>
+
+<div class="formula-block">
+  Discriminative inference: &nbsp; ŷ = sign(wᵀx' − b) &nbsp;∈&nbsp; { −1, +1 }<br><br>
+  <span style="font-size:0.9em; color:#bdc3c7">학습된 w, b만 있으면 → 한 줄 연산으로 끝</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Discriminative method의 3단계 흐름</div>
+  <svg viewBox="0 0 800 240">
+    <defs>
+      <marker id="arrDisc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="60" width="200" height="100" fill="#3498db" rx="8"/>
+    <text x="140" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① Model 설계</text>
+    <text x="140" y="115" text-anchor="middle" fill="#eaf2f8" font-size="11">f(x) = wᵀx − b</text>
+    <text x="140" y="135" text-anchor="middle" fill="#eaf2f8" font-size="11">(linear classifier)</text>
+
+    <line x1="245" y1="110" x2="285" y2="110" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrDisc)"/>
+
+    <rect x="290" y="60" width="200" height="100" fill="#e67e22" rx="8"/>
+    <text x="390" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14">② Parameter 학습</text>
+    <text x="390" y="115" text-anchor="middle" fill="#fdebd0" font-size="11">데이터로 w, b 추정</text>
+    <text x="390" y="135" text-anchor="middle" fill="#fdebd0" font-size="11">(gradient descent)</text>
+
+    <line x1="495" y1="110" x2="535" y2="110" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrDisc)"/>
+
+    <rect x="540" y="60" width="220" height="100" fill="#16a085" rx="8"/>
+    <text x="650" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ Decision Rule</text>
+    <text x="650" y="115" text-anchor="middle" fill="#d1f2eb" font-size="11">ŷ = sign(wᵀx' − b)</text>
+    <text x="650" y="135" text-anchor="middle" fill="#d1f2eb" font-size="11">한 줄로 끝 ✓</text>
+
+    <text x="400" y="200" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">새 점 x'가 들어오면 → 부호 판정만 하면 라벨이 나온다. 매우 단순.</text>
+  </svg>
+  <div class="figure-caption">Discriminative의 inference는 단순한 산술. 이 단순함이 곧 "discriminative가 쉽다"의 의미.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[29:51]</span>
+  <div class="english">"Similar to the generative method — same procedure. We should construct some model function, but a different kind of function should be introduced to deal with the generative method, because the goal of the generative method is to find some probability distribution itself. So usually probability-distribution-related functions will be our model for the generative method, and usually the Gaussian distribution is used."</div>
+  <div class="korean">"Generative method도 비슷해요. 같은 절차예요. 어떤 model function을 만들어야 하는데, generative method에서는 다른 종류의 함수를 도입해야 해요. 왜냐하면 generative method의 목표는 <strong>확률 분포 자체</strong>를 찾는 거니까요. 그래서 보통 확률 분포 관련 함수가 generative method의 model이 돼요. 보통 <strong>Gaussian distribution</strong>을 써요."</div>
+  <span class="interpret">💬 풀어쓰면: 같은 ①②③ 골격을 generative도 따른다. 차이는 ①에서 "선" 대신 "분포 함수"를, ③에서 "라벨" 대신 "새 샘플"을 만드는 것.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: Generative Method의 3단계 흐름</div>
+  <svg viewBox="0 0 800 220">
+    <defs>
+      <marker id="arr3step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="40" y="60" width="200" height="100" fill="#3498db" rx="8"/>
+    <text x="140" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① Model 설계</text>
+    <text x="140" y="115" text-anchor="middle" fill="#eaf2f8" font-size="11">분포의 형태 선택</text>
+    <text x="140" y="135" text-anchor="middle" fill="#eaf2f8" font-size="11">(Gaussian, GMM, ...)</text>
+
+    <line x1="245" y1="110" x2="285" y2="110" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arr3step)"/>
+
+    <rect x="290" y="60" width="200" height="100" fill="#e67e22" rx="8"/>
+    <text x="390" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14">② Parameter 학습</text>
+    <text x="390" y="115" text-anchor="middle" fill="#fdebd0" font-size="11">데이터에서 μ, σ², ... 추정</text>
+    <text x="390" y="135" text-anchor="middle" fill="#fdebd0" font-size="11">(MLE / Bayesian)</text>
+
+    <line x1="495" y1="110" x2="535" y2="110" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arr3step)"/>
+
+    <rect x="540" y="60" width="220" height="100" fill="#27ae60" rx="8"/>
+    <text x="650" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ Sample 생성</text>
+    <text x="650" y="115" text-anchor="middle" fill="#d1f2eb" font-size="11">학습된 분포에서 새 x 추출</text>
+    <text x="650" y="135" text-anchor="middle" fill="#d1f2eb" font-size="11">(CDF 역함수, MCMC, ...)</text>
+
+    <text x="400" y="195" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">이 3단계가 모든 generative method (GAN, VAE, Diffusion)에서 동일</text>
+  </svg>
+  <div class="figure-caption">강의의 핵심 골격: <em>모델 선택 → 파라미터 추정 → 샘플 생성</em>. 알고리즘이 달라도 이 골격은 같다.</div>
+</div>
+
+<table>
+  <tr><th>단계</th><th>Discriminative (선형 분류)</th><th>Generative (Gaussian)</th></tr>
+  <tr><td>① Model</td><td><code>f(x) = wᵀx − b</code> (선)</td><td><code>p(x) = 𝒩(μ, σ²)</code> (분포)</td></tr>
+  <tr><td>② Parameter</td><td>w, b ← gradient descent</td><td>μ, σ² ← MLE</td></tr>
+  <tr><td>③ Inference</td><td>ŷ = sign(wᵀx' − b) <em>(쉬움)</em></td><td>x' ~ p(x) <em>(어려움)</em></td></tr>
+</table>
+
+<div class="warning">
+3단계 골격은 같지만 ③의 난이도가 극과 극이다. Discriminative는 한 줄 산술, Generative는 <strong>CDF 적분 + 역함수</strong>까지 가야 한다. 이 비대칭이 곧 "generative가 어렵다"의 본질.
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. 교수님 한국어 직관 정리 — 자석 vs 공통 패턴 <span class="timestamp">32:41</span></h2>
+
+<p>여기서 교수님이 영어 설명을 끊고 한국어로 직관을 풀어준다. 이 강의에서 가장 인상적인 비유 — <strong>"discriminative는 서로 다른 자석극처럼 밀어내고, generative는 같은 클래스의 공통된 특성을 찾는다"</strong>.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[32:41]</span>
+  <div class="korean">"잘 이해했어요. 이게 이제 제가 처음에 generative method를 이해할 때 너무 어려웠던 부분인데. 그니까 <strong>궁극적인 목표가 다른 거예요</strong>. Discriminative method는 말 그대로 discriminate 하는 게 목표예요. 데이터 셋이 있으면 데이터 셋의 라벨에 따라서 얘네들은 진짜 discriminate 하는 거예요. 서로 떨어뜨리고 싶어요, 서로 distinguish 하고 싶어요. 서로서로. 근데 데이터가 있으면 <strong>마치 자석이 같은 극을 밀어내듯이</strong> 서로 다른 클래스인 애들을 최대한 이렇게 분리시키는 걸 원하는 거예요. 그게 이제 decision boundary를 찾는 거랑 똑같은 건데, 근데 generative method는 좀 반대로 생각할 수 있어요. <strong>뭔가 공통된 패턴을 찾는 게 오히려 목표</strong>거든요. 이 데이터의 동그라미랑 X가 있는데 걔네들을 분리한다기보다 동그라미 데이터가 가지고 있는 <strong>공통된 특성이 뭔가</strong>. 그니까 철학적으로 다르죠. 서로 다른 클래스들을 서로 분리시키는 게 목표인 거랑..."</div>
+  <span class="interpret">💬 풀어쓰면: 자석 비유는 시험에서 한 줄로 답을 쓸 때 쓸 수 있는 무기. "Discriminative = 척력(밀어냄), Generative = 공통점 찾기."</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: 자석 비유 — 두 패러다임의 철학적 차이</div>
+  <svg viewBox="0 0 800 320">
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">🧲 Discriminative — 척력</text>
+    <rect x="30" y="50" width="340" height="240" fill="#fef5e7" stroke="#e67e22" rx="6"/>
+    <circle cx="120" cy="160" r="35" fill="#3498db" stroke="#1f4e79" stroke-width="2"/>
+    <text x="120" y="167" text-anchor="middle" fill="white" font-weight="bold" font-size="20">N</text>
+    <text x="120" y="215" text-anchor="middle" font-size="12" fill="#2c3e50">class 0</text>
+    <circle cx="280" cy="160" r="35" fill="#e74c3c" stroke="#922b21" stroke-width="2"/>
+    <text x="280" y="167" text-anchor="middle" fill="white" font-weight="bold" font-size="20">N</text>
+    <text x="280" y="215" text-anchor="middle" font-size="12" fill="#2c3e50">class 1</text>
+    <line x1="160" y1="160" x2="240" y2="160" stroke="#c0392b" stroke-width="3" stroke-dasharray="3,3"/>
+    <text x="200" y="150" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">↔ 척력 ↔</text>
+    <text x="200" y="260" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">"같은 극끼리 밀어내듯 분리"</text>
+    <text x="200" y="280" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">= decision boundary 찾기</text>
+
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">🔗 Generative — 공통 패턴</text>
+    <rect x="430" y="50" width="340" height="240" fill="#eafaf1" stroke="#27ae60" rx="6"/>
+    <ellipse cx="600" cy="160" rx="120" ry="80" fill="rgba(52,152,219,0.15)" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3"/>
+    <ellipse cx="600" cy="160" rx="80" ry="55" fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="2"/>
+    <circle cx="560" cy="155" r="5" fill="#3498db"/>
+    <circle cx="590" cy="145" r="5" fill="#3498db"/>
+    <circle cx="610" cy="160" r="5" fill="#3498db"/>
+    <circle cx="630" cy="155" r="5" fill="#3498db"/>
+    <circle cx="595" cy="175" r="5" fill="#3498db"/>
+    <circle cx="615" cy="175" r="5" fill="#3498db"/>
+    <circle cx="580" cy="165" r="5" fill="#3498db"/>
+    <text x="600" y="130" text-anchor="middle" font-size="11" fill="#1f4e79" font-weight="bold">공통된 형태</text>
+    <text x="600" y="260" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">"같은 클래스의 공통 특성을 묶기"</text>
+    <text x="600" y="280" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">= 분포 함수 p(x) 찾기</text>
+  </svg>
+  <div class="figure-caption">자석 비유로 본 패러다임 차이. <em>discriminative = 분리, generative = 응집</em>. 같은 데이터를 정반대 방향으로 바라본다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[33:52]</span>
+  <div class="korean">"같은 클래스에 속하는 애들의 공통된 특성을 찾는 거. 이제 그게 서로 다른 가장 큰 차이점인데, 이제 공통된 특성을 어떻게 하느냐. 이제 제가 오늘 뒤에 준비한 슬라이드들이 있는데, 이제 보통 공통된 특성을 표현하는 어떤 함수를 찾겠죠. 마치 우리가 분리할 수 있는 함수를 표현했듯이 classifier method들에서 — 얘는 이제 공통된 특징을 표현하는 함수를 찾는 게 이제 목표인 거예요. 근데 보통 이제 어떤 모종의 이유로 여러분들이 이제 나중에 조금 더 graduate 수업에 가면 좀 더 배우겠지만, 이제 공통된 특성을 가지고 우리가 어떤 거를 생성을 하려고 하면 <strong>확률 분포해야지 되기 때문에</strong> 그 공통된 특성은 보통 <strong>확률 분포 PDF 펑션</strong>으로, PDF로 많이 우리가 표현을 하고. 그 PDF도 어떤 파라미터를 포함을 해야겠죠. 그다음에 그 파라미터는 데이터를 통해서 학습을 하고. 여태까지 이것까지는 이제 학습한 거고, 그 학습된 이후에 뭘 하느냐가 discriminative method랑 generative method의 가장 큰 차이인데..."</div>
+  <span class="interpret">💬 풀어쓰면: "공통된 특성을 어떻게 표현?" → "PDF로 표현". 왜 PDF여야 하나? "샘플링을 하려면 확률 분포여야 하니까." 이게 generative가 자연스럽게 확률론으로 흐르는 이유.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[35:00]</span>
+  <div class="korean">"Discriminative 쪽에는 우리가 너무 간단해서 그동안 많이 간과하긴 했지만, wᵀx + b가 내 model이면 w랑 b가 파라미터니까, 그 w랑 b를 학습 포인트로부터 찾고 그다음에 새로운 데이터 포인트가 들어왔을 때 걔의 class label을 assign하는 decision rule이 있었어요. 그래서 새로운 데이터 포인트가 x'면 내가 학습해서 training phase에서 얻은 되게 좋은 w랑 b를 가지고, 그리고 wᵀx' + b를 계산한 다음에 이게 0보다 크면 1이고 0보다 작으면 -1로 하겠다. 이게 내 <strong>decision rule</strong>이었잖아요. 그렇죠? 여기까지가 training이고. training을 하고 나서 하고자 하는 거는 처음 보는 데이터에 대해서 올바른 라벨을 주는 게 목표였어요. 이게 이제 validation, 이런 거 우리가 얘기했던 거. 그럼 generative method는 학습을 통해서 파라미터를 얻은 다음에 하고자 하는 게 뭐냐. <strong>내가 세운 함수는 내 데이터의 공통된 패턴을 표현하는 함수이니까</strong>..."</div>
+  <span class="interpret">💬 풀어쓰면: discriminative의 ③번 = "새 점에 라벨 붙이기". generative의 ③번 = "그 분포 함수로 새 점 만들기". 같은 학습-추론 골격이지만 ③의 목적이 다르다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[36:03]</span>
+  <div class="korean">"그 함수를 내가 잘 찾고 나면 그 함수를 가지고 <strong>새로운 데이터를 생성하는 게 목표</strong>예요. 마치 이것처럼. 근데 이제 제가 옛날에 배울 때는 여러분들 — 제가 공육 학번인데, 이제 제가 2010년에 공부를 시작했으니까 그때 막 이 정도의 generative 이미지 퀄리티였는데, 이걸 보고 저는 의구심을 들었거든요. 이렇게 구린 퀄리티 이미지를 생성해 봤자 그게 무슨 소용인가. Generation을 왜 해야 되는지 사실 잘 몰랐어요. 근데 ChatGPT 같은 거를 보면 어쨌든 generation을 잘 한 거잖아요. 요즘에 ChatGPT는 뭔가 새로운 걸 계속 생성하잖아요. 근데 그게 이제 <strong>AI의 본질</strong>이잖아요. 새로운 거를 잘 생성을 하면서 우리랑 인터랙션을 하는, 그 새로운 거를 잘 생성을 하는 게 — 이미지 측면에서는 이제 퀄리티가 좋은 것도 있을 수 있고, 텍스트 측면에서는 grammar가 잘 맞거나 내가 물어본 거에 정확한 답을 하거나 뭐 이런 거 있어요. 그래서 generation을 하는 거가 <strong>제일 궁극적인 AI 목표</strong>인데..."</div>
+  <span class="interpret">💬 풀어쓰면: 교수님 본인도 2010년 당시엔 "흐릿한 이미지 만들어서 뭐하나" 싶었다는 회고. 그 의구심을 ChatGPT가 풀어줬다. → "AI의 본질 = 생성"이라는 큰 그림.</span>
+</div>
+
+<div class="key">
+"새로운 것을 잘 생성하면서 우리와 인터랙션하는 것" = AI의 궁극적 목표. 그래서 generative method를 배워야 한다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[37:03]</span>
+  <div class="korean">"Generation을 하고 싶은 거예요. 근데 그 generation의 목표는 뭐냐 하면 학습 데이터랑 어떤 공통된 패턴을 sharing하는 새로운 데이터를 생성하는 게 목표예요. 그래서 아주 단순하게 내가 이 데이터, 요 7개의 검정 점을 가지고 어떤 model을 만들었다고 하면 이렇게 Gaussian이 될 텐데, 요 Gaussian을 — 요 데이터를 잘 표현할 수 있는 Gaussian을 찾았고 그걸 가지고 내가 생성을 한다고 하면, 만약에 내가 100개의 데이터를 생성을 한다고 하면 통계적으로 여기 평균, 요 μ 있는 지점에 데이터가 많이 나오겠죠. 100개 중에 50개는 요 근처에서 sampling이 되고, 여기 지점에는 아주 조금밖에 생성이 안 될 거예요. 그런 걸 내가 하고 싶다는 거예요. 그래서 내 학습 데이터를 잘 표현할 수 있는 확률 분포를 학습을 하고, 학습을 하고 나서 하고 싶은 게 classification이 아니고 그 학습을 해서 찾은 요 함수를 따르는 새로운 데이터 포인트를 생성하는 게 generative method의 목표. 그게 이런 거를 만들어내는 거고, ChatGPT 답변을 만들어내는 거. 근데 그게 제가 아까 설명했다시피 되게 어려운 거였는데, 왜 어려운지를 이제 뒤에서 설명을 하겠습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 강의 전반부의 한국어 마무리. "왜 어려운지는 이제부터" — 후반부 38:20부터 시작되는 Uniform/World Map 예시와 CDF 샘플링 설명의 도입.</span>
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Uniform 가정과 "World Map" — 가정이 틀리면 에러가 생긴다 <span class="timestamp">38:20</span></h2>
+
+<p>다시 영어로 돌아와서, 30개 점 예시로 돌아간다. 우리가 Uniform distribution을 가정하면 사각형 안 어디에서나 균등하게 새 점을 만들지만 — <strong>"진짜 underlying distribution이 세계지도(world map) 모양이었다면?"</strong> 가정이 틀린 만큼 에러가 생긴다.</p>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 17</span>
+  <span class="slide-title">A point-generating model — p<sub>model</sub> (Uniform 가정)</span>
+  <img src="slides/slide-17.jpg" alt="Slide 17: 30 points with uniform rectangle p_model overlay">
+  <div class="slide-caption">슬라이드 16의 30개 점 위에 <em>분홍 사각형</em>이 덧씌워졌다. 이것이 우리가 가정한 <strong>p<sub>model</sub></strong> — "이 사각형 안 어디든 같은 확률로 점이 나온다"는 단순 가설.</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 18</span>
+  <span class="slide-title">The true point generator — p<sub>data</sub> (World Map)</span>
+  <img src="slides/slide-18.jpg" alt="Slide 18: World map revealing true p_data with error points A, B, C">
+  <div class="slide-caption">같은 점들이 사실 <strong>대륙 위에만</strong> 있었다는 폭로 슬라이드. 점 A·B(빨강)는 사각형 안이지만 바다 위 → <em>p<sub>model</sub>은 가능 / p<sub>data</sub>는 불가능 = 오류 샘플</em>. 점 C(초록)만 정답.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[38:20]</span>
+  <div class="english">"So we actually are discussing this example. In this slide we completed the second stage. So we constructed our hypothesis — my hypothesis was uniform distribution — and what are the parameters related to the uniform distribution? 파라미터가 뭐요? Uniform distribution 파라미터가 뭐예요? The starting point and the ending point. We should estimate those."</div>
+  <div class="korean">"자 우리는 이 예시를 논의 중이에요. 이 슬라이드에서 두 번째 단계를 완성했어요. 우리는 hypothesis를 만들었죠. 제 hypothesis는 <strong>uniform distribution</strong>이었어요. 그럼 uniform distribution의 파라미터가 뭐예요? 파라미터가 뭐요? Uniform distribution 파라미터가 뭐예요? <strong>시작점과 끝점</strong>이죠. 이 둘을 추정해야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: Uniform[a, b]의 파라미터 = (a, b). 데이터 점들의 min, max로 추정하면 끝.</span>
+</div>
+
+<div class="formula-block">
+  Uniform distribution: &nbsp; p(x) = 1 / (b − a) &nbsp; for &nbsp; a ≤ x ≤ b<br><br>
+  파라미터 2개: <strong>a</strong>(시작점) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>b</strong>(끝점)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[39:37]</span>
+  <div class="english">"The first step is constructing your model or hypothesis. My hypothesis was the uniform distribution, and we should estimate the parameters included in the hypothesis. For the uniform distribution, the four points — the four values — will be the parameters, and we estimate the values. The training step is completed. Based on this model, what I want to do is generate new samples following this distribution."</div>
+  <div class="korean">"첫 단계는 model 또는 hypothesis를 구성하는 거예요. 제 hypothesis는 uniform distribution이었고, 그 hypothesis 안의 파라미터를 추정해야 해요. Uniform distribution의 경우 네 점, 네 값이 파라미터가 돼요(2차원 사각형이면 4개). 그 값들을 추정해요. Training 단계는 완료됐어요. 이 model을 바탕으로 제가 하고 싶은 건 <strong>이 분포를 따르는 새 sample을 생성</strong>하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 2차원에서 uniform 사각형이면 모서리 4점 = 4개 파라미터. 학습은 사각형 경계만 찾으면 끝. 단순한 만큼 표현력도 약하다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[40:31]</span>
+  <div class="english">"The interesting point over here is — in fact, the underlying distribution or underlying rule that generated these data points could have been a world map. So the world map was our underlying distribution but we did not know about that. We assumed that the underlying distribution was uniform. If the underlying distribution is the world map... some data points generated over here might be the error. The X cannot be generated based on the ultimate rule. Compared to the uniform distribution, if your assumption was uniform you cannot generate those red dots — but according to your assumption, you can generate them. According to our uniform assumption the cross-area points can be generated, but if our underlying distribution was the world map then those cross points represent the error."</div>
+  <div class="korean">"여기서 흥미로운 점은 — 사실 이 데이터 점을 생성한 underlying distribution, 즉 underlying rule이 <strong>world map(세계지도)</strong>이었을 수도 있다는 거예요. 그러니까 진짜 분포는 세계지도였는데 우리가 그걸 몰랐고, 그래서 uniform이라고 가정한 거예요. 만약 진짜 분포가 세계지도라면 — 이쪽에 generate된 어떤 데이터 점들은 <strong>에러</strong>가 될 수 있어요. 그 X 표시는 진짜 rule(세계지도)에 따르면 만들어질 수 없는 점이거든요. Uniform 가정에 따르면 cross 영역의 점도 만들어질 수 있지만, 진짜 분포가 세계지도라면 그 cross 점들은 에러를 나타내요."</div>
+  <span class="interpret">💬 풀어쓰면: 시험에 잘 나오는 깊은 통찰 — "모델 가정이 틀리면, 그 모델이 만들어내는 샘플은 진짜 분포에서 나오지 못할 점들을 포함한다." Model misspecification의 직관적 정의.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: Uniform 가정 vs World Map — 가정이 틀리면 에러</div>
+  <svg viewBox="0 0 800 360">
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">우리의 가정: Uniform 사각형</text>
+    <rect x="40" y="50" width="320" height="280" fill="#fef5e7" stroke="#e67e22" stroke-width="2"/>
+    <rect x="80" y="80" width="240" height="220" fill="rgba(230,126,34,0.15)" stroke="#e67e22" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="200" y="100" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">"균일하게 어디든 가능" 영역</text>
+    <g fill="#3498db">
+      <circle cx="120" cy="140" r="4"/>
+      <circle cx="150" cy="160" r="4"/>
+      <circle cx="180" cy="150" r="4"/>
+      <circle cx="220" cy="180" r="4"/>
+      <circle cx="260" cy="200" r="4"/>
+      <circle cx="190" cy="220" r="4"/>
+      <circle cx="140" cy="240" r="4"/>
+      <circle cx="250" cy="260" r="4"/>
+      <circle cx="280" cy="170" r="4"/>
+      <circle cx="160" cy="280" r="4"/>
+    </g>
+    <text x="200" y="320" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">파란 점: 학습 점 + uniform 가정 하 가능 영역</text>
+
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">진짜 분포: World Map</text>
+    <rect x="440" y="50" width="320" height="280" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+    <path d="M 480 130 L 510 110 L 560 115 L 580 140 L 570 170 L 600 180 L 640 165 L 680 190 L 720 175 L 730 220 L 700 250 L 660 240 L 620 270 L 580 250 L 530 270 L 490 230 L 470 200 L 480 170 Z"
+      fill="rgba(39,174,96,0.25)" stroke="#27ae60" stroke-width="2"/>
+    <g fill="#3498db">
+      <circle cx="520" cy="150" r="4"/>
+      <circle cx="560" cy="160" r="4"/>
+      <circle cx="600" cy="200" r="4"/>
+      <circle cx="640" cy="190" r="4"/>
+      <circle cx="680" cy="220" r="4"/>
+      <circle cx="600" cy="240" r="4"/>
+      <circle cx="550" cy="220" r="4"/>
+    </g>
+    <g font-size="20" fill="#c0392b" font-weight="bold">
+      <text x="455" y="100">✕</text>
+      <text x="730" y="120">✕</text>
+      <text x="745" y="290">✕</text>
+      <text x="460" y="305">✕</text>
+    </g>
+    <text x="600" y="320" text-anchor="middle" font-size="11" fill="#c0392b" font-style="italic">빨간 X: uniform이 생성하지만 world map 밖 = ERROR</text>
+  </svg>
+  <div class="figure-caption">왼쪽 가정으로 생성한 점이 오른쪽 진짜 분포 밖에 떨어지면, 그건 <em>학습된 모델의 잘못된 generalization</em>이다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[43:03]</span>
+  <div class="english">"According to the uniform distribution we can generate some samples and we can measure the performance of those generated samples. For example, we can think about the performance of this generated image quality — if it is very poor then we can assign very low performance measure value. You can compare the performance of our methods. So methods learn by comparing those performance measures — after estimating some parameters in your model, generate some new samples and check the quality of the generated samples, and again estimate parameters. That is the main story of the generative method."</div>
+  <div class="korean">"Uniform distribution에 따라 sample들을 생성할 수 있고, 그 생성된 sample들의 performance를 측정할 수 있어요. 예를 들어, 생성된 이미지의 quality가 매우 안 좋다면 낮은 performance measure 값을 할당하는 식이죠. 그렇게 method들을 비교할 수 있어요. Method들은 그 performance measure를 비교하면서 학습해요 — model의 파라미터를 추정하고, 새 sample을 생성하고, quality를 체크하고, 다시 파라미터를 추정하고... 이게 generative method의 main story예요."</div>
+  <span class="interpret">💬 풀어쓰면: 학습 = "추정 → 생성 → 평가 → 재추정" 루프. GAN의 adversarial training, VAE의 ELBO 최적화 모두 이 루프의 변종.</span>
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. 왜 Generative가 더 어려운가 — 1차원 히스토그램 예시 <span class="timestamp">44:10</span></h2>
+
+<p>이제 강의의 후반 절정. 왜 generative가 어려운지 가장 단순한 1차원 예시로 들여다본다. 1,000개의 x 값을 가지고 히스토그램을 만든다 — 학습은 끝. 그런데 <strong>이 히스토그램에서 새 점을 뽑는 게 trivial하지 않다</strong>는 게 핵심.</p>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 20</span>
+  <span class="slide-title">Desiderata — 좋은 생성 모델의 조건</span>
+  <img src="slides/slide-20.jpg" alt="Slide 20: Desiderata — estimating high-dim distributions and computational/statistical efficiency criteria">
+  <div class="slide-caption">왼쪽 — 128×128×3 RGB 이미지 = ≈ <strong>50,000차원</strong> 공간의 한 점. 우리는 이런 복잡한 고차원 분포를 추정해야 한다. 오른쪽 — 좋은 모델의 4가지 조건: 효율적 학습, 표현력·일반화, 샘플 품질·속도, 압축률·속도. <em>"왜 generative가 어려운가"의 형식적 근거.</em></div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[44:10]</span>
+  <div class="english">"So after discussing about those two examples I will give you an explanation about why the generative method is quite difficult than the discriminative method. Those are some training data points — actually, this is the histogram, the probability distribution histogram of my training data set. Actually x is very simple — one-dimensional example. x is in very simple one-dimensional data, a scalar. Maybe I have one thousand training data points having values from zero to one hundred. So the range is zero to one hundred and inside this region I have 1,000 x data points, and I drew a histogram about my x data points."</div>
+  <div class="korean">"이 두 예시를 논의한 후에, 이제 <strong>왜 generative method가 discriminative method보다 어려운지</strong>를 설명할게요. 이건 학습 데이터 점들이고, 사실은 제 학습 데이터의 probability distribution histogram이에요. x는 매우 단순한 1차원 예시예요. 그냥 scalar. 0부터 100 사이의 값을 가지는 학습 데이터 1,000개가 있다고 해봐요. 그래서 range는 0~100이고, 이 영역 안에 1,000개의 x 데이터 점이 있어요. 그리고 제 x 데이터에 대한 히스토그램을 그렸어요."</div>
+  <span class="interpret">💬 풀어쓰면: 이미지처럼 고차원 말고 그냥 1차원. 가장 단순한 setup에서도 generative는 어렵다는 걸 보여주는 thought experiment.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[45:07]</span>
+  <div class="english">"So the goal is — I want to estimate some probability distribution function to describe my training data set x. So I believe that there is some underlying pattern included in my 1,000 training data points, and the underlying pattern can be represented with this P_data data distribution function. So this P_data function will be estimated from my training samples."</div>
+  <div class="korean">"그래서 목표는 — 제 학습 데이터 x를 묘사할 어떤 <strong>probability distribution function</strong>을 추정하고 싶은 거예요. 1,000개의 학습 데이터 점 안에 어떤 underlying pattern이 있다고 믿어요. 그리고 그 underlying pattern은 이 <strong>P<sub>data</sub></strong> 분포 함수로 표현될 수 있다고요. 그래서 이 P<sub>data</sub> 함수를 학습 sample들로부터 추정할 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: P<sub>data</sub>(x) = "데이터를 만든 진짜 분포". 우리가 학습하는 P<sub>model</sub>(x)는 그것의 근사. 둘이 가까울수록 좋은 모델.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[46:16]</span>
+  <div class="english">"I want to find that rule which is used to generate my training data set. That is the main goal of the learning phase of the generative method. So suppose the samples take values in a finite set, and maybe one very simple or naive model can be a histogram. I do some histogram, and the probability will be the portion of the set of points. That is my probability model — which is the histogram. So I estimated every value for each bin."</div>
+  <div class="korean">"제 학습 데이터를 생성한 그 rule을 찾고 싶어요. 그게 generative method의 학습 단계 main goal이에요. Sample들이 유한 집합에서 값을 갖는다고 가정해 봐요. 가장 단순하고 naive한 model은 <strong>히스토그램</strong>이에요. 저는 히스토그램을 그리고, 확률은 그 영역에 속한 점들의 비율로 정의해요. 그게 제 probability model이에요 — 히스토그램. 각 bin의 값을 모두 추정했어요."</div>
+  <span class="interpret">💬 풀어쓰면: 가장 단순한 generative model = histogram. "그 영역에 떨어진 점의 비율"이 곧 확률. 학습은 단순한 count.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: 1차원 1,000개 점 → 히스토그램 → 분포 함수</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arr1d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="160" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">① 학습 데이터 1,000개 (1D)</text>
+    <rect x="30" y="50" width="280" height="200" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="40" y1="220" x2="300" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="40" y="240" font-size="10" fill="#7f8c8d">0</text>
+    <text x="300" y="240" font-size="10" fill="#7f8c8d">100</text>
+    <g fill="#3498db">
+      <circle cx="80" cy="215" r="2.5"/><circle cx="90" cy="215" r="2.5"/><circle cx="100" cy="215" r="2.5"/>
+      <circle cx="110" cy="215" r="2.5"/><circle cx="120" cy="215" r="2.5"/><circle cx="130" cy="215" r="2.5"/>
+      <circle cx="140" cy="215" r="2.5"/><circle cx="145" cy="215" r="2.5"/><circle cx="150" cy="215" r="2.5"/>
+      <circle cx="155" cy="215" r="2.5"/><circle cx="160" cy="215" r="2.5"/><circle cx="165" cy="215" r="2.5"/>
+      <circle cx="170" cy="215" r="2.5"/><circle cx="180" cy="215" r="2.5"/><circle cx="190" cy="215" r="2.5"/>
+      <circle cx="200" cy="215" r="2.5"/><circle cx="220" cy="215" r="2.5"/><circle cx="240" cy="215" r="2.5"/>
+      <circle cx="85" cy="210" r="2.5"/><circle cx="105" cy="210" r="2.5"/><circle cx="135" cy="210" r="2.5"/>
+      <circle cx="155" cy="210" r="2.5"/><circle cx="175" cy="210" r="2.5"/><circle cx="195" cy="210" r="2.5"/>
+      <circle cx="225" cy="210" r="2.5"/><circle cx="245" cy="210" r="2.5"/>
+    </g>
+    <text x="170" y="280" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">1,000개 점이 어딘가에 흩어져 있음</text>
+
+    <line x1="325" y1="160" x2="365" y2="160" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arr1d)"/>
+    <text x="345" y="150" text-anchor="middle" font-size="10" fill="#2c3e50">bin별 count</text>
+
+    <text x="540" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">② Histogram = P<tspan baseline-shift="sub" font-size="9">model</tspan>(x)</text>
+    <rect x="380" y="50" width="280" height="200" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="390" y1="220" x2="650" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <rect x="400" y="195" width="36" height="25" fill="#3498db" stroke="#1f4e79"/>
+    <rect x="440" y="160" width="36" height="60" fill="#3498db" stroke="#1f4e79"/>
+    <rect x="480" y="100" width="36" height="120" fill="#3498db" stroke="#1f4e79"/>
+    <rect x="520" y="130" width="36" height="90" fill="#3498db" stroke="#1f4e79"/>
+    <rect x="560" y="180" width="36" height="40" fill="#3498db" stroke="#1f4e79"/>
+    <rect x="600" y="205" width="36" height="15" fill="#3498db" stroke="#1f4e79"/>
+    <text x="418" y="240" text-anchor="middle" font-size="9" fill="#7f8c8d">0.05</text>
+    <text x="458" y="240" text-anchor="middle" font-size="9" fill="#7f8c8d">0.10</text>
+    <text x="498" y="240" text-anchor="middle" font-size="9" fill="#7f8c8d">0.40</text>
+    <text x="538" y="240" text-anchor="middle" font-size="9" fill="#7f8c8d">0.30</text>
+    <text x="578" y="240" text-anchor="middle" font-size="9" fill="#7f8c8d">0.10</text>
+    <text x="618" y="240" text-anchor="middle" font-size="9" fill="#7f8c8d">0.05</text>
+    <text x="520" y="290" text-anchor="middle" font-size="11" fill="#2c3e50">∑ = 1.00 ✓ (확률 합)</text>
+
+    <text x="730" y="80" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">학습 끝?</text>
+    <text x="730" y="130" text-anchor="middle" font-size="11" fill="#2c3e50">아직 "샘플링"이</text>
+    <text x="730" y="150" text-anchor="middle" font-size="11" fill="#2c3e50">남았다.</text>
+    <text x="730" y="180" text-anchor="middle" font-size="20">⬇</text>
+    <text x="730" y="210" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">§15, §16</text>
+  </svg>
+  <div class="figure-caption">학습은 끝났다 — 각 bin의 확률만 세면 된다. 하지만 진짜 어려움은 <em>이 분포를 따르는 새 점 1개를 뽑는 것</em>.</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 21</span>
+  <span class="slide-title">Learning — Estimate frequencies by counting</span>
+  <img src="slides/slide-21.jpg" alt="Slide 21: Histogram model — learning by counting frequencies">
+  <div class="slide-caption">왼쪽 — 가장 단순한 model = histogram. 파라미터 p₁, …, pₖ는 단순 count로 추정: <code>pᵢ = (i 등장 횟수) / (전체)</code>. 오른쪽 — x ∈ [0, 100]에 두 모드(약 30, 80)가 보이는 bimodal histogram 예시.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[47:50]</span>
+  <div class="english">"So the process called sampling — I want to generate a new sample following my model P_data. So I want to sample or I want to generate some new points following the distribution. So how can you generate some data points following this histogram? 이게 내 확률 분포면은 내가 어쨌든 모델링한 확률 분포예요. 이 확률 분포를 따르는 새로운 데이터를 어떻게 만들 수 있을까 생각해 봤어요. 이 아이디어 — how can we sample some new data points that follows this distribution?"</div>
+  <div class="korean">"그 과정을 <strong>sampling</strong>이라고 해요. 제 model P<sub>data</sub>를 따르는 새 sample을 생성하고 싶어요. 이 분포를 따르는 새 점들을 생성하고 싶은 거예요. 자, 이 histogram을 따르는 데이터 점을 어떻게 만들 수 있을까요? <em>이게 내 확률 분포면, 내가 어쨌든 모델링한 확률 분포예요. 이 확률 분포를 따르는 새로운 데이터를 어떻게 만들 수 있을까 생각해 봤어요. 이 아이디어</em>. 이 분포를 따르는 새 점을 어떻게 sampling할 수 있을까요?"</div>
+  <span class="interpret">💬 풀어쓰면: "histogram을 그렸다"와 "그 histogram에서 새 점을 뽑았다"는 완전히 다른 일. 후자가 sampling이고, 이게 generative의 진짜 난관.</span>
+</div>
+
+<div class="warning">
+학습(파라미터 추정)은 쉽지만 <strong>샘플링은 어렵다</strong>. 이 비대칭이 generative method가 discriminative보다 어려운 본질적 이유.
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. 샘플링의 본질 — 컴퓨터는 Uniform만 만들 수 있다 <span class="timestamp">52:25</span></h2>
+
+<p>여기서 강의의 가장 결정적인 한 마디. <strong>"컴퓨터가 진짜로 만들 수 있는 random 값은 Uniform distribution뿐이다."</strong> Gaussian이든 histogram이든, 어떤 분포에서 직접 샘플을 뽑는 알고리즘은 존재하지 않는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[52:25]</span>
+  <div class="english">"You can only generate samples based on the uniform distribution with some random process. 가 우리가 어떤 랜덤하게 값을 하나 생성할 수 있는 거는 유니폼 디스트리뷰션밖에 없어요. 그거를 잘 이해하고 있어야 되는데. 너무 당연한 것 같아요."</div>
+  <div class="korean">"어떤 random process로 값을 만들어낼 수 있는 건 <strong>uniform distribution밖에 없어요</strong>. 우리가 어떤 random하게 값 하나를 생성할 수 있는 건 uniform distribution밖에 없어요. 이걸 잘 이해하고 있어야 되는데, 너무 당연한 것 같아요."</div>
+  <span class="interpret">💬 풀어쓰면: 이 한 줄이 강의의 가장 강한 시험 포인트. "왜 CDF가 필요한가?"의 답이 바로 여기 있다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[52:55]</span>
+  <div class="english">"With the computer algorithm we can randomly generate — we can only generate random samples following the uniform distribution. We cannot generate samples with values following the Gaussian distribution or any other specific functions. You can only generate values following the uniform distribution. From zero to one we generate some random process. Let's select a random value from zero to one, and at the first phase we can select some value over here."</div>
+  <div class="korean">"컴퓨터 알고리즘으로 random하게 generate할 수 있는 건 — <strong>uniform distribution을 따르는 random sample만</strong> 가능해요. Gaussian distribution이나 어떤 다른 특정 함수를 따르는 값은 generate할 수 없어요. Uniform distribution을 따르는 값만 만들 수 있어요. 0부터 1 사이에서 random process로 값을 생성해요. 0~1 사이에서 random 값을 하나 뽑으면, 첫 단계로 여기쯤 값이 선택될 수 있죠."</div>
+  <span class="interpret">💬 풀어쓰면: Python의 random.random(), NumPy의 np.random.rand(), C의 rand() — 모두 Uniform[0,1]. 다른 분포는 모두 이 위에 "변환"으로 쌓아 올린 것.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: 컴퓨터의 랜덤 한계 — Uniform만 가능</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrComp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="50" width="200" height="180" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2" rx="6"/>
+    <text x="130" y="80" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">💻 컴퓨터</text>
+    <text x="130" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">random.random()</text>
+    <text x="130" y="125" text-anchor="middle" font-size="11" fill="#7f8c8d">np.random.rand()</text>
+    <line x1="50" y1="170" x2="210" y2="170" stroke="#2c3e50" stroke-width="1.5"/>
+    <rect x="50" y="150" width="160" height="20" fill="#3498db" stroke="#1f4e79"/>
+    <text x="130" y="195" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">Uniform[0, 1]</text>
+    <text x="50" y="220" font-size="10" fill="#7f8c8d">0</text>
+    <text x="200" y="220" font-size="10" fill="#7f8c8d">1</text>
+
+    <line x1="245" y1="140" x2="305" y2="140" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrComp)"/>
+    <text x="275" y="130" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">"변환"</text>
+    <text x="275" y="160" text-anchor="middle" font-size="10" fill="#c0392b" font-style="italic">(CDF⁻¹)</text>
+
+    <rect x="320" y="50" width="220" height="80" fill="#fef5e7" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <text x="430" y="80" text-anchor="middle" font-size="12" fill="#2c3e50">u₁ = 0.42</text>
+    <text x="430" y="100" text-anchor="middle" font-size="12" fill="#2c3e50">u₂ = 0.73</text>
+    <text x="430" y="120" text-anchor="middle" font-size="12" fill="#2c3e50">u₃ = 0.18 ...</text>
+
+    <line x1="430" y1="140" x2="430" y2="170" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrComp)"/>
+    <text x="495" y="158" text-anchor="middle" font-size="10" fill="#c0392b">x = F⁻¹(u)</text>
+
+    <rect x="320" y="175" width="220" height="80" fill="#eafaf1" stroke="#27ae60" stroke-width="2" rx="6"/>
+    <text x="430" y="200" text-anchor="middle" font-size="12" fill="#2c3e50">x₁ ~ Gaussian(μ, σ²)</text>
+    <text x="430" y="220" text-anchor="middle" font-size="12" fill="#2c3e50">x₂ ~ Histogram(...)</text>
+    <text x="430" y="240" text-anchor="middle" font-size="12" fill="#2c3e50">x₃ ~ any P(x) ✓</text>
+
+    <text x="680" y="80" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">❌ 불가능</text>
+    <rect x="570" y="100" width="220" height="120" fill="#fdedec" stroke="#c0392b" stroke-width="2" rx="6"/>
+    <text x="680" y="130" text-anchor="middle" font-size="11" fill="#2c3e50">"Gaussian에서 x 한 개</text>
+    <text x="680" y="150" text-anchor="middle" font-size="11" fill="#2c3e50">바로 뽑아줘"</text>
+    <text x="680" y="175" text-anchor="middle" font-size="11" fill="#2c3e50">"Histogram에서 직접</text>
+    <text x="680" y="195" text-anchor="middle" font-size="11" fill="#2c3e50">샘플링해줘"</text>
+    <text x="680" y="240" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">→ 직접 명령은 없음</text>
+  </svg>
+  <div class="figure-caption">컴퓨터의 native primitive는 Uniform[0,1] 단 하나. 다른 모든 분포의 sampling은 <em>이걸 변환해서 만든다</em>.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[53:35]</span>
+  <div class="english">"From zero to one we generate some random process. Let's select a random value from zero to one, and trial pick this values and these — so randomly you can generate some numbers, values following the uniform distribution. But after training our generative method we reconstructed this very complex probability distribution. I want to generate some values following this specific probability distribution, but with computer we can generate random values following the uniform distribution. So that's why we should think about the cumulative distribution. What is the cumulative distribution function?"</div>
+  <div class="korean">"0부터 1까지 random process로 값을 generate해요. 0부터 1 사이에서 random 값을 뽑아요. 그렇게 시도해서 값들을 골라요. Uniform distribution을 따르는 숫자, 값들을 random하게 generate할 수 있는 거예요. 하지만 우리의 generative method를 학습하고 나면, 우리는 매우 복잡한 probability distribution을 재구성한 상태죠. 그 specific한 probability distribution을 따르는 값들을 generate하고 싶은데, 컴퓨터로는 uniform distribution을 따르는 값만 generate할 수 있어요. <strong>그래서 우리는 cumulative distribution을 생각해야 해요</strong>. CDF가 뭘까요?"</div>
+  <span class="interpret">💬 풀어쓰면: "Uniform밖에 못 만들지만 원하는 건 복잡한 분포" → 이 간극을 메우는 다리가 CDF. 다음 섹션의 도입.</span>
+</div>
+
+<div class="key">
+컴퓨터가 만들 수 있는 유일한 random = <strong>Uniform[0, 1]</strong>. 다른 모든 분포의 샘플링은 이 Uniform 값을 "변환"해서 얻는다. 그 변환의 핵심이 곧 <strong>CDF의 역함수</strong>다.
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. CDF 역함수 샘플링 — 균등분포에서 원하는 분포로 <span class="timestamp">54:47</span></h2>
+
+<p>드디어 강의의 클라이맥스. <strong>CDF(Cumulative Distribution Function, 누적 분포 함수)</strong>는 PDF를 적분한 것이고, 항상 [0, 1] 범위에 들어간다. 이 성질을 역으로 이용하면 Uniform[0, 1] 값에서 원하는 분포를 따르는 샘플을 정확히 만들 수 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[54:59]</span>
+  <div class="english">"Maybe the blue line represents the cumulative distribution function, and always the minimum value of the CDF will be zero and the maximum value of the CDF will be one. That's why we used the CDF function. So after calculating the CDF function for a specific random PDF function, we kick — after that we select a random value from zero to one with the uniform distribution assumption. Maybe I select this point and take the inverse of the value, then you can select — you can sample some new data points following the Gaussian distribution. That is the process of generating new samples."</div>
+  <div class="korean">"파란 선이 CDF, 즉 cumulative distribution function이에요. CDF의 minimum 값은 항상 0이고, maximum 값은 항상 1이에요. 그래서 우리가 CDF를 쓰는 거예요. 특정 PDF의 CDF를 계산한 후, 우리는 uniform distribution 가정 하에서 0과 1 사이의 random 값을 선택해요. 예를 들어 여기 한 점을 선택하고 그 값의 <strong>inverse(역함수)</strong>를 취하면, 그게 Gaussian distribution을 따르는 새로운 데이터 점을 sampling한 거예요. 이게 새 sample을 generate하는 과정이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 마법 같은 트릭의 핵심 — CDF의 range가 항상 [0,1]이라는 사실 + uniform random은 [0,1]에서 뽑힌다는 사실. 두 [0,1]을 짝지으면 변환이 가능.</span>
+</div>
+
+<div class="formula-block">
+  CDF 정의: &nbsp; F(x) = ∫<sub>−∞</sub><sup>x</sup> p(t) dt &nbsp;∈&nbsp; [0, 1]<br><br>
+  역변환 샘플링: &nbsp; u ~ Uniform[0, 1] &nbsp;⟹&nbsp; <strong>x = F⁻¹(u)</strong> &nbsp;~&nbsp; p(x) ✓
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[55:42]</span>
+  <div class="english">"Even though we find a very good PDF function to represent my training data points, the sampling process is not trivial. So after building our probability distribution model to generate a new sample following this PDF function, we should calculate the CDF function of my model — because the CDF function's range is always zero to one, and what I can do — from the sampling perspective — is generate a new data point following the uniform distribution. So if we calculate the CDF function, the range is 0 to 1, and I will randomly select a value in that region 0 to 1. Okay. For example, if I select some value over here and take the inverse of the CDF function, then some point will be selected, and this point will be a newly generated data point."</div>
+  <div class="korean">"우리가 학습 데이터를 잘 표현하는 PDF 함수를 찾았다 해도, sampling 과정은 <strong>trivial하지 않아요</strong>. PDF에서 새 sample을 만들려면, 그 model의 CDF 함수를 계산해야 해요. 왜냐하면 CDF의 range는 항상 0~1이고, sampling 관점에서 우리가 할 수 있는 건 uniform distribution을 따르는 새 점을 generate하는 거니까요. CDF를 계산하면 range가 0~1이고, 저는 그 0~1 영역에서 random하게 값을 하나 뽑아요. 예를 들어 여기 한 값을 선택하고 CDF의 inverse를 취하면, 어떤 점이 선택되고, 그 점이 새로 generate된 데이터 점이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 시험에 절대 나오는 한 줄. "PDF → CDF → Uniform sample u → x = F⁻¹(u)". 이 4단계가 핵심.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: CDF 역함수를 이용한 샘플링</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrCDF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="160" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">① PDF: p(x)</text>
+    <rect x="40" y="50" width="240" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="40" y1="220" x2="280" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="280" y="240" font-size="11" fill="#7f8c8d">x</text>
+    <path d="M 50 218 Q 100 218 130 180 Q 160 100 180 100 Q 210 100 240 180 Q 270 218 280 218" stroke="#3498db" stroke-width="2.5" fill="none"/>
+    <path d="M 50 218 Q 100 218 130 180 Q 160 100 180 100 Q 210 100 240 180 Q 270 218 280 218 L 280 220 L 50 220 Z" fill="rgba(52,152,219,0.2)"/>
+    <text x="160" y="280" text-anchor="middle" font-size="11" fill="#2c3e50">직접 샘플링 불가 ❌</text>
+
+    <line x1="295" y1="140" x2="325" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCDF)"/>
+    <text x="310" y="130" text-anchor="middle" font-size="10" fill="#2c3e50">적분</text>
+
+    <text x="465" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">② CDF: F(x) = ∫p(x)dx</text>
+    <rect x="345" y="50" width="240" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="345" y1="220" x2="585" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="585" y="240" font-size="11" fill="#7f8c8d">x</text>
+    <line x1="345" y1="220" x2="345" y2="55" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="338" y="62" text-anchor="end" font-size="11" fill="#7f8c8d">1</text>
+    <text x="338" y="225" text-anchor="end" font-size="11" fill="#7f8c8d">0</text>
+    <path d="M 350 220 Q 410 218 440 180 Q 465 130 490 90 Q 530 65 585 60" stroke="#16a085" stroke-width="2.5" fill="none"/>
+    <line x1="345" y1="130" x2="475" y2="130" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="475" y1="130" x2="475" y2="220" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="338" y="135" text-anchor="end" font-size="10" fill="#c0392b" font-weight="bold">u</text>
+    <text x="478" y="240" font-size="10" fill="#c0392b" font-weight="bold">x = F⁻¹(u)</text>
+
+    <line x1="600" y1="140" x2="630" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCDF)"/>
+    <text x="615" y="130" text-anchor="middle" font-size="10" fill="#2c3e50">역함수</text>
+
+    <text x="720" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">③ 샘플 추출</text>
+    <rect x="650" y="50" width="140" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <text x="720" y="90" text-anchor="middle" font-size="12" fill="#2c3e50">u ~ Uniform[0,1]</text>
+    <text x="720" y="110" text-anchor="middle" font-size="13" fill="#c0392b">↓</text>
+    <text x="720" y="135" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">x = F⁻¹(u)</text>
+    <text x="720" y="155" text-anchor="middle" font-size="12" fill="#c0392b">↓</text>
+    <rect x="670" y="170" width="100" height="35" fill="#e74c3c" rx="4"/>
+    <text x="720" y="193" text-anchor="middle" fill="white" font-weight="bold" font-size="12">샘플 x ✓</text>
+  </svg>
+  <div class="figure-caption">균등분포에서 u를 뽑고 CDF 역함수로 x를 얻으면, <em>원하는 PDF p(x) 분포를 따르는 샘플</em>이 된다. (역변환 샘플링)</div>
+</div>
+
+<div class="slide-embed">
+  <span class="slide-label">📜 슬라이드 22</span>
+  <span class="slide-title">Inference and Sampling — 이산 분포의 3단계 알고리즘</span>
+  <img src="slides/slide-22.jpg" alt="Slide 22: Inference (lookup) and Sampling (inverse CDF) — 3-step algorithm">
+  <div class="slide-caption">교수님이 강의를 끝내며 띄운 마지막 슬라이드. <strong>Inference</strong>: 단순 lookup. <strong>Sampling</strong>: ① Fᵢ = p₁ + … + pᵢ 누적 계산 → ② u ~ U[0,1] 뽑기 → ③ <code>u ≤ Fᵢ</code>를 만족하는 가장 작은 i 반환. <em>본문 ⓒ 그림 15의 연속 버전을 이산으로 옮긴 것.</em></div>
+</div>
+
+<h3>16-1. 교수님의 한국어 상세 풀이</h3>
+
+<p>이 부분에서 교수님이 한국어로 길게 풀어주는 직관 설명. 시험을 위해서라도 한 번은 정독할 가치가 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[57:24]</span>
+  <div class="korean">"이것도 모르는 사람이 되게 많은데 잘 생각해 보세요. 파이썬에서 random하게 어떤 수를 하나 생성해, 그런 거 할 수 있죠. import random 한 다음에 내가 0부터 1 사이에 있는 어떤 수 하나를 선택할 수 있는데, 그 사실 우리가 생성할 수 있는 — random하게 생성할 수 있다는 거는 <strong>uniform distribution을 따르는 것만 생성할 수 있어요</strong>. 0부터 1 사이에 그냥 random하게 어떤 값을 하나 — 난수 생성기를 써가지고 어떤 수를 하나 생성한 다음에 걔를 내가 원하는 range로 normalize를 해. 0부터 1 사이의 값이 되도록. 그게 우리가 할 수 있는 유일한 거예요. 자, 사실 내가 어떤 되게 단순한 히스토그램을 만들었어요. 20부터 20 사이에는 10%의 확률이 있고, 21부터 44에는 20%의 확률이 있고, 아무튼 내가 이런 histogram을 만들었어. 너무 단순하잖아. 근데 <strong>이 histogram을 따르면서 100개의 데이터를 새로 만드는 게 trivial하지가 않아</strong>."</div>
+  <span class="interpret">💬 풀어쓰면: "10%, 20%, 40%, 30%" 같은 단순한 4-bin 히스토그램에서조차 "이 비율을 따르는 100개 점을 어떻게 뽑지?"가 자명하지 않다. 이게 sampling 문제의 본질.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[58:45]</span>
+  <div class="korean">"어떤 가중치를 주고 새로운 데이터를 만드는 게 trivial하지가 않아. 왜냐하면 우리가 컴퓨터에서 할 수 있는 거는 0부터 1 사이에 어떤 수 하나를 uniform한 distribution을 가정하고 0부터 1 사이에 있는 값 하나를 선택하는 것밖에 할 수가 없어요. 근데 요런 가중치가 있는 이 histogram에 따라서 100개의 sample을 만들어내는 게 사실 trivial하지 않아. 근데 rand n이나 이런 함수들이 내부적으로 어떻게 하는 거냐면 — <strong>CDF, 누적 함수를 계산하는 겁니다</strong>. 왜냐하면 누적 함수는 그 정의가 — 그러니까 얘는 PDF니까, PDF의 조건이 뭐였어요? 모든 도메인에 대해서 값이 0보다 커야 되고, 적분하면 1이여야 되잖아. 근데 CDF는 적분하는 거잖아. 그니까 적분해봤자 maximum이 1인 거야. 그래서 누적 함수를 쓰는 거야. 내가 어떤 이미지 PDF를 만들었는데 이 PDF를 따르는 데이터를 생성하는 게 사실 굉장히 어려운 일이고 trivial한 게 아니고. 걔를 사실 하려면..."</div>
+  <span class="interpret">💬 풀어쓰면: PDF 조건 ①p(x) ≥ 0, ②∫p(x)dx = 1. 후자 때문에 CDF의 최댓값이 1이 보장됨. 이 1 보장이 곧 Uniform[0,1]과의 짝지음을 가능케 함.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[59:55]</span>
+  <div class="korean">"원론적으로는 내가 만든 PDF를 적분을 하는 CDF를 만들어서, 이 CDF 도메인 상에서 하나를 sampling을 한 다음에 — 왜냐하면 이제 얘는 0부터 1 사이에 있고, 0부터 1 사이에서 그냥 uniform하게 random하게 하나 sampling을 하는 거예요. 그래서 0부터 1 사이에 random하게 sampling을 한 다음에 걔를 <strong>inverse를 취하면</strong>, 그 — 여기가 경사가 나타내는 게 확률이기 때문에 <strong>확률이 높은 구간에서 많이 sampling이 될 수밖에 없다</strong>. 그래서 0부터 1 사이에 있는 random으로 sampling을 하면, 하지만 걔를 inverse를 취하다 보면 이 확률에 비례하게 sample이 만들어지는 거예요. 얘도 마찬가지야. 얘도 cumulative distribution을 만들어야 돼요. 그러면 0, 0.1, 0.3, 0.7, 0.9, 1이 되겠지. 그럼 그 0부터 1 사이에서 값을 하나 sampling한 다음에 다시 inverse를 취하면 그 비율에 맞게 sample이 만들어질 거예요. 사실 sampling이 되게 어렵고 sampling을 연구하는 사람들이 많은데 학생들이 잘 보지는 — 어쨌든 그게 요거를 얘기를 하는 거고."</div>
+  <span class="interpret">💬 풀어쓰면: "경사가 확률" → CDF가 가파른 곳 = PDF가 높은 곳 = 그 x 값이 많이 뽑힘. 시각적으로 이해하면 가장 빠른 직관.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 이산 히스토그램에서 샘플 뽑기</div>
+  <svg viewBox="0 0 800 300">
+    <text x="150" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">① Histogram</text>
+    <rect x="40" y="60" width="40" height="60" fill="#3498db"/>
+    <text x="60" y="135" text-anchor="middle" font-size="11" fill="#2c3e50">0.2</text>
+    <rect x="90" y="40" width="40" height="80" fill="#3498db"/>
+    <text x="110" y="135" text-anchor="middle" font-size="11" fill="#2c3e50">0.3</text>
+    <rect x="140" y="20" width="40" height="100" fill="#3498db"/>
+    <text x="160" y="135" text-anchor="middle" font-size="11" fill="#2c3e50">0.4</text>
+    <rect x="190" y="90" width="40" height="30" fill="#3498db"/>
+    <text x="210" y="135" text-anchor="middle" font-size="11" fill="#2c3e50">0.1</text>
+    <line x1="40" y1="120" x2="240" y2="120" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="60" y="160" text-anchor="middle" font-size="10" fill="#7f8c8d">bin 1</text>
+    <text x="110" y="160" text-anchor="middle" font-size="10" fill="#7f8c8d">bin 2</text>
+    <text x="160" y="160" text-anchor="middle" font-size="10" fill="#7f8c8d">bin 3</text>
+    <text x="210" y="160" text-anchor="middle" font-size="10" fill="#7f8c8d">bin 4</text>
+
+    <line x1="260" y1="90" x2="290" y2="90" stroke="#2c3e50" stroke-width="2"/>
+
+    <text x="430" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">② 누적 확률 ([0, 1])</text>
+    <rect x="310" y="60" width="240" height="35" fill="#3498db" stroke="#2c3e50"/>
+    <line x1="358" y1="60" x2="358" y2="95" stroke="white" stroke-width="2"/>
+    <line x1="430" y1="60" x2="430" y2="95" stroke="white" stroke-width="2"/>
+    <line x1="526" y1="60" x2="526" y2="95" stroke="white" stroke-width="2"/>
+    <text x="334" y="83" text-anchor="middle" fill="white" font-size="11" font-weight="bold">0.2</text>
+    <text x="394" y="83" text-anchor="middle" fill="white" font-size="11" font-weight="bold">0.5</text>
+    <text x="478" y="83" text-anchor="middle" fill="white" font-size="11" font-weight="bold">0.9</text>
+    <text x="538" y="83" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1.0</text>
+    <text x="430" y="125" text-anchor="middle" font-size="11" fill="#c0392b">u = 0.65 ↓</text>
+    <line x1="475" y1="55" x2="475" y2="125" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+    <line x1="560" y1="78" x2="590" y2="78" stroke="#2c3e50" stroke-width="2"/>
+
+    <text x="690" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">③ 결과</text>
+    <rect x="600" y="50" width="180" height="80" fill="#fdebd0" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <text x="690" y="80" text-anchor="middle" font-size="12" fill="#2c3e50">u=0.65는 [0.5, 0.9]</text>
+    <text x="690" y="100" text-anchor="middle" font-size="12" fill="#2c3e50">즉 <tspan font-weight="bold" fill="#c0392b">bin 3 선택</tspan></text>
+    <text x="690" y="120" text-anchor="middle" font-size="11" fill="#7f8c8d">확률 0.4 → 가장 많이 뽑힘</text>
+
+    <text x="400" y="220" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">균등분포에서 u 하나 뽑고 → 누적 막대에서 u가 떨어지는 구간 찾기 → 그 bin이 샘플</text>
+    <text x="400" y="245" text-anchor="middle" font-size="11" fill="#7f8c8d">연속 분포의 CDF 역함수 샘플링과 정확히 같은 원리</text>
+    <text x="400" y="275" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">100번 반복하면 → bin 3에 약 40개, bin 2에 30개, bin 1에 20개, bin 4에 10개</text>
+  </svg>
+  <div class="figure-caption">교수님이 "이거 진짜 직관적으로 보면..." 하며 설명한 부분. 이산 분포의 샘플링이 결국 <em>누적 막대 위 점 찍기</em>다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:01:05]</span>
+  <div class="english">"So to generate a new sample following our trained model — the trained PDF function — we should calculate the cumulative distribution function. From the model probability we should compute the cumulative distribution which is the capital F, and draw a uniform random number from zero to one. Okay. And you will take the inverse of the CDF function to generate a new sample in the input domain."</div>
+  <div class="korean">"학습된 model, 즉 학습된 PDF 함수를 따르는 새 sample을 generate하려면 — 우리는 cumulative distribution function을 계산해야 해요. Model probability에서 cumulative distribution(대문자 F)을 계산하고, 0부터 1 사이에서 uniform random number를 뽑아요. 그리고 그 값에 대해 CDF의 inverse를 취하면 input domain에서 새 sample이 만들어져요."</div>
+  <span class="interpret">💬 풀어쓰면: 강의 전체를 4단계로 압축하면 "p(x) → F(x) → u ~ U[0,1] → x = F⁻¹(u)". 이게 generative method의 inference 과정.</span>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 왜 F⁻¹(u)가 p(x)를 따르는가? — 짧은 증명 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>수업에서는 직관으로만 다뤘지만, 한 줄로 증명 가능:</p>
+    <div class="formula-block">
+      X = F⁻¹(U), &nbsp; U ~ Uniform[0,1] 일 때<br><br>
+      P(X ≤ x) = P( F⁻¹(U) ≤ x ) = P( U ≤ F(x) ) = F(x)<br><br>
+      ∴ X 의 CDF = F(x) &nbsp;⟹&nbsp; X 의 PDF = F'(x) = <strong>p(x)</strong> ✓
+    </div>
+    <p>두 번째 등호는 F가 단조증가 함수라서 양변에 F를 취해도 부등호 방향이 보존되기 때문. 세 번째 등호는 Uniform[0,1]의 정의 (P(U ≤ a) = a).</p>
+    <p>이 증명이 "왜 CDF 역함수가 마법처럼 작동하는가"의 정답이다. 시험에는 안 나오지만, 한 번 보면 평생 안 까먹는다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:01:51]</span>
+  <div class="english">"So let me summarize. The flow of the generative method consists of three parts. So construct your hypothesis using parameters, and the second step is the learning part — estimating the parameters included in your hypothesis using the training data points. For example, if we just think about the discretized random variable, the histogram might be our PDF function, and the parameters included in the histogram is the count where each element in the histogram. So those are discrete-type random variables — the probability table or histogram might be my probability distribution. We should estimate every single element."</div>
+  <div class="korean">"정리할게요. Generative method의 흐름은 세 부분으로 구성돼요. 첫째, 파라미터를 가지는 hypothesis를 만드세요. 둘째, learning — 학습 데이터로 hypothesis 안의 파라미터를 추정해요. 예를 들어, discrete random variable의 경우 histogram이 PDF가 될 수 있어요. Histogram의 파라미터는 각 element의 count예요. 그러니까 discrete random variable에서는 probability table 또는 histogram이 제 probability distribution이 돼요. 모든 element를 추정해야 하죠."</div>
+  <span class="interpret">💬 풀어쓰면: 연속 분포면 (μ, σ²) 같은 함수 파라미터, 이산 분포면 각 bin의 count/total = 확률. Estimator의 정의는 분포 종류에 따라 다르다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:04:09]</span>
+  <div class="english">"And as I told you earlier the sampling process is not a trivial process. To generate some new values according to some rules — that is a very difficult process. And fundamentally, to generate a new sample based on some PDF function you should calculate the CDF function. After calculating the CDF, generate a uniform random value from zero to one, and take the inverse of that value according to the CDF function. Then we will get a new generated data point according to my model. That is the whole process from the generative methods perspective — learning, estimate parameters, and generate new samples. Fundamentally, to generate new samples we should know about the CDF definition."</div>
+  <div class="korean">"아까 말했듯이 sampling 과정은 <strong>trivial하지 않아요</strong>. 어떤 rule에 따라 새 값을 generate하는 건 정말 어려운 과정이에요. 근본적으로, 어떤 PDF에서 새 sample을 만들려면 CDF를 계산해야 해요. CDF 계산 후 uniform random 값을 0~1에서 뽑고, 그 값에 대해 CDF의 inverse를 취해요. 그러면 우리 model에 따라 새로 generate된 데이터 점이 나와요. 이게 generative method 관점의 전체 과정이에요 — <strong>learning, estimate parameters, generate new samples</strong>. 근본적으로 새 sample을 만들려면 <strong>CDF의 정의를 알아야 해요</strong>.</div>
+  <span class="interpret">💬 풀어쓰면: 강의 전체를 한 문장으로 — "Generative method의 inference는 CDF 역함수 + Uniform random". 시험엔 이게 무조건 나온다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:05:22]</span>
+  <div class="english">"I can stop here. We will continue the discussion related to the slides in the next Thursday lecture. Do you have any questions so far? I think you can ignore the rest part of the slide from the final exam perspective. But if you are interested in those contents, of course you can study about that. For the final exam, you can ignore the rest of today's lecture."</div>
+  <div class="korean">"여기서 멈추고, 다음 목요일 강의에서 슬라이드 이어서 논의할게요. 지금까지 질문 있나요? <strong>기말고사 관점에서는 슬라이드의 뒷부분은 무시하셔도 돼요</strong>. 관심 있으면 공부해도 좋지만, 기말에는 오늘 강의의 뒷부분(이번 강의에서 다루지 않은 슬라이드)은 무시해도 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 시험 범위 확정 — 오늘 다룬 ① 역사 ② Discriminative vs Generative ③ 3단계 골격 ④ CDF 역함수 샘플링이 시험 핵심. 슬라이드 뒷부분(MLE, GMM, EM 등)은 다음 강의로 넘어감.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:06:33]</span>
+  <div class="english">"For the discriminative method the decision rule part is very easy — you just calculate the wᵀx + b and think about the sign to assign the class label. But for the generative method the inference part is complex or difficult, because fundamentally to generate new samples following our model we should think about the cumulative distribution, and usually that part is very complex. That's why usually we call the generative method a more difficult problem than the discriminative method — because generating new samples following my model is not a trivial process. And also I told you that the main goal of the generative method is to find common patterns over my training data points. I want to find some common patterns included in my training data points, because this will be related to my underlying distribution function used to generate my training data set."</div>
+  <div class="korean">"Discriminative method의 decision rule은 매우 쉬워요 — wᵀx + b를 계산하고 부호를 보면 class label이 나오죠. 하지만 generative method의 inference는 복잡하고 어려워요. 왜냐하면 근본적으로 우리 model에 따라 새 sample을 generate하려면 cumulative distribution을 생각해야 하고, 보통 그 부분이 매우 복잡하기 때문이에요. 그래서 보통 generative method가 discriminative method보다 더 어려운 문제라고 하는 거예요. 내 model을 따르는 새 sample을 generate하는 게 trivial한 과정이 아니거든요. 그리고 또 말씀드린 것처럼, generative method의 main goal은 학습 데이터 점들의 <strong>공통 패턴(common patterns)</strong>을 찾는 거예요. 학습 데이터에 포함된 공통 패턴을 찾고 싶은데, 그게 학습 데이터를 generate한 underlying distribution function과 연결되기 때문이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 강의 마무리 한 줄 — "Discriminative = 부호 판정(쉬움) / Generative = CDF 적분 + 역함수(어려움)". 그래서 generative가 더 어렵다.</span>
+</div>
+
+<div class="quote">
+다음 목요일 강의 예고: <strong>Gaussian distribution related generation problem</strong>. Gaussian이 뭔지, 왜 그 두 파라미터(μ, σ²)면 충분한지, 학습 데이터로 어떻게 추정하는지, 그리고 새 점을 어떻게 sampling하는지 — 오늘 본 3단계 골격을 가장 단순한 사례에서 끝까지 따라가는 시간이 된다.
+</div>
+
+<!-- ============ FINAL SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 <span class="timestamp">1:09:08</span></h2>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 오늘 강의의 전체 흐름 한 페이지</div>
+  <svg viewBox="0 0 800 540">
+    <defs>
+      <marker id="arrSum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="20" width="740" height="60" fill="#3498db" rx="8"/>
+    <text x="400" y="48" text-anchor="middle" fill="white" font-weight="bold" font-size="16">① 역사 (2006 → 2024)</text>
+    <text x="400" y="68" text-anchor="middle" fill="#eaf2f8" font-size="11">DBN → VAE → GAN → GPT → Diffusion · 생성 품질이 비약적으로 향상</text>
+
+    <line x1="400" y1="85" x2="400" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <rect x="30" y="110" width="740" height="60" fill="#9b59b6" rx="8"/>
+    <text x="400" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="16">② Discriminative vs Generative</text>
+    <text x="400" y="158" text-anchor="middle" fill="#f4ecf7" font-size="11">P(y|x) "경계만" vs P(x,y) "분포 자체" · 자석 비유: 척력 vs 공통 패턴</text>
+
+    <line x1="400" y1="175" x2="400" y2="195" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <rect x="30" y="200" width="740" height="60" fill="#e67e22" rx="8"/>
+    <text x="400" y="228" text-anchor="middle" fill="white" font-weight="bold" font-size="16">③ 3단계 골격</text>
+    <text x="400" y="248" text-anchor="middle" fill="#fdebd0" font-size="11">Model 설계 → Parameter 학습 → Sample 생성 · 모든 generative algorithm 공통</text>
+
+    <line x1="400" y1="265" x2="400" y2="285" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <rect x="30" y="290" width="740" height="60" fill="#16a085" rx="8"/>
+    <text x="400" y="318" text-anchor="middle" fill="white" font-weight="bold" font-size="16">④ Underlying Distribution 가정</text>
+    <text x="400" y="338" text-anchor="middle" fill="#d1f2eb" font-size="11">데이터를 만든 p(x)가 있다 · Uniform/Gaussian은 우리의 hypothesis · 가정 틀리면 error</text>
+
+    <line x1="400" y1="355" x2="400" y2="375" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <rect x="30" y="380" width="740" height="60" fill="#27ae60" rx="8"/>
+    <text x="400" y="408" text-anchor="middle" fill="white" font-weight="bold" font-size="16">⑤ CDF 역함수 샘플링</text>
+    <text x="400" y="428" text-anchor="middle" fill="#d1f2eb" font-size="11">컴퓨터는 Uniform만 만들 수 있음 · u ~ U[0,1] → x = F⁻¹(u) ~ p(x) ✓</text>
+
+    <line x1="400" y1="445" x2="400" y2="465" stroke="#c0392b" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <rect x="30" y="470" width="740" height="60" fill="#c0392b" rx="8"/>
+    <text x="400" y="498" text-anchor="middle" fill="white" font-weight="bold" font-size="16">⇒ 다음 강의: Gaussian Generation 끝까지 따라가기</text>
+    <text x="400" y="518" text-anchor="middle" fill="#fadbd8" font-size="11">μ, σ² 추정 (MLE) → Gaussian CDF → 역함수 샘플링의 구체 사례</text>
+  </svg>
+  <div class="figure-caption">5_19 강의의 5단계 흐름 한 장 정리. 모든 화살표는 "왜 다음이 필요한가"의 논리 연결.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 5_19 강의 핵심 정리</h3>
+
+  <h4>1. 생성 모델의 역사 (2006 → 2024)</h4>
+  <ul>
+    <li><strong>2006 DBN (Hinton)</strong>: MNIST 손글씨 숫자를 처음 "생성". Nobel상('24) 수상.</li>
+    <li><strong>2013 VAE</strong>: 흐릿한 얼굴 생성. AutoEncoder 기반.</li>
+    <li><strong>2014 GAN (Goodfellow)</strong>: Generator vs Discriminator의 minimax 게임. 품질 도약. 한 객체 한정.</li>
+    <li><strong>2019 GPT-2</strong>: 텍스트 생성의 변곡점. ChatGPT의 직계 조상.</li>
+    <li><strong>2020+ Diffusion</strong>: Forward(노이즈 추가) + Reverse(노이즈 제거) 구조. 현재 표준.</li>
+  </ul>
+
+  <h4>2. Retrieval ≠ Generation</h4>
+  <ul>
+    <li>Retrieval (Google): 저장된 것 중 가장 비슷한 것 꺼내기.</li>
+    <li>Generation (ChatGPT, GAN): 학습 데이터에 <strong>없던 새로운 샘플</strong>을, 학습된 패턴 분포를 따라 합성.</li>
+    <li>ChatGPT 답변은 검색 결과가 아니라 생성된 결과 — 이 둘의 본질적 차이.</li>
+  </ul>
+
+  <h4>3. Discriminative vs Generative — 같은 데이터, 다른 목표</h4>
+  <ul>
+    <li><strong>Discriminative</strong>: P(y|x) 추정. 경계선(decision boundary)만 찾기. 자석의 척력처럼 분리.<br>대표: KNN, FDA, Perceptron, SVM, MLP.</li>
+    <li><strong>Generative</strong>: P(x, y) 또는 P(x) 추정. 분포 자체를 찾기. 같은 클래스의 공통 패턴 응집.<br>대표: DBN, VAE, GAN, GPT, Diffusion.</li>
+    <li>철학적 차이: "어떻게 나눌까?" vs "어떻게 흩어져 있을까?"</li>
+  </ul>
+
+  <h4>4. AI의 근본 가정 — Underlying Distribution</h4>
+  <ul>
+    <li>"우리가 보는 데이터는 어떤 underlying distribution p(x)에서 i.i.d.로 뽑힌 것이다."</li>
+    <li>이 가정이 없으면 머신러닝은 아무것도 못 한다.</li>
+    <li>Generative method = 그 p(x)를 추정하려는 시도. 정답은 모르지만 approximate.</li>
+  </ul>
+
+  <h4>5. 3단계 골격 — 모든 generative method 공통</h4>
+  <div class="formula-block">
+    ① Model 설계 (Gaussian, Histogram, GMM, ...)<br><br>
+    ② Parameter 학습 (μ, σ² 등 ← 데이터)<br><br>
+    ③ Sample 생성 (학습된 분포에서 새 x 뽑기) ← <strong>여기가 어려움</strong>
+  </div>
+
+  <h4>6. 가정이 틀리면 error — Uniform vs World Map</h4>
+  <ul>
+    <li>Uniform 가정 = 사각형 안 어디든 같은 확률.</li>
+    <li>진짜 분포가 world map 모양이었다면 → 바다 위에 점을 만드는 등 error 발생.</li>
+    <li>이게 model misspecification의 직관. 어떤 hypothesis를 고르냐가 generative 성패를 좌우.</li>
+  </ul>
+
+  <h4>7. 샘플링의 본질적 어려움</h4>
+  <ul>
+    <li>컴퓨터가 native로 만들 수 있는 random은 <strong>Uniform[0, 1]</strong> 단 하나.</li>
+    <li>"Gaussian에서 직접 뽑아줘"는 자명한 명령처럼 보이지만, 실제로는 변환을 거쳐야 함.</li>
+    <li>이 한 줄이 "왜 generative가 discriminative보다 어려운가?"의 답.</li>
+  </ul>
+
+  <h4>8. CDF 역함수 샘플링 (역변환 샘플링)</h4>
+  <div class="formula-block">
+    PDF p(x) &nbsp;→&nbsp; CDF F(x) = ∫p(t)dt &nbsp;→&nbsp; u ~ Uniform[0,1] &nbsp;→&nbsp; <strong>x = F⁻¹(u) ~ p(x) ✓</strong>
+  </div>
+  <ul>
+    <li>핵심 원리: CDF의 range가 항상 [0, 1] ⟺ Uniform[0, 1]과 짝지을 수 있음.</li>
+    <li>경사가 가파른(=PDF 높은) 영역에 u가 떨어지면 더 많은 x가 그 영역에 모임 → "확률 높은 곳 = 샘플 많은 곳".</li>
+    <li>이산 분포(histogram)에서는 누적 확률 막대 위에 u를 떨어뜨려 bin을 고르는 형태.</li>
+  </ul>
+
+  <h4>9. Discriminative vs Generative 난이도 비교</h4>
+  <table style="background:transparent;">
+    <tr><th>단계</th><th>Discriminative</th><th>Generative</th></tr>
+    <tr><td>Inference</td><td>ŷ = sign(wᵀx − b) <em>(한 줄)</em></td><td>x = F⁻¹(u) <em>(CDF 적분 + 역함수)</em></td></tr>
+    <tr><td>난이도</td><td>쉬움</td><td>본질적으로 어려움</td></tr>
+  </table>
+
+  <h4>🎯 한 문장 요약</h4>
+  <div class="key">
+    Generative method는 학습 데이터의 공통 패턴(= underlying distribution p(x))을 추정해서 새 샘플을 만드는 패러다임이고, 그 샘플링은 컴퓨터가 만들 수 있는 유일한 random인 Uniform[0, 1]을 <strong>CDF 역함수로 변환</strong>해 얻는다.
+  </div>
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 5_19 인공지능 | 강의자: 김은솔 교수님 | 학생: 조지훈 | 강의일: 2026.05.19</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (Clova Note, 70분 14초) + 교수님 슬라이드 <code>generative_models.pdf</code> (22페이지, <code>slides/</code> 폴더에 동봉)</p>
+  <p>💡 이 노트는 강의 녹음 + 슬라이드 PDF 통합 정리. 교수님 직접 발언 인용 57개 + 인라인 SVG 다이어그램 17개 + 📜 본문 각 위치에 임베드된 슬라이드 22장 포함.</p>
+</footer>
+
+</body>
+</html>

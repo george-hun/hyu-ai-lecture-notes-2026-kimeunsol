@@ -1,0 +1,539 @@
+﻿4/9 인공지능
+2026.04.09 목 오전 10:32 ・ 73분 45초
+조지훈
+
+
+참석자 1 00:00
+Simple V lepto and the building block of the V leptop is just a perception.
+We can collect receptors in the same layer to construct a hidden layer and we can stack more than two layers but the base blood is just perception.
+So inside of the inside of the hidden layers there will be a perception which each perception represent a one min functions all right So the cation for each perception is very simple just public transpose X plus B biosa
+
+참석자 1 00:45
+we applied some non linear function for each perceptor.
+We can stack some layers and we can divide some indications for the output.
+
+참석자 1 01:01
+So we call this process to calculate the output starting from the input to the top layer which is the upper layer.
+This process call forward propagation.
+So after defining some equations to calculate the output which is before the
+
+참석자 1 01:26
+Model construction or test definition right So we designed or we designed some Model including some parameters and what should we do?
+We should design some training role which means we want to find very good W function W vectors in terms of the objective function or the performance measure.
+So we should design some training algorithms and I told you that the name of the algorithm is E propagation algorithm.
+So today we will drive the detaileducations
+
+참석자 1 02:04
+for the theropolation algorithm and also there's a detailed explanation about this process in our textbook in PRM textbook
+
+참석자 1 02:25
+and there is also the similar derivation to get the equation for the VE propagation algorithm.
+So you can refer to that chapter if you need some more detailed explanation.
+So this is my newt algorithms we'll be discussing today's lecture.
+So on the left column there's an input and input is dendional vector right
+
+참석자 1 03:07
+and I have two hidden layers.
+So first hidden layer contains three nose hidden nose each nose is just perception and I have a second given layer with two perceptors and I sure that the output value one output value will be calculated same equations will be applied so the same equation for the perception will be applied for the each whole every perception.
+So I think you can calculate the output better
+
+참석자 1 03:39
+in terms of the expert. So this population will be very straight forward.
+So just to define some parameters
+
+참석자 1 03:57
+one matrix now right So now we should think about we should consider the matrix as our partners because we have three different perception and for each perceptor there's D dimensional WOU vector and we want to collect 3 D dimensional vector to construct a double matrix right So for the first layer the parameters will be we have two different kinds of parameters right the WW matrix and virus vectors a virus vector.
+For the second layer similar to the previous layer
+
+참석자 1 04:38
+W matrix bias vector and for the output of top up layer WW matrix
+
+참석자 1 04:56
+you can define the shape of each parameter.
+So the first parameter matrix what is the shape of this 71 matrix ver layer?
+
+참석자 1 05:22
+So for first perception d디전 vector and we have three different hidden nodes So we will collect the vectors we will make some cold matrix So we will show you
+
+참석자 1 05:46
+and what did the shape of the bias term bias parmicer 이거 다이얼 줄 알아?
+뭐 뭐겠어 바이오스 밖에 없어 How many bios trips included in the first layer 개 three one for its perception you can define 컬럼 컬럼 백터.
+So similar to the first layer the second weight matrix is three by two real value matrix bias We have two bias values and something like this.
+
+참석자 1 07:51
+Second W matrix is three by two matrix.
+Second bias is
+
+참석자 1 08:09
+bias For the last layer is just skill right So let's calculate our output
+
+참석자 1 08:30
+okay So as this is all of the element included in the real as percentr you can think about this mutation.
+So inside of in each perception we recalculate the public transport by closy right as the waited sound from the imput value from the previous layer.
+And after that we will apply the sigment function because we want to mimic the behavior of the perception.
+
+참석자 1 09:08
+So our perception will collect some signals from my neighborhood appears and if the sum of the signals from my neighbor friends is greater than some threshold then my neuron will be activated right So that's it's why we should think about some step function or sigma function to determine the activation orna right so first of all the some linear tination between input and WW will be calculated and after that a singid function or the step function will be applied.
+
+참석자 1 09:47
+So from this understanding of behavior of our neural ltric I will introduce two different locations z.
+This is just linear combination of input and minifer make parameters.
+
+참석자 1 10:19
+So this is just combination where some of the signals from my neighborhoods and we will apply the activation function and in this very simple example sigmal function will be applied for the whole perception.
+So I will introduce another notation a so a represent the activation so the z is part z is large then my neur will be activated right after applying the sigma the function to the z according to the value of the the a will get ced on.
+So we've done the calculation for the first leave
+
+참석자 1 11:09
+the three contains three different values for each perceptron in the first hidden layer right so let's think about the shape so w is d by 3 so transpose after transpose this w then 3 by d be there and XSD.
+So in the first term it will be three dimensional vector column vector and B is also a vector and so z will be the 3 dimendonar column vector and the ZWD function will be applied to each element inside of the z vector so a will be also the 3 dmendon the vector.
+
+참석자 1 11:47
+So for each perception a value a scalar value will be calculated.
+So for the hidden layer for the heaten layer the air will be calculated.
+So this is something like the activation values and we will call this as a feature.
+So this concept will be discussed in the next lecture in the second part.
+So after topline some W transformation and biostrm the eggs will be transformed into a a value so x will be transformed into a new value which is the a.
+So we will call the value a value as a feature.
+
+참석자 1 12:31
+Well so you you can think about the a is another input for the second hidden layer so a is again the x a will be the input for the second hidden layer right so a is similar to the x from the first hidden layer right so A will be the for the next lay.
+So recursively the similar occasions will be applied so
+
+참석자 1 13:18
+two dimensional a vector activation vector and this will be again the input for the last
+
+참석자 1 14:11
+If I assume that my data set has a different number of data points and its data points will be pair
+
+참석자 1 14:50
+as the full worth propagation
+
+참석자 1 15:10
+and what should we do based on this we will design some training methods and the gold My training method will be I want to derive some updates rule updating rule for its parameters including my urto liborithm and what are the parameters in my muleto liborithm in these locations bunch of locations What are the parameters?
+Yes three WWS and three bias
+
+참석자 1 15:52
+B1 W2 d2 W3 d3 Those are my parameters including the manure So this should be trained.
+So if we can calculate the exact solution if we can calculate you the closest one so you shall go HW or the parameters then we will have we will get the unlectric solution with the closed communication but unfortunately for the new electric algorithm you cannot derive the closed solution right close communication.
+So that's why we should apply the numericaldaf method for these charometers.
+
+참석자 1 16:34
+So we will calculate the gradients which is the derivative of my function with respect to its poneters and that will be my gradient sector and according to the direction the WMS will be updated.
+So that will be our training process Right then what should we do?
+We should define some objective function So we should define some F function scalar function and we will calculate the derivative of the AD function with respect to each subparameters that will be our training algorithm
+
+참석자 1 17:14
+Okay now we have to define the
+
+참석자 1 17:31
+Do you have any idea for the objective function for this algorithm your Electic algorithm If we assume that we are just trying to solve a very simple binary toification problem and what kind of
+
+참석자 1 17:58
+so the loss How will define the loss function or just the same as the
+
+참석자 1 18:11
+so I want to compare the branches labor Y with the output of my algorithm Why had right So the most function will be defined using the MSC function or actually in this class I want to use another
+
+참석자 1 18:35
+in this class is we just want to solve the binary classification and we applied the sing the function so we are the those as some probability right and we discussed the local likelihoods function as our function right in the lgest derversion part.
+So the same idea can be applied right so the logic to regursion algorithm contains the sigment function.
+If we define the probability and we can define the probability for each class so pion there will be zero plus
+
+참석자 1 19:17
+and one label class you can design some low likelihood function and you want to maximize the likelihood.
+So what was the likelihood function
+
+참석자 1 19:35
+for the probability of class labor 1 that will be the white head right
+
+참석자 1 19:53
+power y i y i and for the zero class label the probability will be 1 minus by heat right and as we have m kipomber pon so you should be below the i index and for this probability 1 minus y i label will be considered as the part and those two probability will be multiplies for every indepurnt number of the data plus so there will be the multiplication term for the
+
+참석자 1 20:32
+and the first number of those two companies so those will be multiplied but we know that the multiplicata for this multiplication is very complex so we applied the loc function for this i functions that's the lom like the function right so the multiplicity function will be divided into the two terms for the foundation
+
+참석자 1 21:09
+actually after applying below the power will be ppped out in front of the load function right 1 y i so this is our likelihood function so we can maximize this quantity but usually in the Marchion learning field from the optimization perspective we define some loss function and this is not of those fellue right this is a very good value so we want to maximize this one but
+
+참석자 1 21:58
+this is another minimization term we want to maximize this one so we can apply the negative sign for the local function
+
+참석자 1 22:23
+just something like creek because we want to apply some functions prefeined in our library such as the piper something like this.
+So usually if we want to implement this algorithm using the patch library then we should define some lost function and the lost function will be minimized
+
+참석자 1 22:50
+so we should define some loose like objective function.
+So for example if you want to use the likelihood function then we should apply the negative sign to design some L like function because your panty relation always minimize your target function.
+Anyway now I define my objective function
+
+참석자 1 23:26
+I can define M I can introduce the M equation to represent the most value for each data point Then I think we can calculate the derivative or the gragent fures for each cus and how can we calculate the gragant or the vari?
+So actually this is a scalar function right?
+Why is this a scalar value and why my head is a scalar ve and why are you lose scalar value So the lost function is a scalar function
+
+참석자 1 24:16
+of this television with respect to the matrix and the CICA You already know about that rule.
+
+참석자 1 24:36
+The purpose of my training process is to find the updating rule for E punchers for the sixty first punchers.
+
+참석자 1 24:54
+So inside of the white head ww all the pumps are included in the white head right?
+
+참석자 1 25:35
+So there are a series of decomposition of the functions right?
+So we should take the multiple chain rules to get the
+
+참석자 1 26:02
+recollect the passion derivative of the scalar loose function with respect to the six different characters
+
+참석자 1 26:39
+Okay So let's start with the most top layer prons which is the
+
+참석자 1 27:06
+this is another new dedivation very similar to the derivative in the list deviversion igorithm
+
+참석자 1 27:55
+1 마이너스 A3 and where is the w3?
+W3 is in the A3 because A is the sigmoid z and in the z there's the w.
+
+참석자 1 28:19
+Calculate the neorid for the alpha function which is the loop function minus YI The log derivative is just 1 over A3 right?
+Then we should apply the chain rule for the A3
+
+참석자 1 29:05
+and A is the sigmoid function right A is the sigmoid ze and we now know that the sigmoids for the sigmoid is the sigmoid multiplied 1 minus sigmoid right That is the very beautiful elevation right?
+So just
+
+참석자 1 29:35
+one minus A3 this is the derivative for the sigmaid part and again the change should be applied because inside of the z there is ew
+
+참석자 1 29:56
+그래서 the z is just the linear combination of the input and W right?
+So Z 3 W3 transpose A2 plus fever so we don't need to apply the chamer any so this will be the last Also the same calculation will be applied to the second term so one minus y i one over 1 minus say three and as there is a minus term so there will be another minus
+
+참석자 1 31:09
+A3 1마이너스 A3 and A2 플러스 1이너스 YI one over 1 minus 3 minus 6 canceled and A 3 1 A3 and again A2 so all of those terms will be canceled and after articulating some very simple of course we will have a very simple updating group.
+
+참석자 1 32:21
+The error will be applied to update my WOU so I said that the A is another input for the last layer right So A2 is the input for this third output layer right so this is something like similar to the input so according to the input vector the error value will be
+
+참석자 1 32:54
+so anyway we derived the first differentiation rule updating rule for our first statut W3.
+The one most important point over here is who three is the parameters in the top layer.
+So after calculating our output with the forward propagation so forward propagation starting from the input layer and at the top layer we will calculate the output which is the A lay and then say the y head and then we can calculate the error at the top layer and based on this ER study
+
+참석자 1 33:51
+the inner layer pets will be applied.
+That's why we call this procedure the back propagation legs starting from the tum layer.
+
+참석자 1 34:12
+The updating rule for the B3 can be very easily because that is very simple vector.
+So I think we can calculate the round and round the B3 as your home mark as the exercise.
+But now I just want to give you some brief intuition to get the derivatives gradient vectors for the inner parameters.
+So let's summarize the procedure for this part.
+What I calculated is just this occasion just I calculated this derivative right and to calculate this vector we applied multiple chain rules right
+
+참석자 1 34:52
+so the procedure can be represented with this equation.
+So first of all the end is differentiated we need the derivative calculate the derivative of the A function with respect to the A and as the A contains
+
+참석자 1 35:19
+the W WW right so we calculated the booms three different CAL data boots to calculate that vector and similarly we can think about the gradient for the second parameter W2
+
+참석자 1 35:54
+and now again we have the A sigmoid function and in the Z2 we have W2 What about the w1?
+
+참석자 1 36:24
+And for the Z2 we have another A1 Z1 and now we have
+
+참석자 1 36:43
+bill is will be calculated for the each parameters.
+
+참석자 1 36:50
+This time is also included in the second gradient calculation right
+
+참석자 1 37:24
+so the first layer is the input second layer is A1 A2
+
+참석자 1 37:53
+and the meaning of the aim is just the error of ending right so the error is calculated and based on this one the first the last layer comets is the calculated with the first occasion.
+And to calculate this occasion some values can be stored because the reston will be recursively reduced to calculate the inna gradient vectors.
+So the value can be stored
+
+참석자 1 39:39
+so that those times you will be assigned as the delta.
+That's why our slides here is some notation to delta rule is explained in our slide notes and I think in the next week we will get back to the slide units to summarize about this procedure.
+So those blocks of this class represent the delta so delta value can be reused to calculate the product of the integrated C donation.
+
+참석자 1 40:22
+Can you imagine some limitation of this algorithm?
+ing
+
+참석자 1 40:47
+So this best propagation algorithm was saw just in the 40 years ago in the 1980s 1980년대 so already 40 years ago this algorithm is suggested introduced LTOOK algorithms are popular nowadays.
+So between the 1990s where the
+
+참석자 1 41:29
+the reason was the performance of the propagation algorithm was very poor.
+Can you guess the why the reason can you guess do you have any idea related to some limitation of this equity?
+
+참석자 1 41:53
+So basically after calculating the gregent vector we will update our WW vector right so for example the W3
+
+참석자 1 42:32
+so and the initial blue is just randomly selected so initial solution does not 그 이서 veor is very very just random vector right 나 of solution If we apply the random vector then we will have very poor performance right So we should update the ducts but think about the the gradient for the inner layers
+
+참석자 1 43:13
+Those values are very small values why did any ever?
+All right so the difference between the y and right head will be very small right and most more right
+
+참석자 1 43:55
+round A2 round Z2 What is the meaning of the distance?
+What is the A function? A is the result of the signal function right so it says the gradient of the signal function.
+Now let's talk about the shape of the sigmoid function.
+
+참석자 1 44:45
+So for this very small region we will have the gradient information but for the most
+
+참석자 1 45:13
+differentiation plan for the S wider function and most of the round 2 A2 and Z2 and this we will have near zero value right so the gradient will be zero that means the WW1 will not be updated.
+
+참석자 1 45:45
+We should update the WW vectors according to our proponents and the gradient vector give us information to be updated aw right but DW the gradient is just zero.
+So for the inner layers there's no information to be update so the gradient for the inner layer will be zo.
+So for the inner layers the parameters cannot be updated we will have just randomly selected WUT which has very poor performance 표현 었어요.
+But in a previous lecture I said that the epoceptral just represent a one linear function
+
+참석자 1 46:30
+but in a real problem our data configuration will be very complex so we cannot divide our real order data set into the correct clusters.
+So we should apply the multiple where we should set the virus to get the non linear boundaries right So to get a good performance for our real world data set which has a very complex data configuration we should collect multiple he layers and multiple layers and we should select the multiple layers.
+That's why we constructed the network
+
+참석자 1 47:04
+like the architecture right So to get to achieve the high performance for the real world data set we should assign we should apply the multiple hiden layers and multiple hiden neurons.
+But for this very complex neuronk algorithm the back progation algorithm the performance is very poor.
+
+참석자 1 47:35
+So in the 9 from the 99s and the 2010 so people before that yes and the letter cargorithm was very very the performance of the new letto cargorithm was very poor.
+
+참석자 1 48:01
+architecture training algorithm to train the deep nearit of algorithm.
+So some idea pre trained learning algorithm is suggested to avoid the great vcing situation and there was another hardrail technique development and you can collect the data so something like this.
+So those story will be clearly explaining them next Tuesday.
+Anyway so the with the propagation algorithm we cannot update the W vectures included in the in especially for the input layer where those parameters cannot be updated.
+
+참석자 1 48:44
+So that is the most popular limitation of dctor for graplication ADS.
+다 알겠어요 제가 얘기하고 싶었던 건 뭐냐면은 이게 1980년대에 나온 알고리즘이에요.
+뉴럴 네트워크를 학습시키는 제가 지금 지난 시간부터 계속 강조하고 있는 거는 일단 코워드 프로세스까지 하고 나면 우리가 모델을 정리한 거예요.
+모델을 정의를 했어요. 모델 정리한다는 거는 어떤 이케이션으로 아웃풋이 개선이 되는가 그 모델을 우리가 정리를 했어요.
+그러면 이제 뭘 해야 되냐면 학습을 해야 학습이라는 건 뭐예요?
+파라미터 업데이트하는 게 학습이죠. 그럼 이제 내 모델의 파라미터가 뭔지를 알아야 되고 우리가 그 빨간색으로 동그라미를 쳤어요.
+이 코드 프로세스에 포함되어 있는 파라미터들이 요 6개라는 걸 우리가 여기까지 해서 우리가 이제 모델을 정의를 한 거예요.
+
+참석자 1 49:43
+그럼면 이제 뭘 해야 되냐면 training 알고리즘을 만들어야 되고 training 알고리즘의 목표는 파라미터를 업데이트하는 거고 근데 우리는 이 파라미터 업데이트를 하기 위해서 애널리틱 솔루션을 못 얻는다는 걸 그냥 파셜 데퍼 티브들을 계산을 해가지고 더블를 6천 티브 하게 업데이트해야 돼요.
+그게 이제 우리의 트레이닝 알고리즘이 될 거예요.
+그러면 우리는 이제 퍼셜 데리버티브가 어쨌든 계산을 해야 돼.
+퍼셜 데리버티브가 어디서 나오냐면 스케일러 펑션을 미분하는 데서 나와요.
+제 그게 우리가 오브젝티 펑션을 디자인을 하는 이유죠.
+그래서 아까 학생이 얘기했던 대로 이 아웃풋에 대해서 ms 로스를 적용을 할 수도 있고 our function and 마이크 로드 펑션을 타겟으로 정의를 할 수도 있어요.
+그래서 우리가 스케일러 로스 함수도 정의를 했어요.
+그럼 다 이게 이제 스케일러 함수고
+
+참석자 1 50:34
+미분의 대상이 되는 게 벡터 아니면은 매트릭스라는 걸 알고 있으니까 우리가 첫 시간에 스케일러 함수를 어떻게 벡터랑 매트릭스로 미분하면서 배웠으니까 그거 그냥 적용하면 돼요.
+그렇게 해서 다 했어요. 에 에러 값을 가지고 우리가 오브젝트 펑션을 만드는데 그 오브젝트 펑션에는 와이 햇이 포함되어 있고 그 와이 햇 안에 요 6개가 다 포함되어 있으니까 하나씩 이렇게 벗겨내 가면서 체인요를 적용을 시키면 이 6개에 대한 브래드언트 벡터를 계산을 해낼 수가 있고 뭔가 되게 리케이션이 많긴 했지만 우리가 두 슬라이드를 가지고 이렇게 유도를 했어요.
+그래서 다 계산했어요. 다 개선을 했고 그럼 요 룰대로 이제 우리가 w를 업데이트를 하면 되는데 제가 얘기하고 싶은 건 이 알고리즘 자트는 이미 40년 전에 나온 알고리즘인데 아는지 모르겠지만 1990년대부터 2010년대까지는 뉴블레 터커가 절대 쓰이지 않았거든요.
+
+참석자 1 51:36
+왜냐하면 학습 퍼포먼스가 되게 낮았기 때문에요.
+이 프로 팩 프로퍼게이션 알고리즘을 사용했을 때 뉴럴레트오크의 퍼포먼스가 아주 안 좋았어요.
+그게 왠지 우리가 생각을 해볼 수가 있는데 요 그래디언트를 이너 레이어를 개선하기 이너 레이어의 그라디언트 안에 형들이 너무 많아요.
+근데 걔네들이 다 곱하기 통이야. 그리고 곱하기를 엄청 많이 하다 보면 보통 이제 익스플로드 하거나 내 진하잖아요.
+1보다 작은 값을 계속 꼽하면 0이 되고 1보다 큰 값을 계속 꼽하면 엄청 커지겠죠 이제 멀티플리케이션 텀이 굉장히 많으면은 계속 많이 급해지면 얘는 약간 폭발하거나 베이싱하는 문제가 하나 생기거든요.
+그 정도는 상상할 수 있겠죠 이게 블레이언트를 계산하는 데 너무 급해지면 텀이 많아요.
+근데 이제 잘 생각을 해보면 이 섬들을 보면 요게 요거 지금 우리가 시그모이드를 다 썼기 때문에 요거 요거 요거는 시그모이드 함수에 대한 미분 우리가 아까 그림에서 그렸던 것처럼 시그모이드 함수를 보면
+
+참석자 1 52:44
+제가 그림을 이렇게 그려서 그렇지 요 부분에서만 그레이디언트가 있고 완전 이쪽 완전 왼쪽이랑 오른쪽은 다 그레디언트가 0이었나 그래서 대부분의 영역에 대해서 브레드언트가 0 기울기가 0이죠.
+그러니까 요 턴 요 턴 요 턴이 거의 0에 가까워. 0에 가까운 거 곱해버리면은 그 벤트가 0이잖아요.
+근데 우리는 그래디언트 방향으로 w를 업데이트를 할 건데 w가 0이 네 그래디언트가 0이 그럼 업게이트가 안 되는 거죠.
+근데 우리가 처음에 선택하는 더블유는 쓰레기 값이잖아요.
+그냥 랜덤하게 선택하는 거라서 걔를 무조건 잘 업데이트를 해야 좋은 솔루션에 가는데 업데이트를 하기 위해 사용되는 이 값이 0이야.
+그러니까 업데이트 하는 특히 요런 안쪽 레이어에 있는 애들은 초기 값 쓰레기 값으로 미니셜라이즈가 된 이후에 업데이트가 안 되기 때문에 학습이 안 되죠.
+쓰레기 값에 계속 배통이 겠죠. 그래서 이제 이게 잘 입력하지 않았어요.
+그게 이
+
+참석자 1 53:49
+kim so do you have any suggestions so far?
+
+참석자 2 53:52
+저렇게 체물을 이제 곱하면 여러 개 곱하다 보면 이제 0에 가까워지거나 이제 폭발한다고 말씀하셨잖아요.
+그럼 그렇게 곱해서 하지 않고 직접 구해도 어차피 0에 가깝거나
+
+참석자 1 54:08
+okay So the question was
+
+참석자 2 54:12
+그러니까 이제 곱했을 때 이제 0에 가까워지는 거면 안 곱하고 이제 그냥 직접 구하는 거 이제 파워.
+
+참석자 1 54:19
+Yeah right. So 뭐가 다른 거지? To tackle this problem limitation because our gradient tone contains multi too many tones to be multiplied right How can you tackle this problem?
+We should reduce the terms to be multiplied right that might be the one solution.
+That's the main idea of the Hinton's two thousand six science paper.
+Why do we have the multiple bunch of terms to calculate the gradients?
+Because the air signal is defined very far from the lay so error is just defined over there
+
+참석자 1 55:06
+but the welcome is here so there are too many steps to be related.
+So if we can define some error by F for the first layer all right so if we can let's imagine that if we can assign you can calculate or define some errors over there then maybe we have only three terms then we can reduce the number of terms to that's the main idea of the pre training igorithm.
+If we have three different layers then as our pre training set when those two layers are trained with some
+
+참석자 1 55:52
+different objective function right so you cannot apply the error that you that right so for the pre training algorithm you should design another different type of the but I don't I don't like computers about that but anyway the main purpose of the pre algorithm is just reduce we want to reduce the trans b.
+That means we should define some error function over here so the error will be directly affected the W
+
+참석자 1 56:33
+그거 질문한 거에 답이 되지 않아요 네 요거를 아예 그냥 줄일 수 있으면 되겠죠 또 너무 0에 가깝거나 어쨌든 요 값들을 아주 아트로 잘 조절한다고 해도 이게 지금 우리가 3 개만 그렸지만 요즘에는 100m이어 1000 메이어 막 이런데 내가 요 요 값들을 되게 스톱을 잘 맞춘다고 해도 이게 어쨌든 커지면 개수가 많아지면 되게 컨트롤하기 힘들거든요.
+일단 다이어트하게 할 수 있는 거는 그냥 이 곱해줘야 되는 거 개수를 그냥 완전 줄여버리면 쉽게 해결할 수 그래서 이 두 개씩 잘라가지고 뭔가 노스를 여기에서 계산해서 쭉 전화시키는 게 아니고 뭔가 여기에서 바로 전파시킬 수 있는 내역을 디자인을 할 수 있습니.
+요것만 다이렉트하게 학습을 할 수 있어서 멀티플리케이션 통을 줄일 수 있어요.
+그런 문제를 해결할 수가 있고 그게 프리트레이닝인데 아마 다음 시간 슬라이드에서 한번 얘기할 수.
+
+참석자 1 57:37
+So I think you can you can suggest a very interesting idea to tackle this kind of delimitation.
+So that might be a very good research direction if you are interested in the hydrogen intelligence or the motion learning research.
+
+참석자 1 58:04
+Also the most motion learning igorism are trained basically the best application liborism.
+So there are some techniques tackle this limitations.
+So I think in the next Tuesday lecture I want to introduce some different techniques modern techniques to remove this kind of limitation and I think you can.
+
+참석자 1 58:38
+Let's summarize today's lecture.
+
+참석자 1 59:07
+From now on I just want to think about the different type of the output function according to the problem.
+So from now on we will discuss about the task definition part.
+So according to your problem we should design different types of the output functions which means we should introduce the different types of objective functions according to your task.
+So I will give you four different examples to discuss about the food.
+So so first problem is just very simple legy revers igorithm
+
+참석자 1 59:51
+problem related to problem.
+So let's assume that the goal is I want to find oranges
+
+참석자 1 1:00:06
+so the class label so this is just the binary classification problem so one label.
+
+참석자 1 1:00:35
+Now I want to consider the image image data as my input.
+So for example if I consider a colored image which means for each pixel there will be three values for the RGB c.
+So for each pixel we will have three dimensional vector and we buy
+
+참석자 1 1:01:18
+number of pixels is included in my image and for each pixel we have three values LG right so the dimension of my input is
+
+참석자 1 1:01:46
+so how can you define my input vector for the image data?
+So image data is
+
+참석자 1 1:02:07
+so it is a very nice solution you can pull it every pixel that is into one dimensional event.
+So for example for the first pixel I have three vectors right
+
+참석자 1 1:02:26
+top of my EO vector and for the second pixel we have also another 3 dum vector right so three DOM vectors
+
+참석자 1 1:02:46
+that might be our very nice solution but of course that is not a good solution.
+So in the next week I will I will introduce the convolution을
+
+참석자 1 1:03:12
+so the image data it is transformed into a very large column vector 1 DM d디멘더al 컬럼 vector X1 x2
+
+참석자 1 1:03:33
+elements correspond to the second pixel something like this.
+
+참석자 1 1:03:47
+Anyway we design our input vector as our 1D dimional 컬럼 vector and the rule is I just want to find the oranges in images.
+So if my input image contains one orange the output should be one and if there is no orange in my input image then the oput should be zero.
+That is my problem. Anne What is your idea to solve this problem?
+Do you have any idea suggested?
+Just think about a very simple perception just use only one perception.
+
+참석자 1 1:04:37
+I think we don't need to think about the multi layer or the multiple hidden nose in the one.
+
+참석자 1 1:04:55
+In the perception the linear combination between W vector and x will be calculated and we should consider the virus term and as this is a binary classification problem so this is our regression problem so we should reduce or we should change the scope of our output of this function.
+So we will again apply the sigmoid function to change the range of the scope of the outcome might function
+
+참석자 1 1:05:38
+you can just calculate the wildhead This is the output of microceptis with the parameters
+
+참석자 1 1:05:53
+and we know the training procedure to get the very good solution WMB as this is a probability like ving and as this is a binary patent problem so similar to the previous slide you can apply the two different types of the objective function so MSC can be applied or ure can be applied.
+So we can define some load objective function and take the material with respect to the WMB and we can update the WMB according to that vector to get the variable solution.
+
+참석자 1 1:06:30
+So that is a very simple first problem and similar to the
+
+참석자 1 1:06:46
+the second problem The whole of the second problem is I want to assume that my ears can contains three different types of the fruit so there might be orange.
+
+참석자 1 1:07:25
+So the point of this problem is my immuse can contain more than two different fruits my image my image can contain only one apple or orange an apple and maybe there is no goods in my image that is my problem.
+Then how can we design our neurolet C with using the perceptr?
+That will be the main question of the today's lecture right so this is different from the previous S in the first problem that is very simple problem just a binary classification problem just find a ring or not
+
+참석자 1 1:08:07
+but this problem we can have two or three different types of the fruit then the same idea can be applied or should we apply the different types of the network architecture or the output calculation that will be maybe the most important problem of our class.
+So according to your problem you should design different types of the output for the target objective function where you should define the different types of the metal.
+Do you have any idea?
+
+참석자 1 1:08:51
+We can just introduce three independent perception.
+Each perception will determine the presence of the orange and there's no dependencies between those three perception right?
+So just trained three different perceptions
+
+참석자 1 1:09:26
+right now but let's give you some intuitions about this discussion
+
+참석자 1 1:09:56
+right? So we have two different problems so two different types of the output or objective function should be introduced.
+That will be the most important problem of our semester.
+Maybe discussinger of the to the process is very discussion is very very important.
+So think about the solution for those two different problems.
+I will give you the solution in the next lecture.
+So the point is for the second problem if one event is occurs then the probability of another event will be decreased right?
+
+참석자 1 1:10:45
+So if the orange is over there then there will be no apple or mumble right?
+So there are some dependencies between three events but for the first problem the three events is just independence.
+So we can just introduce three independent perceptors for the first problem but for the second problem we should introduce different types of the alca function.
+That will be the main discussion point of the next week lecture.
+
+참석자 1 1:11:22
+뭔 말 하는지 알겠죠? 제가 생각했을 때는 요런 거에 솔루션을 잘 디자인하는 게 제가 한 학기 동안 여러분들한테 잘 가르쳐줘야 되는 거 같아요.
+사실 앞에 있는 거 데리베이션 하는 거는 그래도 한 번 이렇게 해보는 거랑 이제 제가 클리어하게 설명을 해준다는 거랑 어떤 포인트들을 그래도 이제 교수로서 놓치지 말아야 되는 포인트들을 서스트한다는 건 의미가 있지만 솔직히 말해서 필요하면은 처치 피트가 다 데리베이션을 해주겠죠 네 제가 생각했을 때 제가 더 더 이렇게 우리 수업에서 생각해 봐야 되는 거는 요런 거예요.
+결국 여러분들은 사회에 나가서 어떤 문제가 주어졌을 때 그 문제를 풀게 될 텐데 이 문제가 어떤 문제랑 비슷한 거고 이 문제랑 이 문제가 비슷해 보이는 게 이게 뭐가 다른 거고 얘는 이게 다른 거기 때문에 뭘 봐야 되고 이런 사고 과정을 훈련하는 게 필요할 것 같고 뭐 아주 간단한 거지만 우리
+
+참석자 1 1:12:19
+여태까지 디스커션 했던 거를 기반으로 이 두 개가 어떻게 달라야 되는지를 생각을 해 볼 수 있고 그게 되게 재미있는 포인트가 될 것 같아서 한번 집에 가서 생각을 해보세요.
+저거는 그냥 한 이미지에 오렌지가 있을 수도 있고 애플이 있을 수도 있고 남고가 있을 수도 있는데 두 개 이상이 그냥 나올 수도 있어요.
+그다음에 얘는 무조건 셋 중에 하나만 나오는 거야.
+근데 이게 그냥 이렇게 생각하면 아 그렇구나 생각할 수 있지만 이제 그거를 어떤 관점에서 생각해야 되냐면 오렌지가 나타나는 이벤트 애플이 나타나는 이벤트 그다음에 망고가 나타나는 이벤트를 각각 이벤트로 우리가 생각을 했을 때 그 세 개가 인디펜던트 한 게 첫 번째고 세 개가 디펜던트 한 게 두 번째 그 디펜던트하다는 거를 어떻게 또 생각해야 되냐면 얘는 만약에 애플이 나왔으면 다른 두 개가 나올 확률은 빵이어요.
+한 이벤트가 발생하면 나머지 이벤트가 발생할 확률이 떨어져.
+그게 이제 디펜던시가 있다는
+
+참석자 1 1:13:17
+까 요런 식의 이제 어떤 사고의 흐름을 우리가 알아야 되고 그것까지 이까지 오고 나면 이제 그렇기 때문에 아웃풋이 색의 아웃풋이 연결이 뭐가 있어야 되고 지는 아웃풋이 연결이 없어도 되구나.
+그러면 어떤 아웃풋을 우리가 케플레이션을 해야 되고 그거에 따라서 어떤 오브젝티브 펑션을 개발해야 되는가를 보게 대한 거죠.
+그런 것들을 다음 시간에 해보겠습니다.
+
+
+clovanote.naver.com

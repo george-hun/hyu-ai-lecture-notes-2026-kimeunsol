@@ -1,0 +1,288 @@
+00:00 Speaker 1
+And we visit the logistic religion algorithm from the geometric perspective after that we will discuss about the FDA algorithm that we will have the discussion and the lean amounts. Equation for the rule of cosine. Actually, the setting is we have two different vectors, x and w. 
+
+00:48 Speaker 1
+The column vectors, those two are the dimension of column vectors and the angle between two vectors is there, then you can think about a different equation. Related to those two vectors, first of all. First is a previous one, so you can think about a norm length. So you can easily calculate the norm of this x minus w. So five definitions. 
+
+01:31 Speaker 1
+X minus w just close x minus w so if you expand the equation, we will have The w node of square minus two w transpose x because w transpose x is just scalar and x transpose is also scalar and you can try to cause the order for those two vectors and you can combine the squares x. Let's transpose x into a two times some transpose x so this is first simple equation and also we can Derive the different equation for the same contact x minus w. So if you apply the low of cosine. 
+
+02:37 Speaker 1
+Square of the length of x vector, same for double vector and U2. None of W. So from the two equations, what do you have? W transpose x is equal to. And what is the w transpose x just an inner product between two vectors so the inner product is related to this company and what is the meaning of this company? 
+
+03:33 Speaker 1
+If you remember there's a related is the right hand side with a related to the projection. So Now, we are very familiar with this for the linear occasions, linear functions where we have always the double transpose externals in our linear models so this in the product is apparently related to the proposition. So from this equation we can revisit to the restoration algorithm so we can think about that same algorithm from determetric. The meaning of you can allow analysis to geometric. 
+
+04:26 Speaker 1
+So let me introduce about that so before going to the parts can we summarize about something so If I project the x vector onto double vectors. 
+
+04:59 Speaker 2
+Okay. 
+
+05:15 Speaker 1
+What is the projected vector, the. Projection is double, just double transpose x over. So you already know about the projection from the linear algebra, of course, if I project x vector onto the w vector, the vector will be x. 
+
+06:00 Speaker 1
+Cosine data right so this will be the projected vector and we have some equation from the previous slides so So we know that this vector. If we project X onto the W, we have to calculate this company and we know that this is the same as the W transpose x over W, right? And we should multiply the unit vector of d w vector, which is d w over n sub d w. Right, so Italy. 
+
+06:59 Speaker 1
+This is a scale of which is presented for this as a scale and this is a less this is also scale. So the first one represents the length of the projected vector so this figure, the s is projected into the double vector. And we can get the length of the projected vector because the length is just at normal ps times the center and we derived some equation from the equation this is the same as the decision so this is just a length. I'll be projected back up. And if I want to think about the vector projected vector then you have to multiply some vector this is the unit vector to represent the direction so that is this one. 
+
+07:58 Speaker 1
+The w over this one represent the unit vector of the w vector so this represents some direction related to the w so this is just regular because w is this vector and the human beer is just here. So this is the unit of vector, this is unit vector duration and this is the a square so this is represent the projective vector. So the projected vector. Second term is length you already write length of productive vector. 
+
+08:54 Speaker 1
+Let's cover transpose x over SW and this is a just skill. So why I introduce this equation or concept, let me think about the second if I can assume the length of the double vector se one. But we can ignore the scalar denominator and the length of the projected vector is just a different transpose x and again we are very familiar with this term in a product term. In the linear models, we always include this public transpose x times in my model. 
+
+09:38 Speaker 1
+So if I assume my classifier will be one of the linear model, then my f function will be double transpossed to some bias and if I assume here the bias, then my function is just double transpossed and this double transpossed is just a length of the project to the bank. What does this mean so let me introduce some. 
+
+10:08 Speaker 1
+So let's revisit the linear classifier so what was our linear classifier if The left hand side is my function f according to some performance measure of my method. The W and B will be trained so we can apply that we can think about the MSA loss and by minimizing the loss we can find very good w and B vector so after finding very good w and B value You can expect that. 
+
+11:01 Speaker 1
+My function will be something like this this will be my linear classifier linear boundary hyperplane and the w vector represents the normal vector of this linear mole linear vector so the w represent this direction. And in the previous slides I introduced the length of the projected vector equation so w transpose x just represent the length of the projected vector what does this mean? So if I find some vector and this is a w vector so but there the w is the computing between the vector of my function but in this slide this is just w. 
+
+11:54 Speaker 1
+So the function may be simple like this direction I just want to draw some double vector, penicolo vector and in this means maybe I want to make some Consistency with our example so the dotted line represents the function f and for this function f, this is the w vector right here we have some data points. 
+
+12:33 Speaker 1
+What does this mean actually the cross point of those two lines correspond to the bias point B and We can think about some projection of data points onto the W vector, so the x vector x data points will be projected on the left size of the w vector in terms of the b. So those red data points, lead points will be on the left hand side in terms of the big bias points and the so called data points will be projected on that part. If I assume that there is some origin point 0. 
+
+13:31 Speaker 1
+Then the length of this point represents the WTS equals x if the length of WTS equals one, so this is not a strict constraint. You can determine about this you can determine produce this constraint this is not a video so we can ignore the denominator of the length of the projected vector right so the length of the projected vector is just w transpose x. So the length of this conversion, the length of the protein is better so for this standard point this will be the S transpose x is the S1 and this will be the S transpose S2 s transpose x I simplifies So what's the name of reason? 
+
+14:28 Speaker 1
+So the linear classifiers, we can explain about the linear classifier from the geometric perspective what this meaning is. The linear classifier just think about the inner project so the linear classifier will find some w vector and the good w vector represents the inner products. Data points known to the same data point, same data class, same class level you'll be projected going to the same site so we are confused from this figure then you can think about it. Another different w vectors so for the same data configuration if my machine learning algorithm performance is very Four and the W vector Microsoft. 
+
+15:29 Speaker 1
+The data configuration is very simple let me think about this w, another W direction right then the data points will be projected something like this. Then the position of the projective vector will be mixed, so you cannot classify the points. So if your classifier, the government is good, that means if you project your data points onto your W meta, then the data points will be phosphored according to your classification. So you can think about the meaning of the welfare from the inner purpose. 
+
+16:25 Speaker 1
+So you can analyze the meaning of the W vector from the geometric perspective like this so the w transpose x is highly led to the input. So the W represents very good vector which can present the electrons into the same app according to the pathway. Can compare the performance between those two different w vectors if you select this w vector and the points will be missed. 
+
+17:06 Speaker 1
+So this is not a good example, good method so we want to be prepared the first one because the projected vector are plus So the logistic regression algorithm releases the logistic regression algorithm. So what is the model, the equation of the logistic regression algorithm, I think you can remember this is very simple. 
+
+18:03 Speaker 1
+My method f is represented with sigmoid function 1 over 1 plus. Financial minus W transpose s and again, I want to ignore the bias from B. And what does this mean similarly, I just want to find the linear boundary and the linear boundary can be again analyzed from the geometry perspective so Again, I have linearly separable data points binary classification problem and you can think about two different w vectors so this direction represents w two. 
+
+18:56 Speaker 1
+In this direction, of course w one so if we consider two different normal vector w one and w two, what does that mean can draw? Two different sigmoid functions. And now the x axis represent the w transpose x w transpose x so So first one represented w one transpose x and second figure represented w two transpose X We know that the performance of the w one is better, that means The data points, the circle data points will be here and first will be here. 
+
+19:55 Speaker 1
+So as my w one vector is very good in terms of the classification, so if I present the data points to the w one vector, then the data points will be the same plus the w. Will be transported for the right side side of this paper and the cross data points will give the left side so for that data points the segment function will give us the larger value. 
+
+20:28 Speaker 1
+And for this data first we will have a small value in terms of the probability so for that data first we will have high probability and for that one we will have low probability so that the meaning of the n function we interpreted the n function from the Let's think about the difference w vector is the w two vector, the data will be missed, right? So cool will be here. Of course you'll be here. So the customers will be very poor. You understand that it's kind of the prediction application, so W is a linear classifier, in other words. 
+
+21:28 Speaker 1
+Our classifier will find the normal vectors, and the normal vector can be to protect the inner product or projection of my data points. Okay, and I. Want to give you another occasion, so. In the previous lecture you can construct some model and function of my robust regression problem and as our performance measure. We have some probability related performance measure. So that's summarized about vegetation in the previous lecture. What was our lowest function? 
+
+22:24 Speaker 1
+As the f is something like the probability, we just want to maximize the probability. So the name of this equation performance measure where the target function is the likelihood function. 
+
+23:06 Speaker 1
+So if the L is large number, if the L increases, this means the probability also increases and that's the very good situation, right, so we want to maximize this probability related complete Name of this function is likelihood function and as the function is quite complex because the function contains the multiple multiplication term multiplied operator so we introduce one tree. So we produce the loop function because even though we apply the loop function, the solution will not be changed, right? So we change our loss function as the log of this function so usually we call this kind of the performance measure or the target function as the log likelihood function. 
+
+24:19 Speaker 1
+And here is another very interesting point this is my model can we apply the mean squared error? Looking target function for this reversion algorithm, what do you think? Which means what was the definition of the log likelihood function mean square data function so just compare the output of my function in the ground trust wave so what is the output just the s And what is the run trust label for the Xi, the Yi will be the run trust label just compare just think about difference between those two scale events. 
+
+25:14 Speaker 1
+So let's make this value positive and consider a number of different database. Can you apply this MSC function for the logist revolution algorithm? Of course we can apply. This can be applied, the same function can be applied to the linear regression algorithm, right, even though that is regression algorithm. That's nothing. Classification algorithm that you can apply this target function for the logist regression algorithm. So for the same function f, you can apply different performance measure different target functions or the objective function. 
+
+26:13 Speaker 1
+Then you will get the same result, but can you guarantee that if we apply the two different approaches, we will have the same result format? You can calculate the derivative for this function and you can define the position solution. 
+
+26:41 Speaker 1
+We can just calculate the derivative for the graduates then we will apply the interactively updated then if my loss function is quite complex which means if my loss function contains multiple local minimum Then we can have different results from the two set that is one of the most important disadvantages of using the equality of a game rule for the This kind of loose function if we just apply the numerous. Okay, to our gradient, this is our gradient. 
+
+27:30 Speaker 1
+And according to the starting point, if your side point is over here, then we apply the gradient is in blue, then we will have this as our solution because here at this point the gradient will be zero, then our government will not be updated, right? 
+
+27:49 Speaker 1
+And if my side points what is the side point the W will be randomly initialized right so that's the side points meaning of the side points so fortunately if my side points was 1 here Then if we update the w using the gradient information and we can list this point in this sense we don't know what tomorrow position right so for those two cases we cannot calculate the plus form solution so there There's no analytical method of groups that means we will update w short table using the gradient information so we can have different results from those two. 
+
+28:34 Speaker 2
+Of course. 
+
+28:35 Speaker 1
+Understand but this function objective function can be applied and that will be applied also this is your design. Select for your proposed proposal to your proposed. So one minor thing is for the likelihood function, we will solve maximization problem, right, r. Problem we should solve result and for the NSC loss we will. 
+
+29:18 Speaker 1
+고민이 많이 되셨어 Let me make care about the location so in the first lecture I use the term performance measure. And in today's lecture, I use two different terms, objective function. Your target function. So those two are same. So this is very similar usually based on the performance measure, we design the objective function or target function. 
+
+30:08 Speaker 1
+So those two functions are the objective function or the target function, which we want to minimize what we tax minus we want to solve that function and the function is highly related to the performance measure. So specifically, more correctly, our performance measure will be the classification of curacy. We designed some rule after finding the w vector for the test data points, the returns plus x minus b plus b will be calculated and according to the sign of the quantity where plus label will be determined right so the performance major will be refined based On that classification error. Those two terms are these same, but those are highly cool. If you put this one, we design the functions and put into this function, this might be it. 
+
+31:10 Speaker 1
+It's more correctly the MSC function and low likelihood function is one of the most popular objective function for the target function using the commercial analysis. Do you have any questions before? So I summarize about the last lecture. The logistration algorithm from the geometry perspective. So minor things are produced so you can apply the difference objective function for the same obesity function and as there is no analogic solution. Then you will have a kind of different view and. 
+
+32:01 Speaker 1
+So and based on the understanding related to the human products, we can think about very interesting algorithm, linear algorithm, linear methods, which is the feature discriminant analysis. And that's the same as linear discriminant analysis. So usually report this FDA or LDA. Also in our textbook, in the chapter 4.3, maybe in detailed explanation about the FDA is in that chapter, so you can refer that part. 
+
+32:56 Speaker 1
+You can give more explanation so for the logistic regression and linear regression in the chapter four, there is more legal explanation. Please read that. So the main idea is. The feature want to consider the variance information what does that mean so again basically businesses try to solve Binary classification problem with linear hyperplane. 
+
+33:40 Speaker 1
+So In the previous slides we think about the linear and logistic regression algorithm as the inner product so What we want to do is we want to find very good W vector and if I project my data points onto that W vector, I want to collect the data points belonging to the same data class into the same class cluster. All right, I want to project this data point on the same side, so that is the objective. Is it enough? To solve the dynamic classification problem, to collect the same data class on the same side. 
+
+34:38 Speaker 1
+Can you think about an corner case for this kind of the objective, just collect the same class labels on the same side. With this tract area. If I select this w vector, if I project the circle one, then this 
+
+35:06 Speaker 2
+응 
+
+35:07 Speaker 1
+Then that point will be collective phosphate. And also the x data points will be clustered so from that criteria. I just want to. The same data plus on the same side. All right, so this w two vector can be a very good solution in terms of that criteria if you have to try just collect your data points and if there's no other conditions. The W can be selected. So we need one more criteria. 
+
+35:57 Speaker 1
+We want to collect cluster cluster according to our class link so if you want to differentiate where we want to separate the cluster between different classes. So we need this second criteria do you understand so what problem so you should think about this kind of the process logistics if you have design or if you And suggest some brilliant idea to solve some problems so if you suggest if you want to suggest some machine learning algorithm then you should think about this kind of the corner case or the side effect of my idea. 
+
+36:50 Speaker 1
+So this kind of process is very, very important so the main Here on the previous slide was I want to find the projected vector and the quarter is I want to collect the dataset belonging to the same test level. If you just think about that only that criteria, then the W2 can be your solution, the data is clustered. 
+
+37:24 Speaker 1
+But this is now we want to achieve we want to separate the clusters according to the class lift so we need the second part there or the constraint that is this process to design your machine ones with You think about very good criteria or constraints and think about the limitation or the side effects for VR so the main idea of the The algorithm is he should want to use the various information. Because if we don't think about the new information that might arise some problems so the problem is what problem could arise if you only focus on bringing the data bills to each class close together? So that is the main idea of the efficient discriminant target so intuitively for the same data configuration. 
+
+38:26 Speaker 1
+We want to find w one vector right, so intuitively we can think about the w is the more better solution than the w two vector right, so we want to select w one vector how can you select the w one vector? How can we design the set of the constraint or the factory? So if the left side's data points projected on the W vector, then the first quarter will be made. Maybe it's a common loop. 
+
+39:19 Speaker 1
+So as we know about the inner product, again, I want to assume the length of the double vector is only one. When we can ignore the denominator of the length of the projected vector, so the projected vector if there is always 0.0 here, then the projected vector is just the length is just w1 transpose x1. And for this one, maybe w one transpose, x three and there is w one transpose. And something like this so we can calculate the length of each projected vector. And what I want to do is. The projected vector should be too based on positive excellence. 
+
+40:19 Speaker 1
+Now, the variance should be small. Variance, right, mean and then 표준편차, right? Calculation variance of that cluster the variance is to be small you want to check so if we can find the government activity max the variance very small for each Cluster for each class. Then this activity very good. And again, we need another second criteria, which means the cluster should be separated. All right, scattered, so first quarter should be over here. Upcoming each other so you have to apart the different posters so this second criteria can be considered as the variance of the whole data. 
+
+41:19 Speaker 1
+So the variance for each class should be small, but the variance for the core data points should be locked, you understand? So if the variance is lost, then the tree plus will be second, that is the main idea of the Fisher discriminant analysis. You have to make some clusters according to the cluster label, which means the clusters represent the data point should be collected and this idea being calculated. With the variance idea, the meaning of the variance is different. if the variance is small and the data is small, you can calculate the variance for each phosphor and that complete should be small. 
+
+42:19 Speaker 1
+The degree justice reduced increases variance then this might have some ill plus or problem so simultaneously you should consider the variance of the whole data so we will optimize two different concepts. Country will be mass and the second country will be this mass do you agree with this idea this is the vicious idea this is very interesting right so I explained about the main idea. Of the visual discriminator analysis we want to calculate the variance and that is very easy we already know about the equation to calculate the variance, calculate the mean or average of my data points and then calculate the variance, right? 
+
+43:16 Speaker 1
+And even though this has some different notation, but this is very simple scalar value so this is just a scalar we can calculate the variance for the scalar values very, very easy. So the main idea is already explained. And if you know about the equations to calculate the variance, then you can construct your performance measure or the objective function. So let me summarize it. 
+
+44:08 Speaker 1
+이런 거 있으면 그런 걸 저 같은 사람이 하는 건데 이런 거 있으면 그런 걸 저 같은 사람이 하는 건데 
+
+44:23 Speaker 2
+응 
+
+44:23 Speaker 1
+해줄 수 있어. 어쨌든 문제 설정이나 아이디어를 잘 내는 게 중요하다는 걸 강조하고 싶었던 거고, 피셔의 아이디어는 뭐였냐면 데이터들을 프로젝션을 시켜서 데이터들이 그냥 플래스와이즈로 잘 뭉쳐져 있었으면 좋죠. 그게 그냥 메인이 아이디에요. 그런데 클래스별로 잘 뭉쳐져 있고 싶어요. 그런데 이게 잘 뭉치면 되는데 잘 뭉치라고 했을 때 가장 쉬운 솔루션이 뭐예요? 모든 data point를 원점으로 보내면 되죠. 그냥 모든 데이터 포인트가 다 같은 점으로 가면 다 뭉치는 거죠. 클래스 1이든 2든 3든 우리가 그 조건을 주지 않았으니까 그냥 클래스끼리 잘 뭉쳐라 라고 했는데 이제 클래스끼리가 잘 반영이 안 되면 클래스끼리 떨어져 있어요. 
+
+45:20 Speaker 1
+그래도 그건 목적은 달성한 거잖아요. 어떤 벡터에다 프로젝션을 붙여서 모든 데이터가 그냥 같은 데 뭉쳐버리면 클래스끼리 뭉치긴 한 거예요. 그런 사이디 팩트가 생길 수가 있어서 이런 사이디 팩트를 방지할 수 있는 조건들을 계속 덜어줘요. 그래서 피셜 메인 아이디어는 클래스끼리 뭉쳤으면 좋겠다. 그런데 뭉치되 다른 클래스는 떨어져야 된다는 조건을 같이 넣어주자는 거예요. 그런데 이제 뭉친다는 거를 어떻게 그게 리피셔가 생각한 거예요. 
+
+46:19 Speaker 1
+그래서 우리가 아까 프로젝티드 벡터를 얘기를 한 거고, 어떤 벡터를 일명 Linear Model이니까. 어떤 벡터에다 projection을 시키는데 프로젝티드 된 애들이 뭉쳐 있으면 된다가 아이디어인데 뭉쳐있다를 어떻게 정의할 거냐. variance를 계산하죠. 그래서 같은 클래스에 있는 애들이 뭉쳐있다. 즉 variance가 작아야 된다. 그런데 걔네들이 한 점으로 가면 안 되니까. 다른 클래스에 있는 애들은 떨어져야 된다는 걸 또 다른 식으로 구현할 수 있겠지만, fission은 아주 간단하거든요. 저는 전체 데이터의 배경이 크면 전체 데이터는 퍼져 있으면서 같은 클래스 애들끼리 놓치려고 하다 보면 우리가 원하는 결과가 나올 겁니다. 그게 메인 아이디어고 이런 아이디어를 개진하는 방법이 훨씬 중요해요. 그런 거를 가르쳐주는 게 제가 할 수 있는 거라 생각해요. 
+
+47:09 Speaker 1
+어떤 문제가 주어졌을 때 어떤 아이디어를 세우고 그게 왜 defined 된 건지를 계속 생각하고 약점이 있으면 그래도 뭔가를 추가하고 추가한 게 원래 충돌하는지 보고 그런 이제 사고의 프로세스는 아직까지 AI가 못하고 우리가 할 수 있는 사람이 할 수 있는 거죠. 그런 걸 하는 게 우리 수업에서 그런 뭔가 TV는 아니지만, 그런 훈련이 필요한 것 그런 흐름들을 잘 최대한 제가 이번 학기 내내 전달하려고 하는 거고, 그런 게 모든 알고리즘에 So the remaining practice just just very. 
+
+47:54 Speaker 1
+That interesting part just systematically design construct the objective function and the solution is let's say take the derivative, take the gradient and check the existence of the automatic solution and if there is no automatic solution and you will Rather than this topic so the remaining part is same as the previous part so first of all we should calculate the variance. And I expect you guys are late can take the variance, but just as some review. So this is a w vector, again, the node is just one. There are zero points. So the data points will be projected. 
+
+48:58 Speaker 1
+What is the lens, the verse projected? Length will be w transpose x1 and second point w transpose x2 w transpose x3 something like this so the variance by definition the variance is just a average of each data point. With the average of the difference of the minus the difference data pointed with the average whenever By number of data points, we will take the average. So each data point is the double transpose xi and we need. To calculate the mean for the average. And what is the average just calculate this. 
+
+50:01 Speaker 1
+Very easy. We have n number of different projected vector, projected vector and we want to consider the length of that vector and length is just double transpose xi to take the average. And The interesting point over here, the W transpose is not related to the I investor so W transpose can be looked in first of the summation. So what is the meaning of this? This is just the average for the original data point. And actually this is a vector. 
+
+50:52 Speaker 1
+X is the protecting vector, x is just the d minimal network in the x is the scalar so inside of the summation x is the vector which means in the d minimal space we have x vectors and The average vector and project that average vector onto the government vector, whether it will be same, those two are same. So if I use the mu notation to represent the average vector and this will be double transpose mu and mu is the degree double vector average vector. 
+
+51:50 Speaker 1
+And now we are ready to calculate the variance variance is again plungable and Sigma w transpose xi and m hat is w transpose mu hat square by the tension. Let's just imagine the quantity transpose this one and leverage transpose can be. So operations cost xi minus U xi. Minus mu transpose w. 
+
+52:49 Speaker 1
+And again, the W, those two W's are not related to the I index, so you can move this inside of this one. The w transpose 1 over n sigma xi minus u xi minus u transpose w. And what is this the variance of the original data covariance, there is no w. So axis is the original vector and mu is the average vector of the x vector, right? And so this is the covariance. 
+
+53:48 Speaker 1
+Because this is not the scalability, because this is the e melano vector and this is the row vector and this is the covariance matrix, so this is the covariance matrix. This is the D by D covariance matrix. When there's two maximum presentation. So the variance will be scale, right? But inside of the variance, there is covariance of my original data. So w transpose sigma w if I introduce w if I sigma to represent. So this is covalent matrix again. 
+
+54:50 Speaker 1
+Divide the matrix, divide one, one by d, so this will be a skill which is the variance. So projected vector is just one division of vector one point and actually the double transposes either latch which is the scalar so you calculate the variance of the scalar values which is the scalar to calculate the scalar variance with the covariance metrics of the origin variable. So this is just the review about the. Elementary school mathematics, we calculated the variance just. And now we are really ready to solve our FDA algorithm so I will introduce two, three, two so first of all let's define our data problem we have the number of data points. Xi yi. 
+
+55:51 Speaker 1
+And Xi. In the D dimensional space II is just the class label and here. We will use one and two. Has our label. And we consider minor classification problem which means in the D training data points there will be two different set of data points going to each class so you can introduce this kind of denotation. So the protocol line represents the size of the set. All right, between those points there is a set rotation. 
+
+56:41 Speaker 1
+So I would understand the data points belonging to the class number one, the number of data points is the n one, the meaning is very supportive location. There's n two number of second class labels, definitely. N one plus n two is n just location right now we can solve the FK problem algorithm so what is the idea of the Fisher discriminant analysis? I want to reduce the inner class interclass variance. 
+
+57:40 Speaker 1
+For each class, I want to reduce the variance. So we should calculate the variance for each class one is the variance for the first class. And we need to think about variance for the second point to introduce two different signal over here covariance metrics so this is very simple, just rotation is quite complex. For data points in the first number one. Calculate the covariance. And of course you can import me of the middle one I want the vector of the class number one there. 
+
+58:42 Speaker 1
+Mu one is average vector of the class number one data points so just the notation is again. Quite complex to make robots same equation will be applied with the second class label. Sorry, there's one number of data points for data point first data point. Okay, so this is some. Problem city. 
+
+59:37 Speaker 1
+So We assume those two different class data points. That of distribution. Mu one and sigma one represent the mu leverage vector and covariance metrics for gross data class. Mu two and signal two, maybe this representing u one and this representing u two and this. Variance represents the sigma and sigma two and what do you want to do? Find the W vector and if I project whole data points on the W vector, the variance of the first class will be w sigma one w transpose sigma one w. 
+
+01:00:38 Speaker 1
+Right in the previous slide, the variance projected back. In the variance for the second class is w transpose sigma 2. And we consider a whole. Variance, overall variance. World variance is. The red one, the red one will be w transpose sigma w if we use the sigma as covariance matrix for the whole data. 
+
+01:01:23 Speaker 2
+예 
+
+01:01:25 Speaker 1
+So we can introduce some idea the idea to implement the idea we should define the three countries the variance for each plus and variance for the whole data points and now Just define some equation for the objective function so I want to maximize the overall variance so we can introduce the correction number. So the dominator, the religious post sigma W one and we want to minimize the variance for each class so that computer will be the religious, right? So w transpose, sigma one, w w transpose. 
+
+01:02:24 Speaker 1
+Plus sigma two double. And overall we want to maximize so this is our new objective function so this is not a liability function and this is not an MSA loss function MSA function. So the feature design is kind of the very interesting real objective function so the meaning is increase the variance and decrease the each variance so we call this as the we want to minimize the in Intravariance, intraclass variance maximize the intraclass variance. Anyway, we should consider the weight according to the number. 
+
+01:03:24 Speaker 1
+So this is the final objective function and should we maximize this one or minimize this maximize if we maximize this L function and this will be increased and this will be increased. Simultaneously, just two countries will be optimized. So the final optimization problem is r, the mixed here again, the input of my target function is w, we will find the very good w vector. What is this error function function? 
+
+01:04:17 Speaker 1
+So again, complex, but my boundary is just linear function, the w is not a complex polynomial function. W is just a linear function that's why we call the FDA algorithm as one of the linear methods, our boundaries just linear similar to the logistic regression algorithm. Logistic regression algorithm is the linear model in terms of rebounding the linear boundary linear hyperplane is applied to the logistic regression and FDA algorithm even though the final function is very complex, not a linear model. The season models are just linear functions. For whole linear regression, glucose regression and SPAF acid. 
+
+01:05:21 Speaker 1
+Okay. So we design the performance measure or the objective function or target function so clearly. 
+
+01:05:32 Speaker 2
+네 
+
+01:05:33 Speaker 1
+My target function is this one w transpose sigma w over. N one over n w transpose sigma one w plus n two over n w transpose sigma two w. And there is those two friction numbers are. Not quick, right, so you can introduce another rotation. Because the. N one over n is just scalar value, right, so those two scalar values can be multiplied with the covariance matrix w sigma one and sigma two and sigma one and sigma two are just dividing matrix. 
+
+01:06:34 Speaker 1
+And for each element inside of the covariance metrics, the stay is really very we can people apply so for the covariance metrics one And on what is this multiplied and for the second for various matrix another scale event is multiplied and we can combine these two for various matrix so the meaning is very simple. So we can combine those two terms on the denominator with this new covariance matrix to make our The key function more simple so this is my objective function what is the next step everything is prepared. 
+
+01:07:28 Speaker 1
+Can't define the model collected data and define my objective function and just a calculator and how can you calculate the derivative for this objective function? We already know about this, right, this is a just fraction number and this is also the scalar function, right, each term as the scalar so the l is the scalar function. And we want to calculate DL dw so that is the scalar function w is the vector. 
+
+01:08:11 Speaker 1
+Unless we know the shape of this derivative, we can calculate and actually we know the rule can apply to the derivative for the friction, what was that if the y is the fo verge y prime is F prime g minus f g prime which is kit so let's take a bit up there so just think about the american one over W square sigma 1 2 w transplus square. 
+
+01:08:58 Speaker 1
+And f prime, what is the f prime derivative for the first nominator multiplied by the denominator w transpose sigma one to w? Just write down the eliminator and take the derivative. And actually this is very simple, just two sigma w, this is similar to the sigma W squared. So this is. So even though there are so many terms, but the calculation is very simple. 
+
+01:09:55 Speaker 1
+So two sigma w w transpose sigma one, two w minus w square w transpose sigma w two sigma one two w, that's a result. Can you calculate the analytic solution closest form solution for this equation for participation DL over DW equal to zero Interestingly, there is a closest form solution for this equation. This amazing, right? So this is d by d metric. So d by your color matrix, so this is a vector and this is just same. 
+
+01:10:56 Speaker 1
+So the first term is this vector and scalar scalar d by d d by one so this is also vector so inside of this bracket the d by one metrics to calculate this is another scalar so there's the shape is actually So I want to solve this equation. 
+
+01:11:53 Speaker 1
+So actually the denominator of the fraction number will have a zero right so this term will be zero to make this equation into zero so what is the meaning of this equation sigma w? And those two terms are divided with this first term. So this is I just scared. 
+
+01:12:37 Speaker 2
+Right. 
+
+01:12:37 Speaker 1
+And there's two Arctic vector and there is same vector from you. Do you have any idea? From the media, the reports, I think all of you already know about this equation, you shouldn't know about this. What is the definition of the eigenvalue and eigenvector? And similar equation is there so for the matrix A, how can you calculate the eigenvalue or again, what's the definition of the eigenvalue? And I get better. 
+
+01:13:29 Speaker 1
+You should review about that equation eigenvalue and eigenvalue education so this is similar to this is a just scalar, right, so this is just Something like this. I'm a lady and it so I cannot explain about the Eigenvica problem, but this equation can be slowed with generalized I get that vector problem. The unknown term is just w and this is vector, so this is something like the eigenvector. 
+
+01:14:23 Speaker 1
+And this is not a variable, this is just constant, we can calculate this from our data set, this is just covariance for our key data points we can calculate. We can also calculate this term and calculate the eigenvalue, eigenvalue and eigenvector for those two. Then the eigenvector will be our solution so this is one of the closest term solutions we don't need to update the w derivative just calculate the eigenvector of these matrixes then that will be our solution. 
+
+01:15:11 Speaker 1
+So as I don't have any time so I can understand about the I don't make the problem home, but you can review about the Okay, there will be something to do with the heart related to the eigenvalue identity problem, that there will be some factor related to this problem, generalized identity problem. Calculate you can calculate the solution for this kind of the problem so this is one of the closest consolution. That's the analytic, of course, without the iterative update for the evidence, so let's be summarized in a minute. So we discussed about three different types of the linear model. 
+
+01:15:59 Speaker 1
+Linear regression, logistic regression and FDA algorithm and you should know about you should understand about the main idea for each algorithm and what we know is for the linear Regression and FDA algorithm we can derive a closer form solution and for the second and logistic regression algorithm you cannot derive the closer form solution so you will calculate the gradient vector and based on that direction you will update our w that is the gradient descent algorithm. Okay, so next week we will start discussion on the neural network target and see you next week. 
+

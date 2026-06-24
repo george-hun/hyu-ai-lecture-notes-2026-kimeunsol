@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23faeddf' stroke='%237e490f' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23d97e1a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>6</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%237e490f' text-anchor='middle'>4</text></svg>">
+<title>인공지능 강의 노트 — Graphical Models: Directed(Bayesian Network) vs Undirected(Markov Random Field)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — Graphical Models: 방향성(Bayesian Network) vs 무방향성(Markov Random Field)</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.06.04 (목) 오전 10:34 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 69분 (69분 14초)<br>
+    <strong>주제:</strong> 생성 모델로서의 그래프 모델 — joint distribution을 분해하는 두 길(방향성=conditional, 무방향성=clique potential ψ), 정규화 상수 Z, 파라미터 수 줄이기, Local vs Global 추정. <strong>+ 한 학기 마무리 ("그 플로우")</strong><br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript + 교수님이 <strong>강의 중 실시간으로 직접 그리신 태블릿 판서 3페이지</strong>. 부록으로 빼지 않고 본문의 해당 시간대 직후에 노란 박스로 인라인 삽입 (음성 트랙 ↔ 시각 트랙 동시 진행):<br>
+    &nbsp;&nbsp;&nbsp;• 📜 1페이지 완성 시점 [≈ 30:00] → §10 직후 — 확률 테이블(2⁵=32행 / 31 파라미터) + clique 분해 ψ₁₂·ψ₁₃·ψ₃₄₅ + 정규화 Z + (빨강) directed chain-rule 분해<br>
+    &nbsp;&nbsp;&nbsp;• 📜 2페이지 완성 시점 [≈ 49:20] → §13 직후 — 두 clique {1,2,3}·{3,4} 워크드 예제, ψ 테이블, 파라미터 카운팅 8+4−1=11 vs 16−1=15, Z=10, P(1,0,0,0)=3/10<br>
+    &nbsp;&nbsp;&nbsp;• 📜 3페이지 완성 시점 [≈ 58:30] → §16 직후 — "Summarise" 비교표: Directed(DAG) ↔ Undirected의 Joint PDF · Justification · MLE(LOCALLY vs GLOBALLY)<br>
+    <strong>📊 다이어그램 15종 포함</strong> — 방향성/무방향성 그래프 개요, prior knowledge→파라미터 감소, joint 분해 두 길, Binary 확률 테이블, counting=MLE, Maximal Clique, Potential function ψ와 Z, 예제 그래프, Z 조합 폭발, Local vs Global, 📜 손글씨 3페이지 재현, 시간축 매핑, 한 장 정리
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">오늘 강의의 자리 — 방향성·무방향성 그래프, 둘 다 generative</a></li>
+    <li><a href="#sec2">왜 그래프인가 — prior knowledge로 파라미터 수 줄이기</a></li>
+    <li><a href="#sec3">Joint distribution을 분해하는 두 길</a></li>
+    <li><a href="#sec4">가장 단순한 접근 — Binary 5변수의 확률 테이블</a></li>
+    <li><a href="#sec5">데이터로 테이블 채우기 — counting이 곧 MLE(=training)</a></li>
+    <li><a href="#sec6">파라미터는 31개 — sum=1 제약</a></li>
+    <li><a href="#sec7">[한국어] 왜 이 "쉬운" 케이스가 진짜 중요한가</a></li>
+    <li><a href="#sec8">Bayesian Network — joint를 conditional로 분해</a></li>
+    <li><a href="#sec9">Maximal Clique와 Potential Function ψ</a></li>
+    <li><a href="#sec10">정규화 상수 Z — ψ는 PDF가 아니다</a></li>
+    <li><a href="#sec11">[한국어] 쪼갠 함수가 PDF라는 보장은 없다</a></li>
+    <li><a href="#sec12">구체적 예제 — 두 clique로 파라미터 세기 (11 vs 15)</a></li>
+    <li><a href="#sec13">Z를 직접 계산 — Z=10, 그리고 P(1,0,0,0)=3/10</a></li>
+    <li><a href="#sec14">다시 directed vs undirected — 왜 Z가 directed엔 필요 없나</a></li>
+    <li><a href="#sec15">Z는 가장 비싼 계산 — Diffusion model이 인기인 이유</a></li>
+    <li><a href="#sec16">Local vs Global Estimation — 마지막 핵심 차이</a></li>
+    <li><a href="#sec17">[한국어] 마지막 정리, 그리고 학기를 마치며</a></li>
+    <li><a href="#summary">최종 요약 + 시각 트랙 한눈에</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 오늘 강의의 자리 — 방향성·무방향성 그래프, 둘 다 generative <span class="timestamp">00:54</span></h2>
+
+<p>오늘은 <strong>한 학기의 마지막 강의</strong>다. 지난 시간에 시작한 <strong>그래프 모델(graphical model)</strong>을 이어받아, 두 가지 갈래 — <strong>방향성 그래프(directed graph = Bayesian Network)</strong>와 <strong>무방향성 그래프(undirected graph = Markov Random Field)</strong> — 를 나란히 놓고 비교하는 것이 핵심이다. 강의는 "두 모델은 겉모습이 달라도 <em>목표가 똑같다</em>"는 선언으로 시작한다. 그 목표란 바로 <strong>joint distribution(결합 분포)을 아는 것</strong>이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:54]</span>
+  <div class="english">"Directed BN Model and non-directed MRF Model, both methods, each of them are the generative methods category. The goal is same, right? So, the goal for directed version Model and undirected version Model is the same — we just want to know about this joint distribution, right?"</div>
+  <div class="korean">"방향성 베이지안 네트워크 모델이랑 무방향성 마르코프 네트워크 모델, 둘 다 generative method 범주에 들어가요. 목표가 똑같죠? 방향성 버전 모델이든 무방향성 버전 모델이든 목표는 같아요 — 우리는 그냥 이 <strong>joint distribution</strong>을 알고 싶은 거예요, 맞죠?"</div>
+  <span class="interpret">💬 풀어쓰면: 화살표가 있느냐 없느냐는 "표현 방식"의 차이일 뿐, 두 모델이 노리는 최종 목표는 한 곳 — <code>P(x₁,…,x_D)</code>라는 결합 분포 하나다. 분류기(discriminative)가 "경계"를 원했다면, 생성 모델(generative)은 "분포 전체"를 원한다. 이 한 문장이 오늘 강의 전체를 떠받친다.</span>
+</div>
+
+<p>왜 굳이 joint distribution을 통째로 알고 싶어 할까? 생성 모델의 정의가 그렇기 때문이다. 데이터가 "어떻게 생겼는지(how the data is distributed)"를 알면 — 즉 <code>P(x)</code>를 알면 — 새 데이터를 만들어낼 수도, 빠진 값을 채울 수도, 어떤 조건부 확률이든 계산할 수도 있다. joint는 말하자면 <strong>모든 것을 답해 주는 오라클(oracle)</strong>이다. 교수님은 학기 내내 이 표현을 반복해 오셨고, 오늘도 다시 등장한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 두 그래프, 한 목표 — directed vs undirected</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrIntro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- Directed graph (left) -->
+    <text x="180" y="35" text-anchor="middle" font-weight="bold" font-size="15" fill="#3498db">방향성 (Directed / DAG)</text>
+    <text x="180" y="55" text-anchor="middle" font-size="12" fill="#7f8c8d">Bayesian Network</text>
+    <rect x="40" y="70" width="280" height="190" fill="#eaf2fb" stroke="#3498db" rx="8"/>
+    <!-- nodes -->
+    <circle cx="110" cy="110" r="16" fill="#3498db"/><text x="110" y="115" text-anchor="middle" fill="white" font-size="12">1</text>
+    <circle cx="200" cy="170" r="16" fill="#3498db"/><text x="200" y="175" text-anchor="middle" fill="white" font-size="12">2</text>
+    <circle cx="110" cy="220" r="16" fill="#3498db"/><text x="110" y="225" text-anchor="middle" fill="white" font-size="12">3</text>
+    <line x1="123" y1="120" x2="187" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrIntro)"/>
+    <line x1="110" y1="126" x2="110" y2="204" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrIntro)"/>
+    <text x="265" y="175" font-size="12" fill="#2980b9" font-style="italic">화살표 = 인과</text>
+    <!-- Undirected graph (right) -->
+    <text x="620" y="35" text-anchor="middle" font-weight="bold" font-size="15" fill="#e74c3c">무방향성 (Undirected)</text>
+    <text x="620" y="55" text-anchor="middle" font-size="12" fill="#7f8c8d">Markov Random Field</text>
+    <rect x="480" y="70" width="280" height="190" fill="#fdedec" stroke="#e74c3c" rx="8"/>
+    <circle cx="550" cy="110" r="16" fill="#e74c3c"/><text x="550" y="115" text-anchor="middle" fill="white" font-size="12">1</text>
+    <circle cx="640" cy="170" r="16" fill="#e74c3c"/><text x="640" y="175" text-anchor="middle" fill="white" font-size="12">2</text>
+    <circle cx="550" cy="220" r="16" fill="#e74c3c"/><text x="550" y="225" text-anchor="middle" fill="white" font-size="12">3</text>
+    <line x1="563" y1="120" x2="627" y2="160" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="550" y1="126" x2="550" y2="204" stroke="#2c3e50" stroke-width="2"/>
+    <text x="700" y="175" font-size="12" fill="#c0392b" font-style="italic">선 = 상관</text>
+    <!-- both arrows to joint -->
+    <line x1="320" y1="290" x2="370" y2="290" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrIntro)"/>
+    <rect x="330" y="275" width="140" height="34" fill="#16a085" rx="6"/>
+    <text x="400" y="297" text-anchor="middle" fill="white" font-weight="bold" font-size="14">P(x₁,…,x_D)</text>
+    <line x1="480" y1="290" x2="430" y2="290" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrIntro)"/>
+    <text x="400" y="265" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">같은 목표: joint distribution</text>
+  </svg>
+  <div class="figure-caption">표현 방식은 둘로 갈리지만 — 화살표(인과)냐 선(상관)이냐 — 도착점은 같은 <em>결합 분포</em> 하나다.</div>
+</div>
+
+<div class="key">
+방향성/무방향성은 "joint distribution을 어떻게 <strong>분해(decompose)</strong>해서 표현하느냐"의 차이일 뿐, 둘 다 <code>P(x)</code> 자체를 아는 것이 목표인 <strong>생성 모델</strong>이다.
+</div>
+
+<div class="key" style="background:#fdfdfa; border-left-color:#b8860b;">
+이 노트는 강의 transcript뿐 아니라 <strong>교수님이 강의 중 태블릿에 실시간으로 그리신 손글씨 판서 3페이지</strong>를 함께 정리한다. 각 페이지가 마무리되는 시점에 본문에 노란 점선 박스로 <strong>"📜 [시점] 종이 위에 남은 모습 — 손글씨 N페이지 완성본 재현"</strong>이 끼어 있다. 이 3개 박스가 강의의 <em>시각 트랙</em>이고, 그 사이의 본문이 <em>음성 트랙</em>이다. 두 트랙을 같이 따라가면 강의실에 앉아 있는 느낌에 가까워진다.
+<ul>
+  <li>📜 <strong>1페이지</strong> 완성본 → <strong>§10 직후</strong> (≈ 30:00 시점) — 확률 테이블(2⁵=32행/31파라미터) + clique 분해 ψ + 정규화 Z + 빨강 directed 분해</li>
+  <li>📜 <strong>2페이지</strong> 완성본 → <strong>§13 직후</strong> (≈ 49:20 시점) — 두 clique {1,2,3}·{3,4} 예제, ψ 테이블, 11 vs 15, Z=10, P=3/10</li>
+  <li>📜 <strong>3페이지</strong> 완성본 → <strong>§16 직후</strong> (≈ 58:30 시점) — "Summarise" 비교표(Directed↔Undirected · Joint PDF · Justification · MLE)</li>
+</ul>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. 왜 그래프인가 — prior knowledge로 파라미터 수 줄이기 <span class="timestamp">01:49</span></h2>
+
+<p>그래프 모델을 쓰는 이유는 한마디로 <strong>"내가 문제에 대해 미리 아는 것(prior knowledge / background knowledge)을 모델에 집어넣어 파라미터 수를 줄이기 위해서"</strong>다. 파라미터가 적으면 같은 데이터로도 더 강하게(more powerful) 학습할 수 있다. 교수님은 파라미터 수와 필요한 데이터 양 사이에 <strong>비례 관계</strong>가 있다는 점을 강조한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:49]</span>
+  <div class="english">"The main goal of the Bayesian network and the Markov network is — there is still some prior knowledge or background knowledge related to my problem. I want to reduce the number of parameters, because usually we are presented with some... limited data."</div>
+  <div class="korean">"베이지안 네트워크랑 마르코프 네트워크의 주된 목표는 — 내 문제에 관련된 어떤 prior knowledge, background knowledge가 있다는 거예요. 나는 파라미터 수를 줄이고 싶어요. 왜냐하면 보통 우리한테 주어지는 건 (한정된) 데이터거든요."</div>
+  <span class="interpret">💬 풀어쓰면: 그래프 구조는 "공짜 정보"다. 내가 이미 알고 있는 변수 사이 관계(누가 누구에게 영향을 주는지)를 그래프로 그려 넣으면, 모델이 추정해야 할 미지수(파라미터)가 확 줄어든다. §12·§13의 예제에서 이게 15개 → 11개로 줄어드는 걸 숫자로 보게 된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[02:29]</span>
+  <div class="english">"If we can reduce the number of parameters, then our training method will be more powerful. Because usually if your Model contains more parameters, then (you need) more data. So there is some proportional relationship between the number of parameters and the number of data."</div>
+  <div class="korean">"파라미터 수를 줄일 수 있으면 우리 학습 방법이 더 강력해져요. 보통 모델에 파라미터가 더 많으면 데이터가 더 많이 필요하거든요. 그러니까 파라미터 수랑 데이터 수 사이에는 어떤 비례 관계가 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: "파라미터 ↑ ⇒ 필요한 데이터 ↑". 데이터는 늘 부족하니, 파라미터를 줄이는 쪽이 이긴다. 그래서 prior knowledge(그래프 구조)를 넣어 파라미터를 깎는 게 핵심 전략이 된다.</span>
+</div>
+
+<p>그렇다면 prior knowledge는 어떻게 그래프로 들어갈까? 교수님은 두 종류를 구분한다. <strong>인과 관계(causal relationship)</strong>를 알면 노드 사이에 <strong>방향(화살표)</strong>을 그릴 수 있고 → 방향성 그래프(Bayesian Network). 인과는 모르지만 <strong>상관 관계(correlation)</strong>만 안다면 → 방향 없는 선으로 잇는 <strong>무방향성 그래프(Markov Random Field)</strong>가 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[02:58 ~ 03:29]</span>
+  <div class="english">"If I know some causal relationship between the input features, that means I can draw some direction between the nodes, right? ... But if I don't have any causal relationship between the features, but I know some relationship or correlation between features, that means I can do some undirected graph to explain the relationship between features."</div>
+  <div class="korean">"입력 피처들 사이에 인과 관계를 알면, 노드들 사이에 방향을 그릴 수 있어요, 맞죠? ... 근데 피처들 사이에 인과 관계는 없지만 상관 관계는 안다면, 그건 무방향성 그래프로 피처들 사이의 관계를 설명할 수 있다는 뜻이에요."</div>
+  <span class="interpret">💬 풀어쓰면: <strong>인과를 알면 화살표(directed), 상관만 알면 선(undirected)</strong>. 이 한 줄이 두 모델을 가르는 출발점이다. "비가 와서(원인) 길이 젖었다(결과)"처럼 방향이 분명하면 Bayesian network, "두 증상이 같이 나타난다"처럼 방향을 모르면 Markov network.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: prior knowledge가 그래프 종류를 정한다</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrPrior" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="300" y="20" width="200" height="46" fill="#34495e" rx="8"/>
+    <text x="400" y="42" text-anchor="middle" fill="white" font-size="13" font-weight="bold">내가 아는 prior knowledge</text>
+    <text x="400" y="58" text-anchor="middle" fill="#d5dbdb" font-size="11">는 어떤 종류인가?</text>
+    <!-- left branch: causal -->
+    <line x1="350" y1="66" x2="200" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPrior)"/>
+    <rect x="60" y="125" width="280" height="150" fill="#eaf2fb" stroke="#3498db" rx="8"/>
+    <text x="200" y="150" text-anchor="middle" font-weight="bold" font-size="14" fill="#2980b9">인과(causal)를 안다</text>
+    <text x="200" y="172" text-anchor="middle" font-size="12" fill="#2c3e50">→ 방향(화살표)을 그린다</text>
+    <circle cx="150" cy="210" r="14" fill="#3498db"/><text x="150" y="215" text-anchor="middle" fill="white" font-size="11">A</text>
+    <circle cx="250" cy="210" r="14" fill="#3498db"/><text x="250" y="215" text-anchor="middle" fill="white" font-size="11">B</text>
+    <line x1="164" y1="210" x2="236" y2="210" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPrior)"/>
+    <text x="200" y="255" text-anchor="middle" font-size="13" fill="#3498db" font-weight="bold">Bayesian Network (DAG)</text>
+    <!-- right branch: correlation -->
+    <line x1="450" y1="66" x2="600" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPrior)"/>
+    <rect x="460" y="125" width="280" height="150" fill="#fdedec" stroke="#e74c3c" rx="8"/>
+    <text x="600" y="150" text-anchor="middle" font-weight="bold" font-size="14" fill="#c0392b">상관(correlation)만 안다</text>
+    <text x="600" y="172" text-anchor="middle" font-size="12" fill="#2c3e50">→ 방향 없는 선으로 잇는다</text>
+    <circle cx="550" cy="210" r="14" fill="#e74c3c"/><text x="550" y="215" text-anchor="middle" fill="white" font-size="11">A</text>
+    <circle cx="650" cy="210" r="14" fill="#e74c3c"/><text x="650" y="215" text-anchor="middle" fill="white" font-size="11">B</text>
+    <line x1="564" y1="210" x2="636" y2="210" stroke="#2c3e50" stroke-width="2"/>
+    <text x="600" y="255" text-anchor="middle" font-size="13" fill="#e74c3c" font-weight="bold">Markov Random Field</text>
+  </svg>
+  <div class="figure-caption">같은 데이터라도 <em>내가 무엇을 아는가</em>에 따라 화살표를 쓸지 선을 쓸지가 갈린다.</div>
+</div>
+
+<table>
+  <tr><th>가진 prior knowledge</th><th>그래프 표현</th><th>모델 이름</th></tr>
+  <tr><td><strong>인과 관계 (causal)</strong></td><td>방향 있는 화살표 (directed edge)</td><td>Bayesian Network (DAG)</td></tr>
+  <tr><td><strong>상관 관계 (correlation)</strong></td><td>방향 없는 선 (undirected edge)</td><td>Markov Random Field</td></tr>
+  <tr><td><strong>아무것도 모름</strong></td><td>완전 연결 / 분해 불가</td><td>naive 확률 테이블 (§4)</td></tr>
+</table>
+
+<div class="key">
+prior knowledge가 많을수록 그래프가 "성겨지고(sparse)", 그만큼 추정할 파라미터가 줄어 같은 데이터로 더 잘 학습한다. 인과를 알면 화살표, 상관만 알면 선.
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. Joint distribution을 분해하는 두 길 <span class="timestamp">04:27</span></h2>
+
+<p>그래프 구조를 넣는다는 건 결국 <strong>거대한 joint distribution을 작은 조각들의 곱으로 쪼갠다(decompose)</strong>는 뜻이다. 그런데 쪼개는 규칙이 두 갈래에서 서로 다르다. 이 차이가 오늘 강의의 수학적 뼈대다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[04:27 ~ 04:39]</span>
+  <div class="english">"Using very basic probability characteristics, you can decompose the joint distribution into the conditionally independent conditional PDFs. ... Unfortunately, for the undirected graphical Model, you (cannot) decompose the joint distribution into (such PDFs)."</div>
+  <div class="korean">"아주 기본적인 확률 성질을 써서, 방향성 그래프에서는 joint distribution을 <strong>조건부 독립인 conditional PDF들</strong>로 분해할 수 있어요. ... 그런데 안타깝게도, 무방향성 그래프 모델에서는 joint distribution을 (그런 PDF들로) 그렇게 깔끔하게 분해하지 못해요."</div>
+  <span class="interpret">💬 풀어쓰면: 방향성 그래프는 <strong>chain rule + 조건부 독립</strong>이라는 "기본 확률 법칙"만으로 분해된다. 그래서 쪼갠 조각 하나하나가 그 자체로 진짜 확률(PDF)이다. 무방향성 그래프는 그 행운이 없다 — 그래서 §10에서 Z라는 보정 장치가 등장한다. "unfortunately"라는 단어에 두 모델의 운명이 갈린다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: 같은 joint, 다른 분해 규칙</div>
+  <svg viewBox="0 0 800 340">
+    <rect x="280" y="20" width="240" height="44" fill="#16a085" rx="8"/>
+    <text x="400" y="40" text-anchor="middle" fill="white" font-weight="bold" font-size="15">P(x₁,…,x_D)</text>
+    <text x="400" y="57" text-anchor="middle" fill="#d1f2eb" font-size="11">거대한 결합 분포 (분해 대상)</text>
+    <!-- left: directed -->
+    <line x1="340" y1="64" x2="220" y2="110" stroke="#3498db" stroke-width="2.5"/>
+    <rect x="40" y="115" width="320" height="195" fill="#eaf2fb" stroke="#3498db" rx="8"/>
+    <text x="200" y="142" text-anchor="middle" font-weight="bold" font-size="14" fill="#2980b9">방향성 = chain rule</text>
+    <text x="200" y="178" text-anchor="middle" font-size="15" fill="#2c3e50">P(x) = ∏ᵢ P(xᵢ | Pa(xᵢ))</text>
+    <rect x="70" y="200" width="260" height="44" fill="#d4efdf" stroke="#16a085" rx="6"/>
+    <text x="200" y="220" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">각 조각이 이미 진짜 PDF ✓</text>
+    <text x="200" y="236" text-anchor="middle" font-size="11" fill="#2c3e50">→ 정규화(Z) 불필요</text>
+    <text x="200" y="280" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">"locally normalized"</text>
+    <!-- right: undirected -->
+    <line x1="460" y1="64" x2="580" y2="110" stroke="#e74c3c" stroke-width="2.5"/>
+    <rect x="440" y="115" width="320" height="195" fill="#fdedec" stroke="#e74c3c" rx="8"/>
+    <text x="600" y="142" text-anchor="middle" font-weight="bold" font-size="14" fill="#c0392b">무방향성 = clique potential</text>
+    <text x="600" y="178" text-anchor="middle" font-size="14" fill="#2c3e50">P(x) = (1/Z) ∏_c ψ_c(x_c)</text>
+    <rect x="470" y="200" width="260" height="44" fill="#fdebd0" stroke="#e67e22" rx="6"/>
+    <text x="600" y="220" text-anchor="middle" font-size="12" fill="#b8860b" font-weight="bold">ψ는 양수일 뿐, PDF 아님 ✗</text>
+    <text x="600" y="236" text-anchor="middle" font-size="11" fill="#2c3e50">→ 정규화 상수 Z 필요</text>
+    <text x="600" y="280" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">"globally normalized"</text>
+  </svg>
+  <div class="figure-caption">방향성은 조각마다 <em>스스로 1로 정규화</em>되고, 무방향성은 전체를 한꺼번에 <em>Z로 정규화</em>해야 한다. 이 한 그림이 오늘의 결론을 미리 압축한다.</div>
+</div>
+
+<div class="key">
+방향성: <code>P(x) = ∏ᵢ P(xᵢ | Pa(xᵢ))</code> — 조각이 곧 PDF. 무방향성: <code>P(x) = (1/Z) ∏_c ψ_c(x_c)</code> — 조각은 양의 함수(ψ)일 뿐, Z로 보정해야 PDF가 된다. (이 두 식이 📜 3페이지 Summarise 표의 첫 줄로 그대로 적힌다.)
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 가장 단순한 접근 — Binary 5변수의 확률 테이블 <span class="timestamp">05:46</span></h2>
+
+<p>그래프 분해의 "이득"을 실감하려면, 먼저 <strong>아무 prior knowledge도 없이</strong> joint distribution을 표현하는 가장 단순(naive)한 방법을 봐야 한다. 그게 바로 <strong>확률 테이블(probability table)</strong>이다. 교수님은 가장 다루기 쉬운 설정을 고른다: <strong>이진(binary) 랜덤 변수</strong>.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[05:46]</span>
+  <div class="english">"So first of all, if the x is binary random variable, it's nice — x can take two values, zero or one. x is either 0 or 1, that means x is a discretized variable. And you don't have any prior. Then how many parameters should be estimated?"</div>
+  <div class="korean">"우선, x가 이진(binary) 랜덤 변수면 좋아요 — x는 두 값만 가져요, 0 아니면 1. x가 0 또는 1이라는 건 x가 이산(discrete) 변수라는 뜻이죠. 그리고 prior도 전혀 없다고 합시다. 그러면 추정해야 할 파라미터가 몇 개일까요?"</div>
+  <span class="interpret">💬 풀어쓰면: 가장 쉬운 무대를 깐 것 — 각 변수가 0/1만 갖는 이산 변수, 아무 사전 지식 없음. 이 상태에서 "파라미터가 몇 개냐?"를 세어 보면, 곧 파라미터 폭발(explosion)을 눈으로 보게 된다.</span>
+</div>
+
+<p>변수는 5개라고 하자. <code>x = (x₁, x₂, x₃, x₄, x₅)</code>, 각 <code>xᵢ ∈ {0,1}</code>. 그러면 가능한 조합은 <code>2⁵ = 32</code>가지. 이 32가지 각각에 확률을 하나씩 적으면, 그게 바로 joint distribution을 통째로 표현한 <strong>확률 테이블</strong>이다. 마지막 열(P(x))이 우리가 알고 싶은 값이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[08:01]</span>
+  <div class="english">"With these rows we can construct the probability table, and this is the probability mass function. So the goal of the generative method for this case is to construct this probability table. And what are the parameters? This is my function — so this is the joint distribution itself, right?"</div>
+  <div class="korean">"이 행(row)들로 확률 테이블을 만들 수 있고, 이게 바로 probability mass function이에요. 그러니까 이 경우 generative method의 목표는 이 확률 테이블을 완성하는 거예요. 그럼 파라미터가 뭐냐? 이게 내 함수고 — 이게 곧 joint distribution 자체죠, 맞죠?"</div>
+  <span class="interpret">💬 풀어쓰면: <strong>"확률 테이블 = joint distribution 그 자체"</strong>. 이산 변수에서 joint를 안다는 건 결국 이 32행짜리 표의 마지막 열을 다 채운다는 뜻이다. 그래서 "파라미터 = 표의 각 칸 확률"이 된다. → 📜 1페이지 상단에 교수님이 이 표(x₁…x₅ | P(x))를 직접 그리고 계신다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: Binary 5변수 → 2⁵=32행 확률 테이블 = joint distribution</div>
+  <svg viewBox="0 0 800 360">
+    <text x="400" y="28" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">x = (x₁, x₂, x₃, x₄, x₅),  각 xᵢ ∈ {0,1}</text>
+    <!-- table -->
+    <g font-size="13" fill="#2c3e50">
+      <!-- header -->
+      <rect x="120" y="50" width="60" height="32" fill="#34495e"/><text x="150" y="71" text-anchor="middle" fill="white">x₁</text>
+      <rect x="180" y="50" width="60" height="32" fill="#34495e"/><text x="210" y="71" text-anchor="middle" fill="white">x₂</text>
+      <rect x="240" y="50" width="60" height="32" fill="#34495e"/><text x="270" y="71" text-anchor="middle" fill="white">x₃</text>
+      <rect x="300" y="50" width="60" height="32" fill="#34495e"/><text x="330" y="71" text-anchor="middle" fill="white">x₄</text>
+      <rect x="360" y="50" width="60" height="32" fill="#34495e"/><text x="390" y="71" text-anchor="middle" fill="white">x₅</text>
+      <rect x="420" y="50" width="120" height="32" fill="#16a085"/><text x="480" y="71" text-anchor="middle" fill="white" font-weight="bold">P(x)</text>
+      <!-- rows -->
+      <g>
+        <rect x="120" y="82" width="300" height="28" fill="white" stroke="#bdc3c7"/><rect x="420" y="82" width="120" height="28" fill="#eafaf1" stroke="#bdc3c7"/>
+        <text x="150" y="101" text-anchor="middle">0</text><text x="210" y="101" text-anchor="middle">0</text><text x="270" y="101" text-anchor="middle">0</text><text x="330" y="101" text-anchor="middle">0</text><text x="390" y="101" text-anchor="middle">0</text><text x="480" y="101" text-anchor="middle">30/1000</text>
+        <rect x="120" y="110" width="300" height="28" fill="white" stroke="#bdc3c7"/><rect x="420" y="110" width="120" height="28" fill="#eafaf1" stroke="#bdc3c7"/>
+        <text x="150" y="129" text-anchor="middle">0</text><text x="210" y="129" text-anchor="middle">0</text><text x="270" y="129" text-anchor="middle">0</text><text x="330" y="129" text-anchor="middle">0</text><text x="390" y="129" text-anchor="middle">1</text><text x="480" y="129" text-anchor="middle">1/1000</text>
+        <rect x="120" y="138" width="300" height="28" fill="white" stroke="#bdc3c7"/><rect x="420" y="138" width="120" height="28" fill="#eafaf1" stroke="#bdc3c7"/>
+        <text x="150" y="157" text-anchor="middle">0</text><text x="210" y="157" text-anchor="middle">0</text><text x="270" y="157" text-anchor="middle">0</text><text x="330" y="157" text-anchor="middle">1</text><text x="390" y="157" text-anchor="middle">0</text><text x="480" y="157" text-anchor="middle" fill="#7f8c8d">?</text>
+        <rect x="120" y="166" width="300" height="28" fill="white" stroke="#bdc3c7"/><rect x="420" y="166" width="120" height="28" fill="#eafaf1" stroke="#bdc3c7"/>
+        <text x="150" y="185" text-anchor="middle">0</text><text x="210" y="185" text-anchor="middle">0</text><text x="270" y="185" text-anchor="middle">0</text><text x="330" y="185" text-anchor="middle">1</text><text x="390" y="185" text-anchor="middle">1</text><text x="480" y="185" text-anchor="middle" fill="#7f8c8d">?</text>
+        <text x="270" y="214" text-anchor="middle" font-size="16">⋮</text><text x="480" y="214" text-anchor="middle" font-size="16" fill="#7f8c8d">⋮</text>
+        <rect x="120" y="224" width="300" height="28" fill="white" stroke="#bdc3c7"/><rect x="420" y="224" width="120" height="28" fill="#eafaf1" stroke="#bdc3c7"/>
+        <text x="150" y="243" text-anchor="middle">1</text><text x="210" y="243" text-anchor="middle">1</text><text x="270" y="243" text-anchor="middle">1</text><text x="330" y="243" text-anchor="middle">1</text><text x="390" y="243" text-anchor="middle">1</text><text x="480" y="243" text-anchor="middle" fill="#7f8c8d">?</text>
+      </g>
+    </g>
+    <!-- brace 32 -->
+    <path d="M 105 82 Q 95 82 95 92 L 95 160 Q 95 170 85 170 Q 95 170 95 180 L 95 242 Q 95 252 105 252" stroke="#e67e22" stroke-width="2" fill="none"/>
+    <text x="60" y="172" text-anchor="middle" font-size="18" fill="#e67e22" font-weight="bold">2⁵</text>
+    <text x="60" y="195" text-anchor="middle" font-size="14" fill="#e67e22">=32행</text>
+    <text x="660" y="170" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">이 마지막 열 전체가</text>
+    <text x="660" y="190" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">곧 joint distribution</text>
+    <text x="660" y="215" text-anchor="middle" font-size="12" fill="#7f8c8d">= 우리가 추정할 대상</text>
+  </svg>
+  <div class="figure-caption">이산 변수에선 <em>joint distribution = 확률 테이블의 마지막 열</em>. 변수 5개·이진이면 32개의 칸을 채워야 한다.</div>
+</div>
+
+<div class="example">
+입력 피처 5개가 모두 0/1이라면 가능한 행은 <code>(0,0,0,0,0), (0,0,0,0,1), …, (1,1,1,1,1)</code> 총 <code>2⁵=32</code>개. 각 행에 붙는 확률값 하나하나가 우리가 데이터로 알아내야 할 "파라미터"다.
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. 데이터로 테이블 채우기 — counting이 곧 MLE(=training) <span class="timestamp">09:23</span></h2>
+
+<p>그럼 이 32개의 확률값을 어떻게 알아낼까? 답은 놀랄 만큼 단순하다. <strong>데이터를 센다(just count)</strong>. 데이터가 1,000개 있다고 하자. 각 행(조합)에 해당하는 데이터가 몇 개인지 세고, 전체 1,000으로 나눈다. 그게 그 칸의 확률이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[11:03]</span>
+  <div class="english">"Just count the data points corresponding to each place, right? So among the 1,000 data points, if I have 30 data points of 'zero zero zero zero zero', then the probability will be thirty over one thousand. So just count the data points for each case, and divide by the count of the full data points."</div>
+  <div class="korean">"그냥 각 자리에 해당하는 데이터 포인트를 세면 돼요, 맞죠? 1,000개 데이터 중에 '0 0 0 0 0'인 게 30개 있으면, 그 확률은 30/1000이에요. 그러니까 각 경우에 해당하는 데이터를 세고, 전체 데이터 개수로 나누면 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 확률 = (그 조합의 개수)/(전체 개수). 1,000개 중 (0,0,0,0,0)이 30개면 30/1000. → 📜 1페이지에 교수님이 이 행 옆에 "30/1000"이라 적고 "(0,0,0,0,0)×30"이라고 메모해 두셨다. 종이 위에서 지금 이 칸이 채워지는 중이다.</span>
+</div>
+
+<p>여기서 교수님이 못 박는 핵심: 이 "세고 나누는" 과정이 바로 <strong>parameter estimation</strong>이고, 그게 곧 <strong>training(학습)</strong>이다. 지난 시간에 배운 <strong>MLE(Maximum Likelihood Estimation)</strong> — 이항/다항 분포에서 "개수를 세서 전체로 나누면 optimal parameter가 나온다"던 그 결과 — 가 여기 그대로 적용된 것이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[11:55]</span>
+  <div class="english">"This is the parameter estimation process, which means this is the training process."</div>
+  <div class="korean">"이게 바로 parameter estimation 과정이고, 이게 곧 training 과정이라는 뜻이에요."</div>
+  <span class="interpret">💬 풀어쓰면: "센다"는 사소한 행위가 실은 머신러닝의 "학습"이다. 거창한 경사하강법이 아니라, 다항 분포의 MLE는 닫힌 형태(closed-form)로 "세서 나누기"가 정답이 된다. 학기 내내 강조한 <strong>그 플로우 — 데이터 → 목표 → 모델 → 파라미터 추정</strong> — 가 여기서도 똑같이 돈다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: counting = MLE = training (다항 분포)</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arrCount" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="70" width="180" height="110" fill="#eaf2fb" stroke="#3498db" rx="8"/>
+    <text x="120" y="95" text-anchor="middle" font-weight="bold" font-size="13" fill="#2980b9">① 데이터 1,000개</text>
+    <text x="120" y="120" text-anchor="middle" font-size="12" fill="#2c3e50">(0,0,0,0,0) → 30개</text>
+    <text x="120" y="140" text-anchor="middle" font-size="12" fill="#2c3e50">(0,0,0,0,1) → 1개</text>
+    <text x="120" y="160" text-anchor="middle" font-size="12" fill="#7f8c8d">… 각 조합 개수 세기</text>
+    <line x1="215" y1="125" x2="265" y2="125" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCount)"/>
+    <text x="240" y="115" text-anchor="middle" font-size="11" fill="#2c3e50">÷ 1000</text>
+    <rect x="275" y="70" width="180" height="110" fill="#fdebd0" stroke="#e67e22" rx="8"/>
+    <text x="365" y="95" text-anchor="middle" font-weight="bold" font-size="13" fill="#b8860b">② 확률값</text>
+    <text x="365" y="125" text-anchor="middle" font-size="14" fill="#2c3e50">P(0,0,0,0,0)=30/1000</text>
+    <text x="365" y="150" text-anchor="middle" font-size="14" fill="#2c3e50">P(0,0,0,0,1)=1/1000</text>
+    <line x1="460" y1="125" x2="510" y2="125" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCount)"/>
+    <rect x="520" y="70" width="250" height="110" fill="#d4efdf" stroke="#16a085" rx="8"/>
+    <text x="645" y="98" text-anchor="middle" font-weight="bold" font-size="13" fill="#16a085">③ 이것이 곧</text>
+    <text x="645" y="125" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">MLE = training</text>
+    <text x="645" y="150" text-anchor="middle" font-size="12" fill="#2c3e50">다항 분포의 optimal θ̂ = k/N</text>
+    <text x="400" y="215" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">"세서 전체로 나누기"가 곧 최우도 추정의 닫힌 해(closed-form)</text>
+  </svg>
+  <div class="figure-caption">화려한 최적화 없이, 다항 분포에서는 <em>개수를 세는 것</em>이 그대로 최우도 추정이고 학습이다.</div>
+</div>
+
+<table>
+  <tr><th>단계</th><th>하는 일</th><th>학기 플로우에서의 이름</th></tr>
+  <tr><td>① 데이터 모으기</td><td>1,000개의 5차원 이진 관측</td><td>data set</td></tr>
+  <tr><td>② 목표 세우기</td><td>joint distribution을 알고 싶다</td><td>goal (분포 추정)</td></tr>
+  <tr><td>③ 모델·파라미터</td><td>확률 테이블의 32개 칸</td><td>model parameters</td></tr>
+  <tr><td>④ 추정</td><td>각 조합 개수 ÷ 전체</td><td>MLE = training</td></tr>
+</table>
+
+<div class="key">
+"각 경우의 데이터 수 ÷ 전체 데이터 수" — 이 단순한 세기(counting)가 다항 분포의 MLE이자 학습이다. 거창한 알고리즘이 아니라, 학기 내내 본 <strong>그 플로우</strong>가 또 한 번 돈 것뿐이다.
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. 파라미터는 31개 — sum=1 제약 <span class="timestamp">12:05</span></h2>
+
+<p>그럼 이 모델의 파라미터는 정확히 몇 개일까? 표에 32개의 칸이 있으니 32개라고 답하기 쉽다. 하지만 확률에는 <strong>모두 더하면 1</strong>이라는 제약이 있다. 31개를 정하면 마지막 1개는 자동으로 결정된다. 그래서 <strong>자유 파라미터는 31개</strong>다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[12:05]</span>
+  <div class="english">"Then how many parameters do we have? Maybe you can say 32 parameters. But we know that all elements should sum to one, right? So we can reduce one parameter. So strictly, you can say that we have 31 parameters."</div>
+  <div class="korean">"그럼 파라미터가 몇 개일까요? 32개라고 할 수도 있어요. 근데 모든 원소를 더하면 1이 돼야 하잖아요, 맞죠? 그러니까 1개를 줄일 수 있어요. 그래서 엄밀히 말하면 31개의 파라미터가 있는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 확률의 합=1 제약이 자유도 하나를 묶어 버린다. 32칸이지만 마지막 칸은 "1 − 나머지 합"으로 결정되므로 실제로 정할 건 31개. → 📜 1페이지에 "31 parameters"라고 또렷이 적혀 있다. 이 31이라는 숫자가 §12에서 "더 줄일 수 있다(11개로)"는 이야기의 출발점이 된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 32칸이지만 자유 파라미터는 31개</div>
+  <svg viewBox="0 0 800 200">
+    <rect x="60" y="60" width="200" height="80" fill="#eaf2fb" stroke="#3498db" rx="8"/>
+    <text x="160" y="95" text-anchor="middle" font-size="22" fill="#2c3e50" font-weight="bold">2⁵ = 32</text>
+    <text x="160" y="120" text-anchor="middle" font-size="12" fill="#7f8c8d">표의 칸(=경우) 수</text>
+    <text x="300" y="105" text-anchor="middle" font-size="22" fill="#e74c3c">−1</text>
+    <rect x="350" y="40" width="220" height="120" fill="#fdebd0" stroke="#e67e22" rx="8"/>
+    <text x="460" y="75" text-anchor="middle" font-size="13" fill="#b8860b" font-weight="bold">제약: Σ P(x) = 1</text>
+    <text x="460" y="100" text-anchor="middle" font-size="12" fill="#2c3e50">31개를 정하면</text>
+    <text x="460" y="120" text-anchor="middle" font-size="12" fill="#2c3e50">마지막 1개는 자동 결정</text>
+    <text x="460" y="142" text-anchor="middle" font-size="12" fill="#7f8c8d">(자유도 하나가 묶임)</text>
+    <text x="610" y="105" text-anchor="middle" font-size="22" fill="#2c3e50">=</text>
+    <rect x="650" y="60" width="110" height="80" fill="#d4efdf" stroke="#16a085" rx="8"/>
+    <text x="705" y="95" text-anchor="middle" font-size="24" fill="#16a085" font-weight="bold">31</text>
+    <text x="705" y="120" text-anchor="middle" font-size="12" fill="#2c3e50">free params</text>
+  </svg>
+  <div class="figure-caption">확률의 합=1 제약 때문에 칸 수보다 자유 파라미터가 항상 하나 적다. (2ᴰ칸 → 2ᴰ−1개)</div>
+</div>
+
+<div class="warning">
+변수가 5개라 31개로 끝나 보이지만, 변수 D개·이진이면 파라미터는 <code>2ᴰ − 1</code>로 <strong>지수적으로 폭발</strong>한다. D=30이면 약 10억 개. 이 폭발을 막으려고 §8부터 그래프 구조(prior knowledge)를 들여오는 것이다.
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. [한국어] 왜 이 "쉬운" 케이스가 진짜 중요한가 <span class="timestamp">14:24</span></h2>
+
+<p>여기서 교수님이 영어 설명을 멈추고 한국어로 길게 전환한다. 이산 변수의 확률 테이블은 "너무 쉬워서" 많은 수업이 그냥 넘어가지만, <strong>실무에서 만나는 데이터는 오히려 이런 이산형인 경우가 훨씬 많다</strong>는 현실적 조언이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[14:24]</span>
+  <div class="korean">"이게 너무 쉬워서 오히려 설명 안 하는 수업들도 많고 그냥 넘어갈 수도 있는데, 오히려 만약에 여러분들이 회사를 가면 가진 데이터들이 이런 <strong>이산형 확률</strong>인 경우가 훨씬 많고… 저희도 지금 학생들이랑 어떤 메디컬 프로젝트를 하고 있는데, 일반적으로 학생들이 가장 익숙한 이미지 데이터나 텍스트 데이터는 그냥 항상 <strong>컨티뉴어스(continuous)한 변수</strong>여서 그냥 μ 쓰고 σ 쓰고… 이게 너무 루틴화 되어 있지만, 생각보다 여러분들이 실제 세계에서 만나는 데이터는 그렇게 이미지나 텍스트 같지 않은 경우가 훨씬 많아요."</div>
+  <span class="interpret">💬 풀어쓰면: 학교에서 다루는 이미지·텍스트는 늘 연속형이라 가우시안(μ, σ)에 익숙해지지만, 회사·의료 현장의 데이터는 "0/1, 범주형, 이상한 변수"인 경우가 많다. 그때 이산 joint(=확률 테이블) 다루는 법을 모르면 막힌다. "쉬워 보여서 넘긴" 게 발목을 잡는다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[15:37]</span>
+  <div class="korean">"백그라운드 지식 없이 그냥 막 갖다 쓰게 되면 틀리는 게 많죠. 그래서 제대로 알고 있어야 돼요. 내 데이터가 어떤 변수인지를 잘 알아야 되는데, 만약에 내가 가진 데이터가 어떤 이상한 변수인데 '그러면 뭘 써야 되지' 하고 당황하는 경우가 많아요. 아니면 어떤 이해 없이 그냥 대충 숫자로 바꿔서 노멀라이즈 해버리고 바로 쓰는 경우가 많은데…"</div>
+  <span class="interpret">💬 풀어쓰면: "내 데이터의 정체(이산이냐 연속이냐, 어떤 분포냐)를 먼저 알라." 이해 없이 무작정 숫자로 바꿔 정규화해 버리면 틀린다. 데이터를 아는 것이 모델 고르기의 출발점 — 학기 내내 강조된 태도다.</span>
+</div>
+
+<p>이어서 교수님은 이 강의의 설정을 한국어로 다시 정리한다: 5차원 이진 데이터를 아주 많이(예: 1,000개) 모은다 → 첫 수업의 "서울 집값 예측"에서 피처별 테이블을 채웠던 것처럼 데이터셋을 만든다 → 이게 내 데이터셋이 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[16:38]</span>
+  <div class="korean">"근데 이거는 generative method니까 일단 <strong>레이블이 없어도 되는</strong> 과정이고, 어떤 피처들 사이의 관계를 알고 싶은 게 내 목표예요. … 이걸 가지고 generative method가 궁극적으로 하려는 건 뭐냐면, 이 5개 피처들 사이의 관계를 표현하는 <strong>결합 분포(joint)</strong>를 알고 싶은 거예요. 그동안 가우시안을 많이 얘기해서 가우시안의 결합 분포를 어떻게 학습하냐 하면 '시그마(Σ)만 알면 된다'고 했지만, 이산 변수일 때 결합 분포는… 사실 모르는 경우가 많아요. 대학원생들한테 물어봐도 모르는 경우가 많고. 이산 변수의 결합 분포는 그냥 이 <strong>확률 테이블</strong>이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 두 가지 못박기 — ① generative는 레이블 없이 "피처들 사이 관계(joint)"를 배운다(비지도적). ② 연속이면 joint가 가우시안(Σ로 요약)이지만, <strong>이산이면 joint = 확률 테이블</strong> 그 자체다. 후자를 의외로 다들 헷갈린다.</span>
+</div>
+
+<table>
+  <tr><th>데이터 종류</th><th>joint distribution의 모습</th><th>파라미터</th></tr>
+  <tr><td><strong>연속(continuous)</strong> — 이미지·텍스트</td><td>가우시안 𝒩(μ, Σ) 등</td><td>μ, Σ (공분산 행렬)</td></tr>
+  <tr><td><strong>이산(discrete)</strong> — 범주·이진</td><td>확률 테이블 (probability table)</td><td>각 조합의 확률값 (2ᴰ−1개)</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[18:44 ~ 19:54]</span>
+  <div class="korean">"결합 분포의 파라미터는 그냥 각각의 경우에 해당하는 확률이에요. 각 경우의 확률을 데이터로부터 알아내는 게 목표고, 이 테이블을 완성할 수 있으면 나는 모든 걸 다 할 수 있어요. <strong>조인트를 알면 모든 걸 다 할 수 있으니까, 조인트가 오라클</strong>이에요. … 지난 시간에 이항/다항(binomial/multinomial)의 MLE를 쓰면 각 경우의 데이터를 세서 전체로 나누는 방식으로 optimal 파라미터를 얻는다고 했죠. 그래서 이 결합 분포표를 완성할 수 있어요. 여러분이 마주하는 모든 알고리즘은 이 <strong>플로우</strong>로 다 설명할 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의의 정서적 중심. "joint = 오라클"(joint만 알면 조건부·주변·생성 뭐든 답이 나온다) + "모든 ML은 같은 플로우(데이터→목표→모델 파라미터→MLE 추정)로 설명된다". 비모수(non-parametric) 베이지안만 예외고, 99% 모수 모델은 이 틀로 통한다. 학기를 관통한 메시지가 여기 응축돼 있다.</span>
+</div>
+
+<div class="key">
+generative method는 레이블 없이 <strong>피처들 사이의 관계 = joint</strong>를 배운다. 이산이면 그 joint는 확률 테이블이고, 파라미터는 "각 경우의 확률". joint를 알면 무엇이든 답할 수 있어 <strong>joint가 오라클</strong>이다.
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Bayesian Network — joint를 conditional로 분해 <span class="timestamp">20:51</span></h2>
+
+<p>지금까지(naive 확률 테이블)는 prior knowledge가 전혀 없는 경우였다. 이제 <strong>prior nodes(그래프 구조)</strong>를 들여온다. 먼저 <strong>방향성 그래프 = Bayesian Network</strong>다. 동기는 명확하다: 거대한 joint를 작은 <strong>conditional</strong> 조각들로 쪼개는 것.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[21:11 ~ 21:51]</span>
+  <div class="english">"This probability table requires many parameters, right? So this is the naive solution to estimate the joint distribution for my five-dimensional discretized variable. So this is the naive (approach), and in the next slide we will use these prior nodes. So let's think about the Bayesian network case. The Bayesian network case — the motivation was, we want to decompose the joint distribution into small modules, or conditionals."</div>
+  <div class="korean">"이 확률 테이블은 파라미터가 많이 필요해요, 맞죠? 그러니까 이건 5차원 이산 변수의 joint를 추정하는 naive한 해법이에요. 이게 naive한 거고, 다음 슬라이드에서는 이 prior node들을 쓸 거예요. 자, Bayesian network 경우를 생각해 봅시다. Bayesian network의 동기는 — joint distribution을 <strong>작은 모듈들, 즉 conditional들</strong>로 분해하고 싶다는 거였어요."</div>
+  <span class="interpret">💬 풀어쓰면: "naive(테이블) → 구조 넣기(그래프)"로 화면이 넘어가는 전환점. Bayesian network의 한 줄 동기 = <strong>joint를 conditional들의 곱으로 쪼개자</strong>. 화살표(부모→자식)를 따라 <code>P(자식 | 부모)</code>를 곱하면 joint가 복원된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Bayesian Network — chain rule로 joint를 conditional 곱으로</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrBN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- DAG -->
+    <circle cx="120" cy="70" r="18" fill="#3498db"/><text x="120" y="75" text-anchor="middle" fill="white" font-size="13">1</text>
+    <circle cx="70" cy="160" r="18" fill="#3498db"/><text x="70" y="165" text-anchor="middle" fill="white" font-size="13">2</text>
+    <circle cx="170" cy="160" r="18" fill="#3498db"/><text x="170" y="165" text-anchor="middle" fill="white" font-size="13">3</text>
+    <circle cx="120" cy="250" r="18" fill="#3498db"/><text x="120" y="255" text-anchor="middle" fill="white" font-size="13">4</text>
+    <circle cx="220" cy="250" r="18" fill="#3498db"/><text x="220" y="255" text-anchor="middle" fill="white" font-size="13">5</text>
+    <line x1="108" y1="84" x2="82" y2="146" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBN)"/>
+    <line x1="132" y1="84" x2="158" y2="146" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBN)"/>
+    <line x1="162" y1="176" x2="130" y2="234" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBN)"/>
+    <line x1="178" y1="176" x2="212" y2="234" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBN)"/>
+    <text x="145" y="290" text-anchor="middle" font-size="11" fill="#7f8c8d">화살표 = 부모(parent)→자식</text>
+    <!-- factorization -->
+    <line x1="260" y1="160" x2="310" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBN)"/>
+    <rect x="330" y="100" width="440" height="120" fill="#eafaf1" stroke="#16a085" rx="8"/>
+    <text x="550" y="130" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">P(x) = ∏ᵢ P(xᵢ | Pa(xᵢ))</text>
+    <text x="550" y="165" text-anchor="middle" font-size="13" fill="#2c3e50">= P(x₁)·P(x₂|x₁)·P(x₃|x₁)·</text>
+    <text x="550" y="190" text-anchor="middle" font-size="13" fill="#2c3e50">P(x₄|x₃)·P(x₅|x₃)</text>
+    <text x="550" y="210" text-anchor="middle" font-size="11" fill="#7f8c8d">각 조각이 그 자체로 PDF</text>
+  </svg>
+  <div class="figure-caption">각 노드를 "자기 부모로 조건화한 확률"로 쓰고 모두 곱하면 joint가 복원된다. → 📜 1페이지의 <em>빨간 글씨</em>가 정확히 이 식이다.</div>
+</div>
+
+<div class="formula-block">
+  P(x₁, x₂, x₃, x₄, x₅) = P(x₁) · P(x₂|x₁) · P(x₃|x₁) · P(x₄|x₃) · P(x₅|x₃)
+</div>
+
+<div class="key">
+Bayesian Network의 분해는 <strong>chain rule + 조건부 독립</strong>이라는 기본 확률 법칙에서 곧장 나온다. 그래서 각 <code>P(xᵢ|Pa(xᵢ))</code>는 이미 정규화된 진짜 PDF다 — 나중에 Z 같은 보정이 필요 없다.
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. Maximal Clique와 Potential Function ψ <span class="timestamp">22:19</span></h2>
+
+<p>이제 반대편 — <strong>무방향성 그래프(Markov Random Field)</strong>의 분해다. 화살표가 없으니 "부모→자식"으로 쪼갤 수 없다. 대신 그래프를 <strong>maximal clique(최대 완전부분그래프)</strong>로 나누고, 각 clique에 <strong>potential function ψ(psi)</strong>를 하나씩 배정한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[22:41]</span>
+  <div class="english">"With the three cliques, you can reconstruct the original (distribution). And the definition of the clique was the complete subgraph — you know the meaning of 'complete', right? All nodes should be connected. Those three subgraphs are all cliques, complete graphs. ... and this will be the smallest number for each subgraph."</div>
+  <div class="korean">"세 개의 clique로 원래 (분포)를 복원할 수 있어요. clique의 정의는 <strong>complete subgraph</strong>였죠 — 'complete'의 의미 알죠? 모든 노드가 서로 연결돼 있어야 해요. 이 세 부분그래프가 모두 clique, 즉 완전 그래프예요. … 그리고 이게 각 부분그래프에 대해 가장 작은 수가 되는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: <strong>clique = 내부의 모든 노드가 서로 다 연결된 덩어리</strong>. maximal clique는 "더는 노드를 추가할 수 없는 가장 큰 덩어리"다. → 📜 1페이지에서 5노드 그래프(1-2, 1-3, 3-4-5 삼각형)를 화살표로 끌어 {1,2}, {1,3}, {3,4,5} 세 clique로 쪼개는 그림을 그리고 계신다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[23:28 ~ 24:17]</span>
+  <div class="english">"For each clique we will assign a positive function, and the name of the positive function is potential function. Usually we use the psi (ψ). So three different positive functions will be assigned. I use the subscript as the name of the ψ function. ... And I think you can guess the reason why we should define the positive function, right? Because we just want to decompose the joint probability density function — so this should be similar to a PDF and should represent the probability. That's why we assign the positive function. So those three ψ functions are non-negative functions."</div>
+  <div class="korean">"각 clique마다 양의 함수(positive function)를 배정할 건데, 그 양의 함수의 이름이 <strong>potential function</strong>이에요. 보통 ψ(psi)를 써요. 세 개의 서로 다른 양의 함수가 배정되죠. ψ의 이름은 아래첨자로 붙여요. … 왜 양의 함수를 정의해야 하는지 짐작되죠? 우리가 결합 PDF를 분해하고 싶은 거니까, 이건 PDF랑 비슷해야 하고 확률을 나타내야 하거든요. 그래서 양의 함수를 배정하는 거예요. 그래서 이 세 ψ 함수는 <strong>non-negative(음이 아닌) 함수</strong>예요."</div>
+  <span class="interpret">💬 풀어쓰면: clique마다 ψ를 하나씩 — <code>ψ₁₂(x₁,x₂)</code>, <code>ψ₁₃(x₁,x₃)</code>, <code>ψ₃₄₅(x₃,x₄,x₅)</code>. ψ가 "양수"여야 하는 이유: 결국 확률(≥0)을 닮아야 하니까. 단, <strong>"양수"일 뿐 "정규화된 PDF"는 아니다</strong> — 이 미묘한 차이가 §10에서 Z를 부른다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: 무방향 그래프 → maximal clique 분해 → 각 clique에 ψ</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrClique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- original undirected graph -->
+    <circle cx="90" cy="60" r="15" fill="#e74c3c"/><text x="90" y="65" text-anchor="middle" fill="white" font-size="11">1</text>
+    <circle cx="40" cy="140" r="15" fill="#e74c3c"/><text x="40" y="145" text-anchor="middle" fill="white" font-size="11">2</text>
+    <circle cx="140" cy="140" r="15" fill="#e74c3c"/><text x="140" y="145" text-anchor="middle" fill="white" font-size="11">3</text>
+    <circle cx="90" cy="220" r="15" fill="#e74c3c"/><text x="90" y="225" text-anchor="middle" fill="white" font-size="11">4</text>
+    <circle cx="180" cy="220" r="15" fill="#e74c3c"/><text x="180" y="225" text-anchor="middle" fill="white" font-size="11">5</text>
+    <line x1="80" y1="73" x2="50" y2="127" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="100" y1="73" x2="130" y2="127" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="133" y1="153" x2="97" y2="207" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="150" y1="152" x2="172" y2="207" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="103" y1="218" x2="167" y2="222" stroke="#2c3e50" stroke-width="2"/>
+    <text x="110" y="265" text-anchor="middle" font-size="11" fill="#7f8c8d">무방향 그래프 (선=상관)</text>
+    <line x1="210" y1="140" x2="255" y2="140" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrClique)"/>
+    <!-- cliques -->
+    <rect x="275" y="40" width="120" height="100" fill="#fdedec" stroke="#e74c3c" rx="8" stroke-dasharray="4,3"/>
+    <circle cx="305" cy="80" r="13" fill="#e74c3c"/><text x="305" y="85" text-anchor="middle" fill="white" font-size="10">1</text>
+    <circle cx="365" cy="80" r="13" fill="#e74c3c"/><text x="365" y="85" text-anchor="middle" fill="white" font-size="10">2</text>
+    <line x1="318" y1="80" x2="352" y2="80" stroke="#2c3e50" stroke-width="2"/>
+    <text x="335" y="125" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">ψ₁₂(x₁,x₂)</text>
+    <rect x="410" y="40" width="120" height="100" fill="#fdedec" stroke="#e74c3c" rx="8" stroke-dasharray="4,3"/>
+    <circle cx="440" cy="80" r="13" fill="#e74c3c"/><text x="440" y="85" text-anchor="middle" fill="white" font-size="10">1</text>
+    <circle cx="500" cy="80" r="13" fill="#e74c3c"/><text x="500" y="85" text-anchor="middle" fill="white" font-size="10">3</text>
+    <line x1="453" y1="80" x2="487" y2="80" stroke="#2c3e50" stroke-width="2"/>
+    <text x="470" y="125" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">ψ₁₃(x₁,x₃)</text>
+    <rect x="545" y="40" width="220" height="160" fill="#fdedec" stroke="#e74c3c" rx="8" stroke-dasharray="4,3"/>
+    <circle cx="610" cy="80" r="13" fill="#e74c3c"/><text x="610" y="85" text-anchor="middle" fill="white" font-size="10">3</text>
+    <circle cx="580" cy="140" r="13" fill="#e74c3c"/><text x="580" y="145" text-anchor="middle" fill="white" font-size="10">4</text>
+    <circle cx="690" cy="140" r="13" fill="#e74c3c"/><text x="690" y="145" text-anchor="middle" fill="white" font-size="10">5</text>
+    <line x1="600" y1="92" x2="588" y2="127" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="620" y1="92" x2="680" y2="129" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="593" y1="140" x2="677" y2="140" stroke="#2c3e50" stroke-width="2"/>
+    <text x="655" y="185" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">ψ₃₄₅(x₃,x₄,x₅)</text>
+    <text x="400" y="240" text-anchor="middle" font-size="13" fill="#2c3e50">non-negative functions: ψ₁₂, ψ₁₃, ψ₃₄₅ ≥ 0</text>
+    <text x="400" y="265" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">clique = 내부 모든 노드가 서로 연결된 덩어리 (complete subgraph)</text>
+  </svg>
+  <div class="figure-caption">무방향 그래프는 <em>maximal clique</em>로 쪼개고 각 덩어리에 양의 함수 ψ를 건다. → 📜 1페이지 중단의 그림과 동일한 분해다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📖 [개념] clique를 "가장 크게" 잡는 이유 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>교수님이 1:04:19에 한국어로 다시 짚은 포인트다. 같은 그래프도 더 잘게 쪼갤 수 있지만, 그러면 오히려 clique <strong>개수가 늘어난다</strong>. 우리가 원하는 건 "가장 적은 수의 덩어리로" 그래프를 덮는 것 — 그래서 <strong>maximal clique</strong>(더는 노드를 못 붙이는 최대 덩어리)를 찾는다. 덩어리가 적을수록 곱해야 할 ψ도 적어지고 표현이 간결해진다.</p>
+    <div class="prof-quote">
+      <span class="label">교수님 한국어 설명</span>
+      <span class="timestamp-inline">[1:04:19]</span>
+      <div class="korean">"지난 시간에 뭘 하기로 했냐면, 최대한 적은 수의 clique로 얘를 하는 게 제일 좋아서 <strong>maximum clique</strong>를 찾는 거예요. 사실 (더) 나눌 수 있죠. 근데 그러면 개수가 오히려 더 늘어요. 최대한 큰 clique, 제일 적은 수의 clique로 구성할 수 있는 방식이 제일 좋은 거예요."</div>
+      <span class="interpret">💬 풀어쓰면: "잘게 쪼개기 ≠ 좋은 분해". 큰 덩어리(maximal clique)로 적게 나누는 게 파라미터·계산 모두에서 이득이다.</span>
+    </div>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="key">
+무방향 그래프의 분해: 그래프를 <strong>maximal clique</strong>로 나누고, 각 clique <code>c</code>에 음이 아닌 <strong>potential function ψ_c(x_c)</strong>를 배정한다. ψ는 "양수"지만 아직 "정규화된 PDF"는 아니라는 점이 핵심.
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. 정규화 상수 Z — ψ는 PDF가 아니다 <span class="timestamp">27:19</span></h2>
+
+<p>여기가 무방향 그래프의 결정적 약점이자 오늘 강의의 수학적 클라이맥스다. clique마다 ψ를 곱해 봤자, 그 곱은 <strong>적분(합)하면 1이 된다는 보장이 없다</strong>. 즉 확률의 자격(integration constraint)을 못 갖춘다. 그래서 <strong>정규화 상수 Z</strong>로 전체를 나눠 줘야 한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[27:19]</span>
+  <div class="english">"For the undirected Model there is no decomposition rule based on the probability density. You can assign some positive function. (But) this function cannot satisfy the condition to be a proper PDF — which means, to be a function (we) should satisfy the integral constraint, right? So with this positive function we cannot satisfy that integral condition."</div>
+  <div class="korean">"무방향성 모델에는 확률 밀도에 기반한 분해 규칙이 없어요. 양의 함수를 배정할 수는 있어요. (근데) 이 함수는 제대로 된 PDF가 될 조건을 만족 못 해요 — PDF가 되려면 <strong>적분 제약(integral constraint)</strong>을 만족해야 하잖아요, 맞죠? 근데 이 양의 함수로는 그 적분 조건을 만족 못 시켜요."</div>
+  <span class="interpret">💬 풀어쓰면: 방향성 그래프는 chain rule이라는 "확률 법칙"이 분해를 보증했지만, 무방향 그래프엔 그런 법칙이 없다. ψ들은 그냥 양수일 뿐, 다 곱하고 더해도 1이 안 된다. "PDF가 되려면 다 더해서 1"이라는 기본 조건이 깨진 것 — 그래서 보정이 필요하다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[28:17 ~ 28:47]</span>
+  <div class="english">"(So) z is every possible combination. So this is the normalization — if I introduce the z in front of this."</div>
+  <div class="korean">"(자) Z는 모든 가능한 조합(을 더한 것)이에요. 그러니까 이게 정규화예요 — 이 (곱) 앞에 Z를 (나눠) 넣어 주면."</div>
+  <span class="interpret">💬 풀어쓰면: 처방은 단순하다. "ψ들의 곱이 가질 수 있는 <strong>모든 조합의 합</strong>"을 Z로 정의하고, 그 Z로 나눠 준다. 그러면 전체 합이 1이 되어 비로소 확률이 된다. 1, 3, 5였던 값들을 합(9)으로 나누면 1/9, 3/9, 5/9가 되어 합이 1이 되는 것과 같은 원리.</span>
+</div>
+
+<div class="formula-block">
+  P(x₁,…,x₅) = (1/Z) · ψ₁₂(x₁,x₂) · ψ₁₃(x₁,x₃) · ψ₃₄₅(x₃,x₄,x₅)<br><br>
+  여기서 &nbsp; Z = Σ_{x₁,…,x₅} ψ₁₂(x₁,x₂) · ψ₁₃(x₁,x₃) · ψ₃₄₅(x₃,x₄,x₅)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[29:07 ~ 29:43]</span>
+  <div class="english">"Fortunately, for the Bayesian network case, the decomposition guarantees that the decomposed elements satisfy the integral constraints. Usually we cannot guarantee the integral constraint for each decomposed component (in the undirected case). So this is the very typical way to construct the joint distribution with just simple (positive functions)."</div>
+  <div class="korean">"다행히 Bayesian network의 경우엔, 분해 자체가 분해된 원소들이 적분 제약을 만족하도록 보장해요. (반면 무방향성에선) 보통 분해된 각 성분의 적분 제약을 보장 못 해요. 그래서 이게 단순한 (양의 함수들)로 joint distribution을 구성하는 아주 전형적인 방식이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 두 세계의 운명이 갈리는 대조 — Bayesian network는 조각마다 자동으로 PDF(적분=1 보장), 무방향은 전체를 Z로 한 번에 묶어야 PDF. "fortunately(다행히)" / "unfortunately(안타깝게도)"가 §3과 짝을 이룬다. → 📜 1페이지에 Z가 동그라미로 강조되고, 그 아래 빨간 글씨로 directed 버전이 대비되어 적힌다.</span>
+</div>
+
+<table>
+  <tr><th>관점</th><th>방향성 (Bayesian Network)</th><th>무방향성 (Markov Random Field)</th></tr>
+  <tr><td><strong>분해 단위</strong></td><td>conditional P(xᵢ|Pa(xᵢ))</td><td>clique potential ψ_c(x_c)</td></tr>
+  <tr><td><strong>각 조각</strong></td><td>이미 정규화된 PDF ✓</td><td>양수일 뿐, 정규화 안 됨 ✗</td></tr>
+  <tr><td><strong>적분=1 보장</strong></td><td>조각마다 자동 보장</td><td>전체를 Z로 나눠야 성립</td></tr>
+  <tr><td><strong>정규화 상수 Z</strong></td><td>불필요 (Z=1)</td><td>필요 (모든 조합의 합)</td></tr>
+</table>
+
+<div class="key">
+무방향 그래프: <code>P(x) = (1/Z) ∏_c ψ_c(x_c)</code>, &nbsp; <code>Z = Σ_x ∏_c ψ_c(x_c)</code>. ψ는 양수일 뿐이라 그대로는 확률이 아니고, "모든 조합의 합" Z로 나눠 줘야 비로소 적분=1을 만족하는 확률이 된다. Bayesian network는 이 Z가 필요 없다.
+</div>
+
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 30:00 시점] 종이 위에 남은 모습 — 손글씨 1페이지 완성본 재현 (naive 테이블 → clique 분해 + Z + 빨강 directed)</div>
+  <svg viewBox="0 0 800 760">
+    <defs>
+      <pattern id="gridP1" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+      <marker id="arrP1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+      <marker id="arrP1red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#e74c3c"/>
+      </marker>
+    </defs>
+    <rect width="800" height="760" fill="#fdfdfa"/>
+    <rect width="800" height="760" fill="url(#gridP1)"/>
+
+    <!-- top: P(X) = P(x1..x5) and dataset box -->
+    <text x="40" y="40" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">P(X) = P(x₁, x₂, x₃, x₄, x₅)</text>
+    <rect x="470" y="18" width="230" height="78" rx="20" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="490" y="40" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">D = { (0,0,0,0,0)</text>
+    <text x="520" y="60" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">(0,0,0,0,1)</text>
+    <text x="540" y="80" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">⋮ &nbsp; 3</text>
+    <text x="715" y="58" font-family="Caveat, cursive" font-style="italic" font-size="20" fill="#2c3e50">1000</text>
+
+    <!-- x ∈ {0,1} -->
+    <text x="40" y="150" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">x : ∈ {0,1}</text>
+
+    <!-- probability table -->
+    <g font-family="Cambria, serif" font-size="15" fill="#2c3e50">
+      <text x="270" y="128" font-style="italic">x₁</text><text x="320" y="128" font-style="italic">x₂</text><text x="370" y="128" font-style="italic">x₃</text><text x="420" y="128" font-style="italic">x₄</text><text x="470" y="128" font-style="italic">x₅</text><text x="545" y="128" font-style="italic">P(x)</text>
+      <line x1="255" y1="135" x2="520" y2="135" stroke="#2c3e50" stroke-width="1"/>
+      <line x1="515" y1="115" x2="515" y2="330" stroke="#2c3e50" stroke-width="1"/>
+      <text x="270" y="158">0</text><text x="320" y="158">0</text><text x="370" y="158">0</text><text x="420" y="158">0</text><text x="470" y="158">0</text><text x="535" y="158" font-style="italic">30/1000</text>
+      <line x1="255" y1="168" x2="640" y2="168" stroke="#2c3e50" stroke-width="0.7"/>
+      <text x="270" y="190">0</text><text x="320" y="190">0</text><text x="370" y="190">0</text><text x="420" y="190">0</text><text x="470" y="190">1</text><text x="535" y="190" font-style="italic">1/1000</text>
+      <line x1="255" y1="200" x2="640" y2="200" stroke="#2c3e50" stroke-width="0.7"/>
+      <text x="270" y="222">0</text><text x="320" y="222">0</text><text x="370" y="222">0</text><text x="420" y="222">1</text><text x="470" y="222">0</text>
+      <rect x="535" y="208" width="40" height="18" rx="6" fill="none" stroke="#2c3e50" stroke-width="1.3"/>
+      <line x1="255" y1="232" x2="640" y2="232" stroke="#2c3e50" stroke-width="0.7"/>
+      <text x="270" y="254">0</text><text x="320" y="254">0</text><text x="370" y="254">0</text><text x="420" y="254">1</text><text x="470" y="254">1</text>
+      <rect x="535" y="290" width="40" height="18" rx="6" fill="none" stroke="#2c3e50" stroke-width="1.3"/>
+      <text x="385" y="300" font-size="16">⋮</text>
+    </g>
+    <text x="690" y="155" font-family="Caveat, cursive" font-style="italic" font-size="16" fill="#e74c3c">(0,0,0,0,0)×30</text>
+    <path d="M 660 150 L 580 152" stroke="#e74c3c" stroke-width="1" marker-end="url(#arrP1red)"/>
+    <!-- brace 32 -->
+    <path d="M 250 150 Q 240 150 240 165 L 240 230 Q 240 245 230 245 Q 240 245 240 255 L 240 295 Q 240 305 250 305" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+    <text x="210" y="252" font-family="Caveat, cursive" font-style="italic" font-size="20" fill="#2c3e50">32</text>
+    <!-- 31 parameters -->
+    <text x="300" y="365" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">31 parameters</text>
+
+    <!-- dashed separator -->
+    <line x1="40" y1="400" x2="760" y2="400" stroke="#2c3e50" stroke-width="1" stroke-dasharray="14,6,3,6"/>
+
+    <!-- undirected graph + decomposition -->
+    <circle cx="110" cy="445" r="11" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="110" y="438" font-size="12" fill="#2c3e50">1</text>
+    <circle cx="60" cy="510" r="11" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="38" y="514" font-size="12" fill="#2c3e50">2</text>
+    <circle cx="160" cy="510" r="11" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="178" y="514" font-size="12" fill="#2c3e50">3</text>
+    <circle cx="110" cy="575" r="11" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="92" y="595" font-size="12" fill="#2c3e50">4</text>
+    <circle cx="200" cy="575" r="11" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="206" y="595" font-size="12" fill="#2c3e50">5</text>
+    <line x1="102" y1="453" x2="68" y2="502" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="118" y1="453" x2="152" y2="502" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="153" y1="519" x2="117" y2="567" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="168" y1="518" x2="192" y2="567" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="121" y1="575" x2="189" y2="575" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="240" y1="510" x2="290" y2="510" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrP1)"/>
+    <!-- three cliques -->
+    <circle cx="330" cy="475" r="9" fill="none" stroke="#2c3e50" stroke-width="1.3"/><text x="330" y="470" font-size="10" fill="#2c3e50">1</text>
+    <circle cx="330" cy="525" r="9" fill="none" stroke="#2c3e50" stroke-width="1.3"/><text x="312" y="529" font-size="10" fill="#2c3e50">2</text>
+    <line x1="330" y1="484" x2="330" y2="516" stroke="#2c3e50" stroke-width="1.3"/>
+    <circle cx="410" cy="475" r="9" fill="none" stroke="#2c3e50" stroke-width="1.3"/><text x="410" y="470" font-size="10" fill="#2c3e50">1</text>
+    <circle cx="410" cy="525" r="9" fill="none" stroke="#2c3e50" stroke-width="1.3"/><text x="424" y="529" font-size="10" fill="#2c3e50">3</text>
+    <line x1="410" y1="484" x2="410" y2="516" stroke="#2c3e50" stroke-width="1.3"/>
+    <circle cx="500" cy="470" r="9" fill="none" stroke="#2c3e50" stroke-width="1.3"/><text x="500" y="465" font-size="10" fill="#2c3e50">3</text>
+    <circle cx="475" cy="525" r="9" fill="none" stroke="#2c3e50" stroke-width="1.3"/><text x="457" y="529" font-size="10" fill="#2c3e50">4</text>
+    <circle cx="535" cy="525" r="9" fill="none" stroke="#2c3e50" stroke-width="1.3"/><text x="548" y="529" font-size="10" fill="#2c3e50">5</text>
+    <line x1="494" y1="478" x2="481" y2="517" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="506" y1="478" x2="529" y2="517" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="484" y1="525" x2="526" y2="525" stroke="#2c3e50" stroke-width="1.3"/>
+    <text x="305" y="565" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">ψ₁₂(x₁,x₂)</text>
+    <text x="400" y="565" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">ψ₁₃(x₁,x₃)</text>
+    <text x="490" y="565" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">ψ₃₄₅(x₃,x₄,x₅)</text>
+    <text x="300" y="595" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">∴ non-negative functions (ψ₁₂, ψ₁₃, ψ₃₄₅ ≥ 0)</text>
+
+    <!-- undirected formula with Z circled -->
+    <text x="40" y="640" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">P(x₁,x₂,x₃,x₄,x₅) =</text>
+    <text x="265" y="640" font-family="Cambria, serif" font-style="italic" font-size="20" fill="#2c3e50">1</text>
+    <ellipse cx="270" cy="652" rx="14" ry="13" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="263" y="668" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">Z</text>
+    <line x1="256" y1="650" x2="285" y2="650" stroke="#2c3e50" stroke-width="1.2"/>
+    <text x="300" y="648" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">ψ₁₂(x₁,x₂) ψ₁₃(x₁,x₃) ψ₃₄₅(x₃,x₄,x₅)</text>
+
+    <!-- red directed line -->
+    <line x1="40" y1="670" x2="760" y2="670" stroke="#e74c3c" stroke-width="1.5"/>
+    <text x="40" y="700" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#e74c3c">P(x₁,x₂,x₃,x₄,x₅) = P(x₁) P(x₂|x₁) P(x₃|x₁) P(x₄|x₃) P(x₅|x₃)</text>
+    <!-- red small directed tree -->
+    <circle cx="690" cy="690" r="7" fill="none" stroke="#e74c3c" stroke-width="1.3"/>
+    <circle cx="660" cy="720" r="7" fill="none" stroke="#e74c3c" stroke-width="1.3"/>
+    <circle cx="720" cy="720" r="7" fill="none" stroke="#e74c3c" stroke-width="1.3"/>
+    <circle cx="700" cy="748" r="7" fill="none" stroke="#e74c3c" stroke-width="1.3"/>
+    <circle cx="745" cy="748" r="7" fill="none" stroke="#e74c3c" stroke-width="1.3"/>
+    <line x1="684" y1="696" x2="666" y2="714" stroke="#e74c3c" stroke-width="1.2" marker-end="url(#arrP1red)"/>
+    <line x1="696" y1="696" x2="714" y2="714" stroke="#e74c3c" stroke-width="1.2" marker-end="url(#arrP1red)"/>
+    <line x1="716" y1="726" x2="703" y2="742" stroke="#e74c3c" stroke-width="1.2" marker-end="url(#arrP1red)"/>
+    <line x1="724" y1="726" x2="742" y2="742" stroke="#e74c3c" stroke-width="1.2" marker-end="url(#arrP1red)"/>
+
+    <!-- Z definition with curved arrow from Z -->
+    <path d="M 270 666 Q 250 720 330 730" stroke="#2c3e50" stroke-width="1.2" fill="none" marker-end="url(#arrP1)"/>
+    <text x="345" y="735" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Z = Σ</text>
+    <text x="400" y="745" font-family="Cambria, serif" font-style="italic" font-size="11" fill="#2c3e50">x₁⋯x₅</text>
+    <text x="440" y="735" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">ψ₁₂(x₁,x₂) ψ₁₃(x₁,x₃) ψ₃₄₅(x₃,x₄,x₅)</text>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">강의 08:00경 상단의 <strong>P(X) 확률 테이블</strong>(32행 → "31 parameters")로 시작 → 14:00경까지 데이터로 채우는 과정 → 점선으로 화면을 가르고(≈21:50~) <strong>무방향 그래프(1-2,1-3,3-4-5)</strong>를 그려 세 clique <strong>ψ₁₂·ψ₁₃·ψ₃₄₅</strong>로 분해 → 27:00경 <strong>P = (1/Z)∏ψ</strong> 식에서 Z를 동그라미로 강조 → 그 아래 <strong>빨간 펜</strong>으로 directed 버전 <strong>P(x₁)P(x₂|x₁)…</strong>과 작은 방향성 트리를 대비시켜 적고 → 마지막에 <strong>Z = Σ ψψψ</strong> 정의로 마무리. 이 한 페이지가 약 22분(08:00~30:00)에 걸쳐 채워졌고, 종이 한 장에 "naive ↔ 무방향(Z) ↔ 방향(빨강)"이 한눈에 대비된다.</div>
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. [한국어] 쪼갠 함수가 PDF라는 보장은 없다 <span class="timestamp">30:09</span></h2>
+
+<p>1페이지를 마무리한 직후, 교수님은 한국어로 직관을 한 번 더 정리한다. 핵심은 "<strong>Bayesian network처럼 쪼갠 조각이 각각 PDF가 되는 건 사실 특별한(special) 경우</strong>"라는 인식이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[30:09]</span>
+  <div class="korean">"사실 이게 특별한 케이스예요. 조인트를 나눴을 때 각각이 PDF로 쪼개지는 게 special한 케이스예요. 보통 우리가 generative method를 써서 궁극적으로 하고 싶은 건 — 얘(joint)를 한 번에 하면 너무 복잡하니까 어떤 작은 함수들로 쪼개는데, 이제 이 쪼갠 함수들이 PDF가 된다는 보장이 없고, 일단 이 쪼개진 함수들을 그냥 <strong>양의 함수</strong>로 둬요. 양의 함수는 일단 함수 값(확률 비슷)이니까, 얘네들이 가질 수 있는 모든 조합에 대한 합을 앞에다가 나눠주면 (정규화가) 돼요. 1, 3, 5였는데 9로 나누면 1/9, 3/9, 5/9가 되니까 다 더하면 1이 되잖아요."</div>
+  <span class="interpret">💬 풀어쓰면: 우리 머릿속의 "당연한 분해(각 조각=PDF)"는 사실 Bayesian network의 특권이다. 일반적으론 쪼갠 ψ가 PDF가 아니어서, "모든 조합의 합(=Z)"으로 나눠 강제 정규화한다. <strong>1,3,5 → 9로 나눠 1/9,3/9,5/9</strong>라는 산수 한 줄이 Z의 정체를 가장 쉽게 보여 준다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Z의 정체 — "모든 조합의 합으로 나누기"</div>
+  <svg viewBox="0 0 800 220">
+    <defs>
+      <marker id="arrZintu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="130" y="40" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">ψ들의 곱 (정규화 안 됨)</text>
+    <rect x="40" y="55" width="60" height="40" fill="#fdebd0" stroke="#e67e22"/><text x="70" y="80" text-anchor="middle" font-size="16" fill="#2c3e50">1</text>
+    <rect x="110" y="55" width="60" height="40" fill="#fdebd0" stroke="#e67e22"/><text x="140" y="80" text-anchor="middle" font-size="16" fill="#2c3e50">3</text>
+    <rect x="180" y="55" width="60" height="40" fill="#fdebd0" stroke="#e67e22"/><text x="210" y="80" text-anchor="middle" font-size="16" fill="#2c3e50">5</text>
+    <text x="130" y="120" text-anchor="middle" font-size="13" fill="#c0392b">합 = 1+3+5 = 9 ≠ 1  ✗</text>
+    <line x1="270" y1="80" x2="330" y2="80" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrZintu)"/>
+    <text x="300" y="68" text-anchor="middle" font-size="12" fill="#2c3e50">÷ Z=9</text>
+    <text x="560" y="40" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">Z로 나눈 뒤 (진짜 확률)</text>
+    <rect x="360" y="55" width="90" height="40" fill="#d4efdf" stroke="#16a085"/><text x="405" y="80" text-anchor="middle" font-size="15" fill="#2c3e50">1/9</text>
+    <rect x="460" y="55" width="90" height="40" fill="#d4efdf" stroke="#16a085"/><text x="505" y="80" text-anchor="middle" font-size="15" fill="#2c3e50">3/9</text>
+    <rect x="560" y="55" width="90" height="40" fill="#d4efdf" stroke="#16a085"/><text x="605" y="80" text-anchor="middle" font-size="15" fill="#2c3e50">5/9</text>
+    <text x="505" y="120" text-anchor="middle" font-size="13" fill="#16a085">합 = 1/9+3/9+5/9 = 1  ✓</text>
+    <text x="400" y="175" text-anchor="middle" font-size="13" fill="#2c3e50" font-style="italic">Z = "ψ들의 곱이 가질 수 있는 모든 조합의 합"</text>
+    <text x="400" y="198" text-anchor="middle" font-size="12" fill="#7f8c8d">비율(3:4:5 등)은 유지하면서 전체 합만 1로 맞춰 준다</text>
+  </svg>
+  <div class="figure-caption">정규화 = 값들의 <em>비율은 그대로</em> 둔 채 전체 합만 1로 맞추는 것. 그 "전체 합"이 바로 Z다.</div>
+</div>
+
+<div class="warning">
+교수님이 1:03:29에 덧붙인 함정: "Z를 도입하면 joint를 쉽게 구성할 수 있다"고 <strong>오해</strong>하기 쉽다. 하지만 정작 이 Z를 계산하는 게 가장 힘들다(§15). Z가 없으면 ψ값들은 "확률"이 아니라 단지 "비율"일 뿐 — 3과 4라면 "4가 3보다 더 그럴듯하다"는 상대적 크기만 말해 준다.
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. 구체적 예제 — 두 clique로 파라미터 세기 (11 vs 15) <span class="timestamp">32:36</span></h2>
+
+<p>이제 추상적인 5변수를 떠나, 손에 잡히는 <strong>4변수 예제</strong>로 내려온다. 변수 <code>{x₁,x₂,x₃,x₄} ∈ {0,1}⁴</code>. 그래프는 <strong>삼각형 {x₁,x₂,x₃} + 간선 x₃-x₄</strong> 구조라, maximal clique가 <strong>{x₁,x₂,x₃}</strong>와 <strong>{x₃,x₄}</strong> 두 개로 나뉜다. 각각에 <code>ψ₁₂₃</code>, <code>ψ₃₄</code>를 배정한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[32:50]</span>
+  <div class="english">"I want to know about the joint distribution, and you can find the joint distribution in two different ways, right? Without any prior knowledge, and with the prior knowledge. And if I want to use this prior knowledge, what should I do? First of all, we should find the maximal cliques to recover the graph."</div>
+  <div class="korean">"나는 joint distribution을 알고 싶고, 그걸 두 가지 방식으로 찾을 수 있어요, 맞죠? prior knowledge 없이, 그리고 prior knowledge를 써서. 만약 이 prior knowledge를 쓰고 싶으면 뭘 해야 할까요? 우선 그래프를 복원할 <strong>maximal clique</strong>들을 찾아야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 같은 joint를 "테이블 통째로(naive)" 또는 "clique 분해(구조 활용)" 두 길로 구할 수 있다. 후자의 첫 단계가 maximal clique 찾기다. → 📜 2페이지 상단에 삼각형+꼬리 그래프와 두 ψ 테이블이 그려진다.</span>
+</div>
+
+<h3>두 potential function 테이블 (📜 2페이지에서 직접 채운 값)</h3>
+
+<p>교수님은 ψ₁₂₃와 ψ₃₄에 구체적인 값을 적어 넣는다(예시이므로 임의의 양수). 이 값들이 곧 §13의 Z=10 계산과 P=3/10의 재료가 된다.</p>
+
+<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin: 20px 0;">
+  <div>
+    <table>
+      <tr><th>x₁</th><th>x₂</th><th>x₃</th><th>ψ₁₂₃</th></tr>
+      <tr><td>1</td><td>1</td><td>1</td><td><strong>2</strong></td></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td><strong>1</strong></td></tr>
+      <tr><td>0</td><td>1</td><td>1</td><td>2</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    </table>
+    <p style="text-align:center; font-size:0.85em; color:#7f8c8d;">clique {x₁,x₂,x₃} → 2³ = 8가지 경우</p>
+  </div>
+  <div>
+    <table>
+      <tr><th>x₃</th><th>x₄</th><th>ψ₃₄</th></tr>
+      <tr><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td></tr>
+      <tr><td>0</td><td>0</td><td><strong>3</strong></td></tr>
+    </table>
+    <p style="text-align:center; font-size:0.85em; color:#7f8c8d;">clique {x₃,x₄} → 2² = 4가지 경우</p>
+  </div>
+</div>
+
+<h3>파라미터 수: 11 vs 15 (구조의 이득)</h3>
+
+<p>여기서 그래프 구조가 주는 이득이 숫자로 드러난다. <strong>naive</strong>하게 4변수 joint를 테이블로 쓰면 <code>2⁴=16</code>행, 자유 파라미터 <code>16−1=15</code>개. 반면 <strong>clique 분해</strong>를 쓰면 ψ₁₂₃의 8개 + ψ₃₄의 4개 = 12개에서 정규화로 1개를 빼 <code>8+4−1=11</code>개. <strong>15 → 11</strong>로 줄었다.</p>
+
+<div class="formula-block">
+  naive:  2⁴ − 1 = 16 − 1 = <span style="color:#e74c3c;">15</span> 개<br><br>
+  clique 분해:  (2³) + (2²) − 1 = 8 + 4 − 1 = <span style="color:#2ecc71;">11</span> 개
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[36:40]</span>
+  <div class="english">"You might say that's a very small difference. But you can also say, if I have one hundred binary features or ten thousand binary features, then again the gap will be much larger, right?"</div>
+  <div class="korean">"이게 아주 작은 차이라고 할 수도 있어요. 근데 만약에 내가 이진 피처를 100개, 아니면 1만 개 가지고 있다면, 이 격차는 훨씬 더 커지겠죠, 맞죠?"</div>
+  <span class="interpret">💬 풀어쓰면: 4변수에선 15 vs 11이라 사소해 보이지만, 변수가 100개·1만 개가 되면 naive는 <code>2¹⁰⁰⁰⁰</code>로 천문학적, 구조를 쓰면 clique 크기에 따라 선형~다항으로 억제된다. <strong>그래프 구조 = 차원의 저주를 막는 방패</strong>. → 📜 2페이지에 "8+4−1=11 vs 16−1=15"가 나란히 적혀 있다.</span>
+</div>
+
+<table>
+  <tr><th>변수 수 D (이진)</th><th>naive 파라미터 (2ᴰ−1)</th><th>이 예제 구조 (clique 분해)</th></tr>
+  <tr><td>4</td><td>15</td><td>11</td></tr>
+  <tr><td>5 (§4의 경우)</td><td>31</td><td>훨씬 적음 (clique 크기 의존)</td></tr>
+  <tr><td>100</td><td>2¹⁰⁰ − 1 ≈ 10³⁰</td><td>clique 크기에만 의존 (관리 가능)</td></tr>
+  <tr><td>10,000</td><td>2¹⁰⁰⁰⁰ (사실상 불가능)</td><td>여전히 다룰 수 있음</td></tr>
+</table>
+
+<div class="key">
+prior knowledge(그래프 구조)를 넣으면 같은 joint를 <strong>훨씬 적은 파라미터</strong>로 표현한다. 4변수에선 15→11로 작아 보여도, 변수가 늘수록 격차가 폭발적으로 벌어진다. 이것이 그래프 모델을 쓰는 실질적 이유다.
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Z를 직접 계산 — Z=10, 그리고 P(1,0,0,0)=3/10 <span class="timestamp">39:25</span></h2>
+
+<p>이제 강의의 하이라이트 계산. 위 두 ψ 테이블로 정규화 상수 <strong>Z</strong>를 직접 구하고, 그걸로 특정 결합확률 하나 — <code>P(1,0,0,0)</code> — 를 끝까지 계산한다. 추상적이던 Z가 "10"이라는 숫자로 손에 잡히는 순간이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[39:25]</span>
+  <div class="english">"I just want to explain about the normalization function, the normalization factor z. So what was the definition of the z? ... Using these two probability tables, we can calculate the z."</div>
+  <div class="korean">"정규화 함수, 정규화 인자 Z에 대해 설명하고 싶어요. Z의 정의가 뭐였죠? … 이 두 (ψ) 테이블을 써서 Z를 계산할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: Z = "ψ₁₂₃ × ψ₃₄가 가질 수 있는 모든 (x₁,x₂,x₃,x₄) 조합의 합". 4변수라 16조합이지만, x₄에 대해 먼저 합하면 ψ₃₄만 묶여 계산이 단순해진다.</span>
+</div>
+
+<h3>Z 계산 — x₄부터 합하기</h3>
+
+<p>Z는 <code>Σ_{x₁,x₂,x₃,x₄} ψ₁₂₃(x₁,x₂,x₃)·ψ₃₄(x₃,x₄)</code>다. x₄에 대한 합을 먼저 묶으면, x₃ 값에 따라 ψ₃₄의 두 행만 더하면 된다:</p>
+
+<ul>
+  <li>x₃=1일 때: ψ₃₄(1,0) + ψ₃₄(1,1) = 0 + 1 = <strong>1</strong></li>
+  <li>x₃=0일 때: ψ₃₄(0,0) + ψ₃₄(0,1) = 3 + 0 = <strong>3</strong></li>
+</ul>
+
+<p>이제 ψ₁₂₃의 8개 행에 위 값을 곱해 더한다 (x₃=1인 행엔 ×1, x₃=0인 행엔 ×3):</p>
+
+<div class="formula-block">
+  Z = Σ_{x₁…x₄} ψ₁₂₃(x₁,x₂,x₃) ψ₃₄(x₃,x₄)<br><br>
+  = 2·(1) + 0·(3) + 0·(1) + 1·(3) + 2·(1) + 0·(3) + 0·(1) + 1·(3)<br>
+  = 2 + 0 + 0 + 3 + 2 + 0 + 0 + 3 = <span style="color:#f1c40f; font-weight:bold;">10</span>
+</div>
+
+<div class="example">
+표로 다시 보면 — ψ₁₂₃가 0이 아닌 행은 (1,1,1)→2, (1,0,0)→1, (0,1,1)→2, (0,0,0)→1 네 개뿐. 여기에 x₃=1이면 ×1, x₃=0이면 ×3을 곱하면: 2×1 + 1×3 + 2×1 + 1×3 = 2+3+2+3 = <strong>10</strong>. → 📜 2페이지 우측에 이 전개가 <code>2(0+1)+0(0+3)+0(1+0)+1(0+3)+… = 10</code> 형태로 쭉 적혀 있다.</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[43:28 ~ 44:07]</span>
+  <div class="english">"So we calculated z. And once we do this z calculation, you can calculate any probability. So for example, if I want to calculate this probability, then by definition (from) the previous slides, we can decompose this joint distribution into two products. ... and the z is 10. As I know about the joint distribution, you can calculate any (query)."</div>
+  <div class="korean">"이렇게 Z를 계산했어요. Z 계산을 한 번 해 두면, <strong>어떤 확률이든</strong> 계산할 수 있어요. 예를 들어 이 확률을 계산하고 싶으면, 앞 슬라이드의 정의대로 이 joint를 두 곱(ψ₁₂₃·ψ₃₄)으로 분해하면 돼요. … 그리고 Z는 10이에요. joint distribution을 아니까 어떤 (질의)든 계산할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: Z를 한 번 구해 두면 joint가 완성되고, joint를 알면 "무엇이든" 계산할 수 있다(§7의 "joint=오라클"). Z 계산이 비싼 이유가 바로 이것 — 단 하나의 확률을 위해서도 모든 조합을 합한 Z가 필요하다.</span>
+</div>
+
+<h3>특정 결합확률: P(1,0,0,0) = 3/10</h3>
+
+<p>이제 <code>x₁=1, x₂=0, x₃=0, x₄=0</code>인 결합확률을 구해 보자. 분해식에 값을 넣는다: <code>ψ₁₂₃(1,0,0)=1</code> (테이블에서), <code>ψ₃₄(0,0)=3</code> (테이블에서), 그리고 <code>Z=10</code>.</p>
+
+<div class="formula-block">
+  P(x₁=1, x₂=0, x₃=0, x₄=0) = (1/Z) · ψ₁₂₃(1,0,0) · ψ₃₄(0,0)<br><br>
+  = (1/10) · 1 · 3 = <span style="color:#2ecc71; font-weight:bold;">3/10</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: Z=10 한 번 → 어떤 결합확률이든 계산</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arrPex" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="90" width="150" height="70" fill="#fff3cd" stroke="#f1c40f" rx="8"/>
+    <text x="115" y="120" text-anchor="middle" font-size="13" fill="#b8860b" font-weight="bold">ψ₁₂₃(1,0,0)</text>
+    <text x="115" y="145" text-anchor="middle" font-size="18" fill="#2c3e50" font-weight="bold">= 1</text>
+    <rect x="40" y="170" width="150" height="60" fill="#fff3cd" stroke="#f1c40f" rx="8"/>
+    <text x="115" y="195" text-anchor="middle" font-size="13" fill="#b8860b" font-weight="bold">ψ₃₄(0,0)</text>
+    <text x="115" y="218" text-anchor="middle" font-size="18" fill="#2c3e50" font-weight="bold">= 3</text>
+    <line x1="195" y1="160" x2="250" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPex)"/>
+    <rect x="260" y="120" width="120" height="70" fill="#d4efdf" stroke="#16a085" rx="8"/>
+    <text x="320" y="150" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">곱 = 1·3</text>
+    <text x="320" y="172" text-anchor="middle" font-size="16" fill="#2c3e50">= 3</text>
+    <line x1="385" y1="155" x2="440" y2="155" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPex)"/>
+    <text x="415" y="143" text-anchor="middle" font-size="11" fill="#2c3e50">÷ Z=10</text>
+    <rect x="450" y="110" width="180" height="90" fill="#eafaf1" stroke="#16a085" rx="8"/>
+    <text x="540" y="140" text-anchor="middle" font-size="13" fill="#2c3e50">P(1,0,0,0)</text>
+    <text x="540" y="172" text-anchor="middle" font-size="24" fill="#16a085" font-weight="bold">3/10</text>
+    <!-- Z box -->
+    <rect x="250" y="30" width="380" height="50" fill="#2c3e50" rx="8"/>
+    <text x="440" y="52" text-anchor="middle" fill="#f1c40f" font-size="14" font-weight="bold">Z = Σ ψ₁₂₃ ψ₃₄ = 10  (한 번만 계산)</text>
+    <text x="440" y="70" text-anchor="middle" fill="#d5dbdb" font-size="11">이 Z가 모든 결합확률의 공통 분모</text>
+    <line x1="540" y1="80" x2="540" y2="108" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrPex)"/>
+    <text x="700" y="160" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">분자만 바꾸면</text>
+    <text x="700" y="180" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">어떤 P든 OK</text>
+  </svg>
+  <div class="figure-caption">Z(=10)는 모든 결합확률이 공유하는 분모. 분자(해당 조합의 ψ 곱)만 바꿔 끼우면 어떤 P(x)든 즉시 나온다.</div>
+</div>
+
+<div class="key">
+무방향 모델에서 결합확률은 <code>P(x) = ψ들의 곱 ÷ Z</code>. 이 예제에선 <code>Z=10</code>이고 <code>P(1,0,0,0)=1·3/10=3/10</code>. Z를 한 번 구해 두면 분자만 갈아 끼워 어떤 확률이든 계산된다 — 그래서 joint가 오라클이다.
+</div>
+
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 49:20 시점] 종이 위에 남은 모습 — 손글씨 2페이지 완성본 재현 (두 clique 예제 · Z=10 · P=3/10)</div>
+  <svg viewBox="0 0 800 760">
+    <defs>
+      <pattern id="gridP2" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+      <marker id="arrP2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect width="800" height="760" fill="#fdfdfa"/>
+    <rect width="800" height="760" fill="url(#gridP2)"/>
+
+    <!-- top-left graph: triangle {1,2,3} + tail 3-4 -->
+    <circle cx="70" cy="50" r="11" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="48" y="54" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">x₁</text>
+    <circle cx="200" cy="50" r="11" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="216" y="54" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">x₂</text>
+    <circle cx="135" cy="130" r="11" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="100" y="134" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">x₃</text>
+    <circle cx="135" cy="200" r="11" fill="none" stroke="#2c3e50" stroke-width="1.5"/><text x="100" y="204" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">x₄</text>
+    <line x1="81" y1="50" x2="189" y2="50" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="75" y1="60" x2="128" y2="120" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="195" y1="60" x2="142" y2="120" stroke="#2c3e50" stroke-width="1.3"/>
+    <line x1="135" y1="141" x2="135" y2="189" stroke="#2c3e50" stroke-width="1.3"/>
+    <text x="60" y="245" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">{x₁,x₂,x₃,x₄} ∈ {0,1}⁴</text>
+
+    <!-- ψ123 table -->
+    <g font-family="Cambria, serif" font-size="13" fill="#2c3e50">
+      <text x="380" y="45" font-style="italic">x₁</text><text x="415" y="45" font-style="italic">x₂</text><text x="450" y="45" font-style="italic">x₃</text><text x="495" y="45" font-style="italic">ψ₁₂₃</text>
+      <line x1="370" y1="52" x2="540" y2="52" stroke="#2c3e50" stroke-width="0.8"/>
+      <line x1="480" y1="35" x2="480" y2="215" stroke="#2c3e50" stroke-width="0.8"/>
+      <text x="380" y="72">1</text><text x="415" y="72">1</text><text x="450" y="72">1</text><text x="505" y="72">2</text>
+      <text x="380" y="92">1</text><text x="415" y="92">1</text><text x="450" y="92">0</text><text x="505" y="92">0</text>
+      <text x="380" y="112">1</text><text x="415" y="112">0</text><text x="450" y="112">1</text><text x="505" y="112">0</text>
+      <text x="380" y="132">1</text><text x="415" y="132">0</text><text x="450" y="132">0</text><text x="505" y="132">1</text>
+      <text x="380" y="152">0</text><text x="415" y="152">1</text><text x="450" y="152">1</text><text x="505" y="152">2</text>
+      <text x="380" y="172">0</text><text x="415" y="172">1</text><text x="450" y="172">0</text><text x="505" y="172">0</text>
+      <text x="380" y="192">0</text><text x="415" y="192">0</text><text x="450" y="192">1</text><text x="505" y="192">0</text>
+      <text x="380" y="212">0</text><text x="415" y="212">0</text><text x="450" y="212">0</text><text x="505" y="212">1</text>
+    </g>
+    <!-- ψ34 table -->
+    <g font-family="Cambria, serif" font-size="13" fill="#2c3e50">
+      <text x="650" y="60" font-style="italic">x₃</text><text x="690" y="60" font-style="italic">x₄</text><text x="730" y="60" font-style="italic">ψ₃₄</text>
+      <line x1="640" y1="67" x2="760" y2="67" stroke="#2c3e50" stroke-width="0.8"/>
+      <line x1="720" y1="50" x2="720" y2="150" stroke="#2c3e50" stroke-width="0.8"/>
+      <text x="655" y="87">1</text><text x="695" y="87">1</text><text x="738" y="87">1</text>
+      <text x="655" y="107">1</text><text x="695" y="107">0</text><text x="738" y="107">0</text>
+      <text x="655" y="127">0</text><text x="695" y="127">1</text><text x="738" y="127">0</text>
+      <text x="655" y="147">0</text><text x="695" y="147">0</text><text x="738" y="147">3</text>
+    </g>
+    <!-- curved arrows from ψ123 to ψ34 -->
+    <path d="M 540 75 Q 600 70 638 80" stroke="#2c3e50" stroke-width="1" fill="none" marker-end="url(#arrP2)"/>
+    <path d="M 540 112 Q 600 120 638 120" stroke="#2c3e50" stroke-width="1" fill="none" marker-end="url(#arrP2)"/>
+
+    <!-- data table 100 (lower-left) -->
+    <g font-family="Cambria, serif" font-size="12" fill="#2c3e50">
+      <text x="70" y="300" font-style="italic">x₁</text><text x="105" y="300" font-style="italic">x₂</text><text x="140" y="300" font-style="italic">x₃</text><text x="175" y="300" font-style="italic">x₄</text>
+      <line x1="60" y1="307" x2="200" y2="307" stroke="#2c3e50" stroke-width="0.8"/>
+      <text x="70" y="327">0</text><text x="105" y="327">0</text><text x="140" y="327">0</text><text x="175" y="327">0</text>
+      <text x="70" y="349">0</text><text x="105" y="349">0</text><text x="140" y="349">0</text><text x="175" y="349">0</text>
+      <text x="70" y="371">0</text><text x="105" y="371">0</text><text x="140" y="371">1</text><text x="175" y="371">0</text>
+      <text x="70" y="393">1</text><text x="105" y="393">1</text><text x="140" y="393">1</text><text x="175" y="393">0</text>
+      <text x="130" y="415" font-size="14">⋮</text>
+    </g>
+    <path d="M 55 310 Q 45 310 45 330 L 45 380 Q 45 400 35 400 Q 45 400 45 410" stroke="#2c3e50" stroke-width="1.3" fill="none"/>
+    <text x="18" y="365" font-family="Caveat, cursive" font-style="italic" font-size="18" fill="#2c3e50">100</text>
+
+    <!-- parameter counting -->
+    <text x="330" y="320" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">8 + 4 − 1 = 11</text>
+    <text x="430" y="350" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">vs</text>
+    <text x="350" y="382" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">16 − 1 = 15</text>
+
+    <!-- Z expansion -->
+    <text x="330" y="440" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Z = Σ</text>
+    <text x="378" y="450" font-family="Cambria, serif" font-style="italic" font-size="10" fill="#2c3e50">x₁⋯x₄</text>
+    <text x="420" y="440" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">ψ₁₂₃(x₁,x₂,x₃) ψ₃₄(x₃,x₄)</text>
+    <text x="370" y="475" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">= ψ₁₂₃(1,1,1){ψ₃₄(1,0)+ψ₃₄(1,1)}</text>
+    <text x="395" y="500" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">+ ψ₁₂₃(1,1,0){ψ₃₄(0,0)+ψ₃₄(0,1)}</text>
+    <text x="395" y="525" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">+ ψ₁₂₃(1,0,1){ψ₃₄(1,0)+ψ₃₄(1,1)}</text>
+    <text x="395" y="550" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">+ ψ₁₂₃(1,0,0){ψ₃₄(0,0)+ψ₃₄(0,1)} ⋮</text>
+    <text x="395" y="588" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">= 2(0+1) + 0(0+3) + 0(1+0) + 1(0+3)</text>
+    <text x="470" y="612" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">+ ⋯⋯ = </text>
+    <text x="600" y="612" font-family="Caveat, cursive" font-style="italic" font-size="22" fill="#2c3e50">10</text>
+
+    <!-- P(1,0,0,0) calc -->
+    <text x="70" y="500" font-family="Cambria, serif" font-style="italic" font-size="17" fill="#2c3e50">P(1,0,0,0)</text>
+    <text x="70" y="535" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">= (1/Z) ψ₁₂₃(1,0,0) ψ₃₄(0,0)</text>
+    <text x="70" y="572" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">= (1/10) · 1 · 3 = </text>
+    <rect x="250" y="552" width="60" height="32" rx="10" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <text x="280" y="574" text-anchor="middle" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">3/10</text>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">강의 32:36에 삼각형 그래프 {x₁,x₂,x₃}+꼬리 x₃-x₄를 그리며 시작 → 두 potential 테이블 <strong>ψ₁₂₃(8행)·ψ₃₄(4행)</strong>을 채우고 굽은 화살표로 두 테이블을 연결 → 좌하단에 데이터 100개 테이블 → <strong>8+4−1=11 vs 16−1=15</strong> 파라미터 비교 → 우측에 <strong>Z = Σψ₁₂₃ψ₃₄</strong>를 한 항씩 전개해 <strong>=10</strong> → 좌하단에 <strong>P(1,0,0,0) = (1/10)·1·3 = 3/10</strong>을 둥근 박스로 강조. 이 한 페이지가 약 17분(32:36~49:20)에 걸쳐 채워졌고, "구조의 이득(11<15)"과 "Z 계산의 실제"가 한 장에 담긴다.</div>
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. 다시 directed vs undirected — 왜 Z가 directed엔 필요 없나 <span class="timestamp">45:01</span></h2>
+
+<p>예제를 마치고 교수님은 다시 큰 그림으로 올라가 두 모델을 정면으로 대비한다. 핵심 질문: "<strong>왜 Bayesian network엔 Z가 없고 Markov network엔 있는가?</strong>" 답은 §3·§10에서 본 그대로, "분해된 조각이 PDF냐 아니냐"에 달려 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[45:01]</span>
+  <div class="english">"If we can use the Bayesian method, we don't need to calculate this z, right? The decomposed one will be a probability density function itself, right? So we don't need to think about the normalization constraint. But for the undirected graph, we cannot guarantee the integration constraint. So we introduce a z normalization to guarantee the integration constraint."</div>
+  <div class="korean">"Bayesian 방법을 쓸 수 있으면, 이 Z를 계산할 필요가 없어요, 맞죠? 분해된 조각이 그 자체로 probability density function이니까요. 그래서 정규화 제약을 신경 쓸 필요가 없어요. 근데 무방향 그래프는 적분 제약을 보장 못 해요. 그래서 적분 제약을 보장하려고 Z 정규화를 도입하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 한 문장 요약 — <strong>Bayesian network는 조각이 이미 PDF라 Z=1(불필요), Markov network는 조각이 양수일 뿐이라 Z로 묶어야 PDF가 된다.</strong> 이게 두 모델의 가장 실용적인 차이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[46:08 ~ 46:59]</span>
+  <div class="english">"The output of the ψ functions is greater than zero, so ψ is a non-negative function — but those values are not normalized, just positive. ... If we add every value in the second table, the value will not be one, right? So this table does not satisfy the integration constraint. But our goal is to estimate the joint probability mass function — so we should satisfy the integration constraint. To satisfy that constraint, you should calculate the z."</div>
+  <div class="korean">"ψ 함수의 출력은 0보다 커요, 그러니까 ψ는 음이 아닌 함수예요 — 근데 그 값들은 정규화돼 있지 않아요, 그냥 양수일 뿐. … 두 번째 테이블의 모든 값을 더하면 1이 안 되잖아요, 맞죠? 그래서 이 테이블은 적분 제약을 만족 못 해요. 근데 우리 목표는 결합 확률질량함수를 추정하는 거니까, 적분 제약을 만족시켜야 해요. 그 제약을 만족시키려면 Z를 계산해야 하죠."</div>
+  <span class="interpret">💬 풀어쓰면: ψ 테이블을 다 더해도 1이 안 된다(§13 예제에서 ψ₃₄ 합=1+0+0+3=4≠1). "확률"이 되려면 합=1이 필수 → Z로 나눠 강제. 목표가 "그냥 점수"가 아니라 "확률"이기 때문에 Z를 피할 수 없다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: 같은 joint, Z의 유무 — 운명을 가르는 한 가지</div>
+  <svg viewBox="0 0 800 280">
+    <!-- directed -->
+    <rect x="40" y="40" width="340" height="210" fill="#eaf2fb" stroke="#3498db" rx="10"/>
+    <text x="210" y="68" text-anchor="middle" font-weight="bold" font-size="15" fill="#2980b9">방향성 (Bayesian Network)</text>
+    <text x="210" y="100" text-anchor="middle" font-size="13" fill="#2c3e50">P(x) = ∏ᵢ P(xᵢ | Pa(xᵢ))</text>
+    <rect x="70" y="120" width="280" height="40" fill="#d4efdf" stroke="#16a085" rx="6"/>
+    <text x="210" y="145" text-anchor="middle" font-size="12" fill="#16a085">각 조각 P(·|·) = 이미 합이 1인 PDF ✓</text>
+    <text x="210" y="195" text-anchor="middle" font-size="20" fill="#16a085" font-weight="bold">Z 불필요 (Z=1)</text>
+    <text x="210" y="225" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">정규화가 "공짜"로 따라온다</text>
+    <!-- undirected -->
+    <rect x="420" y="40" width="340" height="210" fill="#fdedec" stroke="#e74c3c" rx="10"/>
+    <text x="590" y="68" text-anchor="middle" font-weight="bold" font-size="15" fill="#c0392b">무방향성 (Markov Random Field)</text>
+    <text x="590" y="100" text-anchor="middle" font-size="13" fill="#2c3e50">P(x) = (1/Z) ∏_c ψ_c(x_c)</text>
+    <rect x="450" y="120" width="280" height="40" fill="#fdebd0" stroke="#e67e22" rx="6"/>
+    <text x="590" y="145" text-anchor="middle" font-size="12" fill="#b8860b">각 ψ = 양수일 뿐, 합 ≠ 1 ✗</text>
+    <text x="590" y="195" text-anchor="middle" font-size="20" fill="#c0392b" font-weight="bold">Z 필수 (계산 비쌈)</text>
+    <text x="590" y="225" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">모든 조합을 더해야 정규화</text>
+  </svg>
+  <div class="figure-caption">분해 조각이 "이미 PDF"인가 "그냥 양수"인가 — 이 한 가지가 Z의 유무를, 나아가 계산 난이도를 가른다.</div>
+</div>
+
+<div class="key">
+Bayesian network는 조각이 이미 PDF라 정규화가 공짜(Z 불필요). Markov network는 ψ가 양수일 뿐 합이 1이 아니라, 적분 제약을 맞추려면 반드시 Z로 나눠야 한다.
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. Z는 가장 비싼 계산 — Diffusion model이 인기인 이유 <span class="timestamp">47:30</span></h2>
+
+<p>그런데 이 Z 계산이 <strong>치명적으로 비싸다</strong>. 정의상 "모든 가능한 조합의 합"이라, 변수가 늘면 조합이 지수적으로 폭발한다. 교수님은 여기서 현대 AI의 가장 뜨거운 주제 — <strong>Diffusion model</strong> — 를 끌어와 강의에 현재성을 부여한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[47:30]</span>
+  <div class="english">"Basically (it is a) time-consuming process, because we should consider every possible combination. Usually this calculation requires huge computational cost. So if you have any idea which can bypass this step, then that would be a very good idea."</div>
+  <div class="korean">"기본적으로 시간이 많이 드는 과정이에요, 모든 가능한 조합을 다 고려해야 하니까. 보통 이 계산은 엄청난 계산 비용을 요구해요. 그러니까 만약 이 단계를 <strong>우회(bypass)</strong>할 아이디어가 있다면, 그건 아주 좋은 아이디어겠죠."</div>
+  <span class="interpret">💬 풀어쓰면: Z의 합은 변수 D개·이진이면 2ᴰ개 항. D=30이면 약 10억, 연속 변수면 적분이 되어 더 끔찍하다. "Z를 우회할 수 있다면 대박"이라는 떡밥이 곧 diffusion으로 이어진다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[47:48]</span>
+  <div class="english">"So if you are familiar with the modern AI applications, and if you heard about the diffusion models — a very famous recent generative method algorithm — the basic idea of the diffusion Model is, if we use the diffusion Model, we can bypass this (z) system. You don't need to calculate the z. For the diffusion Model you can bypass this — that's why the diffusion models are very popular these days."</div>
+  <div class="korean">"현대 AI 응용에 익숙하고 diffusion model — 아주 유명한 최근의 generative method 알고리즘 — 을 들어 봤다면, diffusion model의 기본 아이디어는, 이걸 쓰면 이 Z 시스템을 <strong>우회</strong>할 수 있다는 거예요. Z를 계산할 필요가 없어요. Diffusion model에선 이걸 우회할 수 있고 — 그게 요즘 diffusion model이 아주 인기 있는 이유예요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 배운 "Z 계산의 고통"이 곧 최신 모델을 이해하는 열쇠다. Diffusion(DALL·E·Stable Diffusion의 그 기술)이 강력한 이유 중 하나가 <strong>이 비싼 정규화 상수 Z를 우회</strong>하기 때문. 학기 마지막에 "여러분이 배운 고전적 고민이 최첨단으로 곧장 이어진다"는 다리를 놓아 주신 셈이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: Z의 비용 — 조합 폭발과 diffusion의 우회</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrCost" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="220" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">Z = Σ (모든 조합) → 지수 폭발</text>
+    <!-- bars -->
+    <rect x="60" y="180" width="50" height="30" fill="#3498db"/><text x="85" y="225" text-anchor="middle" font-size="11" fill="#2c3e50">D=4</text><text x="85" y="172" text-anchor="middle" font-size="10" fill="#7f8c8d">16</text>
+    <rect x="130" y="150" width="50" height="60" fill="#5dade2"/><text x="155" y="225" text-anchor="middle" font-size="11" fill="#2c3e50">D=5</text><text x="155" y="142" text-anchor="middle" font-size="10" fill="#7f8c8d">32</text>
+    <rect x="200" y="90" width="50" height="120" fill="#e67e22"/><text x="225" y="225" text-anchor="middle" font-size="11" fill="#2c3e50">D=10</text><text x="225" y="82" text-anchor="middle" font-size="10" fill="#7f8c8d">1024</text>
+    <rect x="270" y="50" width="50" height="160" fill="#c0392b"/><text x="295" y="225" text-anchor="middle" font-size="11" fill="#2c3e50">D=30</text><text x="295" y="42" text-anchor="middle" font-size="10" fill="#7f8c8d">~10⁹</text>
+    <line x1="50" y1="210" x2="350" y2="210" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="200" y="255" text-anchor="middle" font-size="11" fill="#c0392b">연속 변수면 합 → 적분, 더 끔찍</text>
+    <!-- diffusion bypass -->
+    <line x1="360" y1="130" x2="420" y2="130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCost)"/>
+    <rect x="440" y="70" width="320" height="130" fill="#eafaf1" stroke="#16a085" rx="10"/>
+    <text x="600" y="105" text-anchor="middle" font-size="15" fill="#16a085" font-weight="bold">Diffusion Model</text>
+    <text x="600" y="135" text-anchor="middle" font-size="13" fill="#2c3e50">Z 계산을 <tspan font-weight="bold">우회(bypass)</tspan></text>
+    <text x="600" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">→ Z 없이도 joint를 정확히 추정</text>
+    <text x="600" y="183" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">DALL·E·Stable Diffusion이 강력한 이유 중 하나</text>
+  </svg>
+  <div class="figure-caption">변수가 늘면 Z의 합은 2ᴰ로 폭발한다. Diffusion model의 핵심 매력 하나가 바로 이 Z 계산을 건너뛰는 것.</div>
+</div>
+
+<div class="key">
+무방향 모델의 진짜 병목은 <strong>Z 계산</strong>이다 — 모든 조합의 합이라 변수 수에 지수적. 그래서 "Z를 우회"하는 아이디어가 곧 경쟁력이고, <strong>Diffusion model</strong>이 인기인 이유 중 하나가 정확히 이 Z를 건너뛰기 때문이다.
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. Local vs Global Estimation — 마지막 핵심 차이 <span class="timestamp">50:16</span></h2>
+
+<p>오늘 강의가 종합으로 모이는 지점. 교수님은 두 모델을 세 축(Joint PDF 식 · 정당화 근거 · MLE 방식)으로 정리하고, 그중 가장 실용적인 차이로 <strong>"파라미터를 따로(locally) 추정하느냐, 한꺼번에(globally) 추정하느냐"</strong>를 든다. 이 표가 곧 📜 3페이지의 "Summarise"다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[50:16 ~ 51:28]</span>
+  <div class="english">"From the graphical Model perspective, you can think about two different types of graphs to represent our prior. If there is a causal relationship, then it will be represented with a directed structure. And if you have only correlation, then it will be represented with the undirected (structure). The ultimate goal is to know about the joint distribution."</div>
+  <div class="korean">"그래프 모델 관점에서, prior를 표현하는 두 종류의 그래프를 생각할 수 있어요. 인과 관계가 있으면 방향성 구조로 표현되고, 상관 관계만 있으면 무방향 구조로 표현돼요. 궁극적 목표는 joint distribution을 아는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: §2의 출발점("인과→방향, 상관→무방향")으로 수미상관하며 돌아온다. 두 그래프, 한 목표(joint). 이제 이 둘을 "추정 방식"에서 어떻게 다른지가 마지막 퍼즐.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[55:46]</span>
+  <div class="english">"(The parameters) are estimated locally. Can you guess the meaning of the local estimation?"</div>
+  <div class="korean">"(파라미터들이) <strong>locally(국소적으로)</strong> 추정돼요. local estimation의 의미를 짐작할 수 있겠어요?"</div>
+  <span class="interpret">💬 풀어쓰면: "local"이란 — Bayesian network에선 각 조각 <code>P(xᵢ|Pa(xᵢ))</code>를 <strong>다른 조각과 무관하게 따로따로</strong> 추정할 수 있다는 뜻. 한 조각을 추정할 때 옆 조각을 신경 쓸 필요가 없다. → 📜 3페이지에 "LOCALLY"가 큼직하게 적힌다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[56:14 ~ 56:55]</span>
+  <div class="english">"So let's think about the Gaussian Bayesian network with Gaussian methods. The full Gaussian graph (joint) is decomposed with conditional functions or marginal functions. And as the basic assumption, the marginal and conditional also follow a Gaussian. For each Gaussian we estimate the parameters. ... so the parameters are locally estimated — in other words, each conditional PDF and marginal PDF are estimated (separately)."</div>
+  <div class="korean">"가우시안 방법을 쓰는 Gaussian Bayesian network를 생각해 봐요. 전체 가우시안 joint가 conditional 함수나 marginal 함수로 분해돼요. 기본 가정으로, marginal과 conditional도 가우시안을 따라요. 각 가우시안마다 파라미터를 추정하죠. … 그래서 파라미터가 국소적으로(locally) 추정돼요 — 다시 말해, 각 conditional PDF와 marginal PDF를 (따로따로) 추정하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 가우시안이면 분해된 conditional·marginal도 전부 가우시안이라, 각각의 μ·σ를 우리가 아는 공식으로 따로 구하면 끝. 한 조각의 파라미터가 다른 조각과 엮이지 않는다 → 이게 "local". 반면 무방향은 ψ들이 Z를 통해 서로 엮여 있어 따로 못 푼다 → "global"(§17 한국어 설명에서 직관적으로 다시 풀어 줌).</span>
+</div>
+
+<h3>정당화(Justification): 두 분해는 무엇이 보증하나</h3>
+
+<p>교수님은 두 분해가 "왜 옳은가"의 근거도 대비시킨다. 방향성 분해는 <strong>기본 확률 법칙(chain rule + 조건부 독립/d-separation)</strong>에서 직접 나온다. 무방향성 분해는 그래프 이론의 정리 — <strong>Hammersley–Clifford Theorem</strong> — 가 보증한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[53:46 ~ 54:21]</span>
+  <div class="english">"For the directed decomposition, you should just apply the probability rule — we just applied the chain rule and conditional independence. (These) are the theoretical basis for this decomposition part."</div>
+  <div class="korean">"방향성 분해는 그냥 확률 법칙을 적용하면 돼요 — chain rule이랑 conditional independence를 적용한 거죠. (이게) 이 분해의 이론적 근거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 방향성은 "확률 법칙"만으로 정당화 — 새 정리가 필요 없다. 무방향성은 그렇지 않아서 Hammersley–Clifford라는 그래프 이론 정리가 따로 받쳐 줘야 한다. 이 비대칭이 §3의 "fortunately/unfortunately"의 근원이다.</span>
+</div>
+
+<table>
+  <tr><th>비교 축</th><th>Directed (DAG, Bayesian Network)</th><th>Undirected (Markov Random Field)</th></tr>
+  <tr><td><strong>Joint PDF</strong></td><td>P(x) = ∏ᵢ P(xᵢ | Pa(xᵢ))</td><td>P(x) = (1/Z) ∏_{c∈cliques} ψ_c(x_c)</td></tr>
+  <tr><td><strong>Justification</strong></td><td>확률 법칙 (chain rule, 조건부 독립/d-separation)</td><td>Hammersley–Clifford 정리 (그래프 이론)</td></tr>
+  <tr><td><strong>MLE 추정</strong></td><td>파라미터를 <strong>LOCALLY</strong> (조각마다 따로)</td><td>파라미터를 <strong>GLOBALLY</strong> (Z로 엮여 한꺼번에)</td></tr>
+  <tr><td><strong>정규화 상수 Z</strong></td><td>불필요</td><td>필요 (계산 비쌈)</td></tr>
+</table>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: Local vs Global 추정 — 조각이 엮여 있나?</div>
+  <svg viewBox="0 0 800 280">
+    <!-- local -->
+    <rect x="40" y="40" width="340" height="210" fill="#eaf2fb" stroke="#3498db" rx="10"/>
+    <text x="210" y="68" text-anchor="middle" font-weight="bold" font-size="15" fill="#2980b9">LOCAL (Directed)</text>
+    <circle cx="110" cy="120" r="25" fill="#3498db"/><text x="110" y="125" text-anchor="middle" fill="white" font-size="11">조각1</text>
+    <circle cx="210" cy="120" r="25" fill="#3498db"/><text x="210" y="125" text-anchor="middle" fill="white" font-size="11">조각2</text>
+    <circle cx="310" cy="120" r="25" fill="#3498db"/><text x="310" y="125" text-anchor="middle" fill="white" font-size="11">조각3</text>
+    <text x="110" y="170" text-anchor="middle" font-size="20" fill="#16a085">✓</text>
+    <text x="210" y="170" text-anchor="middle" font-size="20" fill="#16a085">✓</text>
+    <text x="310" y="170" text-anchor="middle" font-size="20" fill="#16a085">✓</text>
+    <text x="210" y="205" text-anchor="middle" font-size="12" fill="#2c3e50">각 조각을 독립적으로 따로 추정</text>
+    <text x="210" y="228" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">옆 조각 신경 쓸 필요 없음</text>
+    <!-- global -->
+    <rect x="420" y="40" width="340" height="210" fill="#fdedec" stroke="#e74c3c" rx="10"/>
+    <text x="590" y="68" text-anchor="middle" font-weight="bold" font-size="15" fill="#c0392b">GLOBAL (Undirected)</text>
+    <circle cx="500" cy="120" r="25" fill="#e74c3c"/><text x="500" y="125" text-anchor="middle" fill="white" font-size="11">ψ₁</text>
+    <circle cx="590" cy="120" r="25" fill="#e74c3c"/><text x="590" y="125" text-anchor="middle" fill="white" font-size="11">ψ₂</text>
+    <circle cx="680" cy="120" r="25" fill="#e74c3c"/><text x="680" y="125" text-anchor="middle" fill="white" font-size="11">ψ₃</text>
+    <line x1="500" y1="120" x2="590" y2="120" stroke="#c0392b" stroke-width="3"/>
+    <line x1="590" y1="120" x2="680" y2="120" stroke="#c0392b" stroke-width="3"/>
+    <path d="M 500 145 Q 590 185 680 145" stroke="#c0392b" stroke-width="3" fill="none"/>
+    <text x="590" y="205" text-anchor="middle" font-size="12" fill="#2c3e50">Z를 통해 모두 엮여 한꺼번에 추정</text>
+    <text x="590" y="228" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">하나 바꾸면 전체가 영향받음</text>
+  </svg>
+  <div class="figure-caption">방향성은 조각이 독립이라 따로 추정(local), 무방향성은 Z가 모든 ψ를 묶어 한꺼번에 추정(global). 이 한 가지가 두 모델의 가장 실용적인 갈림이다.</div>
+</div>
+
+<div class="key">
+세 줄 요약 — ① <strong>Joint PDF</strong>: 방향성 ∏P(xᵢ|Pa) / 무방향성 (1/Z)∏ψ. ② <strong>Justification</strong>: 확률 법칙 / Hammersley–Clifford. ③ <strong>MLE</strong>: LOCAL(따로) / GLOBAL(엮여서). 이 표가 오늘, 그리고 이 단원 전체의 결론이다.
+</div>
+
+<div class="figure" style="background:#fdfdfa; border:2px dashed #b8860b;">
+  <div class="figure-title" style="color:#b8860b;">📜 [≈ 58:30 시점] 종이 위에 남은 모습 — 손글씨 3페이지 완성본 재현 ("Summarise" 비교표)</div>
+  <svg viewBox="0 0 800 480">
+    <defs>
+      <pattern id="gridP3" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebe8d8" stroke-width="0.5"/>
+      </pattern>
+    </defs>
+    <rect width="800" height="480" fill="#fdfdfa"/>
+    <rect width="800" height="480" fill="url(#gridP3)"/>
+
+    <!-- title -->
+    <text x="60" y="45" font-family="Caveat, cursive" font-style="italic" font-size="26" fill="#2c3e50">Summarise</text>
+    <text x="120" y="90" font-family="Cambria, serif" font-style="italic" font-size="18" fill="#2c3e50">p(x) = p(x₁, x₂, ⋯, x_D)</text>
+
+    <!-- table grid -->
+    <line x1="60" y1="110" x2="770" y2="110" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="185" x2="770" y2="185" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="300" x2="770" y2="300" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="440" x2="770" y2="440" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="195" y1="110" x2="195" y2="440" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="470" y1="110" x2="470" y2="440" stroke="#2c3e50" stroke-width="1.5"/>
+
+    <!-- column headers -->
+    <text x="250" y="103" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Directed (DAG)</text>
+    <text x="560" y="103" font-family="Cambria, serif" font-style="italic" font-size="16" fill="#2c3e50">Undirected</text>
+
+    <!-- row 1: Joint PDF -->
+    <text x="75" y="155" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">Joint PDF</text>
+    <text x="210" y="155" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">p(x) = ∏ᵢ p(xᵢ | Pa(xᵢ))</text>
+    <text x="495" y="152" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">p(x) = (1/Z) ∏</text>
+    <text x="615" y="165" font-family="Cambria, serif" font-style="italic" font-size="10" fill="#2c3e50">c∈cliques</text>
+    <text x="670" y="152" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">ψ_c(x_c)</text>
+
+    <!-- row 2: Justification -->
+    <text x="75" y="245" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">Justification</text>
+    <text x="210" y="230" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">Probability rule</text>
+    <text x="210" y="252" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">(chain Rule, conditional</text>
+    <text x="300" y="274" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">indep-separation)</text>
+    <text x="495" y="240" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">Hammersley–Clifford</text>
+    <text x="560" y="262" font-family="Cambria, serif" font-style="italic" font-size="15" fill="#2c3e50">Theorem</text>
+    <text x="540" y="286" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">(Graph Theory)</text>
+
+    <!-- row 3: MLE -->
+    <text x="70" y="360" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">Maximum</text>
+    <text x="70" y="382" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">Likelihood</text>
+    <text x="80" y="404" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">Estimation</text>
+    <text x="210" y="350" font-family="Cambria, serif" font-style="italic" font-size="14" fill="#2c3e50">Parameters can be</text>
+    <text x="300" y="372" font-family="Cambria, serif" font-style="italic" font-size="13" fill="#2c3e50">estimated</text>
+    <text x="260" y="408" font-family="Caveat, cursive" font-style="italic" font-size="26" fill="#2c3e50">LOCALLY</text>
+    <text x="540" y="390" font-family="Caveat, cursive" font-style="italic" font-size="30" fill="#2c3e50">GLOBALLY</text>
+  </svg>
+  <div class="figure-caption" style="text-align:left;">강의 50:16부터 약 8분에 걸쳐 새 페이지에 "Summarise"라 쓰고 → <strong>p(x)=p(x₁,…,x_D)</strong> 아래에 3×2 비교표를 그려, <strong>Joint PDF</strong>(∏P(xᵢ|Pa) ↔ (1/Z)∏ψ_c) · <strong>Justification</strong>(확률 법칙 ↔ Hammersley–Clifford 정리) · <strong>MLE</strong>(LOCALLY ↔ GLOBALLY)를 한 칸씩 채워 마무리(≈58:30). 이 한 장이 오늘 강의 — 나아가 그래프 모델 단원 — 전체의 정수다. 이어지는 §17의 한국어 설명에서 교수님은 바로 이 표의 빨간/검은 글씨를 손가락으로 짚으며 local/global을 다시 풀어 주신다.</div>
+</div>
+
+<!-- ============ SECTION 17 ============ -->
+<h2 id="sec17">17. [한국어] 마지막 정리, 그리고 학기를 마치며 <span class="timestamp">59:49</span></h2>
+
+<p>3페이지 Summarise 표를 다 그린 뒤, 교수님은 한국어로 두 가지를 한다. 먼저 <strong>local vs global을 손가락으로 표를 짚으며</strong> 직관적으로 다시 풀어 주고, 이어 <strong>한 학기 전체를 향한 마무리 인사</strong>를 건넨다. 오늘이 마지막 강의다.</p>
+
+<h3>17-1. local vs global, 딱 이 차이만 기억하세요</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[59:49]</span>
+  <div class="korean">"한 번만 정리하면 — 왜 로컬이고 뭐가 글로벌인지, 그걸 일일이 따지기보다 그냥 <strong>그 차이</strong>를 아는 게 중요한 것 같아요. 이 빨간색 글씨로 적은 Bayesian network는, decomposition 해서 나오는 이 파트들 자체가 PDF잖아요. 그러니까 이거 자체가 확률 함수고, 얘가 그냥 아웃풋이야. <strong>얘만 따로 떼서 estimation 하면 돼요.</strong> 이거 자체가 PDF니까. 그래서 내가 얘를 다섯 개로 decomposition 했으면 그냥 5개 각각을 따로 추정하면 돼요. 왜냐하면 데이터를 가우시안이라고 하면 얘네들 다 가우시안인 걸 아니까, 각각의 가우시안의 μ가 어떻게 계산되는지 우리가 알잖아요. 그냥 다 떼서 estimation 하면 돼."</div>
+  <span class="interpret">💬 풀어쓰면: 📜 3페이지의 빨간 글씨(directed)를 짚으며 하는 설명. <strong>Bayesian network는 조각이 각각 PDF라 "따로 떼서" 추정 가능(LOCAL).</strong> 가우시안이면 각 조각도 가우시안이니 μ 공식으로 하나씩 구하면 끝.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:01:07]</span>
+  <div class="korean">"근데 무방향은 그게 안 돼요. 얘는 clique를 세 개로 만들긴 하지만 뭐가 엮여 있냐면 — 이 <strong>Z</strong>가 엮여 있어요. 이 세 개의 ψ 함수의 combination으로 가질 수 있는 모든 경우의 수를 다 따져야 하는 파트(=Z)가 있기 때문에, ψ 세 개가 엮여 있어. 첫 번째 ψ가 가질 수 있는 경우가 8가지, 그다음 4가지니까 조합을 다 생각하는데, 8×4=32가 되는 건 아니고 x₃가 겹쳐 있으니까 x₃ 값에 따라 16가지를 계산해야 돼요. 이 16가지를 다 봐야 되니까, 그 ψ들을 떼서 생각할 수가 없어요. 첫 번째 ψ를 estimation 할 때 두 번째 ψ도 알아야 하죠. 근데 Bayesian network는 그럴 필요가 없어. 걔는 그냥 conditional Gaussian이면 그 PDF만 따로 계산하면 돼."</div>
+  <span class="interpret">💬 풀어쓰면: <strong>무방향은 Z가 모든 ψ를 한 줄로 묶어 버려서, ψ 하나를 추정하려면 나머지도 같이 알아야 한다(GLOBAL).</strong> §13에서 Z=10을 구할 때 두 테이블을 동시에 동원했던 게 바로 이 "엮임"의 실체. 이게 local/global의 진짜 의미다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: 왜 무방향은 "한꺼번에"인가 — Z가 만든 사슬</div>
+  <svg viewBox="0 0 800 230">
+    <text x="400" y="35" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">ψ₁₂₃ 추정하려면 → Z가 필요 → Z는 ψ₃₄도 포함 → 결국 같이 풀어야</text>
+    <circle cx="180" cy="120" r="40" fill="#e74c3c"/><text x="180" y="115" text-anchor="middle" fill="white" font-size="13" font-weight="bold">ψ₁₂₃</text><text x="180" y="133" text-anchor="middle" fill="#fadbd8" font-size="11">(8경우)</text>
+    <circle cx="500" cy="120" r="40" fill="#e74c3c"/><text x="500" y="115" text-anchor="middle" fill="white" font-size="13" font-weight="bold">ψ₃₄</text><text x="500" y="133" text-anchor="middle" fill="#fadbd8" font-size="11">(4경우)</text>
+    <rect x="300" y="95" width="100" height="50" fill="#2c3e50" rx="8"/><text x="350" y="118" text-anchor="middle" fill="#f1c40f" font-size="14" font-weight="bold">Z</text><text x="350" y="136" text-anchor="middle" fill="#d5dbdb" font-size="10">둘을 묶음</text>
+    <line x1="222" y1="120" x2="298" y2="120" stroke="#c0392b" stroke-width="3"/>
+    <line x1="402" y1="120" x2="458" y2="120" stroke="#c0392b" stroke-width="3"/>
+    <path d="M 180 162 Q 350 215 500 162" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-dasharray="6,3"/>
+    <text x="350" y="205" text-anchor="middle" font-size="12" fill="#c0392b" font-style="italic">x₃가 두 clique에 공유 → 16가지 조합을 한꺼번에 (8×4가 아니라 16)</text>
+    <text x="650" y="120" text-anchor="middle" font-size="12" fill="#7f8c8d">= GLOBAL</text>
+    <text x="650" y="140" text-anchor="middle" font-size="12" fill="#7f8c8d">estimation</text>
+  </svg>
+  <div class="figure-caption">Z가 ψ들을 하나의 사슬로 엮기 때문에 "따로 떼서" 추정할 수 없다. 공유 변수 x₃ 때문에 조합은 16가지로, 그걸 한꺼번에 봐야 한다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>💭 [직관] 왜 "8×4=32"가 아니라 16인가 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>ψ₁₂₃는 (x₁,x₂,x₃)의 8가지, ψ₃₄는 (x₃,x₄)의 4가지. 단순히 곱하면 8×4=32처럼 보이지만, <strong>x₃가 두 clique에 공유</strong>되므로 x₃를 두 번 자유롭게 고를 수 없다. 전체 자유 변수는 (x₁,x₂,x₃,x₄) 4개뿐이라 조합은 <code>2⁴=16</code>가지. 교수님이 1:01:07에 "8×4=32가 되는 건 아니고 x₃가 겹쳐 있으니까 16가지"라고 한 게 이 뜻이다. 이 "겹침"이 바로 ψ들을 분리 불가능하게 만드는 원인이다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:02:12]</span>
+  <div class="korean">"그냥 x₁이 마지막이면, 걔는 그냥 전체 joint에서 첫 번째 행만 가지고 오면 다 나오잖아요. 그러니까 서로 상관이 없어요. 그게 사실 제일 중요해요. Bayesian network는 쪼개고 나면 각각이 다 PDF고, 무방향은 각각의 PDF가 안 되고 또 전체가 PDF가 되도록 하는 normalization(=Z)을 해야 되고, 얘(Z)가 모든 조합을 다 포함하고 있기 때문에… 그리고 아까 제가 얘기하려던 건, Z만 introduce 하면 joint를 그냥 쉽게 compose 할 수 있다고 <strong>오해</strong>하게 될까 봐 — 사실 이 Z 계산하는 게 너무 힘들어요. 16개 경우를 다 봐야 하고, 문제에 따라 훨씬 많은 조합이 가능하고, 연속이면 적분이 되는데 컴퓨터로 이걸 30차원 공간에서 하기가… 사실 Z 계산이 제일 bottleneck이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 두 결론을 한국어로 못 박는다 — ① <strong>local/global의 핵심은 "조각이 서로 상관있나 없나"</strong>. Bayesian은 무상관(따로), 무방향은 Z로 상관(같이). ② <strong>Z 도입이 만능처럼 보이지만 정작 Z 계산이 최대 병목</strong>. 그래서 §15의 diffusion(Z 우회)이 빛난다.</span>
+</div>
+
+<h3>17-2. 학기를 마치며 — 제가 전하고 싶었던 건 "그 플로우"</h3>
+
+<p>여기서 강의는 교과 내용을 떠나, 한 학기를 마치는 교수님의 진심 어린 소회로 넘어간다. AI 시대에 무엇을 가르쳐야 하는가에 대한 고민, 그리고 학생들에게 정말 남기고 싶었던 한 가지.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:05:35]</span>
+  <div class="korean">"재밌었으면 좋겠다, 재밌었기를 바라고. 제가 여러 번 얘기했지만, 요즘 같은 AI 시대에 여러분이 어떻게 공부하는지도 알고… 내가 학생이어도 그럴 것 같아요. 사실 이걸 그냥 ChatGPT한테 물어보면 나보다 설명을 잘해 주잖아요. 학생들한테 녹음하지 말라고 했지만 다 녹음해서 올리는 거… 안 하면 바보잖아, 그걸 하지 말라고는 못 하죠. 그래서 제가 고민 진짜 많았어요. 내가 AI를 하는 사람이지만, 한 학기 동안 뭘 가르쳐야 될까. 다 AI가 (설명)해 줄 텐데. 제가 가르쳐주고 싶었던 건 딱 그거예요 — <strong>그 '플로우'</strong>가 있어요. 제가 생각했을 때 모든 머신러닝 알고리즘이 가지는 그 틀이 있거든요. 그게 한 학기 동안 전달이 됐으면 저는 성공이라고 생각해요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 노트 곳곳에서 "같은 플로우"라고 반복된 그것의 정체이자, 한 학기의 결론. 정보 자체는 ChatGPT가 더 잘 설명할지 몰라도, 교수님이 남기고 싶었던 건 <strong>"모든 ML 알고리즘을 꿰뚫는 하나의 틀(데이터 → 목표 → 모델·파라미터 → 추정)"</strong>이다. 그걸 체화했다면 새 알고리즘도 스스로 해석할 수 있다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:06:41]</span>
+  <div class="korean">"그 플로우를 알면 다른 걸 다 이해할 수 있을 거예요. … 제가 제일 헷갈렸던 건 'likelihood function을 왜 estimation 하는 건가'였어요. 저는 그게 제일 헷갈렸습니다. 물론 학부 수준이라 제가 말할 수 있는 게 이만큼이고, 대학원에서 만나면 더 어드밴스드한 걸, 제가 공부할 때 힘들었던 것들을 많이 알려주고 싶은데. 어쨌든 이번 한 학기 동안엔 '그 플로우만큼은 잘 전달하자'가 목표였고, 그래서 지난 학기까지는 안 했던 방식인데 이번에 처음으로 시도해 봤어요. AI를 그냥 AI로만 배우는 학생들이 놓칠 수 있는 부분, 그런 게 잘 전달됐으면 좋겠어요."</div>
+  <span class="interpret">💬 풀어쓰면: 교수님조차 한때 가장 헷갈렸던 게 "왜 likelihood를 추정하나"였다는 솔직한 고백. 그 경험에서 나온 결론이 "플로우 중심" 강의다. AI에게 답을 받는 데 익숙한 세대가 놓치기 쉬운 "왜·어떻게의 뼈대"를 남기려는 의도가 학기 전체를 관통했다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: 한 학기를 관통한 "그 플로우"</div>
+  <svg viewBox="0 0 800 220">
+    <defs>
+      <marker id="arrFlow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="20" y="80" width="150" height="70" fill="#3498db" rx="8"/>
+    <text x="95" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① 데이터</text>
+    <text x="95" y="132" text-anchor="middle" fill="#eaf2f8" font-size="11">관측 모으기</text>
+    <line x1="172" y1="115" x2="202" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+    <rect x="205" y="80" width="150" height="70" fill="#e67e22" rx="8"/>
+    <text x="280" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">② 목표</text>
+    <text x="280" y="132" text-anchor="middle" fill="#fdebd0" font-size="11">분류 / 분포 추정</text>
+    <line x1="357" y1="115" x2="387" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+    <rect x="390" y="80" width="170" height="70" fill="#9b59b6" rx="8"/>
+    <text x="475" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ 모델·파라미터</text>
+    <text x="475" y="132" text-anchor="middle" fill="#f4ecf7" font-size="11">함수 + θ 정의</text>
+    <line x1="562" y1="115" x2="592" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+    <rect x="595" y="80" width="180" height="70" fill="#16a085" rx="8"/>
+    <text x="685" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">④ 추정 (MLE)</text>
+    <text x="685" y="132" text-anchor="middle" fill="#d1f2eb" font-size="11">데이터로 θ̂ 학습</text>
+    <text x="400" y="45" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">KNN · SVM · MLP · 확률 · MLE · 그래프 모델 … 전부 이 한 틀로 설명된다</text>
+    <text x="400" y="190" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">"이 플로우가 전달됐으면 저는 성공이라고 생각해요" — 김은솔</text>
+  </svg>
+  <div class="figure-caption">오늘의 그래프 모델도 예외가 아니었다 — 데이터(이진 5변수) → 목표(joint) → 모델(테이블/ψ) → 추정(counting=MLE). 한 학기가 이 한 줄로 수렴한다.</div>
+</div>
+
+<div class="quote">
+  마지막 한 마디 [1:08:55]: "If you have any questions related to this course, or related to other topics in machine learning or the AI part — please (ask anytime)." — 강의 내용뿐 아니라 ML·AI 전반에 대해 언제든 질문하라는, 학기를 닫는 열린 인사.
+</div>
+
+<div class="key">
+한 학기의 결론: 정보는 AI가 더 잘 설명할 수 있어도, 교수님이 남기고 싶었던 건 <strong>모든 ML 알고리즘을 꿰뚫는 하나의 플로우 — 데이터 → 목표 → 모델·파라미터 → 추정</strong>. 오늘의 그래프 모델까지 그 틀로 똑같이 설명됐다. 그 틀을 가지면 새 알고리즘도 스스로 해석할 수 있다.
+</div>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 + 시각 트랙 한눈에 <span class="timestamp">59:49</span></h2>
+
+<p>강의 69분 동안 음성 트랙(transcript)과 시각 트랙(태블릿 판서 3페이지)이 동시에 흘러갔다. 본문 곳곳에 각 페이지의 완성본을 끼워 넣었지만, 마지막으로 3페이지가 전체 강의 시간축의 어디에 매핑되는지 한눈에 정리한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 69분 강의 ↔ 3페이지 판서 시간축 매핑</div>
+  <svg viewBox="0 0 800 470">
+    <defs>
+      <marker id="arrMap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- page 1 -->
+    <rect x="30" y="20" width="740" height="110" fill="#3498db" rx="8"/>
+    <text x="50" y="48" fill="white" font-weight="bold" font-size="15">📜 1페이지 &nbsp; [≈ 08:00 ~ 30:00]</text>
+    <text x="50" y="72" fill="#eaf2f8" font-size="13">naive 확률 테이블(2⁵=32행 → 31 파라미터) → 무방향 그래프를 maximal clique로 분해</text>
+    <text x="50" y="93" fill="#eaf2f8" font-size="13">ψ₁₂·ψ₁₃·ψ₃₄₅ → P=(1/Z)∏ψ 와 정규화 Z → (빨강) directed chain-rule 분해 대비</text>
+    <text x="50" y="116" fill="#d6eaf8" font-size="12" font-style="italic">§4~§10 · "joint를 어떻게 표현·분해하나"의 큰 그림</text>
+    <line x1="400" y1="130" x2="400" y2="155" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMap)"/>
+    <!-- page 2 -->
+    <rect x="30" y="160" width="740" height="110" fill="#9b59b6" rx="8"/>
+    <text x="50" y="188" fill="white" font-weight="bold" font-size="15">📜 2페이지 &nbsp; [≈ 32:36 ~ 49:20]</text>
+    <text x="50" y="212" fill="#f4ecf7" font-size="13">4변수 예제: 삼각형 {1,2,3}+꼬리 {3,4} → ψ₁₂₃(8행)·ψ₃₄(4행) 테이블 채우기</text>
+    <text x="50" y="233" fill="#f4ecf7" font-size="13">파라미터 8+4−1=11 vs 16−1=15 → Z=10 직접 계산 → P(1,0,0,0)=3/10</text>
+    <text x="50" y="256" fill="#e8daef" font-size="12" font-style="italic">§12~§13 · "구조의 이득과 Z 계산의 실제"</text>
+    <line x1="400" y1="270" x2="400" y2="295" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMap)"/>
+    <!-- page 3 -->
+    <rect x="30" y="300" width="740" height="100" fill="#e67e22" rx="8"/>
+    <text x="50" y="328" fill="white" font-weight="bold" font-size="15">📜 3페이지 &nbsp; [≈ 50:16 ~ 58:30]</text>
+    <text x="50" y="352" fill="#fdebd0" font-size="13">"Summarise" 비교표 — Directed(DAG) ↔ Undirected</text>
+    <text x="50" y="373" fill="#fdebd0" font-size="13">Joint PDF · Justification(확률법칙 / Hammersley–Clifford) · MLE(LOCALLY / GLOBALLY)</text>
+    <text x="50" y="393" fill="#fae5d3" font-size="12" font-style="italic">§16 · 단원 전체의 결론 한 장</text>
+    <line x1="400" y1="400" x2="400" y2="423" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrMap)"/>
+    <!-- end -->
+    <rect x="30" y="428" width="740" height="34" fill="#16a085" rx="8"/>
+    <text x="400" y="451" text-anchor="middle" fill="white" font-weight="bold" font-size="14">🎓 [59:49~] 학기 마무리 — "그 플로우가 전달됐으면 성공" · 한 학기 종강</text>
+  </svg>
+  <div class="figure-caption">3페이지가 강의 69분 진행과 시간축으로 매핑된다 — transcript의 한 줄이 흘러가는 동안 종이 위에서는 그 줄에 대응되는 식·그림·표가 동시에 적혀 나갔다. 마지막 8분은 판서 없이 한국어 마무리 인사로 채워졌다.</div>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 강의 한 장 정리 — 그래프 모델 두 갈래</div>
+  <svg viewBox="0 0 800 430">
+    <rect x="250" y="15" width="300" height="50" fill="#16a085" rx="8"/>
+    <text x="400" y="40" text-anchor="middle" fill="white" font-weight="bold" font-size="15">목표: joint distribution P(x)</text>
+    <text x="400" y="58" text-anchor="middle" fill="#d1f2eb" font-size="11">생성 모델 = 분포 전체를 아는 것 (joint=오라클)</text>
+    <!-- naive -->
+    <rect x="290" y="85" width="220" height="58" fill="#7f8c8d" rx="8"/>
+    <text x="400" y="108" text-anchor="middle" fill="white" font-size="13" font-weight="bold">naive: 확률 테이블</text>
+    <text x="400" y="128" text-anchor="middle" fill="#ecf0f1" font-size="11">파라미터 2ᴰ−1 → 폭발 ✗</text>
+    <text x="400" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">prior knowledge로 분해 ↓</text>
+    <!-- two branches -->
+    <rect x="40" y="180" width="350" height="210" fill="#eaf2fb" stroke="#3498db" rx="10"/>
+    <text x="215" y="207" text-anchor="middle" font-weight="bold" font-size="14" fill="#2980b9">방향성 — Bayesian Network</text>
+    <text x="215" y="232" text-anchor="middle" font-size="12" fill="#2c3e50">prior: 인과(causal) → 화살표</text>
+    <text x="215" y="262" text-anchor="middle" font-size="13" fill="#2c3e50">P(x) = ∏ᵢ P(xᵢ | Pa(xᵢ))</text>
+    <text x="215" y="290" text-anchor="middle" font-size="12" fill="#16a085">조각이 이미 PDF → Z 불필요</text>
+    <text x="215" y="315" text-anchor="middle" font-size="12" fill="#2c3e50">근거: chain rule·조건부 독립</text>
+    <text x="215" y="345" text-anchor="middle" font-size="13" fill="#2980b9" font-weight="bold">MLE: LOCAL (조각마다 따로)</text>
+    <text x="215" y="372" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">가우시안이면 각 μ,σ 따로 추정</text>
+    <rect x="410" y="180" width="350" height="210" fill="#fdedec" stroke="#e74c3c" rx="10"/>
+    <text x="585" y="207" text-anchor="middle" font-weight="bold" font-size="14" fill="#c0392b">무방향성 — Markov Random Field</text>
+    <text x="585" y="232" text-anchor="middle" font-size="12" fill="#2c3e50">prior: 상관(correlation) → 선</text>
+    <text x="585" y="262" text-anchor="middle" font-size="13" fill="#2c3e50">P(x) = (1/Z) ∏_c ψ_c(x_c)</text>
+    <text x="585" y="290" text-anchor="middle" font-size="12" fill="#b8860b">ψ는 양수일 뿐 → Z로 정규화</text>
+    <text x="585" y="315" text-anchor="middle" font-size="12" fill="#2c3e50">근거: Hammersley–Clifford</text>
+    <text x="585" y="345" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">MLE: GLOBAL (Z로 엮여 한꺼번에)</text>
+    <text x="585" y="372" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">Z 계산이 병목 → diffusion이 우회</text>
+    <!-- bottom -->
+    <rect x="150" y="402" width="500" height="24" fill="#2c3e50" rx="6"/>
+    <text x="400" y="419" text-anchor="middle" fill="#f1c40f" font-size="12" font-weight="bold">두 갈래, 한 목표 — 그리고 둘 다 "그 플로우"로 설명된다</text>
+  </svg>
+  <div class="figure-caption">오늘 강의 전체를 한 장으로: 같은 joint를 prior knowledge에 따라 방향성/무방향성으로 분해하고, 둘의 갈림은 결국 "Z의 유무 = local/global 추정"으로 귀결된다.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 Graphical Models 핵심 정리</h3>
+
+  <h4>1. 한 목표, 두 갈래</h4>
+  <ul>
+    <li>방향성(Bayesian Network)도 무방향성(Markov Random Field)도 모두 <strong>generative method</strong> — 목표는 <code>joint distribution P(x)</code> 하나.</li>
+    <li>prior knowledge가 <strong>인과(causal)면 화살표(directed)</strong>, <strong>상관(correlation)만이면 선(undirected)</strong>.</li>
+  </ul>
+
+  <h4>2. 왜 그래프인가 — 파라미터 폭발 막기</h4>
+  <ul>
+    <li>naive 확률 테이블은 변수 D개·이진이면 파라미터 <code>2ᴰ−1</code>개로 지수 폭발 (5변수→31개).</li>
+    <li>그래프 구조(분해)를 넣으면 확 줄어든다: 예제에서 <code>16−1=15 → 8+4−1=11</code>. 변수가 많아질수록 격차 폭발.</li>
+  </ul>
+
+  <h4>3. 분해 규칙이 다르다</h4>
+  <ul>
+    <li>방향성: <code>P(x)=∏ᵢ P(xᵢ|Pa(xᵢ))</code> — chain rule+조건부 독립. 각 조각이 <strong>이미 PDF</strong>.</li>
+    <li>무방향성: <code>P(x)=(1/Z)∏_c ψ_c(x_c)</code> — clique마다 양의 potential ψ. <strong>Z로 정규화</strong>해야 PDF.</li>
+  </ul>
+
+  <h4>4. 정규화 상수 Z</h4>
+  <ul>
+    <li><code>Z = Σ_x ∏_c ψ_c(x_c)</code> = "모든 조합의 합". 예제에서 <code>Z=10</code>, <code>P(1,0,0,0)=1·3/10=3/10</code>.</li>
+    <li>Z 계산이 <strong>최대 병목</strong> (조합 2ᴰ 폭발 / 연속이면 적분). <strong>Diffusion model</strong>이 인기인 이유 = 이 Z를 우회.</li>
+  </ul>
+
+  <h4>5. Local vs Global (📜 3페이지 Summarise)</h4>
+  <ul>
+    <li>방향성: 조각이 무상관 → <strong>LOCAL</strong> 추정 (각 conditional/marginal 따로).</li>
+    <li>무방향성: ψ들이 Z로 엮임 → <strong>GLOBAL</strong> 추정 (한꺼번에). 정당화는 Hammersley–Clifford 정리.</li>
+  </ul>
+
+  <h4>6. 학기를 관통한 한 가지 — "그 플로우"</h4>
+  <ul>
+    <li><strong>데이터 → 목표 → 모델·파라미터 → 추정(MLE)</strong>. KNN·SVM·MLP·확률·그래프 모델까지 전부 이 한 틀.</li>
+    <li>오늘의 counting(=MLE)도, ψ 추정도 모두 이 플로우의 변주. "이 플로우가 전달됐으면 성공"이 교수님의 학기 목표였다.</li>
+  </ul>
+</div>
+
+<p style="color:#7f8c8d; font-style:italic; text-align:center; margin-top: 30px;">
+🎓 한 학기 인공지능 강의, 여기서 마무리 — discriminative에서 출발해 확률·MLE를 거쳐 generative(그래프 모델)로. 모든 길이 "그 플로우" 하나로 모였다.
+</p>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 6_4 인공지능 | 강의자: 김은솔 교수님 | 강의일: 2026.06.04</p>
+  <p>📜 자료 출처: 강의 녹음 transcript + 교수님이 강의 중 실시간으로 직접 그리신 태블릿 판서 3페이지 (1: 확률 테이블·clique 분해·Z / 2: 두 clique 예제·Z=10·P=3/10 / 3: Summarise 비교표)</p>
+  <p>💡 이 노트는 강의 녹음 + 손글씨 PDF 통합 정리. 교수님 직접 발언 인용 박스 30여 개 + 손글씨 필기 재현 도식 3개(본문 인라인) 포함.</p>
+  <footer style="text-align:center; color:#7f8c8d; font-size:0.9em; padding:15px;">
+  2026.06.04 인공지능 강의 노트 | 김은솔 교수님
+  </footer>
+</footer>
+
+</body>
+</html>

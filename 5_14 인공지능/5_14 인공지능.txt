@@ -1,0 +1,483 @@
+﻿5_14 인공지능
+2026.05.14 목 오전 10:46 ・ 63분 39초
+조지훈
+
+
+참석자 1 00:07
+A detailed explanation about the generative method.
+So
+
+참석자 1 00:48
+another regression problem you will just take regversion problem
+
+참석자 1 01:32
+with the discriminative methods which means basically those are the classification problem classifiers.
+Using these methods we can solve the classification problem and what what is the meaning of the classification problem what is the definition of the classification problem?
+So usually for data input x usually this x is something like the vector along the vector right so we talk about the dimensionality of the input space.
+
+참석자 1 02:05
+So if we have four different features to explain about our input then the x will be the four den vector and we collected a bunch of data points for example we collected any number of exectors and to define our classification problem we should collect the label information also and what is the label for example the name of the class all right So usually we discuss about the two binary posification problem right
+
+참석자 1 02:40
+so we assign the number zero for the subco class and we assign number 1 to represent the cross classes right So this is one of the classification problem and there are two different class labels which are the zero or such work cross or we can assign some number to denote the class right So there are two different kinds of the classes or of the catgories so usually we use the y hitation to denote the clus label.
+So
+
+참석자 1 03:15
+always to explain or to define the classification problems we define something like this terror
+
+참석자 1 03:43
+any number of different pairs to construct our data set so the is like this.
+So
+
+참석자 1 03:57
+to fine or to solve the classification problem we collect the label data label information also right fundamentally what the main goal of the classification problem is I just want to find this on boundary all right So I just want to discriminate my total data points into some number of categories so we don't need to know about the common patterns included in my data points right So I don't need to know about the shape
+
+참석자 1 04:45
+or the Belgian distribution the mean or cover something like this 그래서 I don't need to know about how much the data points are shattered for the shape of the distribution we don't need to know about that.
+From the discriminative perspective classification perspective we just focus on the decision boundary.
+I just want to find that decision boundary classification function for the discriminatory reason right that is the main goal of the classifiers or the discriminative methods
+
+참석자 1 05:26
+and also usually the classification problems are included in the discriminative measure.
+So by definition the goal of the discriminative method is I want to know about or I want to Model about this probability or relationships.
+So more robustly we don't need to define the probability or more general we can design this kind of function.
+So the role of the implementer to find a very good EG function the input of the function is x This is the input vector
+
+참석자 1 06:16
+and based on the information included in the vector I want to find the closely and there are some various number of C.
+Or if you are interested in the probability method the functions can be implemented with some probability portion.
+So if your goal is to Model this conditional probability and actually in today's lecture I will give you some
+
+참석자 1 06:46
+basic notation explanation about the basic probability related notations.
+So today I will we will discuss about what is the definition of the conditional probability What is the margin of probability what is a joint probability if you talk about that so the detailed explanation will be re me but basically from the district method perspective our tomorrow
+
+참석자 1 07:20
+usually the class label is scalar value right So if we solve the classification problem why is the cut labable call variable right This is the discrete types of m so usually me the class labels are zero one
+
+참석자 1 07:41
+but if your label y is the continuous variable or the real value then our problem is sometimes.
+So we can design the latest regression problem according to the type of your y variable like this anyway so the basic B the disciplinet is to find the direct relationship xm line but think about the 최치 PT igorithm or
+
+참석자 1 08:22
+we can generate some new images based on your text prompt right So can you imagine that based on this a function can you generate some new data points?
+So that is the main question of the today's lecture.
+So using the discriminative method or classifier what we want to do is I just want to find this decision boundary because the goal the ultimate goal of this problem is to discriminate the data points from each other CLS labal sites so we don't need to know about the distribution itself.
+
+참석자 1 09:08
+So this criminative method will find just a very good decision boundary based on this idea.
+Can you solve can you generate some imaging like the gena or typically based on your text output?
+This is our main discussion point of this election.
+Basically you cannot generate something.
+So
+
+참석자 1 10:01
+from the generative perspective the goal the main goal of the generative method is I want to generate a new sample I just want to I do not want to discriminate something that is not our main goal of the German method the Germ method.
+The goal is I just want to generate a new data points having the similar patterns of my training data set that so for example for those parts I want to assign the number one as the class label.
+
+참석자 1 10:45
+For the close data points I want to assign number 2 suppress lab.
+So the main goal is can I generate a new data points for the classlate number one intritively you can think about those red dots can be considered as the class number one data points right because we think we can say that the red dots and black dots share the similar characteristics or pattern all right but maybe those points cannot be considered as the new data points of
+
+참석자 1 11:52
+in other words maybe those blue cross blue points can be considered as a new data points included in the class number two.
+
+참석자 1 12:10
+So that is the main idea of Joy methods based on this concept intuition
+
+참석자 1 12:24
+the generate images from the CHiP tist does not contain in the training data set right that is a newly generated images that's not in the training data set right because my test pump is very very complex.
+So in a website in a web Google there might be there was no it was that same email that generated from the Ch.
+So the generate a new sample I want to generate a new data point
+
+참석자 1 13:02
+for example the red dots or the blue points their lets are the new generator samples does not include in the training.
+He said I want to generate a new samples but the samples should share some patterns with my training data bots.
+So according to the patterns or 연line distribution of my training data set I want to generate new images.
+That is the main idea of the generative method or generative AI and that is also the fundamental idea of the Model T for the generals.
+
+참석자 1 13:39
+So once again so can we solve that kind of the generative method generation generate a new samples using functions for this conditional probability distribution?
+No if we have only those information we cannot denver it so the difference can be clearly explain clearly explained with this probability definition.
+So the main goal of the generative method is we want to
+
+참석자 1 14:35
+마진 of distribution. So the main goal of the generic method is to trade those joint distribution probability or the marginal probability.
+
+참석자 1 14:52
+And have you heard about the Bage rule Bage role 들어봤어요 What is the definition of the Bage rule?
+
+참석자 1 15:11
+A very big difference between the discriminating method and the terming method.
+So the whole is different but the most important part of here is if you know about the Jercon method related function we can solve the discriminative method related problem using the base rule.
+So if we know the good probability distribution applying the exam base rule and we can find the this class conditional probability but if we know this class this conditional probability
+
+참석자 1 15:58
+we cannot know about the joint distribution.
+So if you know the drinking distribution then you can find the conditional distribution.
+So if you sold some if you have some generative let's oriented function so if you design this starch distribution then you can solve the classification problem but if you have a clash fire using that clash fire you cannot solve the jump method
+
+참석자 1 16:38
+generative method. Generative AI is more difficult rather than the discriminative method discriminatory related method because we should know about sometimes the numalize factor something like this I think about that.
+So usually the jointing method is more harder problem more difficult problem than the discrete method problem.
+So before the 0G pter most of the motion learning laborism focuses on the discipliness levelism.
+So have you heard about the
+
+참석자 1 17:12
+이미지Et challenge 이미지Et classification challenge so the popular
+
+참석자 1 17:25
+most of the problems are related to the classification problems five years old in the 2010 version like this.
+But after the Church dictator most of the mostopy problems are focuses on regenerative method which means we want to generate some new data new images or new sentences or I want to design a new protein something like this.
+Because now we solve some theraphy method we can design very complex therapy AI.
+
+참석자 1 18:07
+From now on to this lecture we will talk about the journative methods.
+Basically until now we discuss the discriminative method.
+
+참석자 1 18:25
+So in our class I expect that from the dim Lody course in the fourth grace maybe there is Giml in the course or the computer vision course.
+In that course you will learn about more feny or very more than generative method.
+But as this is our very basic AI course so in our course I will I want to focus on very basic directing method.
+So so in the next week I will give you this lecture related to the pit to estimation of the probability distribution.
+
+참석자 1 19:27
+I will give you the MRF related course.
+So basically we will discuss two different type of the traditional deric method Bjan network and MRF.
+But the slide looks for the next lecture will be moving so I think I need to write down the name of the men.
+I just hope to give you some brief
+
+참석자 1 20:07
+because those are very traditional dragen method nowadays Yes but I think you should know about the main idea of those two ids Even though this is very traditional and very old ones but the main idea is very similar to the mod much out of this.
+So before going into the detailed detailed discussion about the Jener mod today I will give you some review lecture related to the probability.
+
+참석자 1 20:40
+So if you are very familiar with the probability then you can leave.
+Now 확률에 대해서 되게 잘 알고 있으면 그냥 나가도 돼요.
+오늘은 오늘은 그냥 네 그래서 제가 앞에 서를 괜히 많이 풀었는데 우리가 이제 전팀 메소드라는 거에 대해서 얘기를 할 건데 전팀 메소드는 궁극적으로 피오브 x 품마 y를 모델링을 하는 게 제작팀 메소드의 궁극적인 목표예요.
+그리고 앞에서도 제가 얘기했지만 확률 분포 관점에서 보면 디스크 너트 메서드는 p y 이 x를 모델링한다고 볼 수도 있는데 굳이 확률을 안 써도 되고 좀 더 제너럴 하게 얘기하면 디스크리티브 메서드는 그냥 펑션 애를 찾는 거라서 확률에 그렇게 상관이 없어요.
+그래서 우리가 여태까지 저런 5가지 디스크 팀 메소드들을 배웠는데 부실 확률을 생각하지 않고 그냥 어떤 함수 에스티메이션을 했잖아요.
+내 데이터 포인트를
+
+참석자 1 21:34
+클래스 레이블 관점에서 나눌 수 있는 어떤 함수 리니어 함수를 찾는 것들을 우리가 계속 얘기를 했고 그 함수가 이제 f인 건데 그 애플을 얘기하면서 우리가 굳이 환율 얘기를 하지 않았잖아요.
+프로센트로피 빼고 그래서 우리가 여태까지는 확률 얘기를 안 했는데 이제 제너티브 메서드는 궁극적으로 저 p x나 피오 x 코마와를 모델링하는 게 핵심이에요.
+그러면 이제 우리가 저와 여러분이 같은 쓰인 페이지에 있다면 저는 여러분들이랑 디스커션이 이번 학기에 되게 잘 되고 있다고 믿고 있는데 제가 만약 우리의 이해가 갔다면 쟤는 이제 확률 모델 우리가 목표로 하는 게 저 p x나 피오 x 코마와에 대한 모델인데 그럼 뭘 해야 되지?
+잠깐만 우리가 디스크티 메서드 애플을 찾기 위해서 애플을 파라미터라이즈해서 함수를 만들어요.
+가서로 쓰여있어요. 내 가설이 리미 함수 그러면 w트레스포 x 플러스 비자 f에 대해서 내가 가설을 세우는데 그 가설에 파라미터가 있어요.
+
+참석자 1 22:30
+그 파라미터를 데이터를 통해서 학습하는 게 여태까지 우리가 한 일이잖아요.
+얘도 마찬가지고 제 티브 메서드의 목표는 피오 x 코마 와류 모델을 하는 거야.
+그 거기에 대해서 내가 가설을 세워야 돼. 그 가설이 어떤 파라미터를 포함할 거야 그러면 그 파라미터를 데이터로부터 얻을 거예요.
+똑같은 프로세스를 할 거거든요. 그래서 이제 우리가 해야 되는 거는 요 전까지는 여러분들이 리니얼 제글을 다 배웠으니까 f에 대한 단서를 리니어 함수라고 한다고 했을 때 그냥 리니어니까 더블 트랜스포스 x 플러스 b는 알 거라고 생각하고 했는데 이제 우리가 확률을 가지고 가설을 세워야 되니까 그 확률 디스트리뷰션을 우리가 몇 개를 알아야지 가설을 세울 수가 있고 그거를 얘기하기 위한 어떤 오버 뷰를 줄 거예요.
+역시 까먹었 을다가 그래서 너무 앞으로 오늘 하는 얘기가 지난번 그 쥐얼 드라이브 하는 거 이후로 진짜 지루한 맥주라서 나의 이 코스에서 괜히 서을 푼 건데 아니
+
+참석자 1 23:44
+so the first concept we should discuss to understand the probability at least to understand the learnative method in our course I think the first concept as the first concept the random variable will be a very good starting points.
+Can you say the definition of the random variable?
+So usually we use 도한 어떤 representation What is the meaning of this representation?
+What is the probability of random variable x equal to x small x right?
+So small x is
+
+참석자 1 24:33
+hble values so if we toss a coin then the x might be small x might be the head work head right?
+So the small x is the possible event right?
+And what is the large x? That's a random variable right?
+And can you say the definition of the random variable?
+
+참석자 1 24:58
+That is another very important point.
+이것도 옛날에 학교 다닐 때는 그런 것들로 교수님들이 학점제 꼭 주는 거 같아요.
+이것도 모든 것 대학원 가 actually the random variable is very interestingly that is a function This is a mapping function
+
+참석자 1 25:37
+as the random variable is a kind of the function the random variable x is a mapping function.
+So from the event domain for an event I want to assign a number so it can be initiated with this example.
+So if one of the event is omega from the events said a number will be assigned.
+So basically the random variable is a function gracking function.
+
+참석자 1 26:23
+Think about the to see problem.
+So I have a very fair coin having two sides had one cal and I will pose eight point third point four times at one event.
+We can imagine a one specific event have been this sequence so this is a one event and we should define some number to be assigned on this.
+
+참석자 1 27:05
+I want to design my random variable where is metric function as the number of test included in my events right?
+So this is the definition of my random variable for delectrum function So this will be three then we can define some probability according to this random variable.
+So let's think about this probability so actually the probability to represent the probability robustly should you should use the capital P for exact probability
+
+참석자 1 27:49
+but in a minute we will discuss about the vial distribution function.
+So to represent the probability distribution density function then we will use the small peak anyway this is a probability so you can we can calculate the probability of being the random pairable e has the number three right Actually we can easily calculate the probability for combination three and I said that this is the fair point but you can design difference probability of the size.
+So
+
+참석자 1 28:46
+for the key events we can assign this probability as we have three has events one ter event so the
+
+참석자 1 29:04
+usually we ignore x So usually we use this kind of notation right but I think you should know about the definition of the problem the random variable and that is a Cirlear function metric function from the event set domain to the real real.
+
+참석자 1 29:36
+Then based on this understanding we can now define the probability.
+So theoretically the probability is defined with the concept of the cardinal or the area.
+If the SUCC represent the total possible events if we consider the discrete class event we can count the number of events included in both side.
+So basically the probability is a ratio of cardinality the number of elements included in each set.
+
+참석자 1 30:31
+And if we consider the continuous variable we cannot count every element including the region right so we should
+
+참석자 1 30:47
+so by definition the probability of being x a this is just a ratio of the cardinality
+
+참석자 1 31:23
+and what is the conditional probability?
+
+참석자 1 31:36
+So this can be defined with very similar concepts using the pinality.
+So again to define the conditional probability we should introduce two different decision founders.
+So maybe
+
+참석자 1 32:01
+and these parts corresponds to the sea So basically
+
+참석자 1 32:32
+bring the bar notation but usually we ignore that location right but you should know about the whole location.
+Anyway the conditional probability for A to c is similar.
+
+참석자 1 33:57
+What is the probability density?
+
+참석자 1 34:11
+Do you know the definition of the probability density?
+
+참석자 1 34:19
+So for the continuous random variable we usually use the probability density so we call probability density function right so it will be for the continuous random variable.
+So again this is a small key
+
+참석자 1 34:49
+constraint or the necessary conditions for the probability density function is for every x random variable every event the p of x should be greater than zero.
+
+참석자 1 35:24
+So if you tos a coin four times the eggs can be there might be the six different number of events so the domain will be the set of the sixteen events okay so the east says domains the possible events possible values can be assigned to our random variable but this is the continuous random variable so you should think of some continuous reason or the scop and by definition if we integrate the p of x for all x
+
+참석자 1 36:06
+it should be one. So those two are the constraint to define the probability density function.
+So p is a probability density function so p is not a density p is not a probability cell but for the continuous random variable x p is a probability density.
+
+참석자 1 36:31
+So one of the most popular probability density function is Gaussian distribution function right
+
+참석자 1 36:52
+the mode the miximum point is at the mu and the
+
+참석자 1 37:07
+so the p of x. So that was one of the question on our today's Christmas.
+So if you know about the Gaussian distribution function you can remember the Gaussian distribution function we will know that those distribution determined by those two quantities which are new and sigma if if you know those two there
+
+참석자 1 37:46
+so they think about those two constraints represented in the above.
+So the Gahan distribution satisfies those two conditions yes so every y value is above the x l right so that every p over x is greater than zero and we know that under this curve the result will be the size.
+If you integrate this region the result will be one right so those function the Ghan distribution function satisfy the constraint to define the probability density.
+
+참석자 1 38:26
+That's why usually the vasion distribution is used to denote the probability function for the experiment.
+
+참석자 1 39:31
+If I try to integrate some probability density for some events included in the Q set that is the probability.
+
+참석자 1 39:51
+So if we integrate the probability density function in some interval that will be the probability.
+
+참석자 1 40:05
+So this is the small key and this is the capital py.
+So that is the relationship between the probability density and probability.
+So probability is a just function a probability density is a function satisfying those two constraints for example the van distribution and if I integrate this function for some reason that will be the probability
+
+참석자 1 40:38
+다 배웠던 거죠 그냥 다시 리켓 하는 거예요. One interesting question might can you calculate define some probability for the continuous random variable x at eight points 한 점에서 접근하는 게 가능한가요?
+
+참석자 1 41:08
+Can you think about a probability for only one point
+
+참석자 1 41:26
+actually the result will be zero right so for the continous random variable you cannot integrate any points.
+To integrate we should define some reason for the improblem right so there will be no so we call this situation as the measure zero problem.
+There is a problem measure no interval so the result of integration look so we cannot define some probability value
+
+참석자 1 41:55
+for headpoint for the continuous random verable.
+For the continuous random verable to define some probability you should define some reason.
+
+참석자 1 42:19
+So another thing will be expectation.
+What is the expectation?
+
+참석자 1 42:31
+What is the the definition of the expectation?
+
+참석자 1 42:39
+We can think about the expectation of a function usually we can use this kind of indication.
+What is the expectation?
+To calculate the expectation we should design some probability density function right so the expectation is something like the weighted sum and the weight is defined from the probability all right so the expectation is probability related content so in terms of the function expectation for each output of the function we will assign some weights according to the probability
+
+참석자 1 43:26
+and if this is a continuous variable then we should integrate this company to define the expectation
+
+참석자 1 43:39
+and usually we say the mean the average of the random variable 로비 I recited expectation of the random variable x because the random variable the order of the function right So we can define the expectation for the random variable and by definition the value of the random variable function which is just x for each x the probability is assigned and we will integrate if those are the continuous 는 고
+
+참석자 1 44:56
+to reduce the length ofification What is the covariance?
+Covariance is another expectation
+
+참석자 1 45:14
+n x principles that's the coolerance
+
+참석자 1 45:37
+x minus x transpose that is the quantity right and we will assign some weight probability integrate that so the excess random variable and the mean is just constant
+
+참석자 1 46:08
+So I just want to clarify about the expectation the definition of the expectation.
+So usually we design we define the expectation for function for each output we will assign some weights according to the probability.
+So weight kism is the the definition of the expectation and based on this expectation as we know that the random variable is just a function right so we can define the mean with the expectation of the
+
+참석자 1 46:43
+random variable x which is a mean and we can define the co variance in terms of this kind of understanding related to expect the function of expectation.
+
+참석자 1 47:14
+So do you know about the relationship between the joints probability density function and conditional probability density function and what marginal probability density function
+
+참석자 1 47:37
+So in the first slides of today's lecture I told you that the goal of the dpring method can be represented with a p of y given x conditional probability.
+But the main goal of the general method is to design the joint PDF pvaxali or the marginal PDF paxs.
+So if you are familiar with those kind of concepts then you can understand the definition of those two concepts.
+So the PDA represent the probability density function for example the Bsian distribution function bion function.
+
+참석자 1 48:22
+So to define the joint PDF we should consider more than two random variables so for example X1 and next two and those are both are the continuous random VaR and the control represent the the suckle represent the control of the probability function.
+So the each suckle connects the same probability so there is a minium the control right think about we can imagine those kind of the probability density function for those random variable x to
+
+참석자 1 49:05
+so this is the joint PDF visualization.
+So if this is the Gaussian distribution then we can imagine that at this point this point will be the maximum point of the Gasan distribution because every Russian distribution has only one maximum point right that is the move so maybe that point will be the maximum points correspond to the mean if this is the auto distribution.
+And you can think about the core variance as the ratio with the schedule variance
+
+참석자 1 49:40
+and what is the conditional distribution with this visualization so you can imagine that the
+
+참석자 1 49:57
+so if he gets two fixed B so if we slice the jointed PDF according to this the
+
+참석자 1 50:14
+distribution function that is the condition of PDA utilization
+
+참석자 1 50:23
+and this is the function of X1 all right it will be because x2 is fixed x2 is a constant right so it's the fixed value B right so the conditional distribution is the variable of the conditional distribution is only 1 it is the x1 so this is only the extra related functions
+
+참석자 1 50:59
+and what is the Model distribution?
+
+참석자 1 51:06
+Every probability mass is increased into this x x2 axis then you can see this kind of the probable distribution and again this is only extra related function or from this slide you can think about another marginal distribution this is excellent or ready to function
+
+참석자 1 51:48
+from the left side visualization we discussed the control I introduce the control figure as the G PDA to discuss about the convision PDF I fixed the X2 variable with the value B so x2 is not a constant it is not a variable so this conditional PF is a function of the x1.
+
+참석자 1 52:19
+From the bottom figure I talked about the marul PDF PXT one so if we CS are during the PDF along this side it then the two excess will be ignored or removed.
+So by definition the marginal distribution is the integration of the joint pdo with respect to the X2 number.
+So I think you should know about this statement those two are the function of the excellent x2 is not a variable anymore even though the joint PDF is x1 and X2 related function.
+
+참석자 1 53:14
+And I said the po the joint PDF so the P of X1 and x2 is the PDF itself and what was the constraint to define the PDF?
+So if the p vers is the PDF the integration for the full domain should be equal to 1 right?
+So our PDF definition our function feel of x one and x two should satisfy that that constraint with so every PDF here works the integration integral research should be called to one right that means our PDF is
+
+참석자 1 54:10
+satisfy the constraint for the media
+
+참석자 1 54:26
+and we can think about a very interesting Pedia.
+Similarly I have two random variable x and y but it is the continuous random variable and y is the discrete random variable which means I can have two different discret random variable discret value 1 and 2 but as is the entious random variable then you can think about this kind of the joint Pedia.
+So for the case if I put one there might be some continuous pig
+
+참석자 1 55:10
+so those two line the combination of the two lines explain the PDF of those two are variable and similarly we can think about some continuous probability those represent py
+
+참석자 1 56:00
+you can think of a very interesting combination of the NDOM variables but the same definition direct PDF and conditional PDF and
+
+참석자 1 56:22
+again I have two different random variable x on the next to and both are the discrete types random variable and what is the PDF function?
+I think that is very very very very interesting point.
+What is the did PDF for the discrete cars random variable?
+이거 제가 학교 다닐 때 박사님들도 몰랐던 것 같아요.
+이거 제발 알았으면 좋겠어요. 내일 수업을 들어가겠습니다.
+
+참석자 1 57:06
+If both random variables are this pre highest value we cannot draw some function right but you can construct a table all right So if there are two possible cases events for both random variables we usually construct this kind of the table
+
+참석자 1 57:42
+to 1 is equal to 1 all right the second elements correspond to this one
+
+참석자 1 58:03
+so this table represent the PDF for discretize random variable itself this is the PDF
+
+참석자 1 58:22
+for the 이 이상 변수 discret as random variable there's no continuous finished dion functions for each case we should count or consider the probability that means for the disc tx random variable we should construct this kind of the table and the table is the PDF 있어 So in the next lecture we will talk about the par estimation for the PDF.
+So in this occasion I told you that if I know the M and sigma
+
+참석자 1 59:06
+then I know the everything related to the Gaussian distribution the this those two are the parameters of the Gaussian distribution.
+Let's consider the linear functions.
+To define the linear functions we need two informations right W and b.
+So if we know the wt then we know everything related to this linear function that's the minimum of the parameters right?
+To define the function you should know about that information.
+To know about the Russian distribution
+
+참석자 1 59:43
+we only need to know about two different information regarding mu and sigma.
+If we know those two parameters that's enough we can define the Valhan function correspond to those two two parameters right?
+There's a meaning of the parameters.
+So in the next Tuesday lecture we will do some profit estimation stead.
+So for the Gaussian distribution what are the parameters?
+mu and sigma and for the continuous random 고
+
+참석자 1 1:00:17
+we can use this kind of inversion distribution function but for the discrete random variable you cannot apply some function aion function to the discrete CAS variable.
+So that's why I said this is very very important.
+So for the Russian distribution vion PDF you can draw some very defensive feature and the shape of the figure will be determined based on only two different information which are mu and sigma.
+Those are the parameters.
+But how about the discrepression?
+
+참석자 1 1:00:54
+For the discretex random variable there's no continuous function you cannot define some new and sigma like parameters.
+So the parameters to represent these pretpe random variables are elements included in the table.
+So those full values are the parameters for the these creas 는 배려.
+So this end these tables the probability table is PDF 있어.
+
+참석자 1 1:01:32
+I will think about this point in more details in the next Tuesday.
+
+참석자 1 1:01:47
+노파시는 제가 지금 말한 걸 되게 클리어하게 설명하려고 영어로 되게 성심껏 얘기했거든요.
+이걸 정말 잘 이해하고 있어야 돼요. 물론 다음 시간에 제가 한 번 더 설명을 할 텐데 제가 너무 제 주변 사람들을 팔아먹어서 그렇긴 하지만 그 박사 받았던 사람들 중에서도 이거를 모르는 사람이 진짜 많았어요.
+근데 이걸 모르면 좀 저는 기본을 못 배웠다고 생각하거든요.
+너무 들었죠 아무튼 근데 우리는 이제 수업을 들었으니까 알아야 돼요.
+그러니까 우리가 계속 얘기했던 게 리니어 함수 내가 만들고 싶어.
+리니어 함수를 내가 가서로 세웠어. 이 리니어 함수를 설명하는 데 필요한 정보가 뭐냐 w랑 b에요.
+그걸 만들면 똑같은 걸 계속 할 거예요. 나는 프ability 디스트리뷰션의 모델을 하고 싶어요.
+내가 가설을 세워. 그 가설이 포함하는 파라미터가 뭐냐 파우샷에 대해서는 유라 시즌 마이 그럼 우리가 이 프러스 할 거거든요.
+
+참석자 1 1:02:40
+근데 디스크립트 이산 변수에 대해서는 가우시안 같은 펑션을 쓸 수가 없잖아요.
+이 3 변수니까. 그러면 어떻게 해야 되나요? 이사 변수에 대해서는 저 확률 테이블 만드는 것 자체가 확률 분포를 학습하는 거예요.
+그러면 저기에서 파라미터가 뭐냐 파라미터는 반데 다시 얘기하면 교육 함수를 결정하는 데 필요한 정보였는데 류랑 시그마를 아 함수가 결정되고 w랑 b를 알 함수가 결정되니까 그럼 이 확률 테이블이 PDF인데 확률 테이블을 결정하는 데 어떤 정보를 알아야 돼?
+여기 있는 엘리먼트 다 알아야 짜치지만 요거 하나는 몰라도 되겠지 다 다음에 1이고 어쨌든 여기 있는 정보를 다 알아요.
+그래서 각각에 들어가는 정보를 다 알아내는 게 사람들이 좋다는 것이지.
+근데 여기가 뒤에 계속 얘기할 얘기고 요거를 정말 모르는 사람이 많아요.
+그래서 꼭 알았으면 좋겠어요.
+
+
+clovanote.naver.com

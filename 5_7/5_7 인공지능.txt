@@ -1,0 +1,438 @@
+﻿새로운 노트
+2026.05.07 목 오전 10:33 ・ 70분 21초
+조지훈
+
+
+참석자 1 00:00
+If your data set you have a very small number of data set and you can't solve your task with the ING because
+
+참석자 1 00:15
+data 면 you are limited number of data sets and you cannot train your own 가지 never get.
+So for that cases usually the SUVM algorithm might be very helpful solution.
+
+참석자 1 00:42
+So basically the main idea of the SVM algorithm is we wanted to maximize the margin.
+So in the last lecture we defined the margin what was the margin and what was the
+
+참석자 1 01:03
+so the basic assumption is among the correct classifiers all right so
+
+참석자 1 01:20
+linear separable air configuration and if we assume that our classifiers are just simple linear function you can think about independent number of linear functions You can correctly divide those data set into two classes right so there might be any number of linear lines okay so the basic assumption is we want to choose more robust one from the CCT csifiers
+
+참석자 1 02:01
+five different linear lines linear functions and all of those classifiers are correct at least for the training data points.
+So those are our training data points and then this training data configuration data distribution I found it those five CAS wires CS wires and I want to choose my final solution
+
+참석자 1 02:41
+The process for the training errors training performance are 100 percent but if you want to achieve good past performance so which one will be the last one you can choose from the spot flash fire that was our main custion from the previous lecture.
+So maybe
+
+참석자 1 03:16
+what do you think which placemers will be the best one
+
+참석자 1 03:33
+in terms of the test performance right So that was our main idea or the assumptions so I think you should agree with this idea the four will be the best
+
+참석자 1 03:56
+you should think about another objective function right So we implemented this idea very clean idea to achieve the best performance on the test PPO I think I guess we should the class fire should be in the middle between the question viers right that was the main idea.
+So and we should implement this idea with some robust equations.
+There was the previous Menture school so to define this to implement this idea we define the I am introduce a new notation new concept art.
+
+참석자 1 04:42
+So will you find the margin?
+
+참석자 1 04:51
+So the margin is the distance between our press bier and the closest data points so
+
+참석자 1 05:12
+both cases it will be the same.
+So we can think about one side margin because the margin to the booth will be S the lengths where these can sing the line in to the closest point will be the margin.
+
+참석자 1 05:34
+So the idea from this slide can be implemented with the mutation marges so to select the mob foot clash fire as our final solution In other words we should maximize the margin if we can maximize the margin or from that kind of the idea we can select the whole virus of G solution all right So this the margin can be our possible implementation or you can introduce or you can design your own equations to implement this idea
+
+참석자 1 06:25
+concept to implement the idea.
+So we will use the margin concept to achieve this kind of
+
+참석자 1 06:45
+we assume another equation sorry.
+So our classifier as our classifier will be the just very simple linear function
+
+참석자 1 07:17
+those two ones plus come to the margin.
+
+참석자 1 07:41
+So this is all just a study so 보면 our text book from chapter 7 1 there is another
+
+참석자 1 07:56
+but I think this setting is very most simplest one so I think you can think about this kind of debation but the main flow are the usual do the same with our testing This is our study so the left line will be equal to one the right line
+
+참석자 1 08:30
+I just want to use this notation so the two verticle the line represent the vertical components of.
+Some
+
+참석자 1 08:48
+students missed the previous lecture to the monitor service so I just want to give you a very brief explanation about this maybe okay So the W is the normal vector of the classifier right so I want to introduce two different points one in the clash fire and one in the marx related line.
+And what I want to do is I want to project this vector onto the WW vector.
+If I present this vector on to the normal vector which is the then we can calculate the length of the margin.
+
+참석자 1 09:37
+That was the main idea of this derivation and also a very simple calculation.
+In the previous lecture we derived this very cooling results margin is the lens of
+
+참석자 1 10:05
+So this was the key results from the last lecture and now we are ready to define our last modern classifier.
+So the basic assumption basic idea was we want to maximize the massing that's in other words we can minimize the WS of the WW vector to maximize the margin right so we defined our new objective function to define our lasmat plus fiber I want to minimize the vector length of the vector W vector and the reason
+
+참석자 1 10:47
+previous see the power will be resolved in a minute but the solution will have to change right with this occasion.
+So this is our main objective function We want to minimize this contra but we have some constraint right the the fundamental assumption I want to choose the best one from the craft classifiers right so if I just minimize specimize on margin then our solution might be
+
+참석자 1 11:31
+for the red line the margin will be very abserve
+
+참석자 1 11:57
+look there then the margin will be like this all right So in terms of the margin the one will be the better one but that is not that cannot be our solution right So we want to maximize the marget with some constraint the constraint related to the correct classifier from the correct classifier I want to choose the root and the Robot turn can be implemented with the band market idea.
+There should be some constraints
+
+참석자 1 13:00
+okay so that is the definition or the objective function to solve the LAS not to PPI.
+
+참석자 1 13:20
+So in the previous lecture I introduced some equations related to this kind of migration so the main difference between the previous one.
+So in the previous lectures before we meet we want to calculate the derivative to find the optimal global minimum point right so for example
+
+참석자 1 13:59
+so we just keep the negative and set that equal to zero So I want to find some this
+
+참석자 1 14:31
+so robust equation so if I can find the extra star it next decency equation equal to zero then the xis car will be the solution of the supplation problem right the of the xis par.
+So to find the global minimum points we cattic the derivative of our objective function right
+
+참석자 1 15:02
+and if you cannot find the closest solution for that equation we just take the gradients to update our bub cly right there is our main drink to solve the bunch of the 심하게 하고 but the main difference between the conventional optimization problem with this large mult classifier is with this objective function we have some constraints right so we should solve the optimization with the constraint problem right
+
+참석자 1 15:54
+if I find the minimum value of this live function with this constraint which means the x greater than two greater than three that is the feat of region and from the feat of region we have to find the minimum wider see that is still the same.
+
+참석자 1 16:22
+So the main idea of this kind of the optimization problem was the solution will be on the boundary or on the global mean point right so we should check the two cases so first case is the
+
+참석자 1 16:47
+so we should check about this and after that we should check about that as time satisfy the constraints and we know that the sime is 1 and 1 does not satisfy the constraint right so this case it will not be a resolution and another case it will be the founder case.
+
+참석자 1 17:21
+First one is the conventional global minimum points right and zero points right
+
+참석자 1 17:35
+and that's not satisfy the constraints right so this would not be our solution.
+Then another possible choice would be the boundary there will be two twines and the boundary so boundary will be our solution.
+
+참석자 1 18:13
+I think this can be very simple homework maybe you don't need to sum the results but it does something like take home message so you can solve this problem as your home exercise.
+So I want to minimize this function I have now two constraints
+
+참석자 1 18:56
+So can you solve this one?
+Maybe I would like to give you five minutes so please try to solve this problem.
+This is a very simple problem because this is just a two dimensional case so you can draw some deeper.
+
+참석자 1 19:32
+I would prepared the solution
+
+참석자 2 21:09
+라그 즈 ultip플라이 그냥 안 쓰고
+
+참석자 1 21:12
+그림으로 그림으로 해도 되고 라면 시 블라 써도 되고
+
+참석자 1 23:44
+equation and G1 and G2 two constraint functions are just a linear function in a two dimensional space right so we can draw some pick very easily so we can think about two dimensional space.
+
+참석자 1 24:54
+So those are our feeatable reason and from the feat reason I'm to minimize the E function
+
+참석자 1 26:37
+cases we can do something to find a solution okay I can introduce a another solutions with this kind of efforts you can solve this problem or problem.
+
+참석자 1 27:34
+You don't need to remember the exact me but KKT condition because this is very famous notation.
+
+참석자 1 27:50
+So this is the one of the solution to solve the optimization with the constraint problem right?
+So the main idea is we can define a new function by introducing the diagram to multiply your lamps as there are.
+As we have two constraint function G1 and G2 we should introduce two different multiplier luna1 lamba to and also as this says the man migration problem we want to combine those three functions which are the original objective function and two another constraint right
+
+참석자 1 28:29
+So we want to combine those three functions using the number 1 number 2 and as this is the mean migation problem you will introduce the negative sign or if you want to solve the maximization problem then we will do this closes so the LO
+
+참석자 1 28:51
+according to the object key function in migration with the minus type and x migration with the plus type.
+Anyway so we define our new objective function which is the err time and
+
+참석자 1 29:11
+try to understand the flow of the solution right So we define our new objective function We know that with this from this very kind of interesting example our solution will be a Are there two cases?
+So the first case might be the global optimal points
+
+참석자 1 29:45
+these cases can be represented with the KKT condition so the first condition represent the global optimum point minimum points the mining verse So please look at this over here.
+So if the lambda 1 sorry then it should be the one right so lambda 1
+
+참석자 1 30:17
+so the first case language multiplier will be zero This represents the original objective function
+
+참석자 1 30:40
+It can minimize the gradient of our function Okay so the first case rumba 1 will be zero rumba 2 will be zero represent the
+
+참석자 1 30:55
+and those three conditions three cases represent the boundary condition as we have two constraints our solution will be on the boundary of the first function or boundary on the second function or we can our solution will be on the intersection of the two boundary functions conditions right So there might be three different cases related to the boundary cases
+
+참석자 1 31:31
+then the second one should be zero since the G2 so the the solution will give the boundary will give the constraint for the CHiP second constraint So the second case represents the case is how collusion review of the second second constrainte function second boundary and third represent the first boundary and fourth one represent the intersection of the two functions.
+So the basic idea is
+
+참석자 1 32:41
+so you should f the PAL derivative of this function run a prime along the x1.
+
+참석자 1 33:00
+So with the partial difications we only have two equations right so to solve this problem we need two more equations so that is from those are from the KT condition so those number one number two are equations from the partial derivative divertifications.
+And to sol problem we should know we should introduce two more occasions.
+So first occasion represent the global minimum points.
+So with this equation we have now four equations right four equations with four on the variables so we can find the
+
+참석자 1 34:00
+I think you can calculate the 1 for the first case
+
+참석자 1 34:38
+I can find this solution so this represents the global minimum points right and we should check about that this solution satisfy the constraint or and if you will apply those 0.0 to the G1 function and G2 function those who nice cannot satisfy the equations constraint right so first for example g1
+
+참석자 1 35:16
+this cannot be our solution like this.
+I check about the second case do you say equation from the gregient equation?
+
+참석자 1 36:08
+And again this with the solution doesn't satisfy the constraint so check out the third one and at the first the last case you can find our final solution which is the 0.2
+
+참석자 1 36:35
+to solve this problem. So why should I introduce this kind of ble?
+
+참석자 1 36:49
+So to solve the last plus fire we should know about the solution to solve optimization with the constraint problem.
+So the basic idea is introduce the lagrant multiplier so setting our new objective function and derivative and think about the bander cases that will be our solution.
+Now I'm really ready to solve our ousmal problem
+
+참석자 1 37:55
+any number of patients any number of constraint that is the big problem right so our objective function having those two as the pometers right WMBS are our pometers because we assume the linear pest fire those two are the pometers and now our objective function is changed with the execution and as this is the minimization problem our constraint will be combined with the standard sign and we should introduce the end number of land multipliers lamda
+
+참석자 1 38:57
+we will use the IPA as our lavant multiplier.
+So the same with the just IPA is the lavant multiplier.
+So the low random multiplier will be multiplied with our gene constraints right so the constraints are
+
+참석자 1 39:32
+so those are the constraints gene and this is multiplied with the multiply 라고 한다 and I have any number of constraints this is my UT function.
+
+참석자 1 40:11
+I will calculate those two occasions
+
+참석자 1 40:19
+that's why I introduce the one over two in front of the the WE turn and I introduce the power of this double vector because I will take the derivative so from the first verification
+
+참석자 1 40:55
+I call the ARPA as a scalar.
+Why is also a scalar? Because that is a press label that excess our input
+
+참석자 1 41:33
+I should be derive on two vacation and I know that this process will be very
+
+참석자 1 41:48
+this derivation will be very interesting.
+So after deriving some equations we can catch the very intritive very clear idea about the SVM algorithm Okay so again you don't need to remember those equations variation which will be introduced from now on but please try to understand the flow of the
+
+참석자 1 42:23
+so the long trick is I drive two equations about the WW and IPA and those two patients will be plugged in into the original objective function.
+The original will be resolved in a me
+
+참석자 1 42:50
+this occasion will be clothing to plug those occasions into the original element.
+
+참석자 1 43:13
+So in the original objective function I we have three different comes first come related to the WWK and second term related to the estion and third term will be just ALPA summation right so we can divide our unction into three terms.
+
+참석자 1 44:35
+So in the there are so many locations but the meaning is very simple those are just scalar alpa i alpajs are the lmoplier YI yjs are the plus labels so those are just scalar so those will be just simple scalar and those represent the inner product of the two inputs.
+
+참석자 1 45:24
+So based on this equation we can apply cpetry that is the main idea basically so that's why we should I should introduce this kind of the education.
+Anyway so verse tone is replaced with a cation and seconds from the original air function
+
+참석자 1 45:57
+The air function is the second components of the air function what's this?
+
+참석자 1 46:33
+And actually those are just the scalar right so I can change the order.
+
+참석자 1 46:56
+Now I have a very similar equation in the first and again this is the most important point over here we have inner product between two inpo vectors
+
+참석자 1 48:09
+all right this is my wiser objective function and I changed this function with two derivations.
+So even though there are so many notations but the reason the minute is very simple.
+So I
+
+참석자 1 48:47
+then it is just schillera transport XI is just input of schillera so you can transport
+
+참석자 1 49:42
+the final result is just some of the avenge multipliers and one over two.
+
+참석자 1 50:01
+Now this is our new objective function.
+Interestingly there is no WMB wmes are our parameters to represent our fire with some dedivation
+
+참석자 1 50:34
+robier and we know that we have any number of large suppliers because we have any number of constraints
+
+참석자 1 51:16
+we can solve our large multim classifier with two different projective functions
+
+참석자 1 51:40
+second parts we can get the same results.
+So we have two approaches to solve the largemat classifier.
+So the original objective functions are over there
+
+참석자 1 52:03
+What is the difference between those two occasions?
+So
+
+참석자 1 52:18
+the original effective function is prime location
+
+참석자 1 52:33
+so there are some difference.
+So in the first occasion private occation how many parameters do we have?
+There are two kinds of parameters WMB right and we can calculate the exact number of the parameters.
+WW is the what is the dimensionality of VW ve ww0 사이즈 뭐야 the input dimension if exit is on the d dimensional space we will calculate the w transpose x right so the demand value of the w will be be right and what is the beat
+
+참석자 1 53:21
+b is just scaled right so the parameters in the prior occasions the number will be d plus 1 and for the drug problem the second patient punters are just lambda and we have end number of lambda right so there are difference between the number of punters for the prior occasion we should find deep plus 1 puns right for the problem you find the end of problem.
+So depending on your problem if you are if you have a bunch of data points then the air will be very large right
+
+참석자 1 54:08
+so from the cases maybe the first cation will be more if if you are problem or if you have deal with the high dimension in this space then the T would be very large right so there might be some percent CLS.
+
+참석자 1 54:33
+The objective function is to minimize the L with respect to the B and actually the for the problem actually the objective function will be changed to actually miximization problem.
+This is just
+
+참석자 1 55:12
+differences between those two occasions but the main reason to derive this durication I just want to give you some intuition about the SVM algorithm.
+So
+
+참석자 1 55:31
+so today's lecture I mean the purchase lecture we assume that we want to solve the individual SEP problem cases and I said that is a very strong assumption.
+So the linear is concern will be resolved in our next lecture that we comment okay so I want to deal with the non legal central cases.
+So in a muralical algorithm to get the non minor boundary we select some layers because after one layer each layer we apply the non linear boundary function non linear activation function
+
+참석자 1 56:16
+so for example the LEGO function or the sigmoid function right so in the first hidden layer in a double transpose x plus B will be calculated after that some non linear function is applied so the signal function was applied after that in the next layer another W 20 plus S plus B is calculated right after that another singoid function the non unif function was applied right so I taking those non linear functions from the near letter perspective we can design some more minor boundary
+
+참석자 1 56:59
+that is the one approach to design the non medial boundary within eto 그든 stack some layers within the non media function all right but from this large MIC classifier to design the non medium boundary we will apply the color treat.
+This data configuration will be changed into the high dimensional space that will be the main main pill of the next week lecture.
+So to real the lenially separable constraint
+
+참석자 1 57:45
+I will give you some very interesting I I will give you some detailed explanation about the very interesting trick which is the color treat.
+
+참석자 1 58:03
+Why do you write these occasions?
+So after changing the after changing our objective function to the view representation with the view representation inside of this view objective function there is the inner product related to as we have that term we can apply the connor tree.
+
+참석자 1 58:39
+Do you have any questions?
+So let me summarize the content of the 제가 클리어하게 설명하려고 엄청 노력을 해서 다 전달이 됐을 수도 있는데 혹시 몰라서 다시 정리를 하자면 지난 시간에 예비 경선 학생들도 많아서 우리가 하려고 하는 거는 미니어 펑션 중에서 정답인 미니어 플래시 파이어 중에 제일 좋은 걸 찾는 거예요.
+데 그 제일 좋은 거의 기준은 테스트 데이터에 대한 퍼포먼스여야 되잖아요.
+머신러닝이 하려고 하는 게 거니까 트레이닝 데이터에 대해서 100% 면 성 연구 나중에 내가 풀어야 되는 진짜 리얼 프라블럼인 테스트 데이터 포인트에 대해서 가장 좋은 걸 찾고 싶다.
+그게 우리의 메인 아이디어였어요 그렇죠? 그러면 이런 간단한 저라 피규레이션에서 training 이드 제표를 100% 정확하게 나눌 수 있는 정답 직선들은 이 멤버로 많은데
+
+참석자 1 59:42
+무한이 많은데 그중에 제일 좋은 거를 내가 찾고 싶은 거예요.
+제일 좋은 거를 찾게끔 모델을 드라이브를 거는 거예요.
+그 거기에 여러분들이 모든 아이디어를 넣을 수가 있는데 요 라즈마신 클래식 파일을 만들었던 사람들의 아이디어는 뭔가 중간에 있으면 될 것 같아요.
+그리고 그냥 너무 당연한 인튜이션이잖아요. 최대한 매 플레스 파이어가 두 클래스 디스트리뷰션이 가운데에 있으면 로버스 탈 거 같아요.
+왜냐하면 이 데이터가 이렇게 있다는 거는 이 주변에 이 근처로는 우리가 테스트 데이터 포인트를 받을 확률이 있으니까 걔네들을 로고스트하게 나누려면 이런 한쪽으로 치우치면 안 되고 가운데에 있어야 될 것 같아요.
+너무 당연한 인튜이션이잖아요. 그거를 가지고 수학적으로 모델링을 해서 마지막 플래스파이를 만들었어요.
+한 3, 40년 너무 간단한데 그 가운데에 플래시 파일러가 위치해야 된다는 아이디어를 여러분들의 아이디어를 넣어서 디자인할 수도 있겠지만
+
+참석자 1 1:00:47
+그 베트닉을 비롯한 사람들은 마진이라고 하는 컨셉을 도입을 해서 지금 말한 되게 단순한 이큐리션을 수학적으로 모델링을 했어요.
+마지는 어떤 내가 찾고자 하는 바운다리로부터 가장 가까운 데이터 포인트 사이의 거리 요거를 내가 마지막으로 정리를 하면 방별 케이스일 때 마진이 맥스마이즈하려면 무조건 가운데 있어야 되니까 한쪽으로 치우치면 안 되니까 직선이 하나 있으면은 마진이 양쪽에 있을 수 있는데 이 두 개가 같아야 되잖아요.
+그 한쪽 마진만 생각하면 되는데요. 어쨌든 가운데 있어야 되니까 그래서 내가 지금 지금 한쪽 오른쪽 사이드에 마지막 지금 얘기를 하고 있고 요 마진을 내가 맥시마이즈를 하면 가운데 있겠죠 치우치지 않으면 가운데 있겠죠 마진을 맥시마이즈하는 게 내 모델의 오브젝트 펑션이 되는 거예요.
+그럼면 그 마진이라고 하는 거를 그냥 수학으로 정의를 그냥 디파인을 하면 되는데 그 우리 책의 7 1장이 요 아이디어가 나오고
+
+참석자 1 1:01:47
+인터넷에 찾아보면은 이거 데리베이션은 엄청 많은데 저도 앤드리움 코스도 보고 우리 책도 보고 했는데 항상 조금 헷갈렸거든요.
+근데 제가 생각했을 때는 그냥 두 개의 점선을 w 트랜스포 x 마이너스 b e 1 마이너스 원으로 두고 그냥 마지에 이렇게 정의하는 게 이야기 제일 쉬워요.
+어쨌든 결론은 똑같거든요. 그래서 여러 가지 베리베이션이 있을 수 있는데 그냥 세팅을 저렇게 주고 시작해도 돼요.
+어차피 상관없어요. 그래서 한쪽 클래스에 한쪽 클래스 마진에 해당하는 직선을 이콜2 원으로 두고 우리는 미녀 평촌 찾는 거는 리포트 지우고 반대쪽으로 리포트 마이너스 얼마로 둔 다음에 맞으면 저렇게 정리를 할 수가 있어요.
+지난 시간 슬라이드 노트를 보면 왜 마진이 원오브 ws 렌즈인가 너무 간단해요.
+그냥도 프로 가 계산하게 됐던 거라고 우리 마진을 계산을 했어요.
+마진은 그냥 원 w DM w 너무 간단하죠 그래서 나는 저거를 맥시마이즈를 하면은
+
+참석자 1 1:02:51
+저 분수를 맥스마이즈하는 게 아니라 분모를 미니마이즈를 하면 되니 근데 그냥 워너 포드스케어를 미니마이즈를 하는 게 뮤메이커이 약간 w 랩스를 바로 미마지로 해도 되는데 뒤에서 이제 버피치 우리가 이걸 이제 미분을 할 거여 가지고 저게 제곱을 미니마이즈를 하는 게 나중에 이케이션이 좀 더 예뻐지거든요 근데 답은 어차피 안 바뀌니까 그래서 오브젝트 펑션이 계속 막혔었어요.
+이게 이제 마진을 맥시마이즈를 하는 거고 그다음에 요것만 미니마이즈를 하다 보면 아까 얘기했던 것처럼 저런 이상한 완전 멀리 있는 찾아볼 수 있잖아요.
+마지막으로 지하를 하다 보면 까우리는 맞는 것들 중에서 맞으면 맥시마이즈 하려고 했던 거기 때문에 맞는 거랑 맞는 거를 표현하는 컨스렌트가 필요해요.
+그래서 요것까지 우리가 지난주에 세팅을 했었고 그걸 이제 푸는 게 KKT 컨디션인데 이거 사실 그냥 그냥 완전 그래 그게 우리가 풀려고 하는 컨스트리트였잖아요
+
+참석자 1 1:03:53
+마진을 맥스마이즈하는 거 혹은 wl x를 메이 마이즈 하는데 컨스트렌트로 했어요.
+이걸 이제 어떻게 할 것인가를 우리가 요 이전 슬라이드에서 예제로 알았고 라그런지 플라이어를 도입을 해가지고 오브젝트 펑션을 하나로 합친 다음에 걔를 이전해서 0이 되는 지점을 찾고 그게 피저블리전에 있나 보면 돼요.
+아니면은 바운더리에 있는 거니까 남다를 하나씩 0으로 돌아가면서 찾으면 데 이제 그 과정으로 얘를 쓰면 된다는 걸 우리가 알고 있는데 이제 그 과정을 하다가 우리가 어떤 이런 좀 진짜 지독한 이런 노케이션들 근데 제가 3년 전에는 이거를 첫 번째 이케이션에서 두 번째 이케이션 가는 걸 손으로 다 유도를 했었거든요.
+그런데 학생들이 그걸 수시에 가가지고 다 나가 떨어지더라고 그게 중요한 게 아니라 손으로 해보세요 안 되면 갖고 오세요 이제 우리 사장님이 거를 이제 우리가 이런 이런 뭔가 프로세스를 통해서
+
+참석자 1 1:04:51
+그래디언트가 0이 되어야 되는 지점을 가지고 우리가 두 개의 추가 이케이션을 찾았고 요거를 constraint트로 하는 새로운 온택트 펑션을 찾았어요.
+듀얼 오브젝트 봉을 찾았어요. 근데 이제 펀더멘털하게 왜 이 듀얼를 찾았는지는 SVM을 가기 위한 그냥 중간 단계 그래서 일단 다음 시간에 SVM을 배울 건데 지금은 라즈 마진 클래스 파일이고 그 라즈 마진 클래스 파일 중에 하나가 SVM이고 SVM이 아까 얘기했던 것처럼 굉장히 파워프해요.
+요 네트워크로 못 푸는 문제들을 다 우리가 원래 SVM으로 풀어봤기 때문에 SVM이 지금도 유효한 되게 파워풀한 알고리즘인데 이제 SVM에 가기 위해서 이 주얼은 사실 필요해요.
+그래서 오늘은 그거를 준비하기 위한 아주 아주 지금 부터 해서 좀 지가 있을 수도 있는데 제가 장담할 수 없는 건 다음 주에 얘기하는 게 너무너무 저한테는 너무 재밌는 아이디어거든요.
+
+참석자 1 1:05:45
+SVM을 이해하려면 이 주얼 레프레젠테이션이 있어야 돼서 오늘 이거를 지도하지 못했다는 거죠.
+어 하루 참았다고 생각하고 끝까지 준비가 됐어. 그래서 우리는 이제 sv에서 얘기할 준비가 됐어요.
+근데 여기까지만 하고 끝나면 너무 지루할 것 같아서 하나 이제 약간 약간 예고를 한 거는 SVM은 이제 뭘 하려고 하는 거냐면 우리가 지금까지는 리니어 컨 리니언 세프로그램 세팅을 생각을 했었는데 그건 너무 사실 너무 강한 어섬션이에요.
+우리는 실제 데이터로는 더 복잡한 컨피규레이션을 가지고 있기 때문에 면미니어한 바운더리를 막 찾아야 되는데 지금 우리는 라즈마 심플렌스파이어를 리니어리 세프러블한 데이터 컨피규레이션을 가정을 하고 다 유도를 했단 말이야.
+그러니까 얼마나 너무 한정된 문제예요. 그래서 우리는 그 조건을 이제 없앨 거예요.
+리니얼리 세프랍을 한 데이터가 아니어도 된다.
+
+참석자 1 1:06:42
+non 리얼리 XOR을 한 걸 적용을 시키겠다. 그래서 그 조건을 이제 없애는 거예요.
+그 없앤 게 SVM이거든요. 근데 고 없애는 거의 아이디어를 요거는 잘 이해를 했으면 좋겠는데 넌 리니어한 바운더리를 찾기 위해서 SVM은 커널트릭이라는 걸 쓸 거예요.
+그게 다음 시간에 얘기한 핵심이고 근데 뉴럴 네트워크에서는 런밍이어 바운더리를 어떻게 디자인을 했는지를 비교를 해보라고 그게 제가 아까 계속 얘기한 거잖아요.
+뉴럴 네트워크도 사실 포셉트 중 하나는 리니어 바운더리인데 얘를 가지고 우리가 너무 리니어한 바운더리를 얻기 위해서 스테이를 했잖아요.
+근데 내가 이것도 수업 시간에 되게 중요하다고 얘기했는데 그냥 퍼셉트론을 그냥 쌓는다고 해서 그게 넌 니언 바운더리가 더블 트랜스포즈 x 플러스 b가 퍼스트론에서 하는 건데 그 위에 또 더블 트랜스포즈 x 플러스 b를 해.
+그게 넌 미니어야 그냥 또 다른
+
+참석자 1 1:07:37
+리니어야 w w랑 ww의 컴포지션이잖아요. 근데 w도 리니어고 w도 리니어하는데 두 개의 리니어 컴포지션 해봤자 리니어잖아요.
+percept론을 그냥 쌓는다고 해서 넌 리니언이 드는 게 아니죠 절대로 근데 우리가 중간중간에 멜루나 시그놀이드를 써주잖아요.
+걔는 넌 리니어 함수잖아. 그래서 w transport x 플러스 b를 하고 아를 한 번 넣고 그다음에 또 percept론을 적용하고 또 몇미니어티를 넣고 그러니까 넌 리니어를 넣어가면서 스택을 했기 때문에 넌 미니어 가운데를 기대할 수 있는 그제 뉴럴 네트워크에서 넌 미니어한 바운더리를 얻기 위해서는 넌 미니어 액티베이션 펑션을 넣어가면서 스텝을 해서 우리가 찾았고 SVM 그니까 라트마지 클래시파이어도 런미니엄 방거리를 다룰 수가 있는데 그건 이제 새로운 아이디어를 넣는 거고 그게 컬러 트리기에요
+
+참석자 1 1:08:27
+그게 이제 다음 시간에 얘기 하려고 하는 거고 이제 커널티ive을 하려면 x 트랜스포트 x가 필요해서 오늘 이런 짜증면을 데리게이션을 하는 어쨌든 우리가 이제 준비가 됐고 다음 시간에는 이것부터 시작을 해가지고 얘는 얘를 할리 베트 스페이스로 올려서 런 미니어 바운더리를 얻을 수 있는 아이디어를 얘기를 하겠습니다.
+그게 이제 흐름이라서 제 저의 스타일은 알겠지만 이제 흐름을 잘 아는 게 필요해요.
+그냥 KT가 좀 하나하나 문제 잘 푸는 거 필요 없어요 적어도 내 수업에서는 언젠가 필요할 수도 있겠지만 어쨌든 우리 수업 나는 그건 그렇게 중요한 건 아닌 것 같아요.
+근데 이제 내가 그냥 어디 가서 톡을 한다고 하면 KT를 다 빼겠지만 그래도 수업이니까 컨설트도 옵티마이 옵티마이제이션 도 컨설트를 풀려면 라가스 티플라이어를 도입을 해서 컨디션을 따져야 된다.
+그럼 수업에서 배웠다는 건 알아야 되잖아. 어디 가서 면접 봤는데 모른다고 하면은
+
+참석자 1 1:09:21
+내가 잘못 가르친 거니까 그래서 그거 알아야 돼서 얘기를 한 거긴 한데 일단 더 큰 흐름을 알아야 마지막 플라스 파열 리니어 세팅에서 리얼 세프라브 세팅에서 정리를 했고 거기에서 그 문제를 풀려면 이를 알아야 되고 근데 걔를 이렇게 듀얼로 바꾸면 우리가 인력 프로덕트 리티드 텀을 얻을 수가 있는데 이걸 기반으로 우리가 넌 미니어 바드를 찾겠다.
+어 트리버 그게 메인 표현이 그게 SVM을 이해하는 메인 그게 되면은 그렇게 흐름을 알고 있다는 거를 어디 가서 면접에서 얘기할 수 있으면 나 같으면 뽑을 요즘 그거 아는 사람이 많이 없다.
+아무튼 do you have any questions?
+So next to lecture go next to Tuesday.
+
+
+clovanote.naver.com

@@ -1,0 +1,453 @@
+﻿새로운 노트
+2026.05.28 목 오전 10:35 ・ 72분 39초
+조지훈
+
+
+참석자 1 00:07
+Cpical function as our Model and usually there are some challenges we should estimate and the popular PDF function PDF to use as the Model in the Jerky method The Gausion method is the most popular.
+So we discussed a lot about the ent distribution what is the istics or what are the mechanisms of using the ban distribution function that our Model and the previous lecture we talked about
+
+참석자 1 00:53
+so today's question is region probability models how many number of planets should be estimated?
+That is the main question work the motivation.
+So today we will think about the number of parameters will be estimated.
+
+참석자 1 01:25
+Know about the parameters included in this equation which are mu and sigma
+
+참석자 1 02:09
+L vestbate and the second parameter is the covariance matrix sigma.
+Now what is this? So this is the matrix right DD matrix
+
+참석자 1 02:43
+Okay so those two are depositors will be estimated from our data set.
+And the previous lecture what did we discuss?
+We discussed about the maximum VI colical destination method right that is another most popular training process to train or to estimate the parameters for the derive method.
+So we define the look likelihood function as our objective function and we try to maximize the likelihood function to get the optimal new and sigma okay so using the maximum likelihood estimation method
+
+참석자 1 03:24
+we can estimate new an SMA so we will discuss about that and today we will talk about the number of the parameters we G
+
+참석자 1 03:44
+how many pures these care Okay then initially there is one advantage of the sigma You know the characteristics about the sigma do you remember the sigma is symmetric and positive matrix right so as this is the symmetry matrix what was me me if I know the sigma D1 this is at the sigma 1 d
+
+참석자 1 04:25
+the good answer but we can reduce more part just tightly estimate the number of peters.
+So if I know
+
+참석자 1 04:43
+count the punchers more punchers for the sigma so in general
+
+참석자 1 05:43
+actually that might be a very huge number right now that means we with very high dental
+
+참석자 1 06:01
+maybe 100 by 100 you consider then the pixel the number of pixels might be the one to four of the right
+
+참석자 1 06:14
+so you can maybe you should deal with the more very high demand on the space data that is the pure should be estimated.
+The numbers are very use all right So the main question or motivation of today's lecture is can you reduce the number of peters for the Gasan distribution that is the market that is the today's motivation custom of the place Okay
+
+참석자 1 06:55
+a special case for DDAL distributors we cannot reduce the number of elements and put it in the menu but I think we can reduce the parameters of the covariants.
+So that is the key point.
+
+참석자 1 07:25
+If there is some positive relationship correlation between two random variable X1 and X2 then the shape will be a meaningful covariance failure right that means there might be some but if there is no correlation in other words if those two random variables are independent of each other she will be looking at this succles right in the previous lecture related to the budget distribution we know that if those two random variables are independent of each other then
+
+참석자 1 08:19
+right that might be the key points.
+With this kind of intrusion we can reduce the number of punchers Okay so the first special case will be if all elements are independent of each other and as we think about the D dimensional
+
+참석자 1 08:49
+and the random variable x are independent each other so that might be the first special case.
+So think about the muan signal so the M will not be changed okay so same me will be in the deep end of the space but for the Gaussian for the covariance we know that every fire on our PUM will be zero.
+
+참석자 1 09:41
+So the number of pumpches will be D from the new to D from the coherence witches so there will be two D pumpchures.
+So that might be one intuition or converation of today's lecture.
+So if I have some NAL or background nalis or domain nalis related to your problem
+
+참석자 1 10:27
+then I can make some bias innective bias or assumption to my Model.
+
+참석자 1 10:59
+So if I have a very strong assumption
+
+참석자 1 11:24
+so in general when the number of meters we need to estimate for a lone becomes larger we also need more data but there's no exact rule saying that the data set must be certain multiple of the number of meters but it is true that as the number of parameters increases the amount of the required data also tend to increase.
+So usually the pries are the number of petters increased and the data requires the pools increase.
+
+참석자 1 12:05
+So if I can't reduce the number of parameters and it is okay with the small number of there so otherwise the if my Model contains huge number of parameters so the Model may simply memorize the training data set instead of daring the underlying distribution.
+So always usually can reduce the number of parameters and by that is very hep case so always we should try to reduce the number of queters included in my data included in my Model.
+잘 이해했죠? 그러니까 파라미터를 오늘 줄이는 게 목표라고 했는데 왜 파라미터를 줄이는 게 좋을까?
+
+참석자 1 12:57
+냐면 파라미터가 늘어나면 보통 데이터도 늘어나요.
+트레이닝 데이터 그 제가 영어로 얘기했던 것 중에 중요한 건 뭐냐 정확하게 몇 배가 필요하다고 얘기를 할 수는 없어요.
+룰은 없어요. 파라미터가 2배 증가하면 데이터도 두 배 증가해야 된다.
+이런 룰들은 없어요. 보통 더 하이더로 늘어나야 되긴 하거든요.
+파라미터로 2 배면은 4배 이렇게 늘어나야 되거든요.
+어쨌든 파라미터가 늘어나면 데이터가 늘어나야.
+근데 이제 데이터 모으는 게 어렵잖아요. 그러니까 네 파라미터를 줄일 수 있으면 항상 좋아요.
+그리고 마지막으로 했던 얘기는 파라미터가 너무 많으면 모델이 떤 패턴을 찾으려고 하지 않고 메모라이즈를 하려고 해요.
+그래서 파라미터를 줄일 수 있으면 훨씬 the first case is extremely special case right?
+
+참석자 1 13:51
+So every element is e side our independent mutual moimit each other but that I think that is a very strong assumption but we believe
+
+참석자 1 14:20
+if I divide the total random variable x into two parts
+
+참석자 1 14:48
+so if x1 and x2 are independent of each other the joint distribution p of x will be just p.
+
+참석자 1 15:09
+In this case you can also reduce the number parameters.
+Can you invest the number parameters?
+Again the view will contain d number of elements so for the mute part you cannot reduce the parameters but let's think about the SMA.
+So if x1 contains d1 elements x2 contains d2 elements and of course d 1 plus d2 will be.
+And if x1 and x2 are independent each other can you guess the forbearance matrix?
+
+참석자 1 16:04
+So first d1 by d1 small block can you consider?
+And also the another small part you will consider
+
+참석자 1 16:26
+so inside of this d1 by d1 block again as the sigma as the cutt
+
+참석자 2 16:35
+symmetry matrix 이
+
+참석자 1 16:38
+to estimate those hometric triangle parts and for the second block also those parts should be estimate
+
+참석자 1 16:58
+d1 plus d1 plus 1 over 2 plus d2
+
+참석자 1 17:15
+Anyway we can reduce the parameters for this red parts right So we don't need to estimate the spread cost so we lose the number of products with some assumption or based on my prior knowledge related to my problem.
+So these this statement X1 and X2 are independent this assumption from the prior knowledge related to my task.
+If you have very strong knowledge prior knowledge related to your past then you can reduce the number
+
+참석자 1 17:58
+but if you don't have any prior information or prior knowledge or background knowledge related to your test you cannot make any assumption like this
+
+참석자 1 18:15
+Okay So those two special cases may give you some intrigive idea to reduce the number of parameters.
+And from now on I will give you more general explanation about the graphical Model.
+So the main assumption of the graphical Model is if I have very strong knowledge prior knowledge related to my task then how can I reduce the number of parameters?
+That is the main idea of de Brac call Model.
+And today's lecture we will talk about directed bal Model.
+
+참석자 1 19:11
+So basically this is one of the generality methods that means we want to estimate pure events all right that is the ultimate goal of the generative method and as the directive threat commodel as one of the generative method.
+So the goal of the dark kit ctical Model is also to estimate the key of ex Okay So this is the goal of this Model
+
+참석자 1 19:45
+the renumberable x contains d elements in other words x can be represented with tim d dimensional vector.
+Then if I have some prime valleys can I reduce the number of parameters?
+That's the main question of the Arctic B and the main idea of the directive critical Model is the chain rule right chain rule is a very easy popular rule.
+
+참석자 1 20:24
+You can think about this decomposition of this drinking distribution so if I you think about this marginal distribution
+
+참석자 1 20:46
+this is always true change or applied the base rule right that is the
+
+참석자 1 21:04
+we don't make any assumption that is always true using a base rule or a chain rule right so always it will be true.
+Or for the second term we can extract another conditional distribution probability maybe 2 even X1 can be extracted from the second term and then you can also apply again apply the chain rule or base rule then the remaining parts will be
+
+참석자 1 22:01
+it's a very basic probability rule and you can think about any other combination to apply the V rule.
+So maybe
+
+참석자 1 23:22
+according to your problem maybe X2 can be extracted out first and maybe X5 it will be considered don't so any combination or any decomposition can be made because we don't need to derive this equation.
+Any other assumption is needed required.
+
+참석자 1 23:58
+Why should we decompose the dent distribution into this conditional problem the distribution after decomposing the gentle distribution into this set functions if I have some assumption or prior knowledge we can reduce the number of cars.
+
+참석자 1 24:52
+If X1 x2 x3 every elements are mutually independent.
+
+참석자 1 25:03
+So if X1 and X2 are independent of each other please GF your v as the k x2
+
+참석자 1 25:42
+and if I have one more assumption prior knowledge related to higher the MLS and if those three are dependent on each other
+
+참석자 1 26:03
+that means that will be just the univary fion distribution to estimate the univary fion pedia.
+
+참석자 1 26:31
+And if I have some prior ms then we can review the practice
+
+참석자 1 27:11
+it decomposed the joint distribution into the number of small conditional distribution elements conditional probabilities
+
+참석자 1 27:35
+first of all X1 and X2 are independent of each other.
+With this spect we know that as those two are independent of each other the conditional probability will be just pure x two.
+
+참석자 1 28:01
+So to estimate this probability you just need to know about mu 1 division of kilo mu
+
+참석자 1 28:17
+for the second for the third probability.
+
+참석자 1 28:52
+In general if I don't have any assumption or prior knowledge related to my d dimensional cctor x that usually we need to estimate d plus
+
+참석자 1 29:11
+some small stated functions.
+And as I have some program values that we can reduce we can apply some conditional independency to get small to function that means we can reduce the number of ves.
+
+참석자 1 29:36
+So actually that is another motivation and we can generalize this idea to discuss about the directed Model.
+So the main idea of the graphical direct the graphical Model is if I have some prior knowledge right that means if you have some prior noise then we can construct some codal breath cortality breath
+
+참석자 1 30:18
+if you have some prior knowledge related to your problem or related to your input random variable and if the pons can be represented with some dirctic that means there is some colority So X1 causes X2 something like this
+
+참석자 1 30:45
+based on your prior knowledge if we can construct some directive graph we will call this directive graph causality graph.
+
+참석자 1 31:06
+This is a relationship between seven number of elements so let's call it the x random variable x
+
+참석자 1 31:22
+I have some prior knowledge related to my random variable x and that prior knowledge is represented with this i graph.
+Then me X1 causes X2 and then three causes two parts
+
+참석자 1 31:44
+and actually there's no direct relationship between x and xon so all of those contents represent the prior values.
+
+참석자 1 32:01
+So to discuss about the therapy gract Model the causal grap should be given.
+So if we have some causal graph then we can reduce the number of parameter dramatically.
+And the basicine here is decompose the gentle distribution into small C functions using the chain rule.
+And after decomposing the drink distribution you can apply the conditional independency based on this cover bread there's a whole story about the directive Model.
+
+참석자 1 32:48
+So the goal of the directive critical Model is again to estimate the drink distribution puffs
+
+참석자 1 33:04
+with the chain rule. We can decompose this but stay still this codal graph colic graph
+
+참석자 1 33:20
+I want to introduce some rule to decomposed this year into the small one.
+So think about the node without parents so X1 there is no parent node to the x1 node right so first of all do we want to think about the excelon as the marginal distribution gain x3 for the x3 there's no power to note for the x3 note right so gain x3
+
+참석자 1 34:04
+that will be the condition.
+
+참석자 1 35:24
+And for the third note the next two note there are two errors and for this note there are one error simple like this
+
+참석자 1 35:45
+how can we decompose this drinted distribution into those six components?
+We applied some conditioning dependency so
+
+참석자 1 36:22
+we know that x1 and x3 are independent of each other and I will explain about this based on this spread these charts will be reduced to the module distribution because from this graph we know that x1 and x3 are independent given x2
+
+참석자 1 36:58
+그래서 컨디션이기 때문에 so anyway the main idea is if I have some graph that we can decompose very complex strain distribution into very small simple probabilities and how can you reduce this condition independence thision distribution 다 distribution will be the next topic.
+혹시 잘 이해했어요 그 일단 이 그래프는 어디서 오는 거냐면 내가 이미 알고 있어야 돼요.
+내가 x 원이
+
+참석자 1 37:40
+피처가 있는데 예를 들어 우리가 뭐 집값 예측한다고 했을 때 방의 개수 방의 면적 이런 것들이 한 가지고 있는 어떤 피처들인데 그 피처 해복기의 어떤 관계를 내가 알아봐.
+그 단계를 만약에 이런 그래피 방향성 그래프로 내가 표현을 할 수가 있으면 이거는 주어지는 거예요.
+이걸 내가 알고 있다고 하면 요 플레이트 디스트리뷰션을 요렇게 나눌 수가 있거든요.
+근데 이렇게 나누는 거는 웬만은 왜 이렇게 되는지는 몰라도 이렇게 되면 요은 쉽게 우리가 예상할 수 있죠.
+되게 쉬워요. 그냥 모든 노드들을 보면서 프로버를 잘 만드는데 그 노드에
+
+참석자 1 38:29
+래 부모 노드가 없으면 그냥 아이고 x에도 부모 노드가 넣고 얘는 부모 노드가 있으니까 부모 노드를 포지션으로 넣어주고 부모로드를 컨디션하고 결국 이렇게 하면 되거든요.
+그 룰은 그냥 쉽죠 근데 제가 조인트를 예로 나눴어요.
+이 이제 나누는 게 이 브레이크를 써서 나누는 거예요.
+그래서 예를 들면 그래서 그냥 아무런 그냥 어선전 없이 그냥 확률에서 얻을 수 있는 그냥 요를 쓰면 저 이제 피오브엑스를 px1이랑 PX x1이랑 그다음에 뭐 p x2 기분 x1 x3랑 이렇게 쭉쭉 나눌 수가 있잖아요.
+앞에 슬라이드에 썼던 것처럼 거기에는 어떠한 다른 가정이 없어요.
+그냥 베이지 블러를 그냥 쓰면 돼요. 원래 스트로 가려야 되잖아요.
+근데 이 그래프를 하고 나면 얘가 얘가 바뀐다는 얘기 래.
+원래는 우리가 여기까지는 리듀스를 할 수가 있는데 그냥 베이지 룰을 쓰면 그래프를 쓰면 그래프에 있는 어떤 정보를 활용하면 얘가 마.
+그러면 제가 학생분들이 좀 먼저 액티브하게
+
+참석자 1 39:43
+생각해 보기를 원하는 거는 그러면 이렇게 나누면은 뭔가 이점이 있는가를 한번 잘 생각을 해보세요.
+수업 끝날 때쯤 얘기하. 왜 이렇게 나누려고 하는가 나누면 뭐가 다른가 되게 컨클로션이 되게 좋아.
+꽤 있어요. If I have some breath then we can decompose this complex joint distribution into the smaller one.
+How can we make this very simple smaller composition that we composition from the complex j distribution?
+That might be the next question.
+So I want to introduce three rules.
+
+참석자 1 40:37
+So basically starting from the starting from our today's lecture I talk about I am talking about some independences.
+If x1 and x2 are independent then the diagonal will be zero and if x1 part and x2 parts are independent then some blocks will be zero.
+So if I know some dependences or independences almost some group of forena variable then you can reduce the number of parameters okay that is the main question.
+
+참석자 1 41:17
+So if I have some knowledge related to some independencies or if I can catch some independencies between some random variables then you can reduce the number of particles okay so the key point here is the independences retain some ele
+
+참석자 1 41:48
+we can think about we can define three types of the independences
+
+참석자 1 42:06
+okay so what does this graph means?
+If x1 value increases then x2 will also increase and x3 will also increase okay So x1 causes x2 and x2 causes x3 Okay that is the meaning of the first causal bre.
+So all of those three random variables are related to each other but we can define this conditional independence.
+If 2 value is fixed then x3 and x1 are independent of each other.
+So if x2 is blocked although the x1 value is increased then that's not
+
+참석자 1 43:11
+condition then x1 and x3 will be independent Okay So for example from this graph there are the first cultural relationship so x3 and x4 and x5 and x7.
+So inside of this graph we can decompose this graph into some part
+
+참석자 1 43:44
+four in its fire variables is fixed with some value than 3 and extra value.
+So that is the first independence can be catch from the directed graph and
+
+참석자 1 44:08
+okay So from the second graph you can think about the relationship between those two you know very effects one valuing x1 increase then x2 and x3 also increase Okay So again there are a relationship between those two those three random variables but
+
+참석자 1 44:37
+those two will be independent of each other right?
+
+참석자 1 44:58
+So inside of scrap we can find the second pattern second D separation pattern.
+So you have three spe
+
+참석자 1 45:27
+and x2 are independent each other right?
+But what about this situation?
+If x3 is given
+
+참석자 1 45:40
+those two will be dependent on each other.
+
+참석자 1 45:57
+Example to explain about the third pattern.
+So I have two year old daughter and if my daughter it's crime there will be one that needs to reason.
+So the reason might be if she is hungry she would cry if she has some diaper problem and she would cry
+
+참석자 1 46:28
+those vectors are usually independent of each other.
+There's no dependencies between those three causes right?
+But if she is crying and if I know that she is hungry then the probability for other parents process will be decreased.
+Can you understand the relationship between this third parent?
+In general case concrete DI problems through three causes are dependent each other right?
+
+참석자 1 47:22
+If this variable is object or fixed and the three are dependent of each other there might be some relationship.
+무슨 말달 배달을 올 때는 항상 이유가 뭔가 있어요.
+이유 없이 올려야 되는 근데 이제 이유를 내가 뭔지 알면 다른 애들은 이유가 아닌 걸 알잖아요.
+기저귀보다 아픈 거라 아니 까 원래는 배고프고 아프고 하는 거는 서로 상관이 없는 사건인데 만약에 얘가 관측이 되면 얘네들 셋 사이에 관계가 생겨요.
+얘가 관측이 되면 얘가 올라가면 얘가 떨어지는 거고 얘가 올라가면 얘가 떨어지는 거죠.
+서로 관련이 있는 거죠. 그래서 원래는 반대로 원래는 두 개가 서로 관련이 없는데 얘가 관련이 관찰이 되면 얘가 관련이 생기는 거야.
+오케이 every large graph can be decomposed with those three small parts.
+
+참석자 1 48:35
+We now know that three different conditional independences can be observed from some direct lipper.
+
+참석자 1 48:51
+We can decompose this joint distribution into this so the principle that is the dependencies this separation applying that these separations the result is very easy.
+During the distribution will be decomposed to this
+
+참석자 1 50:16
+based on the separation or conditional independenis included in the direct graph.
+We can apply we can derive this very powerful very simple rule to decompose the joint distribution into very small probabilities.
+
+참석자 1 50:54
+Okay so now we understand we know that we can decompose the joint distribution into smaller and why should the decompose this one into the second one?
+Is there any other advantages decomposing the complex dural distribution into the multiple conditional or marginal distributions?
+Can you guess or can you say the advantages why should we decompose this to the second line?
+We can reduce the number of parameters and can you count the number of parameters for the second one?
+
+참석자 1 52:10
+그래서 결론을 얻었어요. 이거를 왜 나눠야 하는가?
+
+참석자 1 52:56
+So for general case to estimate the pure effects and if again once again my Model is the gum distribution
+
+참석자 1 53:17
+it is also the busan distribution right?
+x3 will be another busan distribution because we know that if the drink is the ban the marinal will be also the van and condition will be also the van so every components will follow the gasan distribution Okay so that is good.
+Another advantages of music abion distribution that means we can think about parameters
+
+참석자 1 54:20
+seven elements for the MU and we cannot reduce the number of parameters for this part and I think about this sigma
+
+참석자 1 54:37
+제가 한번 잘 써볼게요. 한번 제대로 하고 싶어요.
+
+참석자 1 55:36
+And for the second probability poo gets three M3 will be estimated and sigma 33 will be estimated.
+
+참석자 1 56:46
+Related part this part should be estimated remaining part we don't need to estimate
+
+참석자 1 57:07
+for the blue blue part we don't need to estimate those PETERS based on the conditional dependencies from the directed graph We can for some independencies between the variables as a result for the sigma part the blue part we don't need to estimate the part so we can reduce the number of pometers.
+
+참석자 1 58:22
+I have to give you another problem another example How about this grap as a takeaway message or as a homework?
+Please think about this
+
+참석자 2 59:18
+이거 한번 숙제처럼 한번 해보세요
+
+참석자 1 59:31
+A question do you need more explanation to solve this decomposition 하려면 할 수 있겠죠 별로 어렵지 않겠죠 아니면 지금 풀어보고 질문 있으면 한번 그래서 I will give you three minutes.
+
+참석자 1 1:04:21
+Let's make the joint distribution right?
+Any combination can be considered using the B rule or the chain rule right but using this directed graph we know the very simple decomposition rule all right so just think about the each note with the parent note.
+So the first note will be the P x1 and there's no parent Okay so you should just think about the mono distribution q xin and for the second node which is the px2 there's one paract node
+
+참석자 1 1:05:04
+and for the X3 x1 is a parent node x4 and x5 and one critical node will be the x6 because there are two parent node which are to and x5 Okay so I decompose I have this a very simple decomposed equation right?
+So I decomposed and what should I do?
+So after decomposing the joint team to the smaller ones the IT components are very simple dos and distribution right?
+So another assumption is the joint distribution will follow the Model distribution
+
+참석자 1 1:05:51
+and we have one that like the joint testing option then every theus components will also follow the option right?
+So let's think about the first first module 1 you also followed the vion distribution and as that is the univer vion distribution there will be
+
+참석자 1 1:06:38
+by virtue of bigger distribution characteristics we already know about the equations to calculate the conditional view and conditional covariance conditional variance right So we know this rule and let's think about the rule.
+So to apply the rule we should know about the mu2 and sigma 1 and sigma 12 and sigma2
+
+참석자 1 1:07:28
+and sigma the first small triangular parts related to the X1 and X2
+
+참석자 1 1:08:22
+So for the second conditional distribution I should know those three values that correspond to this try and for the third one same rule will be applied all right So to estimate two cplate goes two values I should know about three covariance related values which are sigma 4 sigma2 and sigma42.
+So from this figure maybe sigma 2 sigma 4 시그마 4 시그마 2 4 Right using those three values we can estimate the parameters for this third conditional D.
+
+참석자 1 1:09:15
+So similar rule is applied to the second and third verse the next one and maybe the last one it will be some points.
+So as there are two conditions to estimate the mu and sigma this conditional distribution we can apply the same rule but inside of this rule you should know about what is the sigma six to five sigma to 5ey I give you the
+
+참석자 1 1:10:05
+and the combination from those three numbers might be the two five two six five six like this right
+
+참석자 1 1:10:26
+from the Gaussian lecture Gaussian distribution lecture we derive the rule to calculate the new estima for the pan right So according to this rule we can check the elements should be considered estimate to calculate the mu and sigma If you check the evidence from the original whole covariance matrix and we can compare the parameters between the
+
+참석자 1 1:11:15
+CP stinted distribution We decompose the Dr distribution into the second one 하는데 reason was we applied the conditional independency this separation rule from my causal DRAM right so the correct is applied in the first composition and if my assume my Model is the Gaussian so if I assume the Gaussian distribution for the joint distribution then the conditional van distribution will also follow the Gaussian and as those are the option we can apply some rules to estimate Paul M.
+Based on this
+
+참석자 1 1:11:57
+equation we can check the parameters to estimate it or we can think about what kind of the parameters can be ignored.
+So from the pots we can reduce them PS okay so let's go for the two let's check.
+So the maybe main keep techon message will be if you have some prior knowledge related to your elements features then based on your parameters if you can drow some directed graph then you can reduce the primes okay and see you in the next week.
+
+
+clovanote.naver.com

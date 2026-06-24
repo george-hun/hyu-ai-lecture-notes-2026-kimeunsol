@@ -1,0 +1,297 @@
+﻿4/16 인공지능
+2026.04.16 목 오전 10:42 ・ 65분 25초
+조지훈
+
+
+참석자 1 00:43
+Whether there are two vital lines at the top and whether there is one vital line at the bottom
+
+참석자 1 01:45
+so you can think about it as being some real terms right so some information on real terms will be public reress
+
+참석자 1 02:38
+so the activation ends of heaten neurons can be interpreted as
+
+참석자 1 03:25
+So now I just want to introduce the new term specific feature.
+So compared to the roll PLE vector roll pix vector the original vector so now we will use the original 에라 to be the E and I want to use a feature vector to this feature vector
+
+참석자 1 06:20
+CNN. The behavior of the CNN is similar to the NP.
+The CNN algorithms are designed to solve
+
+참석자 1 06:47
+actually our Elf problems with the EF problem is very very simple because
+
+참석자 1 07:35
+and those are perfectly centered so at the center the characters are pushed and they are aligned with the same orientation.
+I think this is orientation
+
+참석자 1 07:57
+to represent the EL characters and they might be the size will be quite different from how the work and maybe the position of each character will be difference.
+So the problem was very simply supplied vergant rather than the real problem.
+So real images this is not the case.
+So usually the vboset can appear at different scales
+
+참석자 1 08:33
+there can be a W anywhere in the unit and can have various orientations.
+
+참석자 1 08:47
+So the and I'll keep Algor discussing that this problem was very simplified very simple problem
+
+참석자 1 10:11
+and I have to solve this problem with the endop igor and help me solve this problem
+
+참석자 1 11:24
+from the enemy perspective We should design moncher hers to detect each parent's
+
+참석자 1 11:41
+should we have the position the top left position of the X character
+
+참석자 1 12:30
+What we want to do is we want to classify the two examples as same plus label.
+
+참석자 1 12:55
+The heat layer is connected to whole neurons in the previous layer.
+That means that each heaten neuron wants to detect pattern
+
+참석자 1 13:54
+for the R 이미지예요. We do need to extract the patnts from the whole image.
+You can detect the small size fatal vectors and you can collect the fatal vectors.
+
+참석자 1 14:18
+The feature vectures consists of a multiple information of single petes not whole entire E.
+So the MP layer tried to find some patterns from the entire image
+
+참석자 1 14:59
+to detect the X alphabet.
+Maybe the meaning of the X can be determined by transition of those three different small tes.
+
+참석자 1 15:56
+So the x can be decomposed into those three small pairs.
+
+참석자 1 17:02
+That means our hidden layer want to try to detect the paris in the entire Venus because this is connected to the entire murus of the previous layer but the idea of the serum is different.
+You want to detect these small parents
+
+참석자 1 18:22
+downward by one parent and chose parent and upward by one parent.
+So I think I guess that those three parasite will be I me up to detect the X
+
+참석자 1 18:44
+the farmer diocon pattern you can calculate the activation values for each reason.
+This is the different points from the ML algorithm the MF algorithm the weight matrix is multiplied to the entire image.
+In the second algorithm this filter where this W matrix is multiplied
+
+참석자 1 19:34
+for the second region the filter can be multiplies and LS.
+So for example in the red region
+
+참석자 1 19:52
+what is the meaning of this multiplication?
+
+참석자 1 20:15
+So as you can see here the belu inside of EW and the belu side of the red bots are same right
+
+참석자 1 20:33
+the W pattern is included or the single parents are included you can measure the existence of the pattern.
+
+참석자 1 21:17
+Think about that in this region this downward diagra pattern does not include in this region
+
+참석자 1 21:57
+W vectors. The size of the W vectors are same as the size of the 이라고 하고요.
+For the sand 라고 하는
+
+참석자 1 22:33
+the even products will be calculated because you want to compare the
+
+참석자 1 23:24
+calculation for the red region is small so the red is very small one so we can P
+
+참석자 1 24:39
+in the CNN algorithm this is the compeller so we want to protect the cross P
+
+참석자 1 24:55
+and as you heard about the convolutional QUER from the miner course or the siminal processing So this is the meaning of the convolution
+
+참석자 1 26:27
+we do need to know about the ecocent position and size of the object.
+Included the I to classify the label of my planing im지요 planing images.
+
+참석자 1 26:49
+We don't need to know about the size or rotation or diffation.
+
+참석자 1 27:11
+So I introduced the main idea of the CNN 말고는 we just want to detect the small size of the parent.
+I mean we believe that you can collect that kind of the small size pattern to construct the overall synaptic structure or to distribute the
+
+참석자 1 27:37
+the MCH algorithm tries to find the overall parents.
+That's the main difference between those two algorithms.
+To detect the slow purs we should collect the heeden neurus the small number of the neurus in the previous
+
+참석자 1 28:23
+but as the size is very small rather than the size of people 알았어
+
+참석자 1 30:02
+this layer hidden neuron will be connected with the only small number of hidden neurons in the p.
+
+참석자 1 30:25
+So we put this formation as the receptive fields 이거거든요 receptive fields so the size is 55 because the nomic vector that is so the send side to receptive building will be the country wide so we can divide the whole images into a multiple receptive rifi by size
+
+참석자 1 31:10
+or filtered or pomized the size of your vital release has not changed.
+
+참석자 1 32:33
+The 28 by 28 incubation map the 1 incivation map is calculated for 1
+
+참석자 1 33:05
+Those neurons are connected to small region 조ple regionation
+
+참석자 1 33:28
+and I already talked about the meaning of the activation.
+If they are a similar par a small region you think this small region contains the similar pattern described the vector 네
+
+참석자 1 37:20
+제가 생각하기에 가장 핵심은 MP랑 CNA 차이를 이해하는 거예요.
+MP가 피드 이렇기에는 히든 뉴런이 뭘 하나 2월부터 이루 자해서 우리가 계속 얘기를 했는데 MF를 쓴다고 하면 히드 레이어에 있는 히드 유형은 인풋이랑 다 연결이 되기 때문에 보기는 요러면 전체 이미지에 있는 어떤 패턴을 찾으려고 하는 거예요.
+그다음에 히드 뉴런이 두 개가 있었으면 각각 이 인풋 이미지랑 같은 사이즈가 될 거였기 때문에 그냥 이 형태 버튼 화면에 값이 하나가 나왔지.
+그래서 히드 요런 하나마다 그냥 스타일러 베리 하나를 리가 요.
+그래서 우리가 EF2 이젠플에서 한 걸 생각을 해보면 2에 해당하는 이미지가 들어오면 국의 패턴이 다 있는 거니까 프러스트미션이랑 액티베이션 돼서 1이 되서 부어주기 1 되는 그다음에 n에 해당하는 이미지가 들어오면 0 1이 되고 m가 들어오면 10이 되고 그리고 4차원 이미지가 2차원으로 이 20 정보는 elf를 구분하기에 충분하죠.
+이제 그게 학습이
+
+참석자 1 38:40
+데 제가 이제 여태까지 영어로 얘기했던 게 뭐냐면 elf가 왜 감사하는 이라고 얘기했냐면 굉장히 그런 콘텐츠가 많이 들어간 대학교 국방이 많아요.
+왜냐하면 이제 그거를 잘 면 알겠지만 살이 다 그렇고 팔 바이 팔에 가슴이 가슴이 테두리가 택스는 다 비어 있고 바이 이를 완차의 표가 다 들어 있고 센터가 항상 센터고 가이 선가이 분리가 센터고 이게 항상 똑바로 잘 그게 사실은 미러에드에서는 맞지 않잖아요.
+가 사이즈가 다 다르고 여러분들이 쓴다고 생각하면 글씨가 하나 크기가 다 다르고 위치가 다 다를 수도 있고 이렇게 보는 부분이 이렇게 될 수 있잖아요.
+업데이트 될 수가 있잖아요. 그래서 사실 이 lf는 굉장히 단순하면 버전의 문제였어요.
+CNN 알고리즘은 그거를 드런 네비게이션 퍼스트를 없애기 위해서 지금 리어벌드의 이 영어를 하다가 한복 하면 제가 이제 실제 이미지 데이터를 잘 풀기 위해서 그런 자 조건들을 푸는 거예요.
+
+참석자 1 39:52
+근데 이제 양형군이라고 하 사람이 그 문들을 계속 보더니 생각한 게 약간 이미지는 처럼 큰 커넥티를 낼 필요가 없을 것 같다.
+일리트레트 드라이에서 각각의 히든이 하는 게 전체 이미지의 패턴을 찾는 건데 이미지는 굳이 전체 패턴의 조합을 보지 않고 작은 패턴들의 조화로 동인들이 하는 건가?
+그게 안 이게 아이디어였어요. 이미지가 8발 터에 있는 전체 이 고리 상태나 하나의 패턴을 처리했고 작은 패턴들을 보면 emf도 예를 들어서 디터 라인들이랑 그다음에 포스터 라인들 아니면 그거의 크로스들의 조합으로 emf로 해석할 수도 있을 것 같아요.
+그게 그냥 큰 아이디어였는데 이제 제가 계속 우리 수업을 끌고 가고 싶은 방향에서 제가 질문은 그럼 그게 만약에 여러분의 아이디어라면 로컬한 패턴들로 작은 패턴들로 전체의 의미를 알 수 있을 것 같다가 가설이었는데 그 가설을 어떻게 구현할 것이냐를 좀 이제 상상을 해보라는 근데 여러분들 앞으로 해
+
+참석자 1 40:58
+나의 문제가 가장 큰 성이 나의 문제는 이미지에서 x를 알파백를 검출하는 건데 이 나의 가서는 그냥 토포만한 코드를 조합하면 x인지 아닌지를 알 수 있을 것 같아요.
+그게 나의 것 같아요. 이걸 어떻게 구현할 것인가 네 우리 수업에서는 배운 게 많았습니다.
+NLP는 하나가 전체 전체 인풋이랑 다 연결이 되어 있었다면 그 관점에서 어떤 개선을 할 수 있을 것 그 관점에서 연구심이 구현한 거는 히든 뉴런들이 60 4기 전차럼 연결이 되는 게 아니고 1부분하고만 연결이 되도록 하는 거예요.
+그래서 전체 이미지에서 아래로 내려가는 다이아몬드 패턴이 어디에 있는가 얼마큼 있는지 그다음에 크로스도 있어야 될 것 같은데 이제 크로스도 내 이미지에 포함이 돼요.
+작은 크로스 아니면 이 올라가는 바이오 하이 내가 아니면 기본들을 좋아지면 여기 다운 월드가 몇 개 있고 플러스가 1개 있고 그다음에 어브 올드가 몇 개가 있으면 엑스에퍼 같다고 이제 판단할 수 있을 것 같아요.
+
+참석자 1 42:13
+어 그런 아이디어를 이제 내서 그걸 어떻게 컨설트 기반의 계속으로 커뮤니케이션 할 것인가 까지고 얘기를 하는 거죠.
+근데 거기에는 CNN 알려 있고 전체만 연결되는 게 아니고 스모 위전 컴만 로컬 위전 컴만 연결되도록 한다.
+그게 시행되는 아이디어이고 이제 고객 보호식으로 시 프리멘테이션이 되고 그다음에 이제 구연하고 나서 그래서 액티베이션 내 관점에서 지금 제가 계속 지금 NLP는 피드 뉴런 하나가 아티레이션 값이 하나가 나오는데 CNN은 인풋의 사이즈가 큰데 더블에 사이즈가 작으니까 이 더블 버 해질 수 있는 영역이 많잖아요.
+지금 이 슬라이딩 윈도우를 사용하는 컨볼루션 오펙트잖아요 의미하 드렸을 거예요.
+컨볼루션이 뭔가 몰래 컨볼루션 두 개 학습 컨볼루션 한다는 거는 이게 부가 들어가 보였었어요.
+
+참석자 1 43:16
+인풋은 크고 곱해지는 w는 사이즈가 작으니까 그리고 인풋을 고 더블 사이즈 좀 나눠가지고 각각의 영역에 다 ww를 높여서 그러니까 elf 알고리즘을 생각을 해보면 elf 전체 이미지에서 64가 붙혀져서 나온 거 있는 두 개의 가로 라인이 있으면 1이고 없으면 0이었는데 똑같아.
+어 이 위치에서 내려가는 바이어를 끝하는 거예요.
+두 번째 위치에서 내려가는 가이드가 세포입니다.
+얼마만큼 있는지를 제품이 같이 표현을 해 주시.
+
+참석자 1 43:56
+그래서 정확하게 그 그 지점이 그 방 멀티 다이너 있으면 가장 큰 구가 고 없으면 가장 자주 가 걸렸지.
+근데 감가고 싶은 거는 단가리 퀴즈로 열어봐라. 하나에 다시 나오는 게 아니 고 영역마다 다 가 매 형태로 나와요.
+맥 액티베이션이 벨류 하나가 아니고 액티베이션이 매트 형태로 나오.
+
+참석자 1 46:42
+Okay so the clip represents you want to select some representative value.
+One representative value from the value
+
+참석자 1 47:11
+has the existence of some pattern.
+So if the small pattern is included in the red region
+
+참석자 1 47:45
+from the ficturement we will divide this ficturement into some small number of gas
+
+참석자 1 48:33
+the parents. So we don't need to remember the exact position of the parents according to your problem.
+If your problem is related to the oban dion that means we should know about the exact position of the image.
+So if you want to solve that kind of the problem then you should remember the information
+
+참석자 1 49:21
+you want to classify the images into the three different places right so basically the classification problem 수업 problem we need to remember for the prosecution problem the important information is the egistence of some parents
+
+참석자 1 50:05
+operators. So usually first of all the conolutional layer is introduced is I want to detect some fictures information the W matrix.
+So for example we need the size is 3 by 32 my first W matrix the size is 5 by 5
+
+참석자 1 51:03
+그다음에 세 번째 날 In this 가자고 four W matrix are introduced.
+So we want to select four different small parents that's why they are about four different paters.
+
+참석자 1 52:14
+You will be the total pets included in this way and the size of the feature It is not related to the number of parameters
+
+참석자 1 52:28
+of applying the WM so those are not these parameters.
+So peters are defined in this poolutional layer
+
+참석자 1 52:44
+and after that I just want to apply the pre operator because I just want to know about the eistence of the parents all right So in this layer I decided to divide the feature into four small regions.
+
+참석자 1 53:17
+So the first region somebody is techinly selected and the second region selected so the picture size is reduced to 14 by 1 for each future the same pranker will be applied how many prankers are included in this coming layer there's no pers right just to select one value representative value from some small reason.
+So in the ping layer there's no controvers only converolusion layer controvers
+
+참석자 1 54:12
+for the each feature map the 555 convention ER is applied.
+
+참석자 1 54:27
+So for the first small by small region the weights will be mise the energy rise mlication for this first small region is calculated.
+
+참석자 1 55:33
+So for the input if we apply the four hidden neurons or four filters or full range matrices you will get 4 vitromx right so this is a transformed input after applying the weight matrix right for each feature met If you apply the three different S neurants for three different grid metrics there are three different filters we will have three different featurens right Let's see the same
+
+참석자 1 56:10
+three read matrix will be applied to the second instrument and third one word That's why there are two intruments over this Then already we calculate the number of parts for each key there are 20 part WOU values and one by its value right so 26 factors will be included.
+
+참석자 1 56:47
+Now the same cooperature are applied so the size of the featurenet is reduced
+
+참석자 1 57:06
+the average barriers including the feature vector so you can define the 1 dimensional
+
+참석자 1 58:37
+two hidden neurons and we will get the two dimensional photo vector activation vector and I told you that this vector is enough to distinguish the pluses from the vector.
+So 2 dimension activation vector is are the feature feature vector and this is a transformed information of the pinal images
+
+참석자 1 59:08
+so over than 100 PS are included in there and if we applied the,
+
+참석자 1 59:45
+this is the Model construction set we constructed our Model and the most, most important point is from the convolution the layers compains, meters all right so we calculated the output of my function and what should
+
+참석자 1 1:01:46
+we want to detect this small errus?
+How can we implement this idea?
+
+참석자 1 1:02:32
+So the multiple mification should be defined.
+This time you look at the matrix
+
+참석자 1 1:04:01
+and the same training provision will be applied.
+This same fro provision it will be applied to train our partners.
+
+참석자 1 1:04:26
+So that means we calculate the error and the error will be propagated so we will collect the err for it later.
+
+참석자 1 1:04:43
+So after the re i, want to give you some interpretation about the Greek party first included in the standard algorithm
+
+참석자 1 1:04:59
+detect the hierarchical features
+
+참석자 1 1:05:12
+okay so let's look for the next lecture.
+Do you have any questions?
+
+
+clovanote.naver.com

@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23f7e6f2' stroke='%23722e5d' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23c44fa0'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>4</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23722e5d' text-anchor='middle'>7</text></svg>">
+<title>4/7 인공지능 강의 노트 - Perceptron, PLA, MLP 도입</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; letter-spacing: 0; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 720px) {
+  body { padding: 18px 16px; }
+  h1 { font-size: 1.55rem; }
+  h2 { font-size: 1.15rem; }
+  th, td { padding: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — Perceptron에서 MLP와 Backpropagation으로</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.04.07 (화) 오후 2:32 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 82분<br>
+    <strong>주제:</strong> Perceptron의 생물학적 동기, threshold/bias, PLA update, sigmoid gradient, non-linear separability, MLP architecture, backpropagation 도입<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript (Clova Note). 동봉 PDF 없음.<br>
+    <strong>📊 다이어그램 16종 포함</strong> — neuron-to-perceptron, threshold/bias, linear boundary, PLA update loop, loss contour, sigmoid, non-linear boundary, hidden layer, matrix notation, forward/backprop 흐름, 최종 요약 지도
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">Perceptron을 왜 다시 보는가 — 생물학에서 온 동기</a></li>
+    <li><a href="#sec2">Neuron의 signal mechanism — dendrite, synapse, activation</a></li>
+    <li><a href="#sec3">계산 모델로 바꾸기 — input, weight, threshold</a></li>
+    <li><a href="#sec4">Bias와 augmented vector — threshold를 선형식 안으로 넣기</a></li>
+    <li><a href="#sec5">Perceptron은 linear model이다 — linear/logistic regression과의 연결</a></li>
+    <li><a href="#sec6">PLA를 예제로 다시 세우기 — online learning과 네 개의 점</a></li>
+    <li><a href="#sec7">처음 세 점에서는 왜 업데이트가 없는가 — sign과 label 비교</a></li>
+    <li><a href="#sec8">오류가 생긴 순간 — wᵀx를 키우는 update direction</a></li>
+    <li><a href="#sec9">반대 오류에서는 wᵀx를 줄인다 — 반복적으로 움직이는 boundary</a></li>
+    <li><a href="#sec10">Model construction과 training algorithm — 무엇을 만들고 무엇을 학습하는가</a></li>
+    <li><a href="#sec11">Step function에서 sigmoid로 — probability와 differentiability</a></li>
+    <li><a href="#sec12">Loss와 gradient descent — logistic regression과 같은 훈련 규칙</a></li>
+    <li><a href="#sec13">Linear separability의 한계 — 하나의 직선으로 안 되는 데이터</a></li>
+    <li><a href="#sec14">여러 perceptron과 여러 layer — non-linear boundary를 만드는 길</a></li>
+    <li><a href="#sec15">MLP architecture와 backpropagation — forward는 앞으로, update는 뒤로</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. Perceptron을 왜 다시 보는가 — 생물학에서 온 동기 <span class="timestamp">00:07</span></h2>
+
+<p>오늘 강의는 지난 시간에 다뤘던 PLA(perceptron learning algorithm)를 그냥 공식으로 복습하는 데서 출발하지 않는다. 교수님은 먼저 perceptron이 왜 등장했는지를 설명한다. 핵심은 <strong>인간의 지능을 흉내 내려면 인간 뇌의 기본 단위인 neuron을 단순화해서 계산 모델로 만들 수 있지 않을까</strong>라는 생각이었다. 이 아이디어는 오늘 후반의 MLP와 neural network라는 이름까지 이어진다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[03:07]</span>
+  <div class="english">"I want to give you some motivation about the perceptron algorithm. Basically this algorithm is inspired by some biological findings. This perceptron model was first introduced by Frank Rosenblatt."</div>
+  <div class="korean">"Perceptron algorithm에 대한 동기를 먼저 설명하고 싶어요. 기본적으로 이 알고리즘은 생물학적 발견에서 영감을 받은 것이고, perceptron model은 Frank Rosenblatt가 처음 제안했습니다."</div>
+  <span class="interpret">💬 풀어쓰면: perceptron은 처음부터 순수한 수학 공식으로만 나온 모델이 아니라, 뇌의 neuron을 계산적으로 흉내 내려는 초기 AI의 상상력에서 출발했다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[04:20]</span>
+  <div class="english">"Computer scientists in the AI field wanted to mimic human intelligence. At that time, scientists believed that if we can understand neurons or our brain system, and if we can mimic the functionality, we can mimic human intelligence."</div>
+  <div class="korean">"AI 분야의 computer scientist들은 human intelligence를 mimic하고 싶어 했어요. 당시에는 neuron이나 brain system을 이해하고 그 기능을 흉내 내면 인간 지능도 흉내 낼 수 있다고 믿었습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 한 개의 neuron을 흉내 내고, 그런 단위를 아주 많이 연결하면 지능적인 시스템이 나올 수 있다는 생각이 neural network의 오래된 출발점이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: Biological neuron에서 computational perceptron으로</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="arrBio1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="70" width="235" height="170" rx="7" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="147" y="100" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Biological neuron</text>
+    <path d="M90 170 C55 125, 65 105, 35 90" fill="none" stroke="#3498db" stroke-width="3"/>
+    <path d="M90 170 C58 190, 54 225, 30 240" fill="none" stroke="#3498db" stroke-width="3"/>
+    <ellipse cx="135" cy="170" rx="48" ry="36" fill="#fff3cd" stroke="#e67e22" stroke-width="3"/>
+    <line x1="183" y1="170" x2="245" y2="170" stroke="#16a085" stroke-width="4" marker-end="url(#arrBio1)"/>
+    <text x="60" y="275" font-size="13" fill="#7f8c8d">dendrite로 signal 수신</text>
+
+    <line x1="285" y1="155" x2="360" y2="155" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrBio1)"/>
+    <text x="322" y="135" text-anchor="middle" font-size="13" fill="#7f8c8d">simplify</text>
+
+    <rect x="385" y="70" width="275" height="170" rx="7" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="522" y="100" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Computational perceptron</text>
+    <circle cx="520" cy="165" r="42" fill="#eef5fb" stroke="#3498db" stroke-width="3"/>
+    <text x="520" y="170" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Σ</text>
+    <line x1="410" y1="130" x2="478" y2="155" stroke="#3498db" stroke-width="3" marker-end="url(#arrBio1)"/>
+    <line x1="410" y1="170" x2="478" y2="170" stroke="#3498db" stroke-width="3" marker-end="url(#arrBio1)"/>
+    <line x1="410" y1="210" x2="478" y2="185" stroke="#3498db" stroke-width="3" marker-end="url(#arrBio1)"/>
+    <text x="405" y="128" text-anchor="end" font-size="14" fill="#2c3e50">x₁</text>
+    <text x="405" y="174" text-anchor="end" font-size="14" fill="#2c3e50">x₂</text>
+    <text x="405" y="214" text-anchor="end" font-size="14" fill="#2c3e50">xₙ</text>
+    <line x1="562" y1="165" x2="640" y2="165" stroke="#16a085" stroke-width="3" marker-end="url(#arrBio1)"/>
+    <text x="650" y="170" font-size="14" fill="#16a085">activation</text>
+
+    <rect x="680" y="94" width="90" height="125" rx="6" fill="#e8f4f8" stroke="#5dade2"/>
+    <text x="725" y="128" text-anchor="middle" font-size="13" fill="#2c3e50">AI goal</text>
+    <text x="725" y="154" text-anchor="middle" font-size="12" fill="#2c3e50">mimic</text>
+    <text x="725" y="176" text-anchor="middle" font-size="12" fill="#2c3e50">human</text>
+    <text x="725" y="198" text-anchor="middle" font-size="12" fill="#2c3e50">intelligence</text>
+  </svg>
+  <div class="figure-caption">생물학적 neuron의 signal 수신-판정-전달 구조를 계산 모델로 단순화하면 perceptron의 기본 그림이 된다.</div>
+</div>
+
+<table>
+  <tr><th>생물학적 용어</th><th>계산 모델에서의 대응</th><th>강의에서 중요한 역할</th></tr>
+  <tr><td>Neuron / cell body</td><td>Perceptron node</td><td>입력 신호를 모아 하나의 출력을 만든다.</td></tr>
+  <tr><td>Dendrite</td><td>Input channel <code>xᵢ</code></td><td>이웃 neuron에서 온 signal을 받는다.</td></tr>
+  <tr><td>Synapse</td><td>Weight <code>wᵢ</code></td><td>연결의 강도, 즉 어떤 signal을 얼마나 믿을지 정한다.</td></tr>
+  <tr><td>Firing threshold</td><td>Bias / threshold</td><td>전체 signal이 어느 정도 이상일 때 activation할지 정한다.</td></tr>
+</table>
+
+<div class="key">Perceptron을 이해할 때 생물학적 비유는 출발점일 뿐이다. 실제 머신러닝에서는 이 구조가 <strong>선형식 + activation function + parameter update</strong>라는 계산 문제로 바뀐다.</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. Neuron의 signal mechanism — dendrite, synapse, activation <span class="timestamp">05:07</span></h2>
+
+<p>교수님은 neuron의 동작을 매우 단순한 세 단계로 압축한다. 여러 이웃 neuron에서 signal을 받고, 각 연결의 strength를 반영해 signal을 모으고, 전체 signal이 threshold보다 크면 activated 상태가 되어 다음 neuron으로 signal을 보낸다. 이 세 단계는 곧 perceptron의 <code>wᵀx</code>와 step function으로 번역된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[05:52]</span>
+  <div class="english">"This neuron collects signals from its neighborhoods, and if the overall signal flow is greater than some threshold, then this neuron will be activated. This means this signal will be transferred to other neighborhoods."</div>
+  <div class="korean">"이 neuron은 이웃들로부터 signal을 모읍니다. 그리고 전체 signal이 어떤 threshold보다 크면 neuron이 activated 됩니다. 그러면 그 signal이 다시 다른 이웃으로 전달됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: perceptron은 입력을 그냥 더하는 것이 아니라, 연결 강도까지 곱해서 모은 뒤 threshold와 비교하는 모델이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: Signal accumulation과 activation threshold</div>
+  <svg viewBox="0 0 800 310">
+    <defs>
+      <marker id="arrSig2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="95" y="58" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Neighborhood neurons</text>
+    <circle cx="90" cy="95" r="22" fill="#aed6f1" stroke="#3498db" stroke-width="2"/>
+    <circle cx="90" cy="155" r="22" fill="#aed6f1" stroke="#3498db" stroke-width="2"/>
+    <circle cx="90" cy="215" r="22" fill="#aed6f1" stroke="#3498db" stroke-width="2"/>
+    <text x="90" y="100" text-anchor="middle" font-size="14" fill="#2c3e50">x₁</text>
+    <text x="90" y="160" text-anchor="middle" font-size="14" fill="#2c3e50">x₂</text>
+    <text x="90" y="220" text-anchor="middle" font-size="14" fill="#2c3e50">x₃</text>
+    <line x1="112" y1="95" x2="310" y2="140" stroke="#3498db" stroke-width="3" marker-end="url(#arrSig2)"/>
+    <line x1="112" y1="155" x2="306" y2="155" stroke="#3498db" stroke-width="3" marker-end="url(#arrSig2)"/>
+    <line x1="112" y1="215" x2="310" y2="170" stroke="#3498db" stroke-width="3" marker-end="url(#arrSig2)"/>
+    <text x="195" y="95" font-size="13" fill="#7f8c8d">w₁</text>
+    <text x="195" y="145" font-size="13" fill="#7f8c8d">w₂</text>
+    <text x="195" y="220" font-size="13" fill="#7f8c8d">w₃</text>
+
+    <circle cx="380" cy="155" r="58" fill="#fff3cd" stroke="#e67e22" stroke-width="3"/>
+    <text x="380" y="146" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Σ wᵢxᵢ</text>
+    <text x="380" y="170" text-anchor="middle" font-size="13" fill="#7f8c8d">overall signal</text>
+
+    <line x1="438" y1="155" x2="545" y2="155" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSig2)"/>
+    <rect x="552" y="105" width="135" height="100" rx="7" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="620" y="135" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">compare</text>
+    <text x="620" y="160" text-anchor="middle" font-size="15" fill="#2c3e50">Σ wᵢxᵢ &gt; θ?</text>
+    <text x="620" y="186" text-anchor="middle" font-size="13" fill="#7f8c8d">threshold test</text>
+    <line x1="687" y1="155" x2="757" y2="155" stroke="#16a085" stroke-width="3" marker-end="url(#arrSig2)"/>
+    <text x="735" y="133" text-anchor="middle" font-size="13" fill="#16a085">fire</text>
+    <text x="735" y="190" text-anchor="middle" font-size="13" fill="#e74c3c">or silent</text>
+  </svg>
+  <div class="figure-caption">입력 signal은 weight를 통해 strength가 조절되고, weighted sum이 threshold를 넘는지에 따라 출력이 결정된다.</div>
+</div>
+
+<div class="formula-block">
+  overall signal = w₁x₁ + w₂x₂ + ⋯ + wᴰxᴰ<br>
+  activation = 1 if overall signal &gt; θ, otherwise 0 or −1
+</div>
+
+<div class="warning">Neuron 비유에서 가장 많이 놓치는 부분은 <strong>연결 strength</strong>다. 입력 <code>xᵢ</code>만 있는 것이 아니라 각 입력이 <code>wᵢ</code>라는 parameter를 거쳐서 합쳐진다.</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. 계산 모델로 바꾸기 — input, weight, threshold <span class="timestamp">07:12</span></h2>
+
+<p>이제 생물학적 설명은 수식으로 압축된다. 이웃 neuron에서 온 signal이 <code>x₁, x₂, ..., xᴰ</code>가 되고, synapse의 strength가 <code>w₁, w₂, ..., wᴰ</code>가 된다. perceptron 내부에서는 두 벡터의 선형 결합, 즉 dot product가 계산된다. 출력은 이 값이 threshold보다 큰지 작은지를 보고 정해진다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[07:12]</span>
+  <div class="english">"X₁ and X₂ represent signals from my neighborhoods, and W₁ and W₂ represent the strength of connection between those neurons. My cell will receive multiple signals and sum up the whole signal."</div>
+  <div class="korean">"X₁과 X₂는 이웃 neuron에서 오는 signal을 나타내고, W₁과 W₂는 neuron들 사이 connection의 strength를 나타냅니다. 이 cell은 여러 signal을 받아서 전체 signal을 합산합니다."</div>
+  <span class="interpret">💬 풀어쓰면: perceptron은 feature vector <code>x</code>와 parameter vector <code>w</code>의 곱으로 입력 정보를 압축한다. 그래서 이후 모든 학습은 결국 <code>w</code>를 어떻게 바꾸느냐의 문제가 된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: Perceptron의 계산 블록</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrPer3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="42" width="170" height="238" rx="7" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="125" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">input vector</text>
+    <text x="125" y="115" text-anchor="middle" font-size="18" fill="#2c3e50">x = [x₁, x₂, ..., xᴰ]</text>
+    <text x="125" y="168" text-anchor="middle" font-size="13" fill="#7f8c8d">data에서 주어짐</text>
+    <text x="125" y="205" text-anchor="middle" font-size="13" fill="#7f8c8d">학습 대상 아님</text>
+
+    <rect x="290" y="42" width="190" height="238" rx="7" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="385" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">weight vector</text>
+    <text x="385" y="115" text-anchor="middle" font-size="18" fill="#2c3e50">w = [w₁, w₂, ..., wᴰ]</text>
+    <text x="385" y="168" text-anchor="middle" font-size="13" fill="#7f8c8d">connection strength</text>
+    <text x="385" y="205" text-anchor="middle" font-size="13" fill="#7f8c8d">학습해야 할 parameter</text>
+
+    <line x1="210" y1="160" x2="290" y2="160" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrPer3)"/>
+    <line x1="480" y1="160" x2="545" y2="160" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrPer3)"/>
+    <circle cx="610" cy="160" r="62" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="610" y="150" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">wᵀx</text>
+    <text x="610" y="175" text-anchor="middle" font-size="13" fill="#7f8c8d">linear combination</text>
+    <line x1="672" y1="160" x2="758" y2="160" stroke="#16a085" stroke-width="3" marker-end="url(#arrPer3)"/>
+    <text x="737" y="138" text-anchor="middle" font-size="14" fill="#16a085">ŷ</text>
+  </svg>
+  <div class="figure-caption">입력은 data가 정하고, weight는 학습이 정한다. perceptron의 중심 계산은 두 벡터의 dot product다.</div>
+</div>
+
+<div class="formula-block">
+  s = wᵀx = Σᵢ₌₁ᴰ wᵢxᵢ<br>
+  ŷ = step(s − θ)
+</div>
+
+<div class="key">Perceptron의 출력이 틀렸다는 말은 현재 <code>w</code>가 만든 선형식 <code>wᵀx</code>가 label에 맞는 부호를 만들지 못했다는 뜻이다.</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. Bias와 augmented vector — threshold를 선형식 안으로 넣기 <span class="timestamp">09:57</span></h2>
+
+<p>threshold를 따로 비교하면 식이 조금 길어진다. 교수님은 이 threshold를 bias term으로 흡수하는 trick을 설명한다. 항상 1인 input node를 하나 추가하고, 그 node에 붙은 weight를 <code>w₀</code> 또는 <code>b</code>로 두면, threshold 비교는 <code>w′ᵀx′</code>의 부호 비교로 바뀐다. 이 표현은 이후 neural network에서도 계속 쓰인다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[09:57]</span>
+  <div class="english">"To represent the threshold part, I can introduce a bias term. The input fed into W₀ will always be one. W₀ means something like the threshold."</div>
+  <div class="korean">"Threshold 부분을 표현하기 위해 bias term을 도입할 수 있어요. W₀에 들어가는 input은 항상 1이고, W₀는 threshold 같은 의미를 가집니다."</div>
+  <span class="interpret">💬 풀어쓰면: bias는 데이터 feature가 아니라 모델이 경계를 어디에 둘지 조정하는 parameter다. 항상 1인 입력을 붙이면 bias도 다른 weight처럼 dot product 안에서 다룰 수 있다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: Threshold 비교를 bias로 흡수하기</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="arrBias4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="42" y="65" width="275" height="185" rx="7" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="180" y="98" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Before</text>
+    <text x="180" y="145" text-anchor="middle" font-size="19" fill="#2c3e50">wᵀx &gt; θ ?</text>
+    <text x="180" y="188" text-anchor="middle" font-size="14" fill="#7f8c8d">threshold θ를 따로 비교</text>
+    <text x="180" y="220" text-anchor="middle" font-size="13" fill="#e74c3c">식이 두 조각으로 보임</text>
+
+    <line x1="330" y1="158" x2="430" y2="158" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrBias4)"/>
+    <text x="380" y="137" text-anchor="middle" font-size="13" fill="#7f8c8d">augment</text>
+
+    <rect x="455" y="65" width="290" height="185" rx="7" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="600" y="98" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">After</text>
+    <text x="600" y="138" text-anchor="middle" font-size="19" fill="#2c3e50">w′ᵀx′ &gt; 0 ?</text>
+    <text x="600" y="180" text-anchor="middle" font-size="14" fill="#7f8c8d">x′ = [1, x₁, ..., xᴰ]</text>
+    <text x="600" y="211" text-anchor="middle" font-size="14" fill="#7f8c8d">w′ = [w₀, w₁, ..., wᴰ]</text>
+  </svg>
+  <div class="figure-caption">항상 1인 feature를 추가하면 threshold가 bias weight로 들어가고, 판정 기준은 0과의 비교로 정리된다.</div>
+</div>
+
+<table>
+  <tr><th>표현</th><th>수식</th><th>의미</th></tr>
+  <tr><td>Threshold를 따로 둠</td><td><code>wᵀx &gt; θ</code></td><td>전체 signal이 기준 θ를 넘는지 확인한다.</td></tr>
+  <tr><td>Bias로 흡수</td><td><code>w′ᵀx′ &gt; 0</code></td><td>기준을 0으로 고정하고 bias가 경계 위치를 조절한다.</td></tr>
+  <tr><td>Augmented input</td><td><code>x′ = [1, x₁, ..., xᴰ]</code></td><td>첫 번째 값 1은 data가 아니라 bias 계산용 상수다.</td></tr>
+  <tr><td>Augmented weight</td><td><code>w′ = [w₀, w₁, ..., wᴰ]</code></td><td><code>w₀</code>가 bias/threshold 역할을 한다.</td></tr>
+</table>
+
+<div class="formula-block">
+  wᵀx − θ &gt; 0<br>
+  ⇔ [−θ, w₁, ..., wᴰ]ᵀ [1, x₁, ..., xᴰ] &gt; 0<br>
+  ⇔ w′ᵀx′ &gt; 0
+</div>
+
+<div class="example">2차원 입력 <code>(x₁, x₂)</code>만 있어도 bias를 포함하면 실제 perceptron 입력 node는 <code>1, x₁, x₂</code>의 세 개가 된다. 그래서 예제에서 parameter가 세 개로 등장한다.</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. Perceptron은 linear model이다 — linear/logistic regression과의 연결 <span class="timestamp">13:52</span></h2>
+
+<p>Perceptron은 생물학에서 영감을 받았지만, 계산 관점에서는 지난 강의에서 배운 linear model과 거의 같은 뼈대를 갖는다. activation function이 없으면 linear regression처럼 선형 출력이 되고, sigmoid activation을 붙이면 logistic regression처럼 확률적 binary classifier가 된다. 그래서 perceptron을 따로 외우기보다 <strong>선형식 위에 어떤 activation을 붙였는가</strong>로 이해하는 것이 좋다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[13:52]</span>
+  <div class="english">"A one perceptron corresponds to a linear model. If there is no activation function, we can calculate the output of a linear function, like linear regression. If a sigmoid activation function is included, it is the same as logistic regression."</div>
+  <div class="korean">"하나의 perceptron은 linear model에 대응합니다. Activation function이 없으면 linear function의 output을 계산하므로 linear regression과 같고, sigmoid activation function이 들어가면 logistic regression과 같습니다."</div>
+  <span class="interpret">💬 풀어쓰면: perceptron은 neural network의 이름을 달고 있지만, 한 개만 놓고 보면 결국 직선/평면을 만드는 선형 모델이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: 한 개 perceptron이 만드는 linear boundary</div>
+  <svg viewBox="0 0 800 340">
+    <rect x="70" y="45" width="360" height="250" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <line x1="95" y1="270" x2="405" y2="70" stroke="#16a085" stroke-width="3" stroke-dasharray="8 5"/>
+    <circle cx="135" cy="230" r="8" fill="#3498db"/>
+    <circle cx="180" cy="220" r="8" fill="#3498db"/>
+    <circle cx="160" cy="260" r="8" fill="#3498db"/>
+    <circle cx="235" cy="205" r="8" fill="#3498db"/>
+    <text x="310" y="105" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="350" y="130" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="335" y="70" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="260" y="88" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="255" y="280" font-size="14" fill="#16a085">wᵀx + b = 0</text>
+    <text x="250" y="320" text-anchor="middle" font-size="13" fill="#7f8c8d">하나의 perceptron = 하나의 line / hyperplane</text>
+
+    <rect x="500" y="63" width="230" height="78" rx="7" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="615" y="94" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">No activation</text>
+    <text x="615" y="119" text-anchor="middle" font-size="14" fill="#2c3e50">linear regression</text>
+    <rect x="500" y="170" width="230" height="78" rx="7" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="615" y="201" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Sigmoid activation</text>
+    <text x="615" y="226" text-anchor="middle" font-size="14" fill="#2c3e50">logistic regression</text>
+  </svg>
+  <div class="figure-caption">한 perceptron은 2차원에서는 직선, 고차원에서는 hyperplane을 만든다. activation은 그 선형 결과를 어떻게 출력으로 바꿀지 정한다.</div>
+</div>
+
+<table>
+  <tr><th>모델</th><th>계산</th><th>출력 해석</th><th>강의에서의 위치</th></tr>
+  <tr><td>Linear regression</td><td><code>ŷ = wᵀx + b</code></td><td>연속값 예측</td><td>Activation이 없는 perceptron과 같은 형태</td></tr>
+  <tr><td>Logistic regression</td><td><code>ŷ = σ(wᵀx + b)</code></td><td>0~1 확률</td><td>Sigmoid perceptron과 같은 형태</td></tr>
+  <tr><td>Step perceptron</td><td><code>ŷ = step(wᵀx + b)</code></td><td>0/1 또는 −1/1 class</td><td>초기 PLA 설명에 쓰기 좋음</td></tr>
+</table>
+
+<div class="key">한 개 perceptron은 본질적으로 linear classifier다. neural network의 힘은 perceptron 하나에서 나오지 않고, 여러 perceptron과 여러 layer를 조합할 때 나온다.</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. PLA를 예제로 다시 세우기 — online learning과 네 개의 점 <span class="timestamp">16:44</span></h2>
+
+<p>강의 중반부터는 PLA를 실제 toy example로 다시 구성한다. 입력 dimension은 2이고, bias까지 포함하면 perceptron에는 세 개의 입력 node가 있다. 네 개의 training data를 하나씩 보면서 예측이 맞으면 지나가고, 틀리면 그 data point를 기준으로 weight를 업데이트한다. 이 방식은 모든 data를 한꺼번에 모아 update하는 batch learning이 아니라, 하나의 data point마다 update할 수 있는 online learning의 그림이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[17:21]</span>
+  <div class="english">"This example is basically based on the online learning algorithm, which means for every single data point we want to update our weight vector."</div>
+  <div class="korean">"이 예제는 기본적으로 online learning algorithm에 기반합니다. 즉, 각각의 data point마다 weight vector를 업데이트하려는 방식입니다."</div>
+  <span class="interpret">💬 풀어쓰면: PLA는 틀린 점을 만날 때마다 즉시 경계를 조금 움직이는 알고리즘으로 볼 수 있다. 그래서 update의 방향을 직관적으로 이해하기 좋다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 2D 데이터 + bias node + 세 개의 parameter</div>
+  <svg viewBox="0 0 800 340">
+    <defs>
+      <marker id="arrPla6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="50" y="45" width="300" height="250" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <line x1="82" y1="260" x2="330" y2="260" stroke="#7f8c8d"/>
+    <line x1="82" y1="260" x2="82" y2="70" stroke="#7f8c8d"/>
+    <circle cx="100" cy="240" r="7" fill="#3498db"/>
+    <circle cx="100" cy="105" r="7" fill="#3498db"/>
+    <circle cx="275" cy="240" r="7" fill="#3498db"/>
+    <text x="272" y="112" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="100" y="282" text-anchor="middle" font-size="12" fill="#2c3e50">(0,0)</text>
+    <text x="100" y="88" text-anchor="middle" font-size="12" fill="#2c3e50">(0,1)</text>
+    <text x="275" y="282" text-anchor="middle" font-size="12" fill="#2c3e50">(1,0)</text>
+    <text x="275" y="88" text-anchor="middle" font-size="12" fill="#2c3e50">(1,1)</text>
+    <text x="205" y="315" text-anchor="middle" font-size="13" fill="#7f8c8d">네 개의 training example</text>
+
+    <rect x="470" y="55" width="235" height="235" rx="8" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <circle cx="515" cy="110" r="22" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <circle cx="515" cy="170" r="22" fill="#aed6f1" stroke="#3498db" stroke-width="2"/>
+    <circle cx="515" cy="230" r="22" fill="#aed6f1" stroke="#3498db" stroke-width="2"/>
+    <text x="515" y="115" text-anchor="middle" font-size="14" fill="#2c3e50">1</text>
+    <text x="515" y="175" text-anchor="middle" font-size="14" fill="#2c3e50">x₁</text>
+    <text x="515" y="235" text-anchor="middle" font-size="14" fill="#2c3e50">x₂</text>
+    <circle cx="655" cy="170" r="40" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="655" y="175" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Σ</text>
+    <line x1="537" y1="110" x2="620" y2="155" stroke="#2c3e50" marker-end="url(#arrPla6)"/>
+    <line x1="537" y1="170" x2="615" y2="170" stroke="#2c3e50" marker-end="url(#arrPla6)"/>
+    <line x1="537" y1="230" x2="620" y2="185" stroke="#2c3e50" marker-end="url(#arrPla6)"/>
+    <text x="572" y="115" font-size="13" fill="#7f8c8d">w₀</text>
+    <text x="575" y="162" font-size="13" fill="#7f8c8d">w₁</text>
+    <text x="572" y="225" font-size="13" fill="#7f8c8d">w₂</text>
+  </svg>
+  <div class="figure-caption">입력 feature가 두 개라도 bias를 포함하면 parameter는 <code>w₀, w₁, w₂</code> 세 개가 된다.</div>
+</div>
+
+<table>
+  <tr><th>Learning 방식</th><th>Update 시점</th><th>PLA 예제와의 연결</th></tr>
+  <tr><td>Batch learning</td><td>전체 data의 error를 모은 뒤 한 번 update</td><td>전체 objective를 계산하는 gradient descent 설명에 더 가깝다.</td></tr>
+  <tr><td>Mini-batch learning</td><td>작은 묶음 단위로 update</td><td>실제 neural network training에서 자주 쓰인다.</td></tr>
+  <tr><td>Online learning</td><td>한 data point를 볼 때마다 update 가능</td><td>오늘 toy PLA example의 직관과 잘 맞는다.</td></tr>
+</table>
+
+<div class="example">초기 weight가 임의로 주어졌을 때 첫 번째 solution은 완벽하지 않아도 된다. 학습은 “현재 solution이 틀리는 지점”을 이용해서 다음 solution으로 옮겨 가는 절차다.</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. 처음 세 점에서는 왜 업데이트가 없는가 — sign과 label 비교 <span class="timestamp">20:11</span></h2>
+
+<p>각 data point를 perceptron에 넣으면 먼저 <code>wᵀx</code>가 계산되고, 그 부호를 step function에 넣어 output이 나온다. output이 ground-truth label과 같으면 현재 weight가 그 점에 대해서는 올바른 판단을 한 것이므로 update가 필요 없다. 예제의 초반부는 이 단순한 판정 흐름을 반복해서 보여 준다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[20:56]</span>
+  <div class="english">"The weight vector is our parameter. The first solution will be randomly initialized. What should we do? Just calculate the linear combination of those vectors."</div>
+  <div class="korean">"Weight vector는 우리의 parameter입니다. 첫 번째 solution은 random하게 initialize됩니다. 이제 무엇을 해야 할까요? 그냥 두 vector의 linear combination을 계산하면 됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: 학습은 복잡하게 시작하지 않는다. 먼저 현재 weight가 각 sample에서 어떤 출력을 내는지 계산하고, 그 결과가 label과 맞는지 확인한다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: 예측이 맞으면 update하지 않는 흐름</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrNoUpd7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="95" width="135" height="85" rx="7" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="107" y="125" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">sample x</text>
+    <text x="107" y="152" text-anchor="middle" font-size="13" fill="#7f8c8d">with bias</text>
+    <line x1="175" y1="138" x2="250" y2="138" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrNoUpd7)"/>
+    <rect x="255" y="95" width="145" height="85" rx="7" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="327" y="125" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">s = wᵀx</text>
+    <text x="327" y="152" text-anchor="middle" font-size="13" fill="#7f8c8d">linear signal</text>
+    <line x1="400" y1="138" x2="475" y2="138" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrNoUpd7)"/>
+    <rect x="480" y="95" width="135" height="85" rx="7" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="547" y="125" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">step(s)</text>
+    <text x="547" y="152" text-anchor="middle" font-size="13" fill="#7f8c8d">output ŷ</text>
+    <line x1="615" y1="138" x2="680" y2="138" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrNoUpd7)"/>
+    <rect x="685" y="95" width="75" height="85" rx="7" fill="#d4edda" stroke="#27ae60" stroke-width="2"/>
+    <text x="722" y="125" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">ŷ = y?</text>
+    <text x="722" y="153" text-anchor="middle" font-size="13" fill="#27ae60">no update</text>
+    <text x="400" y="230" text-anchor="middle" font-size="14" fill="#7f8c8d">맞으면 지나가고, 틀리면 update direction을 결정한다.</text>
+  </svg>
+  <div class="figure-caption">PLA의 한 step은 현재 weight로 예측하고, label과 비교하고, 틀렸을 때만 weight를 바꾸는 흐름이다.</div>
+</div>
+
+<table>
+  <tr><th>단계</th><th>계산</th><th>결정</th></tr>
+  <tr><td>1</td><td><code>s = wᵀx</code></td><td>현재 boundary가 sample을 어느 쪽에 두는지 본다.</td></tr>
+  <tr><td>2</td><td><code>ŷ = step(s)</code></td><td>부호를 class output으로 바꾼다.</td></tr>
+  <tr><td>3</td><td><code>ŷ</code>와 <code>y</code> 비교</td><td>같으면 update 없음, 다르면 update 필요.</td></tr>
+</table>
+
+<div class="formula-block">
+  step(s) = 1 if s ≥ 0<br>
+  step(s) = 0 if s &lt; 0<br>
+  update only when ŷ ≠ y
+</div>
+
+<div class="key">PLA update는 “모든 점에서 매번 바꾸기”가 아니라 “현재 sample을 틀렸을 때만 바꾸기”다. 이 점 때문에 오류 sample이 update 방향을 직접 알려 준다.</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. 오류가 생긴 순간 — wᵀx를 키우는 update direction <span class="timestamp">24:06</span></h2>
+
+<p>가장 중요한 직관은 네 번째 sample에서 나온다. ground-truth label은 1이어야 하는데 perceptron 출력이 0이라면, 현재 <code>wᵀx</code>가 0보다 작다는 뜻이다. 그러므로 이 sample을 맞추려면 <code>wᵀx</code>를 키워야 한다. 입력 <code>x</code>가 양의 방향이라면, <code>w</code>도 그 방향으로 키우는 update가 필요하다. 교수님은 이 설명이 결국 PLA 공식과 gradient 방향으로 이어진다고 강조한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[24:06]</span>
+  <div class="english">"The problem is the overall signal is less than zero, but the overall signal should be greater than zero to match with my ground-truth label. We want to increase the value of w transposed x."</div>
+  <div class="korean">"문제는 overall signal이 0보다 작다는 점입니다. Ground-truth label에 맞추려면 overall signal이 0보다 커야 해요. 그래서 우리는 wᵀx 값을 증가시키고 싶습니다."</div>
+  <span class="interpret">💬 풀어쓰면: label이 positive인데 예측이 negative라면 boundary가 sample을 잘못된 쪽에 둔 것이다. 이때는 그 sample의 score <code>wᵀx</code>를 올리는 방향으로 weight를 움직인다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[26:52]</span>
+  <div class="korean">"핵심은 뭐냐면 1이 되려면, 지금 왜 error가 발생했냐면 output이 0이었기 때문이고, 왜 0이었냐면 w transpose x가 0보다 작았기 때문이에요. 그러면 w transpose x를 키우면 되잖아요."</div>
+  <span class="interpret">💬 풀어쓰면: 공식이 기억나지 않아도, “틀린 이유가 score가 너무 작아서라면 score를 키우는 방향으로 가자”라고 생각하면 PLA update의 부호가 자연스럽게 나온다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Positive sample을 틀렸을 때 update direction</div>
+  <svg viewBox="0 0 800 350">
+    <defs>
+      <marker id="arrUpd8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+      <marker id="arrRed8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#e74c3c"/>
+      </marker>
+    </defs>
+    <rect x="55" y="50" width="345" height="250" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <line x1="85" y1="265" x2="370" y2="85" stroke="#16a085" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="230" y="70" font-size="13" fill="#16a085">old boundary</text>
+    <circle cx="135" cy="240" r="8" fill="#3498db"/>
+    <circle cx="145" cy="210" r="8" fill="#3498db"/>
+    <text x="302" y="133" font-size="24" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="328" y="138" font-size="13" fill="#e74c3c">positive sample</text>
+    <path d="M302 145 Q265 180 230 212" fill="none" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrRed8)"/>
+    <text x="255" y="226" text-anchor="middle" font-size="13" fill="#e74c3c">score를 키워야 함</text>
+    <line x1="120" y1="260" x2="352" y2="260" stroke="#7f8c8d"/>
+    <line x1="120" y1="260" x2="120" y2="72" stroke="#7f8c8d"/>
+
+    <rect x="470" y="72" width="250" height="210" rx="8" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="595" y="105" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Update intuition</text>
+    <text x="595" y="145" text-anchor="middle" font-size="15" fill="#2c3e50">y = 1, ŷ = 0</text>
+    <text x="595" y="178" text-anchor="middle" font-size="15" fill="#2c3e50">wᵀx &lt; 0</text>
+    <line x1="595" y1="195" x2="595" y2="225" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrUpd8)"/>
+    <text x="595" y="252" text-anchor="middle" font-size="15" fill="#2c3e50">increase wᵀx</text>
+  </svg>
+  <div class="figure-caption">Positive label을 negative로 예측했다면 해당 sample의 score를 올리는 방향으로 weight를 update한다.</div>
+</div>
+
+<div class="formula-block">
+  if y = 1 and ŷ = 0:<br>
+  need wᵀx ↑<br>
+  w ← w + ηx
+</div>
+
+<div class="key">PLA update의 방향은 output과 ground-truth label의 차이에서 나온다. 이 직관은 나중에 “error × input” 꼴의 gradient update로 다시 나타난다.</div>
+
+<details class="toggle-section">
+  <summary>왜 <code>w ← w + ηx</code>가 score를 키우는가? <span class="toggle-hint">직관 확인</span></summary>
+  <div class="toggle-content">
+    <p>새로운 weight를 <code>w_new = w + ηx</code>라고 두면 같은 sample에 대한 score는 다음처럼 바뀐다.</p>
+    <div class="formula-block">
+      w_newᵀx = (w + ηx)ᵀx = wᵀx + ηxᵀx
+    </div>
+    <p><code>η &gt; 0</code>이고 <code>xᵀx = ‖x‖² ≥ 0</code>이므로, sample이 zero vector가 아닌 한 score는 증가한다. 이것이 positive sample을 놓쳤을 때 <code>+x</code> 방향으로 weight를 움직이는 이유다.</p>
+  </div>
+</details>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. 반대 오류에서는 wᵀx를 줄인다 — 반복적으로 움직이는 boundary <span class="timestamp">30:35</span></h2>
+
+<p>다음 예제에서는 반대 오류가 발생한다. ground-truth label은 0이어야 하는데 output이 1이라면 <code>wᵀx</code>가 너무 커서 문제가 생긴 것이다. 그러므로 이번에는 score를 줄이는 방향으로 weight를 업데이트해야 한다. 이 과정을 data point마다 반복하면 decision boundary가 조금씩 이동하고, linearly separable한 경우에는 결국 모든 training sample을 맞추는 선형 경계를 찾을 수 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[31:48]</span>
+  <div class="english">"The w transposed x should be less than zero to match with my ground-truth label. In this case we want to decrease the value of w transposed x."</div>
+  <div class="korean">"Ground-truth label에 맞추려면 wᵀx가 0보다 작아야 합니다. 이 경우에는 wᵀx 값을 감소시키고 싶습니다."</div>
+  <span class="interpret">💬 풀어쓰면: negative sample을 positive로 잘못 예측했다면 score가 너무 높았다는 뜻이므로, 이번에는 sample 방향을 빼서 score를 낮춘다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[35:27]</span>
+  <div class="english">"If we have some error, the weight will be updated. The direction of the update will be determined by the comparison between the output of my function and the ground-truth label. The line will be updated iteratively."</div>
+  <div class="korean">"Error가 있으면 weight가 업데이트됩니다. 업데이트 방향은 내 function의 output과 ground-truth label을 비교해서 결정됩니다. 그렇게 line이 반복적으로 업데이트됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: PLA의 핵심 반복문은 예측, 비교, 방향 결정, 경계 이동이다. 이 네 단계를 이해하면 공식 암기 부담이 크게 줄어든다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: PLA가 boundary를 반복적으로 이동시키는 모습</div>
+  <svg viewBox="0 0 800 350">
+    <defs>
+      <marker id="arrIter9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="65" y="45" width="430" height="260" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <circle cx="120" cy="245" r="8" fill="#3498db"/>
+    <circle cx="165" cy="220" r="8" fill="#3498db"/>
+    <circle cx="195" cy="245" r="8" fill="#3498db"/>
+    <text x="360" y="95" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="395" y="125" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="330" y="150" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <line x1="95" y1="105" x2="460" y2="245" stroke="#bdc3c7" stroke-width="3" stroke-dasharray="7 6"/>
+    <line x1="95" y1="150" x2="460" y2="230" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 6"/>
+    <line x1="110" y1="275" x2="445" y2="75" stroke="#16a085" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="100" y="95" font-size="13" fill="#7f8c8d">solution 1</text>
+    <text x="100" y="143" font-size="13" fill="#e67e22">solution 2</text>
+    <text x="310" y="70" font-size="13" fill="#16a085">later solution</text>
+
+    <rect x="555" y="72" width="195" height="220" rx="8" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="652" y="108" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">PLA loop</text>
+    <text x="652" y="143" text-anchor="middle" font-size="14" fill="#2c3e50">predict ŷ</text>
+    <line x1="652" y1="153" x2="652" y2="178" stroke="#2c3e50" marker-end="url(#arrIter9)"/>
+    <text x="652" y="200" text-anchor="middle" font-size="14" fill="#2c3e50">compare y</text>
+    <line x1="652" y1="210" x2="652" y2="235" stroke="#2c3e50" marker-end="url(#arrIter9)"/>
+    <text x="652" y="258" text-anchor="middle" font-size="14" fill="#2c3e50">move boundary</text>
+  </svg>
+  <div class="figure-caption">오류 sample을 만날 때마다 weight가 바뀌고, 그 결과 decision boundary의 방향과 위치가 조금씩 바뀐다.</div>
+</div>
+
+<div class="formula-block">
+  PLA update with labels y ∈ {−1, +1}:<br>
+  if y(wᵀx) ≤ 0, then w ← w + ηyx
+</div>
+
+<table>
+  <tr><th>오류 유형</th><th>상태</th><th>목표</th><th>직관적 update</th></tr>
+  <tr><td>False negative</td><td><code>y=1, ŷ=0</code></td><td><code>wᵀx</code> 증가</td><td><code>w ← w + ηx</code></td></tr>
+  <tr><td>False positive</td><td><code>y=0, ŷ=1</code></td><td><code>wᵀx</code> 감소</td><td><code>w ← w − ηx</code></td></tr>
+  <tr><td>Correct</td><td><code>y=ŷ</code></td><td>변경 불필요</td><td>no update</td></tr>
+</table>
+
+<div class="warning">Step size <code>η</code>는 방향이 아니라 양을 정한다. 방향은 label과 output의 mismatch에서 나오고, <code>η</code>는 그 방향으로 얼마나 크게 움직일지를 정한다.</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Model construction과 training algorithm — 무엇을 만들고 무엇을 학습하는가 <span class="timestamp">37:26</span></h2>
+
+<p>교수님은 여기서 개념을 한 번 정리한다. Perceptron 구조를 그리는 것은 model construction이다. 하지만 model을 만들었다고 해서 바로 좋은 classifier가 되는 것은 아니다. Weight vector라는 parameter를 어떻게 조정할지, 어떤 objective function을 줄이거나 키울지 정해야 한다. 이 부분이 training algorithm이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[37:43]</span>
+  <div class="english">"The W vector is the strength of the connection between two perceptrons. This slide represents a model construction part. We constructed our model, and we should design some training method, which means we have to train the parameters W vector to achieve some goal."</div>
+  <div class="korean">"W vector는 두 perceptron 사이 connection의 strength입니다. 이 slide는 model construction part를 나타냅니다. 우리는 model을 구성했고, 이제 어떤 training method를 설계해야 합니다. 즉 어떤 goal을 달성하기 위해 parameter W vector를 학습해야 합니다."</div>
+  <span class="interpret">💬 풀어쓰면: 모델의 구조를 정하는 일과 parameter를 학습시키는 일은 다르다. 구조는 “계산이 어떻게 생겼는가”, 학습은 “그 계산 안의 숫자를 어떻게 찾는가”다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: Model construction과 training algorithm의 분리</div>
+  <svg viewBox="0 0 800 310">
+    <defs>
+      <marker id="arrModel10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="45" y="70" width="220" height="165" rx="8" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="155" y="105" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Model construction</text>
+    <text x="155" y="143" text-anchor="middle" font-size="14" fill="#2c3e50">choose perceptron</text>
+    <text x="155" y="170" text-anchor="middle" font-size="14" fill="#2c3e50">define f(x; w)</text>
+    <text x="155" y="197" text-anchor="middle" font-size="14" fill="#7f8c8d">계산 구조 결정</text>
+    <line x1="265" y1="153" x2="370" y2="153" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrModel10)"/>
+    <rect x="385" y="70" width="220" height="165" rx="8" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="495" y="105" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Training algorithm</text>
+    <text x="495" y="143" text-anchor="middle" font-size="14" fill="#2c3e50">define objective</text>
+    <text x="495" y="170" text-anchor="middle" font-size="14" fill="#2c3e50">update w</text>
+    <text x="495" y="197" text-anchor="middle" font-size="14" fill="#7f8c8d">숫자 학습</text>
+    <line x1="605" y1="153" x2="690" y2="153" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrModel10)"/>
+    <rect x="700" y="115" width="58" height="76" rx="8" fill="#d4edda" stroke="#27ae60" stroke-width="2"/>
+    <text x="729" y="145" text-anchor="middle" font-size="13" fill="#2c3e50">good</text>
+    <text x="729" y="167" text-anchor="middle" font-size="13" fill="#2c3e50">classifier</text>
+  </svg>
+  <div class="figure-caption">Model을 정의한 뒤에는 objective와 update rule을 정해 parameter를 학습해야 한다.</div>
+</div>
+
+<table>
+  <tr><th>구분</th><th>묻는 질문</th><th>Perceptron에서의 답</th></tr>
+  <tr><td>Model construction</td><td>입력에서 출력까지 어떤 함수를 쓸 것인가?</td><td><code>f(x; w) = step(wᵀx)</code> 또는 <code>σ(wᵀx)</code></td></tr>
+  <tr><td>Parameter</td><td>학습해야 하는 숫자는 무엇인가?</td><td>connection strength인 <code>w</code>, bias 포함</td></tr>
+  <tr><td>Objective</td><td>무엇을 잘하면 좋은 모델인가?</td><td>예측 output과 ground-truth label의 차이를 줄임</td></tr>
+  <tr><td>Training rule</td><td>parameter를 어떻게 바꿀 것인가?</td><td>PLA update 또는 gradient descent</td></tr>
+</table>
+
+<div class="key">머신러닝 문제를 풀 때는 항상 <strong>모델 정의 → loss/objective 정의 → parameter update</strong>의 순서로 생각하면 강의 흐름이 정리된다.</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Step function에서 sigmoid로 — probability와 differentiability <span class="timestamp">39:54</span></h2>
+
+<p>Step function은 perceptron의 원래 intuition과 잘 맞지만, 학습에는 문제가 있다. Gradient를 쓰려면 derivative가 필요하고, step function은 거의 모든 곳에서 미분이 쓸모 없거나 threshold에서 미분 불가능하다. 그래서 교수님은 step function과 모양은 비슷하지만 미분 가능한 sigmoid function을 도입한다. Sigmoid는 또 다른 장점도 있다. 출력이 0과 1 사이로 제한되므로 probability처럼 해석할 수 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[40:32]</span>
+  <div class="english">"The step function is not a differentiable function. A similar function, the sigmoid, is applied to mimic the step function. The shape is very similar to the step function, but this is differentiable."</div>
+  <div class="korean">"Step function은 differentiable function이 아닙니다. Step function을 mimic하기 위해 비슷한 function인 sigmoid가 적용됩니다. 모양은 step function과 매우 비슷하지만, sigmoid는 미분 가능합니다."</div>
+  <span class="interpret">💬 풀어쓰면: sigmoid는 classification의 threshold 느낌을 유지하면서 gradient descent에 필요한 미분 가능성을 제공한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[41:18]</span>
+  <div class="english">"If you want to interpret the output of this function as a probability, we can apply the sigmoid function. The output will be changed similar to probability, from zero to one."</div>
+  <div class="korean">"이 function의 output을 probability로 해석하고 싶다면 sigmoid function을 적용할 수 있습니다. Output이 0에서 1 사이의 probability와 비슷한 값으로 바뀝니다."</div>
+  <span class="interpret">💬 풀어쓰면: sigmoid를 붙이면 output은 hard class가 아니라 positive class일 가능성처럼 읽힌다. 이 점이 logistic regression과 연결된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: Step function과 sigmoid function 비교</div>
+  <svg viewBox="0 0 800 340">
+    <line x1="70" y1="265" x2="370" y2="265" stroke="#7f8c8d"/>
+    <line x1="220" y1="60" x2="220" y2="285" stroke="#7f8c8d"/>
+    <path d="M80 245 L219 245 L220 85 L360 85" fill="none" stroke="#e74c3c" stroke-width="4"/>
+    <text x="220" y="305" text-anchor="middle" font-size="12" fill="#7f8c8d">0</text>
+    <text x="190" y="82" font-size="14" fill="#e74c3c">step</text>
+    <text x="220" y="35" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">hard threshold</text>
+
+    <line x1="450" y1="265" x2="750" y2="265" stroke="#7f8c8d"/>
+    <line x1="600" y1="60" x2="600" y2="285" stroke="#7f8c8d"/>
+    <path d="M460 245 C520 245, 548 225, 570 185 C590 148, 604 122, 628 105 C660 82, 700 85, 740 85" fill="none" stroke="#16a085" stroke-width="4"/>
+    <text x="600" y="305" text-anchor="middle" font-size="12" fill="#7f8c8d">0</text>
+    <text x="650" y="105" font-size="14" fill="#16a085">sigmoid</text>
+    <text x="600" y="35" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">smooth probability-like output</text>
+    <text x="640" y="235" font-size="13" fill="#7f8c8d">differentiable</text>
+  </svg>
+  <div class="figure-caption">Sigmoid는 step처럼 0/1 판정 느낌을 주지만, smooth하므로 derivative를 이용한 training이 가능하다.</div>
+</div>
+
+<div class="formula-block">
+  σ(z) = 1 / (1 + exp(−z))<br>
+  σ′(z) = σ(z)(1 − σ(z))
+</div>
+
+<table>
+  <tr><th>함수</th><th>출력</th><th>미분 가능성</th><th>학습에서의 의미</th></tr>
+  <tr><td>Step</td><td>0 또는 1</td><td>threshold에서 미분 불가능</td><td>PLA 직관에는 좋지만 gradient에는 불편</td></tr>
+  <tr><td>Sigmoid</td><td>0~1 연속값</td><td>미분 가능</td><td>확률 해석과 gradient descent 모두 가능</td></tr>
+</table>
+
+<div class="warning">Sigmoid output을 바로 class label이라고 생각하면 헷갈릴 수 있다. Sigmoid는 먼저 probability-like score를 만들고, 그 다음 threshold를 적용해 class를 결정할 수 있다.</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. Loss와 gradient descent — logistic regression과 같은 훈련 규칙 <span class="timestamp">43:31</span></h2>
+
+<p>Sigmoid perceptron을 쓰면 훈련은 logistic regression에서 했던 것과 거의 같은 모양이 된다. 각 data point에 대해 model output과 target label의 차이를 계산하고, 그 차이를 모아 loss function을 만든다. 그 다음 loss를 weight에 대해 미분해 gradient를 구하고, gradient 방향을 따라 weight를 반복적으로 업데이트한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[45:07]</span>
+  <div class="english">"We derived the derivative for the sigmoid function in the previous lectures. The derivative is very simple: f prime is just f times one minus f. If we use this rule, we can derive the training algorithm."</div>
+  <div class="korean">"이전 강의에서 sigmoid function의 derivative를 유도했습니다. Derivative는 매우 간단해서 f′은 f 곱하기 1−f입니다. 이 rule을 쓰면 training algorithm을 유도할 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: sigmoid derivative가 간단하기 때문에 chain rule로 loss의 gradient를 계산하기 쉽고, 이 gradient가 update direction을 준다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[47:17]</span>
+  <div class="english">"This represents the direction of the gradient. Geometrically we can analyze this: this contour represents our loss function. The solution is randomly initialized, and the red arrow represents the gradient."</div>
+  <div class="korean">"이것은 gradient의 방향을 나타냅니다. 기하학적으로는 이렇게 분석할 수 있어요. 이 contour는 loss function을 나타내고, solution은 random하게 initialize됩니다. 빨간 화살표가 gradient를 나타냅니다."</div>
+  <span class="interpret">💬 풀어쓰면: gradient descent는 loss 지형 위에서 현재 위치를 보고, loss가 줄어드는 방향으로 조금씩 이동하는 절차다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: Loss contour 위에서 gradient descent</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrGrad12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#e74c3c"/>
+      </marker>
+    </defs>
+    <ellipse cx="330" cy="175" rx="235" ry="120" fill="none" stroke="#d5dbdb" stroke-width="2"/>
+    <ellipse cx="330" cy="175" rx="180" ry="90" fill="none" stroke="#bdc3c7" stroke-width="2"/>
+    <ellipse cx="330" cy="175" rx="120" ry="60" fill="none" stroke="#95a5a6" stroke-width="2"/>
+    <ellipse cx="330" cy="175" rx="55" ry="28" fill="#d4edda" stroke="#27ae60" stroke-width="2"/>
+    <text x="330" y="180" text-anchor="middle" font-size="13" fill="#2c3e50">minimum</text>
+    <circle cx="165" cy="90" r="7" fill="#e74c3c"/>
+    <line x1="165" y1="90" x2="215" y2="120" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrGrad12)"/>
+    <circle cx="235" cy="132" r="7" fill="#e67e22"/>
+    <line x1="235" y1="132" x2="275" y2="154" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrGrad12)"/>
+    <circle cx="293" cy="164" r="7" fill="#f39c12"/>
+    <line x1="293" y1="164" x2="318" y2="174" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrGrad12)"/>
+    <text x="158" y="70" font-size="13" fill="#e74c3c">random initial w</text>
+    <text x="520" y="85" font-size="14" fill="#7f8c8d">contour = same loss level</text>
+    <text x="520" y="116" font-size="14" fill="#7f8c8d">arrow = update direction</text>
+    <text x="520" y="147" font-size="14" fill="#7f8c8d">η = step size</text>
+  </svg>
+  <div class="figure-caption">Gradient는 loss surface에서 움직일 방향을 주고, learning rate는 그 방향으로 움직일 크기를 정한다.</div>
+</div>
+
+<div class="formula-block">
+  Loss: L(w) = Σᵢ (yᵢ − f(xᵢ; w))²<br>
+  f(x; w) = σ(wᵀx)<br>
+  ∇w L = Σᵢ 2(fᵢ − yᵢ) · fᵢ(1 − fᵢ) · xᵢ<br>
+  w ← w − η∇w L
+</div>
+
+<div class="key">PLA의 직관적 update와 gradient descent는 서로 멀리 떨어진 이야기가 아니다. 둘 다 <strong>error가 알려 주는 방향</strong>으로 weight를 움직인다는 같은 구조를 가진다.</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Linear separability의 한계 — 하나의 직선으로 안 되는 데이터 <span class="timestamp">50:01</span></h2>
+
+<p>지금까지의 perceptron 설명은 두 class가 하나의 직선으로 깨끗하게 나뉜다는 가정에 기대고 있었다. 하지만 실제 데이터는 그렇게 친절하지 않다. class가 겹치거나, 경계가 휘어 있거나, 여러 조각의 decision region이 필요할 수 있다. 이때 한 개 perceptron이 만드는 하나의 hyperplane만으로는 문제를 풀 수 없다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[50:39]</span>
+  <div class="english">"Usually our data distribution will be very complex. There might be some overlap between two clusters. You cannot find only one linear boundary to classify these data points into two parts correctly."</div>
+  <div class="korean">"보통 우리의 data distribution은 매우 complex합니다. 두 cluster 사이에 overlap이 있을 수 있어요. 이 data point들을 정확히 두 부분으로 나누는 하나의 linear boundary를 찾을 수 없습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 하나의 perceptron이 실패하는 이유는 학습이 부족해서만이 아니라, 모델 표현력이 애초에 하나의 선형 경계로 제한되어 있기 때문일 수 있다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: 하나의 선형 boundary로는 어려운 데이터</div>
+  <svg viewBox="0 0 800 350">
+    <rect x="55" y="45" width="330" height="260" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <circle cx="150" cy="130" r="8" fill="#3498db"/>
+    <circle cx="190" cy="100" r="8" fill="#3498db"/>
+    <circle cx="230" cy="135" r="8" fill="#3498db"/>
+    <circle cx="185" cy="210" r="8" fill="#3498db"/>
+    <text x="135" y="215" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="250" y="220" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="285" y="130" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="115" y="105" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <line x1="80" y1="250" x2="360" y2="95" stroke="#16a085" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="205" y="300" text-anchor="middle" font-size="13" fill="#7f8c8d">하나의 line으로는 모두 분리 불가</text>
+
+    <rect x="455" y="45" width="330" height="260" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <circle cx="555" cy="130" r="8" fill="#3498db"/>
+    <circle cx="595" cy="100" r="8" fill="#3498db"/>
+    <circle cx="635" cy="135" r="8" fill="#3498db"/>
+    <circle cx="590" cy="210" r="8" fill="#3498db"/>
+    <text x="540" y="215" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="655" y="220" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="690" y="130" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="520" y="105" font-size="22" fill="#e74c3c" font-weight="bold">✕</text>
+    <path d="M510 180 C545 70, 660 70, 705 185 C675 250, 550 255, 510 180" fill="none" stroke="#9b59b6" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="620" y="300" text-anchor="middle" font-size="13" fill="#7f8c8d">non-linear boundary가 필요할 수 있음</text>
+  </svg>
+  <div class="figure-caption">실제 데이터는 하나의 직선으로 나누기 어려울 수 있고, 이때는 모델의 표현력을 키워야 한다.</div>
+</div>
+
+<table>
+  <tr><th>데이터 구조</th><th>하나의 perceptron</th><th>필요한 아이디어</th></tr>
+  <tr><td>Linearly separable</td><td>가능</td><td>하나의 hyperplane으로 충분</td></tr>
+  <tr><td>Overlap이 있는 데이터</td><td>완벽 분리 어려움</td><td>확률적 output, loss minimization, regularization</td></tr>
+  <tr><td>Non-linear boundary 필요</td><td>표현력 부족</td><td>여러 perceptron, hidden layer, feature transform</td></tr>
+</table>
+
+<div class="warning">Training algorithm을 아무리 열심히 돌려도, 모델이 표현할 수 없는 boundary는 찾을 수 없다. 이때 문제는 optimization이 아니라 representation이다.</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. 여러 perceptron과 여러 layer — non-linear boundary를 만드는 길 <span class="timestamp">51:20</span></h2>
+
+<p>하나의 선형 경계가 부족하다면 여러 perceptron을 쓸 수 있다. 두 개의 perceptron은 두 개의 line을 만들고, 그 출력을 조합하면 공간을 더 많은 region으로 나눌 수 있다. 더 나아가 layer를 쌓으면 이전 layer의 activation을 다음 layer의 input으로 사용하게 되고, 이 조합이 non-linear boundary를 만들 수 있다. 교수님은 이후 SVM에서 kernel trick으로도 비슷한 문제를 다룬다고 예고한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[51:20]</span>
+  <div class="english">"If you introduce more than two perceptrons, we can use two different linear functions. By combining the output of those two functions, we can solve a non-linearly separable configuration."</div>
+  <div class="korean">"두 개 이상의 perceptron을 도입하면 서로 다른 linear function을 사용할 수 있습니다. 그 두 function의 output을 조합하면 non-linearly separable한 configuration도 해결할 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 여러 개의 직선 조각을 만들고 그 결과를 다시 조합하면, 하나의 직선보다 훨씬 유연한 decision region을 만들 수 있다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[54:09]</span>
+  <div class="english">"One perceptron corresponds to only one linear function. If you increase the number of perceptrons, the number of linear functions will also increase. If you want to introduce a non-linear boundary, then we can stack some layers."</div>
+  <div class="korean">"하나의 perceptron은 하나의 linear function에 대응합니다. Perceptron의 수를 늘리면 linear function의 수도 늘어납니다. Non-linear boundary를 도입하고 싶다면 layer를 쌓을 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: width를 늘리면 여러 선형 경계를 동시에 쓰고, depth를 늘리면 그 경계들의 조합을 다시 조합할 수 있다. 이것이 MLP로 넘어가는 핵심 이유다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: 여러 perceptron과 layer가 표현력을 키우는 방식</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrMulti14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="35" y="60" width="185" height="235" rx="7" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="127" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">1 perceptron</text>
+    <line x1="60" y1="240" x2="195" y2="110" stroke="#16a085" stroke-width="3" stroke-dasharray="7 5"/>
+    <text x="127" y="275" text-anchor="middle" font-size="13" fill="#7f8c8d">1 line</text>
+
+    <line x1="220" y1="178" x2="275" y2="178" stroke="#2c3e50" marker-end="url(#arrMulti14)"/>
+    <rect x="285" y="60" width="215" height="235" rx="7" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="392" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">multiple perceptrons</text>
+    <line x1="310" y1="250" x2="480" y2="105" stroke="#16a085" stroke-width="3" stroke-dasharray="7 5"/>
+    <line x1="310" y1="115" x2="480" y2="240" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 5"/>
+    <text x="392" y="275" text-anchor="middle" font-size="13" fill="#7f8c8d">several linear regions</text>
+
+    <line x1="500" y1="178" x2="555" y2="178" stroke="#2c3e50" marker-end="url(#arrMulti14)"/>
+    <rect x="565" y="60" width="200" height="235" rx="7" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="665" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">stacked layers</text>
+    <path d="M595 215 C610 95, 705 85, 735 205 C710 255, 620 255, 595 215" fill="none" stroke="#9b59b6" stroke-width="3" stroke-dasharray="7 5"/>
+    <text x="665" y="275" text-anchor="middle" font-size="13" fill="#7f8c8d">non-linear boundary</text>
+  </svg>
+  <div class="figure-caption">Perceptron 수를 늘리면 여러 선형 경계를 만들 수 있고, layer를 쌓으면 그 경계들을 조합해 더 복잡한 boundary를 만든다.</div>
+</div>
+
+<table>
+  <tr><th>방법</th><th>무엇을 늘리는가</th><th>강의에서의 의미</th></tr>
+  <tr><td>Perceptron 여러 개</td><td>같은 layer의 width</td><td>여러 linear function을 동시에 사용</td></tr>
+  <tr><td>Layer stack</td><td>network의 depth</td><td>이전 layer 출력을 다시 조합해 non-linear boundary 가능</td></tr>
+  <tr><td>Kernel / transform</td><td>input representation</td><td>SVM에서 다룰 예정인 feature space 변환</td></tr>
+</table>
+
+<div class="quote">다음 흐름은 4/9 강의의 MLP forward propagation과 backpropagation으로 이어진다. 오늘 강의는 그 직전의 “왜 perceptron을 쌓는가”를 설명하는 연결 강의다.</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. MLP architecture와 backpropagation — forward는 앞으로, update는 뒤로 <span class="timestamp">56:18</span></h2>
+
+<p>마지막 부분은 neural network architecture로 넘어간다. 인간 뇌에는 엄청나게 많은 neuron이 있으니, 계산 모델에서도 perceptron을 아주 많이 모아 network를 만들자는 초기 AI의 생각이 소개된다. 같은 layer 안에서는 연결이 없고, layer와 layer 사이에만 connection이 있는 feedforward network를 그린다. 각 layer의 weight는 vector가 아니라 matrix가 되며, forward pass는 input에서 output 방향으로 계산된다. 반대로 weight update는 output error에서 시작해 chain rule을 따라 뒤쪽 layer부터 안쪽 layer로 전파된다. 이것이 backpropagation이라는 이름의 이유다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[56:18]</span>
+  <div class="english">"In our brain there is 10 to the 11 power of neurons. If we can collect a huge number of perceptrons, then we might mimic the performance of the human brain. That's why we introduced the network architecture."</div>
+  <div class="korean">"우리 brain에는 10¹¹개 정도의 neuron이 있습니다. 아주 많은 perceptron을 모을 수 있다면 human brain의 performance를 mimic할 수 있을지 모른다고 생각했습니다. 그래서 network architecture를 도입합니다."</div>
+  <span class="interpret">💬 풀어쓰면: neural network라는 이름은 단순히 멋있는 표현이 아니라, perceptron이라는 작은 단위를 대량으로 연결한다는 역사적 아이디어에서 나온다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[58:26]</span>
+  <div class="english">"One characteristic of the neural network algorithm is there is no intra-layer connection. In the same layer there is no connection; there are only interconnections."</div>
+  <div class="korean">"Neural network algorithm의 한 characteristic은 intra-layer connection이 없다는 점입니다. 같은 layer 안에는 connection이 없고, layer 사이의 interconnection만 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: feedforward MLP에서는 같은 층의 node끼리 서로 연결되지 않는다. 한 layer의 activation이 다음 layer로 넘어가며 계산이 진행된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[1:13:47]</span>
+  <div class="english">"In the forward direction, the output will be calculated. But for the weight update, the reverse direction will be applied. That's why the name of this training algorithm is backpropagation."</div>
+  <div class="korean">"Forward direction에서는 output이 계산됩니다. 하지만 weight update에서는 reverse direction이 적용됩니다. 그래서 이 training algorithm의 이름이 backpropagation입니다."</div>
+  <span class="interpret">💬 풀어쓰면: forward pass는 예측값을 만들고, backpropagation은 그 예측의 error를 이용해 바깥 layer부터 안쪽 layer까지 weight update 신호를 되돌려 보낸다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: MLP architecture와 parameter matrix</div>
+  <svg viewBox="0 0 800 410">
+    <defs>
+      <marker id="arrMlp15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+      <marker id="arrBack15" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="10 0, 0 5, 10 10" fill="#e74c3c"/>
+      </marker>
+    </defs>
+    <text x="110" y="45" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">input layer</text>
+    <text x="315" y="45" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">hidden layer 1</text>
+    <text x="535" y="45" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">hidden/output layer</text>
+
+    <circle cx="110" cy="115" r="20" fill="#aed6f1" stroke="#3498db" stroke-width="2"/>
+    <circle cx="110" cy="185" r="20" fill="#aed6f1" stroke="#3498db" stroke-width="2"/>
+    <circle cx="110" cy="255" r="20" fill="#aed6f1" stroke="#3498db" stroke-width="2"/>
+    <text x="110" y="119" text-anchor="middle" font-size="13" fill="#2c3e50">x₁</text>
+    <text x="110" y="189" text-anchor="middle" font-size="13" fill="#2c3e50">x₂</text>
+    <text x="110" y="259" text-anchor="middle" font-size="13" fill="#2c3e50">x₃</text>
+
+    <circle cx="315" cy="85" r="20" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <circle cx="315" cy="145" r="20" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <circle cx="315" cy="205" r="20" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <circle cx="315" cy="265" r="20" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="315" y="89" text-anchor="middle" font-size="12" fill="#2c3e50">h₁</text>
+    <text x="315" y="149" text-anchor="middle" font-size="12" fill="#2c3e50">h₂</text>
+    <text x="315" y="209" text-anchor="middle" font-size="12" fill="#2c3e50">h₃</text>
+    <text x="315" y="269" text-anchor="middle" font-size="12" fill="#2c3e50">h₄</text>
+
+    <circle cx="535" cy="135" r="22" fill="#d4edda" stroke="#27ae60" stroke-width="2"/>
+    <circle cx="535" cy="225" r="22" fill="#d4edda" stroke="#27ae60" stroke-width="2"/>
+    <text x="535" y="139" text-anchor="middle" font-size="12" fill="#2c3e50">o₁</text>
+    <text x="535" y="229" text-anchor="middle" font-size="12" fill="#2c3e50">o₂</text>
+
+    <g stroke="#bdc3c7" stroke-width="1.6">
+      <line x1="130" y1="115" x2="295" y2="85"/><line x1="130" y1="115" x2="295" y2="145"/><line x1="130" y1="115" x2="295" y2="205"/><line x1="130" y1="115" x2="295" y2="265"/>
+      <line x1="130" y1="185" x2="295" y2="85"/><line x1="130" y1="185" x2="295" y2="145"/><line x1="130" y1="185" x2="295" y2="205"/><line x1="130" y1="185" x2="295" y2="265"/>
+      <line x1="130" y1="255" x2="295" y2="85"/><line x1="130" y1="255" x2="295" y2="145"/><line x1="130" y1="255" x2="295" y2="205"/><line x1="130" y1="255" x2="295" y2="265"/>
+      <line x1="335" y1="85" x2="513" y2="135"/><line x1="335" y1="85" x2="513" y2="225"/>
+      <line x1="335" y1="145" x2="513" y2="135"/><line x1="335" y1="145" x2="513" y2="225"/>
+      <line x1="335" y1="205" x2="513" y2="135"/><line x1="335" y1="205" x2="513" y2="225"/>
+      <line x1="335" y1="265" x2="513" y2="135"/><line x1="335" y1="265" x2="513" y2="225"/>
+    </g>
+
+    <text x="215" y="330" text-anchor="middle" font-size="14" fill="#2c3e50">W₁: 3 × 4</text>
+    <text x="425" y="330" text-anchor="middle" font-size="14" fill="#2c3e50">W₂: 4 × 2</text>
+    <path d="M115 365 L540 365" stroke="#16a085" stroke-width="3" marker-end="url(#arrMlp15)"/>
+    <text x="325" y="390" text-anchor="middle" font-size="13" fill="#16a085">forward propagation: activation 계산</text>
+    <path d="M545 55 L115 55" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrBack15)"/>
+    <text x="330" y="77" text-anchor="middle" font-size="13" fill="#e74c3c">backpropagation: error signal로 update</text>
+
+    <rect x="620" y="102" width="150" height="170" rx="8" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="695" y="135" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">No lateral</text>
+    <text x="695" y="162" text-anchor="middle" font-size="13" fill="#7f8c8d">same layer 안</text>
+    <text x="695" y="187" text-anchor="middle" font-size="13" fill="#7f8c8d">connection 없음</text>
+    <text x="695" y="223" text-anchor="middle" font-size="13" fill="#2c3e50">only layer-to-layer</text>
+  </svg>
+  <div class="figure-caption">MLP에서는 layer 사이의 모든 연결이 parameter가 되고, 이 연결들을 matrix로 묶어 표현한다.</div>
+</div>
+
+<div class="formula-block">
+  h = σ(W₁ᵀx)<br>
+  ŷ = σ(W₂ᵀh)<br>
+  L(W₁, W₂) = Σᵢ (yᵢ − ŷᵢ)²<br>
+  optimize W₁ and W₂ by chain rule
+</div>
+
+<table>
+  <tr><th>구성</th><th>예시 shape</th><th>의미</th></tr>
+  <tr><td>Input vector</td><td><code>x ∈ ℝ³</code></td><td>bias를 제외한 3차원 입력이라고 가정</td></tr>
+  <tr><td>First hidden layer</td><td>4 perceptrons</td><td>각 perceptron이 input 3개와 bias 1개를 가짐</td></tr>
+  <tr><td>Bias 포함 parameter 수</td><td><code>(3 + 1) × 4 = 16</code></td><td>강의에서 계산한 첫 layer parameter count</td></tr>
+  <tr><td>Next layer</td><td>2 perceptrons</td><td>hidden activation을 input으로 받아 output vector 생성</td></tr>
+</table>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: Forward propagation과 backpropagation의 방향</div>
+  <svg viewBox="0 0 800 310">
+    <defs>
+      <marker id="arrFw16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#16a085"/>
+      </marker>
+      <marker id="arrBw16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#e74c3c"/>
+      </marker>
+    </defs>
+    <rect x="65" y="78" width="120" height="80" rx="7" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="125" y="125" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Input</text>
+    <rect x="255" y="78" width="135" height="80" rx="7" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="322" y="125" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Hidden</text>
+    <rect x="460" y="78" width="135" height="80" rx="7" fill="#d4edda" stroke="#27ae60" stroke-width="2"/>
+    <text x="527" y="125" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Output</text>
+    <rect x="665" y="78" width="110" height="80" rx="7" fill="#f8d7da" stroke="#dc3545" stroke-width="2"/>
+    <text x="720" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Loss</text>
+    <text x="720" y="138" text-anchor="middle" font-size="13" fill="#7f8c8d">error</text>
+
+    <line x1="185" y1="118" x2="255" y2="118" stroke="#16a085" stroke-width="4" marker-end="url(#arrFw16)"/>
+    <line x1="390" y1="118" x2="460" y2="118" stroke="#16a085" stroke-width="4" marker-end="url(#arrFw16)"/>
+    <line x1="595" y1="118" x2="665" y2="118" stroke="#16a085" stroke-width="4" marker-end="url(#arrFw16)"/>
+    <text x="385" y="55" text-anchor="middle" font-size="14" fill="#16a085">forward: compute activations and prediction</text>
+
+    <path d="M720 198 L527 198 L322 198 L125 198" fill="none" stroke="#e74c3c" stroke-width="4" marker-end="url(#arrBw16)"/>
+    <line x1="527" y1="198" x2="527" y2="158" stroke="#e74c3c" stroke-width="2"/>
+    <line x1="322" y1="198" x2="322" y2="158" stroke="#e74c3c" stroke-width="2"/>
+    <text x="385" y="235" text-anchor="middle" font-size="14" fill="#e74c3c">backprop: update outer layer first, then inner layers</text>
+  </svg>
+  <div class="figure-caption">예측은 input에서 output 방향으로 계산되지만, gradient는 output error에서 시작해 안쪽 layer로 거슬러 올라간다.</div>
+</div>
+
+<table>
+  <tr><th>과정</th><th>방향</th><th>무엇을 계산하는가</th></tr>
+  <tr><td>Forward propagation</td><td>Input → hidden → output</td><td>각 layer의 activation과 최종 prediction</td></tr>
+  <tr><td>Loss computation</td><td>Output ↔ label</td><td>예측과 ground-truth의 차이</td></tr>
+  <tr><td>Backpropagation</td><td>Output layer → inner layer</td><td>Chain rule로 각 weight의 gradient</td></tr>
+  <tr><td>Parameter update</td><td>각 layer별</td><td><code>W ← W − η∇W L</code></td></tr>
+</table>
+
+<div class="key">Backpropagation이라는 이름은 error가 “뒤로 이동한다”는 뜻이 아니라, chain rule로 계산되는 update 신호가 output 쪽 layer에서 input 쪽 layer로 역방향 전파된다는 뜻이다.</div>
+
+<details class="toggle-section">
+  <summary>Parameter count를 빠르게 세는 법 <span class="toggle-hint">계산 보충</span></summary>
+  <div class="toggle-content">
+    <p>어떤 layer가 이전 layer의 activation <code>m</code>개를 받고, 현재 layer에 perceptron이 <code>k</code>개 있다면 bias를 포함한 parameter 수는 다음과 같다.</p>
+    <div class="formula-block">
+      parameter count = (m + 1) × k
+    </div>
+    <p>강의 예시처럼 input이 3개이고 hidden perceptron이 4개라면 <code>(3 + 1) × 4 = 16</code>이다. 여기서 <code>+1</code>은 bias term을 의미한다.</p>
+  </div>
+</details>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 <span class="timestamp">1:14:32</span></h2>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 4/7 강의 한 장 요약 — perceptron에서 backpropagation까지</div>
+  <svg viewBox="0 0 800 520">
+    <defs>
+      <marker id="arrSum17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="50" width="150" height="85" rx="8" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="115" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Neuron</text>
+    <text x="115" y="109" text-anchor="middle" font-size="12" fill="#7f8c8d">signal + threshold</text>
+    <line x1="190" y1="92" x2="260" y2="92" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSum17)"/>
+
+    <rect x="270" y="50" width="165" height="85" rx="8" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="352" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Perceptron</text>
+    <text x="352" y="109" text-anchor="middle" font-size="12" fill="#7f8c8d">wᵀx + b</text>
+    <line x1="435" y1="92" x2="505" y2="92" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSum17)"/>
+
+    <rect x="515" y="50" width="175" height="85" rx="8" fill="#d4edda" stroke="#27ae60" stroke-width="2"/>
+    <text x="602" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Linear model</text>
+    <text x="602" y="109" text-anchor="middle" font-size="12" fill="#7f8c8d">hyperplane</text>
+
+    <line x1="352" y1="135" x2="352" y2="200" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSum17)"/>
+    <rect x="235" y="210" width="235" height="95" rx="8" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="352" y="243" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">PLA / gradient update</text>
+    <text x="352" y="270" text-anchor="middle" font-size="12" fill="#7f8c8d">error가 direction을 알려 줌</text>
+
+    <line x1="470" y1="258" x2="565" y2="258" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSum17)"/>
+    <rect x="575" y="210" width="175" height="95" rx="8" fill="#eef5fb" stroke="#5dade2" stroke-width="2"/>
+    <text x="662" y="243" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Sigmoid</text>
+    <text x="662" y="270" text-anchor="middle" font-size="12" fill="#7f8c8d">probability + derivative</text>
+
+    <line x1="352" y1="305" x2="352" y2="370" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSum17)"/>
+    <rect x="190" y="380" width="220" height="90" rx="8" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+    <text x="300" y="414" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Multiple perceptrons</text>
+    <text x="300" y="440" text-anchor="middle" font-size="12" fill="#7f8c8d">several linear functions</text>
+    <line x1="410" y1="425" x2="485" y2="425" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrSum17)"/>
+    <rect x="495" y="380" width="215" height="90" rx="8" fill="#f4ecf7" stroke="#9b59b6" stroke-width="2"/>
+    <text x="602" y="414" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">MLP + Backprop</text>
+    <text x="602" y="440" text-anchor="middle" font-size="12" fill="#7f8c8d">forward 계산, backward update</text>
+
+    <rect x="72" y="205" width="115" height="100" rx="8" fill="#f8d7da" stroke="#dc3545" stroke-width="2"/>
+    <text x="130" y="239" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">한계</text>
+    <text x="130" y="265" text-anchor="middle" font-size="12" fill="#7f8c8d">one line cannot</text>
+    <text x="130" y="287" text-anchor="middle" font-size="12" fill="#7f8c8d">fit all data</text>
+    <line x1="190" y1="255" x2="235" y2="255" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum17)"/>
+  </svg>
+  <div class="figure-caption">오늘 강의의 큰 연결선은 neuron의 signal mechanism이 perceptron 계산으로 바뀌고, perceptron의 한계를 극복하기 위해 MLP와 backpropagation으로 확장된다는 것이다.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 Perceptron → MLP 핵심 정리</h3>
+
+  <h4>① Perceptron은 neuron의 단순화 모델이다</h4>
+  <ul>
+    <li>이웃 neuron에서 signal을 받고, synapse strength를 weight로 표현한다.</li>
+    <li>전체 signal이 threshold를 넘으면 activated output을 만든다.</li>
+    <li>이 아이디어가 <code>wᵀx + b</code>와 activation function으로 정리된다.</li>
+  </ul>
+
+  <h4>② Bias는 threshold를 dot product 안으로 넣는 장치다</h4>
+  <ul>
+    <li>항상 1인 input node를 추가하면 threshold를 <code>w₀</code>로 표현할 수 있다.</li>
+    <li>그래서 판정식은 <code>w′ᵀx′ &gt; 0</code>처럼 compact하게 바뀐다.</li>
+  </ul>
+
+  <h4>③ 하나의 perceptron은 하나의 linear model이다</h4>
+  <ul>
+    <li>Activation이 없으면 linear regression과 같은 선형 출력 구조다.</li>
+    <li>Sigmoid activation을 붙이면 logistic regression과 같은 확률적 classifier가 된다.</li>
+    <li>따라서 한 perceptron은 하나의 line 또는 hyperplane을 만든다.</li>
+  </ul>
+
+  <h4>④ PLA update는 error가 알려 주는 방향으로 움직인다</h4>
+  <ul>
+    <li>Positive sample을 negative로 예측하면 <code>wᵀx</code>를 키워야 한다.</li>
+    <li>Negative sample을 positive로 예측하면 <code>wᵀx</code>를 줄여야 한다.</li>
+    <li>이 직관은 <code>w ← w + ηyx</code> 또는 gradient descent의 error term과 연결된다.</li>
+  </ul>
+
+  <h4>⑤ Sigmoid는 step function의 두 문제를 해결한다</h4>
+  <ul>
+    <li>출력을 0~1 사이로 만들어 probability처럼 해석할 수 있다.</li>
+    <li>미분 가능하므로 loss function을 gradient descent로 optimize할 수 있다.</li>
+    <li>Derivative가 <code>σ(z)(1−σ(z))</code>로 간단해 chain rule에 유리하다.</li>
+  </ul>
+
+  <h4>⑥ Non-linear data에는 표현력 확장이 필요하다</h4>
+  <ul>
+    <li>하나의 perceptron은 하나의 선형 boundary만 만든다.</li>
+    <li>여러 perceptron을 같은 layer에 두면 여러 선형 함수를 사용할 수 있다.</li>
+    <li>여러 layer를 쌓으면 이전 layer의 activation을 다시 조합해 non-linear boundary를 만들 수 있다.</li>
+  </ul>
+
+  <h4>⑦ Backpropagation은 MLP의 training rule이다</h4>
+  <ul>
+    <li>Forward propagation은 input에서 output 방향으로 activation을 계산한다.</li>
+    <li>Loss는 output과 label의 차이에서 계산된다.</li>
+    <li>Backpropagation은 output layer에서 시작해 chain rule로 안쪽 layer의 weight까지 gradient를 계산한다.</li>
+  </ul>
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 4_7 인공지능 | 강의자: 김은솔 교수님 | 강의일: 2026.04.07</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (Clova Note)</p>
+  <p>💡 이 노트는 강의 녹음 기반 정리. 교수님 직접 발언 인용 박스 21개 + 인라인 SVG 도식 17개 포함.</p>
+</footer>
+
+</body>
+</html>

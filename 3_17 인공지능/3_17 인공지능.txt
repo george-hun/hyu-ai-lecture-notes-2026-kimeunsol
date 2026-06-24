@@ -1,0 +1,421 @@
+﻿3/17 인공지능
+2026.03.17 화 오후 2:37 ・ 55분 16초
+조지훈
+
+
+참석자 1 00:00
+To measure the blood pressure or the sugar level of the patients.
+We can make some rules if you collected rules.
+
+참석자 1 00:16
+So that type of desert system was very familiar or popular in the 1980 19
+
+참석자 1 00:35
+specifically but we want to implicitly extract some pattern to solve some problem.
+There was the big difference between the traditional layer and the modern layer system.
+So we want to so we assume that the F function is something like the parnction function.
+
+참석자 1 01:07
+We don't know the F function we should approximate that function based on our training.
+So again the second rule second assumption is our training data set is generated from the E function.
+We believe that as this data set is generated from using the E function we can do something.
+We can build our AI system to approximate the air function only using the training data set.
+So that was the main point from the last lecture
+
+참석자 1 01:54
+step. To make our AR system we have to build our own hypothesis set right so among the hypothesis set so among some set of function we will pick a function as our as my A system or my merchant linning algorithm.
+So the so in this slide our hypothesis is age and inside of the age that might be the infinite number of hypothesis.
+So for example in the last lecture
+
+참석자 1 02:32
+our hypothesis said there's a set of the linear function in the two dimensional space so there might be the infinite number of the linear line of the two dimensional space
+
+참석자 1 02:47
+linear Model I want to pick a 1 linear wine as myomic solution 머신러닝 시스템.
+So the process of choosing some function is a learning process that is the emotion learning algorithm.
+
+참석자 1 03:13
+If I draw some line to fit my training this version will be my machine learning algorithm.
+In this slide in our context the solution will be denoted as the gene so G will be my solution and G is chosen from my hypothesis set and we believe that the G can approximate our goals oracle function the death
+
+참석자 1 03:51
+with this diagram we can summarize about the last the goal is I want to APS worthy I want to INF
+
+참석자 1 04:05
+it is generated from the app function but we don't know about the exact form or the exact formulation related to the A function.
+We only have the 20 example OK so that's only information you can have you can see so this is given so training examples are given and this is my hypothesis set.
+So you should define your hypothesis set and from the hypothesis you will you will select a very good solution this is a G.
+So this process choosing a solution from our hypothesis is called funning algorithm.
+
+참석자 1 04:52
+So in our class during our semester I will introduce several various type of the learning algorithms for example the MUR laptop or the SOBM or the caution distribution estimation something like this.
+So in terms of this the contest we will discuss about the learning i so this is only given information so this is your heart perf this and we will construct some learning algorithm to get the solution G which approximately old or solution function F
+
+참석자 1 05:33
+as our first machine learning algorithm we discussed about I introduce a very simple linear algorithm which says perceptional learning algorithm.
+
+참석자 1 05:52
+So for example if we only consider two input features from the credit approval problem there was some I remember there were 7 number of features right
+
+참석자 1 06:12
+visualization figure plot.
+So if we only consider two input features we can imagine a linear line on the two dimensional idea space and I want to find a linear line which can't classify the whole training data set correctly.
+So to define my hypothesic to define my solution which is the linear function we have to introduce three parameters which are two for the slope one for the bios slope which is the position of my linear function.
+
+참석자 1 06:50
+So in other words using only three parameters we can define a solution a function.
+We want to find a very good linear line in terms of declassification.
+So my hypothesis my function gene can be represented with this linear equation.
+If we introduce a dummy variable X0 which is always one then we don't need to think about a threshold or bias.
+
+참석자 1 07:31
+We define our word into two features with the three dimensional vectors including the the first dummy variable.
+My hypothesis H can be represented with very simple linear equation only the top products in the product between my linear line my solution and the input vitual according to the quantity of the iner products after checking the sign of this quantity according to the sign
+
+참석자 1 08:08
+if the quantity is greater than zero then the class label will be assigned the plus 1 class label will be assigned and if this quantity is less than zero then the label will be minus 1 So that is my very simple 하이 말고들 According to the value of this W vector we can consider different type of ils So I want to choose I want to select a very good one linear line
+
+참석자 1 08:52
+so how can he pick a good line or how can he select a very good solution?
+GE as I mentioned there might be infinite number of linear lines only one good solution select the solution so you should think about the performance network.
+So in this example our performance measure is the classification data so I want to compare the class label from my Model with a ground truth label.
+A ground truth label means the label from the training data set.
+
+참석자 1 09:34
+So we believe that the training examples are general reits using the F function right so the training examples the B is something like the cronus information so we will compare the Crontrus label with my A results from my Model so those two information will be compared so there will be my performance measures for example so my current solution is this line and according to this line those two examples will be classified as plus one label but the grandes label
+
+참석자 1 10:18
+it is minus 1 right so those two labels are something like the eder according to my performance measure those two examples will be considered as the error.
+Similarly under this line my motion learning 알고 them will assign the minus 1 label so the label the results for those three examples will be minus one but in my training data set the ground truth label for this third one is plus 1 so this is mismatching so this
+
+참석자 1 11:01
+data points will be considered as the error.
+So microns the first solution contains three errors right but the second one if I find very good particoline according to this line there is no error so based on your performance measure this one is better.
+So if we just think about those two functions so if there's only two functions in my hypothesis that the second one will be selected as my solution chief
+
+참석자 1 11:50
+in the last lecture I said that if we can draw whole information visually and if we can draw who hypothesis function then we can compare right but in the real world we cannot draw the figure for the full dimensions right so we can draw only two dimensional three dimensional functions so we cannot draw a whole information related to my training data set so we cannot select with this visualization so we have to introduce some algorithm to select some functions
+
+참석자 1 12:34
+automatically or incorrectly.
+So that's the meaning of the learning.
+MR So I introduced a very simple perception learning algorithm right so the algorithm the pseudocode for the PNA algorithm can be represented with very simple seven lines.
+So the initial solution will be selected randomly so the W1 okay so the weight vector which means the parameter so according to the W vector the line will be specified right so the initial WW will be randomly kicked
+
+참석자 1 13:20
+and based on this my linear solution a first solution I will check all the labels and I will compare the Groundrus label with my function results.
+
+참석자 1 13:37
+Then I will update my W vector according to this equation so we derive this equation.
+So I think you understand the meaning of this updaving rule.
+So if there's a mismatch between the groundous label and the according to my function results then we have to update this vector to this direction or we want to move this W vector to this direction.
+That means we can update this W vector according to this X direction.
+
+참석자 1 14:19
+Actually we derived this rule in the previous lecture in the last lecture so I think I don't need to explain about the meaning of this occasion but in this lecture the important point over here is we will eractively update our solution according to the ER.
+If I M one error then the W vector will be updated and according to this current solution check the whole the labels and if we saw one another EDER then I will update this W vector okay
+
+참석자 1 14:55
+so this WW vector will be tractly updated and if this WW vector can classify whole data set correctly then the updating procedure will be ended.
+So actually after the last lecture some students came to me and asked about Sney's very um valuable question related to this procedure.
+So one question was about the
+
+참석자 1 15:42
+So if I have a data set something like this before this kind of the configuration none is linearly separable.
+So actually for the perceptional learning algorithm we assume that my data set is linearly separable.
+So if my data set is linearly separable then we can find the solution using the perception learning algorithm it is guaranteed.
+So the PR algorithm will be convergent
+
+참석자 1 16:16
+for this linearly separable configuration.
+But if my data set is not linearly separable so non linearly separable for example something like this data configuration we cannot guarantee the convergence of my PLA algorithm.
+
+참석자 1 16:58
+스포브 스플링 에이 대충 알아들어 주세요. And in the play 알고리즘 I told you that my WBQ will be updated for each one error data puts.
+So if you have in the previous slide let's say example we only consider nine data points.
+So for example for the first solution if I so this one as my first error then myw2 will be updated and according to the current solution check the error and for one error the W will be updated so the WW is updated in the one example that's the definition of the online learning I think.
+
+참석자 1 18:14
+So actually the definition three different types of the learning procedure related to the size of the data set will be explained in the later maybe for it's later some students asked relative to this point so I just want to give you a brief introduction about this concept.
+So batch running
+
+참석자 1 19:07
+so this is I story related to the size of the data set update the rate function.
+So let's assume that I have maybe ten thousand number of data points the most of the merchant learning algorithm we will be trained eroctivo which means similar to the PLA 야구 해드.
+If I can define my version learning algorithm with this WW vector or W function this will be detly updated
+
+참석자 1 20:10
+ojering 모니 원 이거지 않고. So FSW is updated using only one data point information we called this training scheme as the online learning and I can update my W vector after observing whole data points.
+So if I have 10 one thousand number of data points so there might be we should consider whole 10 1000 data points.
+So you should think about we should infer the classification results for each data points using my training beta ccrons
+
+참석자 1 20:53
+WT WW function and those will be compared with migrant label.
+So anyway if cool data points is used to update my W function current W function this training scheme represent one so that represent something like the whole data course.
+So if my is updated ojering whole data points that's the best learning.
+And nowadays in the Model martion learning data samples we consider huge number of data sets.
+So nowadays weaving maybe 10 to the six order something like this.
+
+참석자 1 21:38
+So we cannot think about this number of examples to update one training one
+
+참석자 1 21:51
+my data set into seven subset seven subset will be considered to update my current solution.
+
+참석자 1 22:10
+So the key algorithm is most simple simplest Model.
+So we just think about we just assume the online money which means the W will be updated for one ER point.
+And also for the pay discussion we assume that my LADA configuration is linearly sepr.
+So if you want to apply the PA algorithm for this something like this non minially separable configuration then bye training milgorism will not be conversed.
+
+참석자 1 23:20
+You cannot get only one very good solution in this noninoceparable algorithm using the pay algorithm.
+So that's why we should think about the complex world or the you should think about other different mathematical intuition to solve these problems.
+So for example for the SVM mgorithm the SVM mgorithm want to transform this 2D data set into the higher dimensional space.
+So we know that the higher dimension space we can apply the real line to the separate configuration something like this.
+
+참석자 1 23:59
+So the P igorism has definitely a number of limitations because this is a very simple algorithm so it can be it can only apply to the linearly set corable algorithm and it can be applied to very small data set small size this.
+So that is some limitation of the pity algorithm but I think this is a very good example to start with the discussion related to the emotional.
+So that is some new path related to the previous lecture.
+Okay so
+
+참석자 1 25:04
+I want to give you some examples for the learning algorithm.
+So according to your training data set 스키 뭐 스키아 we can think about three different types of the learning algorithm which is the supervised learning algorithm and unsupervised learning algorithm and reinforcement learning algorithm the superviseonning unsupervised lunning
+
+참석자 1 25:45
+so that's related to the data scheme.
+So similar to the previous examples the previous slides or the Netflix prize something like this.
+So
+
+참석자 1 26:03
+we want to solve something like the SP 죠 which means in my training there said there is some solution or the answer.
+So for example so does example represent a coin
+
+참석자 1 26:23
+so we are given some label example so we may want to classify different coins based on their size and mass.
+So this is my problem definition.
+So if you have a coin and you measure the size or mass of that coin and I'm to classify the label of the coin which means ten cents one cent five cents twenty five cents something like this.
+So we assume there might be four different types of the coins and based on the information
+
+참석자 1 26:57
+of size a mess of that point I want to classify or I want to know about the label of that coin.
+That is my problem definition.
+If a coin is used for a long time then it can be wear on right so causing slight change in the size and the rate mess.
+So we can imagine this kind of the distribution for each type of Bitcoin.
+So that is my problem setting problem definition.
+So to solve this problem maybe my training data set it looks like something like this.
+So
+
+참석자 1 27:40
+maybe the first training data set is a triplet right so this one and size 1 and there should be a label.
+So if this corresponds to the ten set coin and the soldrn the class label will be 10 and the second training data set might be different number for mix and size and the class label will be one something like that.
+So if inside your training data set if there is a answer or recall this kind of information as the label
+
+참석자 1 28:27
+Lavin label or target value usually this is not confused with the y variable.
+So inside your training data set if there is some information related to the label then we can define this provis learning method.
+So we can define a F function the input of the F function is the input victor x and we want to find the label which is the what so to define this kind of these supervised learning algorithm inside of your training data set you should contain the training level wh
+
+참석자 1 29:12
+퍼이브 않고 I collected maybe 400 different coins and I measured the mass and size for each coin.
+I can do some visualization feature something like this and what I want to do is I want to find the classification line so separating line to classify this data set into four different categories.
+So to define these lines we should know about the label information so the YY label something like this you can think about this label as the answer or supervision right
+
+참석자 1 29:55
+so we call the algorithm related to this kind of the function like thisbl.
+So most of the learning algorithm discussed in this class semester is this provice learning algorithm.
+Well sometimes we cannot collect the information related to this provision or ANS so for the same problem city if I have only information related to the size and mess and I don't have any information related to the class label we cannot know about the label for its data points.
+
+참석자 1 30:38
+So that is my training data set without any why label on label what kind of the problem can be solved in based on this problem setting data setting actually this configuration is called unsupervised loving algorithm.
+There is no supervision there's no wide Bronchus label I have only information related to the data distribution.
+So based on this kind of setting we can think about some clustering 알gorithm.
+You can cluster some data set into some
+
+참석자 1 31:24
+cluster so we can collect some data set into some clusters.
+So if you assume that there might be three different types of cluster then we can draw some control to define the clusters where you believe that there might be the four different types of the clusters then you can draw something like this clusters.
+
+참석자 1 31:56
+So after the Miton exam we will discuss about the Journip algorithm.
+So the basic setting for the Dinner keep algorithm is similar to the unsupervised learning 라고 해.
+We don't need to know about the class label or the GRUNS wire labels but only based on the distribution information we can draw a new data samples of this data distribution.
+
+참석자 1 32:37
+You can design a clustering algorithm or generate new samples.
+
+참석자 1 32:53
+And Rain Formot learning algorithm is quite different from those two examples.
+So after doing something we can we don't know the class labels for each data point but
+
+참석자 1 33:31
+but in terms of the from the reverse month learning perspective for this current mice solution I can get some rewards so the reward for this line is 10 so that's the only information we can get maybe for this 솔루션.
+So if my solution is something like this and the out algorithm will give us a reward for this current solution so maybe the red for this current solution will be very poor so que sample the red for this line will be minus 10
+
+참석자 1 34:17
+this one this one is quite good right so the red will be very good so maybe rot might be the 20 plus 20 compared to two example this line will be maybe plus 10 something like this.
+So in terms of the RL setting we don't know the exact class labels but we can get some rewards value related to my CR solution.
+So we want to solution related to the high red function red value.
+So the problem setting is quite different from the
+
+참석자 1 34:54
+UN슈퍼vis and 슈퍼Vis learning algorithm so usually the other algorithm will not be considered in the great undergraduate school classes so maybe you will learn about
+
+참석자 1 35:14
+anyway in our class we will discuss about the superbus and unsuper bus
+
+참석자 1 35:52
+that is a very good question.
+So that is your another hypothesis you have to assume that there might be three different clusters in your data set and 보이 based on your assumption.
+So there might be the three clusters and maybe we will introduce three different option distribution.
+So after defining that you also should define your performance nure so based on your first assumption so the number of cluster will be 3 and measure some performance and
+
+참석자 1 36:34
+change the assumptions.
+So let's think about the four clusters and maybe we will think about four different cion distribution and after that distribution reading and also measure the performance.
+So compare those two different hypothesis and pit one best on your performance measure.
+So that is a very good questions or you might have some prior knowledge related to your data set.
+So if you have some prianalis then you can apply your prianalis to decline the number of clusters.
+
+참석자 1 37:20
+One of the most popular algorithm for the clustering is pans algorithm.
+So here the P represent the number of clusters.
+So brief introduction related to cames something like this.
+So first assume that there might be decay different clusters.
+So initially assigned some clusters for each data points and measure the performance and update the cluster locations and measure the performance so each will update the cluster assignments.
+
+참석자 1 37:57
+I think the Pamus algorithm you'll be discussing the dim running algorithm dim running class.
+
+참석자 1 38:17
+So we recaped about the PA algorithm and I introduce the two different categories related to the machine money which is the online lonxonning and X Lon.
+
+참석자 1 38:36
+And the last topic of today's lecture will be about the generalization and I think this is very very important.
+So so this is this is a problem you have you have only six examples with class labels so three examples for the plus label minus 1 and three examples for the class label plus 1 and I believe that there is definitely certain patterns for each class and I want to find that pattern and after learning about the patent what I want to do ultimately
+
+참석자 1 39:25
+머신러닝 포인트 of view is I want to make a decision for a new unseen data set unseen data which is the test data right that is my ultimate goal of Marion larning 라고 해.
+Find some G function and G function will be fitted to my training data set but what I want to do is using the G function I want to make a very good decision for the uncent test points and you are given this data set you have only six data examples for two categories.
+Can you define your gene function
+
+참석자 1 40:13
+classification function?
+You have maybe 1 minute so please think about your classification rule to explain about the six examples.
+Do you have any idea?
+
+참석자 1 40:52
+I think you could find two different rules PNS to explain the six examples.
+
+참석자 1 41:12
+Check the pixel value for left top pixel so if the left top pixel the first pixel is black right then the cluster label may be the minus for the 1 the class level will be plus 1 so according to this rule the new test data point will be classified as a minus.
+Do you have any other idea Smith in the second category we can find some symmetric patterns according to this one
+
+참석자 1 42:03
+this is symmetric right so if a symmetric character is included in your data points then the class label will be plus 1 and according to this rule this one will be classified as the plus one right defer decision which one is the right one
+
+참석자 1 42:41
+so which one is correct? So the answer is we simply cannot tell.
+
+참석자 1 42:56
+The main point of this slide is we cannot know for sure but we can know with something with high probability.
+So that is the main point of this during this semester.
+So discuss about this example I want to give you another encryption assumption here.
+So in the last time I give you some assumption underlying our Merchen larning algorism which is my training data set is generated from the F function.
+We believe that
+
+참석자 1 43:39
+and here we have another assumption training data set and test data set are generated from the same underline distribution.
+
+참석자 1 43:54
+Think about those two assumptions.
+If the different rules are applied for training data set and test data set we cannot do anything we can do anything right?
+So the training dataset the test data set it is generated from the same underlying distribution or underlying function.
+So same E function is used for training and test data set.
+This time you can apply the 선도 for the uncntestic asset and we call these characteristics as the generalization ability.
+
+참석자 1 44:47
+So the goal of emotion learning is to achieve good generalization ability.
+So the motion learning algorithms do not want to fix training data set right?
+For example
+
+참석자 1 45:36
+let think about a 1 regression problem.
+I have seven data points and I want to find a very good function to explain my seven training data set.
+So maybe we can compare three different functions for the same training data points.
+So first data points might be the linear one the second one might be the quadratic convex function or the third one might be we will give you another thurder might be very complex but perfect function to fit my training data.
+
+참석자 1 46:28
+From the Marchine learning perspective what I want to do is I I don't want to find these kind of very complex functions because this is perfectly fitted to my training data set and this might not be generalized to the new test data points.
+So maybe the red one the coduct one will be very good.
+So we can that those kind of D function can be generalized to the unsynthest DApps.
+
+참석자 1 47:08
+And as we have a very important assumption here the test data test data points will be generated using the same underlying distribution.
+So we can expect that
+
+참석자 1 47:28
+blues one as my test data points because tests and training data set is generated from the same group so same test data points it will be applied to the very complex one.
+That means as this complex line is freeded to the only training data set for the test aps there might be very good very big errors right?
+If you think about this kind of be red one this red one will explain well explain about new test datafks.
+So that is the generalization of the L.
+
+참석자 1 48:14
+I want to make very good decisions for the test data.
+Said as we have a very important assumption here the training and test data points generated from the same distribution we can achieve this generalization ability.
+And in the later in the Thursday lecture I will introduce about the have things inequality.
+Based on that inequality we can guarantee that we can find a very good solution only using the training example
+
+참석자 1 48:49
+but the solution can be applied to the testic example so we can achieve some generalization of ability.
+So there is very robust theory related to this guarantee tennal vibration ability so we will discuss about that.
+How can you guarantee that we can find a very good solution or we can expand our version which is only trains using my training data set for the onset test test data
+
+참석자 1 49:41
+the Korean summerion. Do you have any questions?
+오늘은 사실 지난번에 했던 거 리켓하는 게 좀 강했고 그 리켓 하면서 좀 빠져 있었던 콘셉트을 메꾸려고 했는데 아까 얘기한 대로 배치 러닝이 뭔가 사실 근데 이거는 다 4주 뒤에 얘기하려고 했었는데 지난주에 어떤 학생이 와서 질문해 줘서 너무 행복해서 미리 얘기를 한 거고요.
+같은 질문을 가진 학생들이 있었을까 봐 그러니까 W를 업데이트를 하는데 하나의 정보만 활용이 되면 온라인 러닝이 W를 업데이트를 할 때 전체 데이터 셋에서 에러를 다 찾아서 업데이트를 하면 배치고 근데 이제 전체 데이터 셋을 서브 셋으로 나눈 다음에 서브 셋에서만 에러를 계산을 해서 w를 업데이트하면 미니 매치고 w를 업데이트할 때 몇 개의 정보가 활용이 되느냐에 따라서 고 3 개가 구분이 된다고 했고 그다음에 슈퍼바이스 언 슈퍼바이스 인포스먼트 러닝 알고리즘의 부분에 대해서 얘기를 했고
+
+참석자 1 50:45
+그걸 얘기하면서 사실 다음 주에 코핑스 이니퀄로티를 얘기를 하려고 하는데 그 이니컬로티가 어떤 역할을 하는지 브리치가 되는 이그잼플을 얘기를 하려고 했어요.
+뉴 이그젠필에서 얘기하려고 했던 것처럼 일단 우리가 원하는 거는 training 데이터 셋을 정확하게 피트하는 함수를 원하는 게 아니고 내가 만든 함수가 새로운 테스트 데이터 포인트에서 잘 적용이 되는 거를 원하는 거고 그래서 사실 우리는 이것만 가지고는 아까 논의했던 두 가지 솔루션 중에 뭐가 좋은지 사실 우리는 판단할 수가 없어요.
+그게 이제 핵심이고 대신 확률적으로 뭐가 더 좋다를 얘기를 할 수가 있는데 그게 다음 주에 얘기 목요일에 얘기할 호프팅스 미콜리티에서 나오는 거고 어쨌든 핵심은 이 6개만 잘 설명하는 함수를 찾는 게 아니고 그 함수가 처음 보는 데이터 셋에 대해서도 잘 적용이 됐으면 좋겠는 거고 그걸 제너럴라이제이션 오블리티라고 일반화 되요.
+
+참석자 1 51:45
+처음 보는 거에 대해서 얼마나 잘 적용이 되는가가 우리가 궁극적으로 어치 하고 싶은 거고 이게 제가 지금 2주 내내 얘기하는 거죠.
+채츠피티가 나의 고민을 들어주는 것처럼 나의 고민은 트레이닝 때 한 번도 보지 못했을 텐데 나의 사적인 고민을 근데 그 사적인 고민에도 그럴 듯한 답변을 내주는 게 제너럴라이제이션 오블레스죠.
+training 데이터만 가지고 학습을 했는데 트레이닝 데이터만 가지고 어떤 룰을 찾았는데 그 룰이 처음 보는 나의 personal person에 대해서 설명을 해주는 거죠.
+그게 지금 머신러닝이 해야 되는 궁극적인 목표라고 계속 얘기하고 있잖아요 제 그거에 대한 이론적인 백그라운드를 목요일에 얘기를 하려고 하는데 거기에 조금 수식이 있어서 짜증 내다가 밑 박았다는 거예요.
+그게 이제 중요하다는 걸 이제 빌더을 하려고 오늘 시간을 쓴 거고 어쨌든 제너럴라이제이션 어빌리티를 어치브 하는 게 우리의 궁극적인 목표고 근데 제너럴라이제이션 어빌리티가 뭐냐면
+
+참석자 1 52:43
+training 데이터만 잘 설명하는 게 아니고 테스트 데이터에 대해서 잘 설명해야 되고 training 데이터를 아주 퍼펙트하게 피트하는 걸 원하는 게 아니에요.
+트레이닝 데이터에 대해서 어느 정도 에러가 있더라도 테스트 데이터에 대해서 어느 정도 잘 설명이 되면 그게 제너라이제이션 어빌리티를 어치브 했다고 말을 할 수 있는 거고 이게 가능한 어삼션이 오늘 얘기한 것 중에 가장 중요한 거는 테스트 데이터도 트레이닝 데이터 셋이랑 같은 디스트리뷰션에서 생성이 됐을 거라고 가정을 해요.
+그게 아니면 사실 아무것도 못하죠. 그래서 테스트도 트레이닝 데이터랑 같은 룰을 가지고 있을 거고 그렇기 때문에 내가 트레이닝 데이터를 가지고 룰을 잘 찾아내면 그 룰이 테스트 데이터에도 잘 먹힐 것이다.
+근데 약간 이제 고민을 해보라는 거예요 내가 이렇게.
+So the last notation one thing I should note in today's lecture is
+
+참석자 1 53:44
+how can you be confident that the Model, my training, my marchion learning solution, my machine learning solution is trained only on a limited data set right?
+So I have only a small number of data points.
+So for example, I only have 400, maybe 400 data points but in the real world there are huge number of coins right?
+So we cannot collect whole information for the whole data set.
+We only have
+
+참석자 1 54:18
+this limited information I have only 400 number of data points so this is a very small number of data set.
+
+참석자 1 54:31
+Based on this data set we can find some rules and we can think this rule can be applied to the new uncentest data points
+
+참석자 1 54:53
+on a very limited data set.
+That will be the main topic for the third day lecture.
+How can you guarantee then my Model can be applied to the test data set and my data My Model is trained only using the limited data set right?
+That is very interesting point right?
+Even though we.
+
+
+clovanote.naver.com

@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23f7e6f2' stroke='%23722e5d' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23c44fa0'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>4</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23722e5d' text-anchor='middle'>9</text></svg>">
+<title>4/9 인공지능 강의 노트 - MLP Forward Propagation과 Backpropagation</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; letter-spacing: 0; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 720px) {
+  body { padding: 18px 16px; }
+  h1 { font-size: 1.55rem; }
+  h2 { font-size: 1.15rem; }
+  th, td { padding: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 인공지능 강의 노트 — MLP Forward Propagation과 Backpropagation</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.04.09 (목) 오전 10:32 | <strong>교수:</strong> 김은솔 | <strong>강의 시간:</strong> 약 74분<br>
+    <strong>주제:</strong> Multilayer Perceptron의 계산 그래프, binary cross-entropy objective, chain rule 기반 backpropagation, gradient vanishing/exploding, task-specific output design<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript (Clova Note). 동봉 PDF 없음.<br>
+    <strong>📊 다이어그램 17종 포함</strong> — MLP building block, parameter shape, forward pass, activation notation, likelihood-to-loss, chain rule, W₃ gradient, delta reuse, sigmoid derivative, vanishing gradient, pre-training intuition, image flattening, multi-label vs multi-class output, 최종 요약 지도
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">MLP의 building block — perceptron을 쌓아 hidden layer 만들기</a></li>
+    <li><a href="#sec2">Forward propagation의 이름 — input에서 output까지 계산하는 과정</a></li>
+    <li><a href="#sec3">예제 네트워크와 parameter shapes — W₁, b₁, W₂, b₂, W₃, b₃</a></li>
+    <li><a href="#sec4">Linear combination과 activation — z와 a 표기</a></li>
+    <li><a href="#sec5">Feature로서 activation — 다음 layer의 input</a></li>
+    <li><a href="#sec6">Training의 목표 — closed-form 대신 gradient update</a></li>
+    <li><a href="#sec7">Binary classification objective — likelihood에서 loss로</a></li>
+    <li><a href="#sec8">Scalar loss를 matrix/vector로 미분하기 — chain rule 준비</a></li>
+    <li><a href="#sec9">Top layer gradient — W₃에 대한 미분</a></li>
+    <li><a href="#sec10">Error signal의 역방향 이동 — backpropagation의 이름</a></li>
+    <li><a href="#sec11">Inner layer gradients와 delta — 재사용되는 중간값</a></li>
+    <li><a href="#sec12">1980s algorithm의 한계 — why backprop was not enough</a></li>
+    <li><a href="#sec13">Sigmoid derivative와 vanishing gradient — 안쪽 layer가 멈추는 이유</a></li>
+    <li><a href="#sec14">학생 질문과 pre-training intuition — 곱셈 항 줄이기</a></li>
+    <li><a href="#sec15">Task definition으로 이동 — output/objective를 문제에 맞추기</a></li>
+    <li><a href="#sec16">Fruit image 예제 — multi-label vs mutually exclusive multi-class</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. MLP의 building block — perceptron을 쌓아 hidden layer 만들기 <span class="timestamp">00:00</span></h2>
+
+<p>오늘 강의는 지난 시간에 정의한 <strong>multilayer perceptron</strong>(MLP)을 다시 꺼내면서 시작한다. MLP라는 이름은 거창하지만, 교수님이 먼저 강조한 핵심은 단순하다. 가장 작은 계산 단위는 여전히 <strong>perceptron</strong>이고, 이 perceptron을 같은 layer 안에 여러 개 모으면 hidden layer가 되며, hidden layer를 여러 층 쌓으면 neural network가 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:00]</span>
+  <div class="english">"The simple building block of the multilayer perceptron is just a perceptron. We can collect perceptrons in the same layer to construct a hidden layer, and we can stack more than two layers. But the base block is just a perceptron."</div>
+  <div class="korean">"Multilayer perceptron의 가장 기본 building block은 그냥 perceptron이에요. 같은 layer에 perceptron을 모으면 hidden layer를 만들 수 있고, 그런 layer를 두 개 이상 쌓을 수 있어요. 그래도 기본 블록은 perceptron입니다."</div>
+  <span class="interpret">💬 풀어쓰면: 복잡한 neural network도 결국 작은 perceptron 계산을 반복해서 쌓은 구조라는 점을 먼저 잡아야 한다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: Perceptron → hidden layer → MLP</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="arrS1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="35" y="70" width="185" height="170" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2" rx="7"/>
+    <text x="127" y="105" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Perceptron</text>
+    <circle cx="127" cy="162" r="34" fill="#3498db" opacity="0.9"/>
+    <text x="127" y="157" text-anchor="middle" font-size="13" fill="white" font-weight="bold">wᵀx + b</text>
+    <text x="127" y="177" text-anchor="middle" font-size="12" fill="white">then σ(·)</text>
+    <text x="127" y="220" text-anchor="middle" font-size="12" fill="#7f8c8d">one unit, one function</text>
+
+    <line x1="235" y1="155" x2="300" y2="155" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS1)"/>
+    <text x="267" y="140" text-anchor="middle" font-size="11" fill="#7f8c8d">collect</text>
+
+    <rect x="315" y="45" width="185" height="220" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2" rx="7"/>
+    <text x="407" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Hidden layer</text>
+    <circle cx="407" cy="122" r="24" fill="#3498db"/>
+    <circle cx="407" cy="166" r="24" fill="#3498db"/>
+    <circle cx="407" cy="210" r="24" fill="#3498db"/>
+    <text x="407" y="127" text-anchor="middle" font-size="12" fill="white">p₁</text>
+    <text x="407" y="171" text-anchor="middle" font-size="12" fill="white">p₂</text>
+    <text x="407" y="215" text-anchor="middle" font-size="12" fill="white">p₃</text>
+    <text x="407" y="247" text-anchor="middle" font-size="12" fill="#7f8c8d">same layer, several units</text>
+
+    <line x1="515" y1="155" x2="580" y2="155" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS1)"/>
+    <text x="547" y="140" text-anchor="middle" font-size="11" fill="#7f8c8d">stack</text>
+
+    <rect x="595" y="35" width="170" height="240" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2" rx="7"/>
+    <text x="680" y="70" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">MLP</text>
+    <g opacity="0.95">
+      <circle cx="640" cy="120" r="17" fill="#3498db"/>
+      <circle cx="640" cy="165" r="17" fill="#3498db"/>
+      <circle cx="640" cy="210" r="17" fill="#3498db"/>
+      <circle cx="690" cy="140" r="17" fill="#9b59b6"/>
+      <circle cx="690" cy="190" r="17" fill="#9b59b6"/>
+      <circle cx="735" cy="165" r="18" fill="#e67e22"/>
+      <line x1="657" y1="120" x2="673" y2="140" stroke="#7f8c8d"/>
+      <line x1="657" y1="165" x2="673" y2="140" stroke="#7f8c8d"/>
+      <line x1="657" y1="210" x2="673" y2="190" stroke="#7f8c8d"/>
+      <line x1="707" y1="140" x2="717" y2="165" stroke="#7f8c8d"/>
+      <line x1="707" y1="190" x2="717" y2="165" stroke="#7f8c8d"/>
+    </g>
+    <text x="680" y="250" text-anchor="middle" font-size="12" fill="#7f8c8d">many layers, same rule</text>
+  </svg>
+  <div class="figure-caption">MLP는 새 계산법 하나가 아니라, perceptron 계산을 layer 단위로 묶고 반복한 구조다.</div>
+</div>
+
+<div class="key">
+오늘 강의의 출발점은 <code>perceptron = wᵀx + b → activation</code>이다. 이후의 forward propagation, loss, backpropagation은 모두 이 작은 계산 블록을 여러 층으로 연결했을 때 생기는 문제다.
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. Forward propagation의 이름 — input에서 output까지 계산하는 과정 <span class="timestamp">01:01</span></h2>
+
+<p>모델을 정의한다는 것은 "입력 <code>x</code>가 들어왔을 때 어떤 식을 거쳐 출력 <code>ŷ</code>가 나오는가"를 정하는 일이다. 교수님은 이 계산 방향을 <strong>forward propagation</strong>이라고 불렀다. input layer에서 시작해 hidden layer를 지나 가장 위 output layer까지 값이 흘러가기 때문이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[01:01]</span>
+  <div class="english">"We call this process, to calculate the output starting from the input to the top layer, forward propagation."</div>
+  <div class="korean">"input에서 시작해서 top layer까지 output을 계산하는 이 과정을 forward propagation이라고 부릅니다."</div>
+  <span class="interpret">💬 풀어쓰면: forward propagation은 학습이 아니라, 현재 parameter로 예측값을 한 번 계산하는 순방향 절차다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: Forward propagation의 계산 방향</div>
+  <svg viewBox="0 0 800 260">
+    <defs>
+      <marker id="arrS2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="45" y="80" width="110" height="80" fill="#3498db" rx="8"/>
+    <text x="100" y="112" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Input</text>
+    <text x="100" y="136" text-anchor="middle" fill="#eaf2f8" font-size="13">x ∈ ℝᴰ</text>
+
+    <line x1="160" y1="120" x2="230" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS2)"/>
+    <text x="195" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">W₁, b₁</text>
+
+    <rect x="245" y="60" width="130" height="120" fill="#9b59b6" rx="8"/>
+    <text x="310" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Hidden 1</text>
+    <text x="310" y="130" text-anchor="middle" fill="#f4ecf7" font-size="13">a₁ = σ(z₁)</text>
+
+    <line x1="380" y1="120" x2="450" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS2)"/>
+    <text x="415" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">W₂, b₂</text>
+
+    <rect x="465" y="60" width="130" height="120" fill="#16a085" rx="8"/>
+    <text x="530" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Hidden 2</text>
+    <text x="530" y="130" text-anchor="middle" fill="#d1f2eb" font-size="13">a₂ = σ(z₂)</text>
+
+    <line x1="600" y1="120" x2="670" y2="120" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS2)"/>
+    <text x="635" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">W₃, b₃</text>
+
+    <rect x="685" y="80" width="80" height="80" fill="#e67e22" rx="8"/>
+    <text x="725" y="112" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Output</text>
+    <text x="725" y="136" text-anchor="middle" fill="#fdebd0" font-size="13">ŷ</text>
+
+    <text x="400" y="220" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">x → a₁ → a₂ → ŷ : 값이 왼쪽에서 오른쪽으로 전파된다</text>
+  </svg>
+  <div class="figure-caption">Forward propagation은 현재 W와 b를 고정한 상태에서 예측값을 계산하는 순방향 pass다.</div>
+</div>
+
+<table>
+  <tr><th>단계</th><th>하는 일</th><th>아직 하지 않는 일</th></tr>
+  <tr><td><strong>Model definition</strong></td><td>어떤 식으로 <code>ŷ</code>를 계산할지 정한다</td><td>parameter를 좋은 값으로 만들지는 않는다</td></tr>
+  <tr><td><strong>Forward propagation</strong></td><td>정해진 식에 따라 <code>x → ŷ</code>를 계산한다</td><td>loss를 줄이는 방향은 아직 모른다</td></tr>
+  <tr><td><strong>Training algorithm</strong></td><td>loss를 보고 <code>W, b</code>를 업데이트한다</td><td>모델 구조 자체를 새로 정의하지는 않는다</td></tr>
+</table>
+
+<div class="warning">
+Forward propagation을 했다고 학습이 끝난 것이 아니다. 이 단계는 "현재 모델이 무엇을 출력하는지"를 보는 단계이고, parameter를 고치는 규칙은 backpropagation과 gradient update에서 나온다.
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. 예제 네트워크와 parameter shapes — W₁, b₁, W₂, b₂, W₃, b₃ <span class="timestamp">02:25</span></h2>
+
+<p>교수님은 구체적인 예제 네트워크를 하나 놓고 표기를 정리했다. 입력은 <code>D</code>차원 column vector, 첫 번째 hidden layer는 neuron 3개, 두 번째 hidden layer는 neuron 2개, 마지막 output layer는 scalar output 하나를 만든다. 이 구조에서는 학습해야 할 parameter가 총 여섯 묶음이다: <code>W₁, b₁, W₂, b₂, W₃, b₃</code>.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[02:25 ~ 03:07]</span>
+  <div class="english">"On the left column there is an input, and input is a D-dimensional vector. I have two hidden layers. The first hidden layer contains three hidden nodes, and the second hidden layer has two perceptrons. The same equation for the perceptron will be applied for each perceptron."</div>
+  <div class="korean">"왼쪽에는 input이 있고, input은 D-dimensional vector예요. hidden layer가 두 개 있고, 첫 번째 hidden layer에는 node가 세 개, 두 번째 hidden layer에는 perceptron이 두 개 있어요. 각 perceptron마다 같은 식이 적용됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: node 수가 달라져도 계산 원리는 같고, 달라지는 것은 matrix와 vector의 shape이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: 3-2-1 MLP 예제와 parameter 위치</div>
+  <svg viewBox="0 0 800 390">
+    <defs>
+      <marker id="arrS3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <text x="80" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Input</text>
+    <text x="250" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Hidden 1</text>
+    <text x="480" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Hidden 2</text>
+    <text x="690" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Output</text>
+
+    <rect x="42" y="105" width="76" height="150" fill="#ecf0f1" stroke="#2c3e50" rx="6"/>
+    <text x="80" y="170" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">x</text>
+    <text x="80" y="194" text-anchor="middle" font-size="12" fill="#7f8c8d">D × 1</text>
+
+    <circle cx="250" cy="95" r="25" fill="#3498db"/>
+    <circle cx="250" cy="180" r="25" fill="#3498db"/>
+    <circle cx="250" cy="265" r="25" fill="#3498db"/>
+    <text x="250" y="100" text-anchor="middle" fill="white" font-weight="bold">a₁₁</text>
+    <text x="250" y="185" text-anchor="middle" fill="white" font-weight="bold">a₁₂</text>
+    <text x="250" y="270" text-anchor="middle" fill="white" font-weight="bold">a₁₃</text>
+
+    <circle cx="480" cy="140" r="27" fill="#9b59b6"/>
+    <circle cx="480" cy="230" r="27" fill="#9b59b6"/>
+    <text x="480" y="145" text-anchor="middle" fill="white" font-weight="bold">a₂₁</text>
+    <text x="480" y="235" text-anchor="middle" fill="white" font-weight="bold">a₂₂</text>
+
+    <circle cx="690" cy="185" r="30" fill="#e67e22"/>
+    <text x="690" y="190" text-anchor="middle" fill="white" font-weight="bold">ŷ</text>
+
+    <g stroke="#7f8c8d" stroke-width="1.2" opacity="0.85">
+      <line x1="118" y1="180" x2="225" y2="95"/>
+      <line x1="118" y1="180" x2="225" y2="180"/>
+      <line x1="118" y1="180" x2="225" y2="265"/>
+      <line x1="275" y1="95" x2="453" y2="140"/>
+      <line x1="275" y1="95" x2="453" y2="230"/>
+      <line x1="275" y1="180" x2="453" y2="140"/>
+      <line x1="275" y1="180" x2="453" y2="230"/>
+      <line x1="275" y1="265" x2="453" y2="140"/>
+      <line x1="275" y1="265" x2="453" y2="230"/>
+      <line x1="507" y1="140" x2="660" y2="185"/>
+      <line x1="507" y1="230" x2="660" y2="185"/>
+    </g>
+
+    <rect x="135" y="310" width="145" height="45" fill="#eaf2f8" stroke="#3498db" rx="6"/>
+    <text x="207" y="329" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">W₁ ∈ ℝᴰˣ³</text>
+    <text x="207" y="348" text-anchor="middle" font-size="11" fill="#2c3e50">b₁ ∈ ℝ³</text>
+
+    <rect x="355" y="310" width="145" height="45" fill="#f4ecf7" stroke="#9b59b6" rx="6"/>
+    <text x="427" y="329" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">W₂ ∈ ℝ³ˣ²</text>
+    <text x="427" y="348" text-anchor="middle" font-size="11" fill="#2c3e50">b₂ ∈ ℝ²</text>
+
+    <rect x="585" y="310" width="145" height="45" fill="#fdebd0" stroke="#e67e22" rx="6"/>
+    <text x="657" y="329" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">W₃ ∈ ℝ²ˣ¹</text>
+    <text x="657" y="348" text-anchor="middle" font-size="11" fill="#2c3e50">b₃ ∈ ℝ</text>
+  </svg>
+  <div class="figure-caption">이번 강의의 예제 네트워크는 input D차원, hidden 1은 3개 node, hidden 2는 2개 node, output은 scalar 하나다.</div>
+</div>
+
+<table>
+  <tr><th>Parameter</th><th>Shape</th><th>왜 이렇게 되는가</th></tr>
+  <tr><td><strong>W₁</strong></td><td><code>D × 3</code></td><td>D차원 weight vector가 hidden node 3개만큼 모인다</td></tr>
+  <tr><td><strong>b₁</strong></td><td><code>3 × 1</code></td><td>첫 번째 hidden layer의 node마다 bias 하나</td></tr>
+  <tr><td><strong>W₂</strong></td><td><code>3 × 2</code></td><td>이전 layer의 activation 3개가 다음 node 2개로 연결된다</td></tr>
+  <tr><td><strong>b₂</strong></td><td><code>2 × 1</code></td><td>두 번째 hidden layer의 node마다 bias 하나</td></tr>
+  <tr><td><strong>W₃</strong></td><td><code>2 × 1</code></td><td>activation 2개를 scalar output 하나로 보낸다</td></tr>
+  <tr><td><strong>b₃</strong></td><td><code>1 × 1</code></td><td>output perceptron의 bias 하나</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[05:46 ~ 07:51]</span>
+  <div class="english">"How many bias terms are included in the first layer? Three, one for each perceptron. You can define it as a column vector. Similar to the first layer, the second weight matrix is a three by two real-valued matrix, and the second bias has two bias values."</div>
+  <div class="korean">"첫 번째 layer에는 bias term이 몇 개 들어 있죠? 세 개입니다. perceptron마다 하나씩 있어요. column vector로 정의할 수 있습니다. 첫 번째 layer와 비슷하게 두 번째 weight matrix는 3 by 2 real-valued matrix이고, 두 번째 bias는 bias value가 두 개입니다."</div>
+  <span class="interpret">💬 풀어쓰면: bias의 개수는 이전 layer 차원이 아니라 현재 layer의 node 수로 결정된다.</span>
+</div>
+
+<div class="example">
+첫 번째 hidden layer에 node가 3개라면, 세 perceptron 각각에 <code>D</code>차원 weight vector가 필요하다. 이를 column으로 모으면 <code>W₁ = [w₁, w₂, w₃]</code>가 되고 shape은 <code>D × 3</code>이 된다.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. Linear combination과 activation — z와 a 표기 <span class="timestamp">08:30</span></h2>
+
+<p>각 perceptron 내부에서는 먼저 이전 layer에서 들어온 값과 weight의 선형결합을 계산한다. 이 선형결합을 교수님은 <code>z</code>로 표기했다. 그 다음 step function이나 sigmoid 같은 non-linear activation function을 적용하고, 그 결과를 <code>a</code>로 표기한다. 여기서 <code>z</code>와 <code>a</code>를 나누는 표기가 backpropagation 유도에서 아주 중요해진다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[08:30 ~ 09:47]</span>
+  <div class="english">"Inside each perceptron, we recalculate the weighted sum from the input value from the previous layer. After that, we apply the sigmoid function because we want to mimic the behavior of the perceptron. If the sum of the signals from my neighbor friends is greater than some threshold, then my neuron will be activated."</div>
+  <div class="korean">"각 perceptron 안에서는 이전 layer의 input value에서 오는 weighted sum을 계산해요. 그 다음 sigmoid function을 적용합니다. 주변 neuron에서 온 signal의 합이 어떤 threshold보다 크면 neuron이 activated되는 행동을 흉내 내고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: <code>z</code>는 아직 날것의 signal 합이고, <code>a</code>는 그 signal을 activation function에 통과시킨 실제 출력이다.</span>
+</div>
+
+<div class="formula-block">
+  z₁ = W₁ᵀx + b₁ &nbsp;&nbsp;→&nbsp;&nbsp; a₁ = σ(z₁)<br>
+  z₂ = W₂ᵀa₁ + b₂ &nbsp;&nbsp;→&nbsp;&nbsp; a₂ = σ(z₂)<br>
+  z₃ = W₃ᵀa₂ + b₃ &nbsp;&nbsp;→&nbsp;&nbsp; a₃ = σ(z₃) = ŷ
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 한 perceptron 안에서 z와 a가 나뉘는 위치</div>
+  <svg viewBox="0 0 800 290">
+    <defs>
+      <marker id="arrS4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="45" y="85" width="160" height="85" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="7"/>
+    <text x="125" y="118" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Previous input</text>
+    <text x="125" y="145" text-anchor="middle" fill="#2c3e50" font-size="13">x or aₗ₋₁</text>
+
+    <line x1="210" y1="127" x2="275" y2="127" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS4)"/>
+
+    <rect x="290" y="65" width="170" height="125" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="7"/>
+    <text x="375" y="100" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Linear part</text>
+    <text x="375" y="128" text-anchor="middle" fill="#2c3e50" font-size="15">z = Wᵀa + b</text>
+    <text x="375" y="155" text-anchor="middle" fill="#7f8c8d" font-size="12">weighted sum</text>
+
+    <line x1="465" y1="127" x2="530" y2="127" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS4)"/>
+
+    <rect x="545" y="65" width="170" height="125" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="7"/>
+    <text x="630" y="100" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Activation</text>
+    <text x="630" y="128" text-anchor="middle" fill="#2c3e50" font-size="15">a = σ(z)</text>
+    <text x="630" y="155" text-anchor="middle" fill="#7f8c8d" font-size="12">non-linear output</text>
+
+    <path d="M 315 230 Q 375 205 435 230" fill="none" stroke="#e67e22" stroke-width="2"/>
+    <text x="375" y="253" text-anchor="middle" fill="#e67e22" font-size="12">z는 아직 activation 전</text>
+    <path d="M 570 230 Q 630 205 690 230" fill="none" stroke="#16a085" stroke-width="2"/>
+    <text x="630" y="253" text-anchor="middle" fill="#16a085" font-size="12">a는 다음 layer로 전달</text>
+  </svg>
+  <div class="figure-caption">Backpropagation에서 <code>∂a/∂z</code>가 계속 등장하므로 z와 a를 분리해 두는 것이 중요하다.</div>
+</div>
+
+<div class="key">
+<code>z</code>와 <code>a</code>의 분리는 단순한 표기 편의가 아니다. 나중에 chain rule을 적용하면 <code>loss → a → z → W</code> 순서로 벗겨 내려가야 하므로, 각 중간 변수를 명확히 잡아 두어야 한다.
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. Feature로서 activation — 다음 layer의 input <span class="timestamp">11:09</span></h2>
+
+<p>첫 번째 hidden layer의 activation <code>a₁</code>은 두 번째 hidden layer 입장에서는 새로운 input이다. 즉, layer를 하나 지날 때마다 원래 입력 <code>x</code>는 새로운 표현 <code>a₁, a₂, ...</code>로 변환된다. 교수님은 이 activation value를 <strong>feature</strong>라고 부를 수 있다고 했다. 이 말은 neural network가 단순히 분류 경계를 그리는 것을 넘어, 입력을 점점 더 유용한 표현으로 바꾸는 구조라는 뜻이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[11:47 ~ 12:31]</span>
+  <div class="english">"After applying some W transformation and bias term, x will be transformed into a new value, which is a. So we will call the value a as a feature. You can think about a as another input for the second hidden layer."</div>
+  <div class="korean">"W transformation과 bias term을 적용한 뒤 x는 새로운 값인 a로 변환됩니다. 그래서 a 값을 feature라고 부를 수 있어요. 이 a는 두 번째 hidden layer의 또 다른 input이라고 생각하면 됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: hidden layer의 activation은 단순한 중간 계산값이 아니라, 다음 layer가 사용하기 좋게 바뀐 새로운 representation이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: x가 layer를 지나 feature a로 바뀌는 흐름</div>
+  <svg viewBox="0 0 800 310">
+    <defs>
+      <marker id="arrS5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="55" y="100" width="120" height="90" fill="#3498db" rx="8"/>
+    <text x="115" y="134" text-anchor="middle" fill="white" font-weight="bold" font-size="15">raw input</text>
+    <text x="115" y="160" text-anchor="middle" fill="#eaf2f8" font-size="13">x</text>
+
+    <line x1="180" y1="145" x2="250" y2="145" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS5)"/>
+    <text x="215" y="128" text-anchor="middle" font-size="11" fill="#7f8c8d">layer 1</text>
+
+    <rect x="265" y="80" width="140" height="130" fill="#9b59b6" rx="8"/>
+    <text x="335" y="122" text-anchor="middle" fill="white" font-weight="bold" font-size="15">feature</text>
+    <text x="335" y="148" text-anchor="middle" fill="#f4ecf7" font-size="14">a₁ = σ(W₁ᵀx+b₁)</text>
+    <text x="335" y="177" text-anchor="middle" fill="#f4ecf7" font-size="12">input for next layer</text>
+
+    <line x1="410" y1="145" x2="480" y2="145" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS5)"/>
+    <text x="445" y="128" text-anchor="middle" font-size="11" fill="#7f8c8d">layer 2</text>
+
+    <rect x="495" y="80" width="140" height="130" fill="#16a085" rx="8"/>
+    <text x="565" y="122" text-anchor="middle" fill="white" font-weight="bold" font-size="15">feature</text>
+    <text x="565" y="148" text-anchor="middle" fill="#d1f2eb" font-size="14">a₂ = σ(W₂ᵀa₁+b₂)</text>
+    <text x="565" y="177" text-anchor="middle" fill="#d1f2eb" font-size="12">more transformed</text>
+
+    <line x1="640" y1="145" x2="700" y2="145" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS5)"/>
+    <text x="670" y="128" text-anchor="middle" font-size="11" fill="#7f8c8d">output</text>
+
+    <circle cx="735" cy="145" r="34" fill="#e67e22"/>
+    <text x="735" y="151" text-anchor="middle" fill="white" font-weight="bold" font-size="15">ŷ</text>
+
+    <text x="400" y="260" text-anchor="middle" font-size="13" fill="#2c3e50">각 layer는 "계산"인 동시에 "표현 변환"이다.</text>
+  </svg>
+  <div class="figure-caption">Hidden layer activation은 다음 layer가 읽는 feature이며, 깊어질수록 입력의 표현이 바뀐다.</div>
+</div>
+
+<div class="example">
+이미지 입력을 생각하면, 원래 <code>x</code>는 pixel 값의 긴 vector일 뿐이다. hidden layer를 지나며 <code>a₁</code>은 색·가장자리 같은 단순 feature, 더 깊은 <code>a₂</code>는 모양·부분 구조 같은 더 추상적인 feature가 될 수 있다.
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. Training의 목표 — closed-form 대신 gradient update <span class="timestamp">15:10</span></h2>
+
+<p>Forward propagation으로 모델을 정의했다면, 다음 질문은 training이다. training은 parameter를 업데이트하는 일이다. 여기서는 <code>W₁, b₁, W₂, b₂, W₃, b₃</code> 여섯 묶음이 모두 학습 대상이다. 교수님은 neural network에서는 closed-form analytic solution을 얻기 어렵기 때문에 numerical method, 즉 gradient 기반 업데이트를 사용한다고 정리했다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[15:10 ~ 16:34]</span>
+  <div class="english">"The goal of my training method is to derive an updating rule for each parameter. The parameters are W₁, b₁, W₂, b₂, W₃, b₃. Unfortunately, for the neural network algorithm, you cannot derive the closed solution. So we should apply the numerical method for these parameters."</div>
+  <div class="korean">"Training method의 목표는 각 parameter에 대한 updating rule을 유도하는 것입니다. parameter는 W₁, b₁, W₂, b₂, W₃, b₃예요. 그런데 neural network algorithm에서는 closed solution을 유도할 수 없습니다. 그래서 numerical method를 적용해야 합니다."</div>
+  <span class="interpret">💬 풀어쓰면: MLP 학습은 정답 공식을 한 번에 푸는 문제가 아니라, loss가 줄어드는 방향으로 parameter를 조금씩 움직이는 문제다.</span>
+</div>
+
+<div class="formula-block">
+  θ = {W₁, b₁, W₂, b₂, W₃, b₃}<br>
+  training goal: find θ that minimizes L(θ)<br>
+  gradient update: θ ← θ − η ∇θL(θ)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 모델 정의 후 training algorithm이 필요한 이유</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrS6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="55" y="70" width="180" height="95" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="145" y="105" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">Model definition</text>
+    <text x="145" y="130" text-anchor="middle" font-size="12" fill="#2c3e50">ŷ = f(x; θ)</text>
+    <text x="145" y="150" text-anchor="middle" font-size="11" fill="#7f8c8d">forward equations</text>
+
+    <line x1="240" y1="118" x2="310" y2="118" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS6)"/>
+
+    <rect x="325" y="70" width="180" height="95" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+    <text x="415" y="105" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">Objective</text>
+    <text x="415" y="130" text-anchor="middle" font-size="12" fill="#2c3e50">L(y, ŷ)</text>
+    <text x="415" y="150" text-anchor="middle" font-size="11" fill="#7f8c8d">scalar loss</text>
+
+    <line x1="510" y1="118" x2="580" y2="118" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS6)"/>
+
+    <rect x="595" y="70" width="155" height="95" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="672" y="105" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">Update rule</text>
+    <text x="672" y="130" text-anchor="middle" font-size="12" fill="#2c3e50">θ ← θ − η∇L</text>
+    <text x="672" y="150" text-anchor="middle" font-size="11" fill="#7f8c8d">training</text>
+
+    <path d="M 675 180 Q 675 245 145 245 Q 145 245 145 175" fill="none" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#arrS6)"/>
+    <text x="410" y="276" text-anchor="middle" font-size="13" fill="#e74c3c" font-weight="bold">업데이트된 θ로 다시 forward propagation</text>
+  </svg>
+  <div class="figure-caption">학습은 forward 계산, loss 평가, gradient update를 반복하는 과정이다.</div>
+</div>
+
+<table>
+  <tr><th>해결 방식</th><th>의미</th><th>MLP에서의 상황</th></tr>
+  <tr><td><strong>Closed-form solution</strong></td><td>수식을 풀어 최적 parameter를 한 번에 구함</td><td>복잡한 비선형 network에서는 일반적으로 어렵다</td></tr>
+  <tr><td><strong>Numerical optimization</strong></td><td>gradient 방향으로 조금씩 이동</td><td>backpropagation으로 gradient를 계산해 사용한다</td></tr>
+  <tr><td><strong>Training rule</strong></td><td>parameter를 어떻게 바꿀지 정하는 규칙</td><td><code>θ ← θ − η∇L</code> 형태로 구현된다</td></tr>
+</table>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Binary classification objective — likelihood에서 loss로 <span class="timestamp">17:31</span></h2>
+
+<p>강의의 training 부분은 binary classification을 예로 든다. 출력 layer가 sigmoid를 쓰면 <code>ŷ</code>는 class 1일 probability처럼 해석할 수 있다. 따라서 logistic regression에서 했던 것처럼 likelihood를 만들고, optimization library가 보통 minimization을 수행한다는 관점에서 negative log-likelihood, 즉 binary cross-entropy loss로 바꾼다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[18:11 ~ 19:17]</span>
+  <div class="english">"I want to compare the ground-truth label y with the output of my algorithm, ŷ. In this class, we want to solve binary classification and we applied the sigmoid function, so we regard the output as some probability. The same idea from logistic regression can be applied."</div>
+  <div class="korean">"ground-truth label y와 algorithm의 output ŷ를 비교하고 싶어요. 이 수업에서는 binary classification을 풀고 sigmoid function을 적용했기 때문에, output을 어떤 probability처럼 볼 수 있습니다. logistic regression에서 했던 같은 아이디어를 적용할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: output이 sigmoid라면 단순 점수가 아니라 <code>P(y=1|x)</code>처럼 볼 수 있고, 그래서 likelihood 기반 loss를 만들 수 있다.</span>
+</div>
+
+<div class="formula-block">
+  P(yᵢ | xᵢ; θ) = ŷᵢʸⁱ (1 − ŷᵢ)¹⁻ʸⁱ<br><br>
+  likelihood: L(θ) = ∏ᵢ ŷᵢʸⁱ (1 − ŷᵢ)¹⁻ʸⁱ<br><br>
+  log-likelihood: log L(θ) = Σᵢ [ yᵢ log ŷᵢ + (1 − yᵢ) log(1 − ŷᵢ) ]
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[21:09 ~ 22:50]</span>
+  <div class="english">"We can maximize this quantity, but usually in machine learning, from the optimization perspective, we define some loss function. If you want to use the likelihood function, then we should apply the negative sign because the library always minimizes the target function."</div>
+  <div class="korean">"이 quantity를 maximize할 수 있지만, machine learning에서는 optimization 관점에서 loss function을 정의하는 경우가 많습니다. likelihood function을 쓰고 싶다면 negative sign을 붙여야 해요. library는 보통 target function을 minimize하니까요."</div>
+  <span class="interpret">💬 풀어쓰면: likelihood는 클수록 좋고 loss는 작을수록 좋기 때문에, 같은 목표를 minimization으로 쓰려면 부호를 바꾼다.</span>
+</div>
+
+<div class="formula-block">
+  ℓᵢ(θ) = − [ yᵢ log ŷᵢ + (1 − yᵢ) log(1 − ŷᵢ) ]<br>
+  L(θ) = Σᵢ ℓᵢ(θ)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Likelihood maximization에서 loss minimization으로</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrS7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="50" y="75" width="170" height="105" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="135" y="108" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">Probability</text>
+    <text x="135" y="134" text-anchor="middle" font-size="13" fill="#2c3e50">ŷ = P(y=1|x)</text>
+    <text x="135" y="158" text-anchor="middle" font-size="12" fill="#7f8c8d">sigmoid output</text>
+
+    <line x1="225" y1="128" x2="295" y2="128" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS7)"/>
+    <text x="260" y="112" text-anchor="middle" font-size="11" fill="#7f8c8d">product</text>
+
+    <rect x="310" y="75" width="170" height="105" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="395" y="108" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">Likelihood</text>
+    <text x="395" y="134" text-anchor="middle" font-size="13" fill="#2c3e50">∏ᵢ P(yᵢ|xᵢ)</text>
+    <text x="395" y="158" text-anchor="middle" font-size="12" fill="#16a085">maximize</text>
+
+    <line x1="485" y1="128" x2="555" y2="128" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS7)"/>
+    <text x="520" y="112" text-anchor="middle" font-size="11" fill="#7f8c8d">−log</text>
+
+    <rect x="570" y="75" width="180" height="105" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+    <text x="660" y="108" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">Cross-entropy loss</text>
+    <text x="660" y="134" text-anchor="middle" font-size="13" fill="#2c3e50">−Σ log P(yᵢ|xᵢ)</text>
+    <text x="660" y="158" text-anchor="middle" font-size="12" fill="#c0392b">minimize</text>
+
+    <text x="400" y="235" text-anchor="middle" font-size="13" fill="#2c3e50">maximize likelihood = minimize negative log-likelihood</text>
+  </svg>
+  <div class="figure-caption">Optimization library가 minimization을 기본으로 쓰기 때문에 likelihood에 negative log를 붙여 loss로 바꾼다.</div>
+</div>
+
+<table>
+  <tr><th>관점</th><th>좋은 방향</th><th>대표 식</th><th>수업에서 쓰는 형태</th></tr>
+  <tr><td><strong>Likelihood</strong></td><td>클수록 좋음</td><td><code>∏ᵢ P(yᵢ|xᵢ)</code></td><td>maximize</td></tr>
+  <tr><td><strong>Log-likelihood</strong></td><td>클수록 좋음</td><td><code>Σᵢ log P(yᵢ|xᵢ)</code></td><td>maximize</td></tr>
+  <tr><td><strong>Negative log-likelihood</strong></td><td>작을수록 좋음</td><td><code>−Σᵢ log P(yᵢ|xᵢ)</code></td><td>minimize</td></tr>
+  <tr><td><strong>MSE</strong></td><td>작을수록 좋음</td><td><code>(y − ŷ)²</code></td><td>가능하지만 BCE가 sigmoid 확률 해석과 잘 맞음</td></tr>
+</table>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Scalar loss를 matrix/vector로 미분하기 — chain rule 준비 <span class="timestamp">23:26</span></h2>
+
+<p>이제 loss function이 scalar로 정의되었다. 하지만 미분해야 할 대상은 scalar가 아니라 vector와 matrix이다. 교수님은 첫 시간에 배운 scalar function의 vector/matrix 미분을 그대로 적용하면 된다고 했다. 핵심은 output <code>ŷ</code> 안에 여섯 parameter가 모두 들어 있으므로, 계산 그래프를 따라 chain rule을 여러 번 적용해야 한다는 점이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[23:26 ~ 25:35]</span>
+  <div class="english">"This is a scalar function, right? y is a scalar value, ŷ is a scalar value, and loss is a scalar value. The purpose of my training process is to find the updating rule for each parameter. Inside ŷ, all the parameters are included. So there are a series of decompositions of the functions, and we should take multiple chain rules."</div>
+  <div class="korean">"이건 scalar function이죠. y도 scalar, ŷ도 scalar, loss도 scalar입니다. training process의 목적은 각 parameter의 updating rule을 찾는 거예요. ŷ 안에는 모든 parameter가 포함되어 있습니다. 그래서 함수들이 연속적으로 decomposed되어 있고, 여러 번 chain rule을 적용해야 합니다."</div>
+  <span class="interpret">💬 풀어쓰면: loss는 숫자 하나지만 그 숫자 뒤에는 <code>W₁ → a₁ → W₂ → a₂ → W₃ → ŷ</code> 전체 계산 경로가 숨어 있다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Loss에서 parameter까지 이어지는 chain rule 경로</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrS8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="330" y="35" width="140" height="58" fill="#f8d7da" stroke="#dc3545" stroke-width="2" rx="6"/>
+    <text x="400" y="70" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">Loss ℓ</text>
+
+    <line x1="400" y1="98" x2="400" y2="135" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS8)"/>
+    <rect x="330" y="145" width="140" height="58" fill="#fdebd0" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <text x="400" y="180" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">a₃ = ŷ</text>
+
+    <line x1="400" y1="208" x2="400" y2="245" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS8)"/>
+    <rect x="330" y="255" width="140" height="58" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="6"/>
+    <text x="400" y="290" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">z₃</text>
+
+    <line x1="325" y1="284" x2="245" y2="284" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS8)"/>
+    <rect x="105" y="255" width="125" height="58" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="6"/>
+    <text x="167" y="290" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">W₃, b₃</text>
+
+    <line x1="475" y1="284" x2="555" y2="284" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS8)"/>
+    <rect x="570" y="255" width="125" height="58" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="6"/>
+    <text x="632" y="290" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">a₂</text>
+
+    <line x1="632" y1="250" x2="632" y2="215" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS8)"/>
+    <rect x="570" y="145" width="125" height="58" fill="#f4ecf7" stroke="#9b59b6" stroke-width="2" rx="6"/>
+    <text x="632" y="180" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">z₂, W₂</text>
+
+    <line x1="632" y1="140" x2="632" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS8)"/>
+    <rect x="570" y="35" width="125" height="58" fill="#ecf0f1" stroke="#7f8c8d" stroke-width="2" rx="6"/>
+    <text x="632" y="70" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">a₁, W₁</text>
+
+    <text x="175" y="68" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">top layer부터 풀면 쉽다</text>
+    <path d="M 250 80 Q 315 90 330 160" fill="none" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrS8)"/>
+  </svg>
+  <div class="figure-caption">Backpropagation은 loss에서 시작해 계산 그래프를 거꾸로 따라가며 parameter별 gradient를 구한다.</div>
+</div>
+
+<div class="formula-block">
+  ∂ℓ/∂W₃ = (∂ℓ/∂a₃)(∂a₃/∂z₃)(∂z₃/∂W₃)<br>
+  ∂ℓ/∂W₂ = (∂ℓ/∂a₃)(∂a₃/∂z₃)(∂z₃/∂a₂)(∂a₂/∂z₂)(∂z₂/∂W₂)<br>
+  ∂ℓ/∂W₁ = 더 긴 chain rule
+</div>
+
+<div class="key">
+Backpropagation은 "새로운 미분 공식"이라기보다, 계산 그래프를 따라 chain rule을 조직적으로 적용하는 방법이다.
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. Top layer gradient — W₃에 대한 미분 <span class="timestamp">26:39</span></h2>
+
+<p>교수님은 가장 위 layer의 parameter인 <code>W₃</code>부터 미분을 시작했다. 이유는 간단하다. <code>W₃</code>는 output <code>a₃ = ŷ</code>와 가장 가까운 parameter이기 때문에 chain rule이 가장 짧다. Binary cross-entropy와 sigmoid를 같이 쓰면 복잡해 보이는 항들이 깔끔하게 상쇄되어 <code>a₃ − y</code>라는 error term이 나온다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[27:55 ~ 29:56]</span>
+  <div class="english">"Where is W₃? W₃ is in a₃ because a is the sigmoid of z, and in z there is W. Calculate the derivative for the log function, and then we should apply the chain rule for a₃. A is the sigmoid function, and the derivative of sigmoid is sigmoid multiplied by one minus sigmoid."</div>
+  <div class="korean">"W₃가 어디에 있죠? W₃는 a₃ 안에 있어요. a는 sigmoid(z)이고, z 안에 W가 있기 때문입니다. log function의 derivative를 계산하고, 그 다음 a₃에 대해 chain rule을 적용해야 해요. a는 sigmoid function이고, sigmoid의 derivative는 sigmoid 곱하기 1 minus sigmoid입니다."</div>
+  <span class="interpret">💬 풀어쓰면: <code>ℓ → a₃ → z₃ → W₃</code> 순서로 한 겹씩 벗기면 top layer gradient가 나온다.</span>
+</div>
+
+<div class="formula-block">
+  ℓ = −[ y log a₃ + (1 − y) log(1 − a₃) ]<br>
+  a₃ = σ(z₃), &nbsp; z₃ = W₃ᵀa₂ + b₃<br><br>
+  ∂ℓ/∂z₃ = a₃ − y<br>
+  ∂ℓ/∂W₃ = a₂(a₃ − y)<br>
+  ∂ℓ/∂b₃ = a₃ − y
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: W₃ gradient에서 error × input 구조가 나오는 이유</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="arrS9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="50" y="100" width="125" height="75" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="6"/>
+    <text x="112" y="130" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">a₂</text>
+    <text x="112" y="153" text-anchor="middle" font-size="12" fill="#7f8c8d">input to layer 3</text>
+
+    <line x1="180" y1="137" x2="250" y2="137" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS9)"/>
+
+    <rect x="265" y="70" width="160" height="135" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="6"/>
+    <text x="345" y="105" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">z₃ = W₃ᵀa₂+b₃</text>
+    <text x="345" y="137" text-anchor="middle" font-size="13" fill="#2c3e50">linear combination</text>
+    <text x="345" y="166" text-anchor="middle" font-size="12" fill="#7f8c8d">W₃ lives here</text>
+
+    <line x1="430" y1="137" x2="500" y2="137" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS9)"/>
+
+    <rect x="515" y="70" width="120" height="135" fill="#fdebd0" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <text x="575" y="105" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">a₃ = ŷ</text>
+    <text x="575" y="137" text-anchor="middle" font-size="13" fill="#2c3e50">σ(z₃)</text>
+    <text x="575" y="166" text-anchor="middle" font-size="12" fill="#7f8c8d">probability</text>
+
+    <line x1="640" y1="137" x2="705" y2="137" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS9)"/>
+    <rect x="715" y="95" width="60" height="85" fill="#f8d7da" stroke="#dc3545" stroke-width="2" rx="6"/>
+    <text x="745" y="142" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">ℓ</text>
+
+    <rect x="235" y="245" width="335" height="45" fill="#ecf0f1" stroke="#7f8c8d" rx="6"/>
+    <text x="402" y="273" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">gradient = previous activation × output error</text>
+
+    <path d="M 575 215 Q 500 240 430 245" fill="none" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrS9)"/>
+    <text x="518" y="239" text-anchor="middle" font-size="11" fill="#e74c3c">δ₃ = a₃ − y</text>
+    <path d="M 112 178 Q 160 235 235 250" fill="none" stroke="#16a085" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrS9)"/>
+  </svg>
+  <div class="figure-caption">Top layer에서는 error term <code>a₃ − y</code>에 이전 layer의 activation <code>a₂</code>가 곱해져 <code>W₃</code> gradient가 된다.</div>
+</div>
+
+<div class="warning">
+부호는 objective를 어떻게 정의했는지에 따라 달라진다. negative log-likelihood를 minimize하면 <code>δ₃ = a₃ − y</code>이고, log-likelihood를 maximize하는 식으로 쓰면 같은 방향을 <code>y − a₃</code>로 볼 수 있다.
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Error signal의 역방향 이동 — backpropagation의 이름 <span class="timestamp">32:21</span></h2>
+
+<p>Top layer gradient를 계산하고 나면, 같은 error signal을 안쪽 layer로 전달할 수 있다. 교수님은 forward propagation이 input에서 output으로 간다면, backpropagation은 output에서 계산된 error를 top layer부터 inner layer 방향으로 되돌려 보내는 절차라고 설명했다. 그래서 이름이 <strong>back</strong> propagation이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[32:21 ~ 33:51]</span>
+  <div class="english">"A₂ is the input for this third output layer. According to the input vector, the error value will be applied to update W. After calculating our output with forward propagation, at the top layer we calculate the error. Based on this error, the inner layer parameters will be updated. That's why we call this procedure backpropagation, starting from the top layer."</div>
+  <div class="korean">"A₂는 세 번째 output layer의 input입니다. 이 input vector에 따라 error value가 W를 업데이트하는 데 적용돼요. forward propagation으로 output을 계산한 뒤 top layer에서 error를 계산하고, 이 error를 바탕으로 inner layer parameter들이 업데이트됩니다. 그래서 이 절차를 top layer에서 시작하는 backpropagation이라고 부릅니다."</div>
+  <span class="interpret">💬 풀어쓰면: 예측 오차는 output에서만 직접 보이지만, 그 오차의 책임을 안쪽 layer의 parameter까지 나누어 보내는 과정이 backpropagation이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: Forward는 오른쪽, Backprop은 왼쪽</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="arrS10F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#16a085"/>
+      </marker>
+      <marker id="arrS10B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#e74c3c"/>
+      </marker>
+    </defs>
+
+    <rect x="70" y="120" width="105" height="75" fill="#3498db" rx="7"/>
+    <text x="122" y="164" text-anchor="middle" fill="white" font-weight="bold">x</text>
+    <rect x="245" y="120" width="105" height="75" fill="#9b59b6" rx="7"/>
+    <text x="297" y="164" text-anchor="middle" fill="white" font-weight="bold">a₁</text>
+    <rect x="420" y="120" width="105" height="75" fill="#16a085" rx="7"/>
+    <text x="472" y="164" text-anchor="middle" fill="white" font-weight="bold">a₂</text>
+    <rect x="595" y="120" width="105" height="75" fill="#e67e22" rx="7"/>
+    <text x="647" y="164" text-anchor="middle" fill="white" font-weight="bold">ŷ</text>
+
+    <line x1="180" y1="150" x2="240" y2="150" stroke="#16a085" stroke-width="3" marker-end="url(#arrS10F)"/>
+    <line x1="355" y1="150" x2="415" y2="150" stroke="#16a085" stroke-width="3" marker-end="url(#arrS10F)"/>
+    <line x1="530" y1="150" x2="590" y2="150" stroke="#16a085" stroke-width="3" marker-end="url(#arrS10F)"/>
+    <text x="385" y="92" text-anchor="middle" font-size="14" fill="#16a085" font-weight="bold">forward propagation: compute output</text>
+
+    <line x1="590" y1="187" x2="530" y2="187" stroke="#e74c3c" stroke-width="3" stroke-dasharray="7,4" marker-end="url(#arrS10B)"/>
+    <line x1="415" y1="187" x2="355" y2="187" stroke="#e74c3c" stroke-width="3" stroke-dasharray="7,4" marker-end="url(#arrS10B)"/>
+    <line x1="240" y1="187" x2="180" y2="187" stroke="#e74c3c" stroke-width="3" stroke-dasharray="7,4" marker-end="url(#arrS10B)"/>
+    <text x="385" y="248" text-anchor="middle" font-size="14" fill="#e74c3c" font-weight="bold">backpropagation: propagate error</text>
+
+    <circle cx="720" cy="100" r="28" fill="#f8d7da" stroke="#dc3545" stroke-width="2"/>
+    <text x="720" y="105" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">ℓ</text>
+    <line x1="690" y1="118" x2="668" y2="126" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrS10B)"/>
+  </svg>
+  <div class="figure-caption">Forward pass는 예측값을 만들고, backward pass는 그 예측 오차를 layer 안쪽으로 전달한다.</div>
+</div>
+
+<div class="key">
+Backpropagation의 본질은 "top layer에서 계산한 error를 chain rule로 안쪽 layer까지 전달해, 모든 parameter의 gradient를 얻는 것"이다.
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Inner layer gradients와 delta — 재사용되는 중간값 <span class="timestamp">34:12</span></h2>
+
+<p>안쪽 layer의 gradient는 top layer보다 더 긴 chain rule을 갖는다. 하지만 모든 항을 매번 처음부터 다시 계산하면 비효율적이다. 그래서 backpropagation에서는 중간 error signal을 <code>δ</code>(delta)로 저장하고, 이를 한 layer씩 재사용한다. 교수님은 slide에서 delta rule이 설명된다고 했고, 다음 주에 이 절차를 다시 정리하겠다고 했다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[34:12 ~ 39:39]</span>
+  <div class="english">"To calculate this vector, we applied multiple chain rules. Similarly, we can think about the gradient for W₂ and W₁. Some values can be stored because the result will be recursively reused to calculate the inner gradient vectors. Those terms will be assigned as delta. Delta values can be reused to calculate the product of the gradient."</div>
+  <div class="korean">"이 vector를 계산하기 위해 multiple chain rule을 적용했습니다. 비슷하게 W₂와 W₁에 대한 gradient도 생각할 수 있어요. 어떤 값들은 저장될 수 있습니다. inner gradient vector를 계산할 때 결과가 recursively 재사용되기 때문이에요. 그 항들을 delta라고 두고, delta value를 gradient product 계산에 재사용할 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: delta는 각 layer가 output error를 얼마나 책임져야 하는지 나타내는 local error signal이다.</span>
+</div>
+
+<div class="formula-block">
+  δ₃ = ∂ℓ/∂z₃ = a₃ − y<br>
+  δ₂ = (W₃δ₃) ∘ σ′(z₂)<br>
+  δ₁ = (W₂δ₂) ∘ σ′(z₁)<br><br>
+  ∂ℓ/∂W₃ = a₂δ₃ᵀ, &nbsp; ∂ℓ/∂W₂ = a₁δ₂ᵀ, &nbsp; ∂ℓ/∂W₁ = xδ₁ᵀ
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: Delta를 저장하며 한 layer씩 뒤로 가는 구조</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrS11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#e74c3c"/>
+      </marker>
+    </defs>
+
+    <rect x="580" y="70" width="130" height="70" fill="#fdebd0" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <text x="645" y="100" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">δ₃</text>
+    <text x="645" y="122" text-anchor="middle" font-size="12" fill="#7f8c8d">a₃ − y</text>
+
+    <rect x="360" y="70" width="150" height="70" fill="#f4ecf7" stroke="#9b59b6" stroke-width="2" rx="6"/>
+    <text x="435" y="100" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">δ₂</text>
+    <text x="435" y="122" text-anchor="middle" font-size="12" fill="#7f8c8d">(W₃δ₃)∘σ′(z₂)</text>
+
+    <rect x="120" y="70" width="150" height="70" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="6"/>
+    <text x="195" y="100" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">δ₁</text>
+    <text x="195" y="122" text-anchor="middle" font-size="12" fill="#7f8c8d">(W₂δ₂)∘σ′(z₁)</text>
+
+    <line x1="575" y1="105" x2="515" y2="105" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#arrS11)"/>
+    <line x1="355" y1="105" x2="275" y2="105" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#arrS11)"/>
+
+    <rect x="560" y="220" width="170" height="70" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="6"/>
+    <text x="645" y="248" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">∂ℓ/∂W₃</text>
+    <text x="645" y="270" text-anchor="middle" font-size="12" fill="#2c3e50">a₂δ₃ᵀ</text>
+
+    <rect x="350" y="220" width="170" height="70" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="6"/>
+    <text x="435" y="248" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">∂ℓ/∂W₂</text>
+    <text x="435" y="270" text-anchor="middle" font-size="12" fill="#2c3e50">a₁δ₂ᵀ</text>
+
+    <rect x="110" y="220" width="170" height="70" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="6"/>
+    <text x="195" y="248" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">∂ℓ/∂W₁</text>
+    <text x="195" y="270" text-anchor="middle" font-size="12" fill="#2c3e50">xδ₁ᵀ</text>
+
+    <line x1="645" y1="145" x2="645" y2="215" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrS11)"/>
+    <line x1="435" y1="145" x2="435" y2="215" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrS11)"/>
+    <line x1="195" y1="145" x2="195" y2="215" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrS11)"/>
+  </svg>
+  <div class="figure-caption">Delta를 layer별로 저장하면 긴 chain rule을 재귀적으로 계산할 수 있다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>왜 delta notation이 중요한가? <span class="toggle-hint">심화 설명</span></summary>
+  <div class="toggle-content">
+    <p><code>∂ℓ/∂W₂</code>를 구하려면 <code>∂ℓ/∂a₃</code>, <code>∂a₃/∂z₃</code>, <code>∂z₃/∂a₂</code>, <code>∂a₂/∂z₂</code>, <code>∂z₂/∂W₂</code>가 필요하다. 여기서 앞부분 <code>∂ℓ/∂z₃</code>는 이미 <code>δ₃</code>로 계산해 둔 값이다.</p>
+    <p>따라서 매번 전체 chain을 다시 펼치지 않고, "직전 layer의 delta를 현재 layer로 옮긴다"는 재귀 구조로 계산할 수 있다. 이것이 backpropagation이 실제 코드에서 효율적인 이유다.</p>
+  </div>
+</details>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. 1980s algorithm의 한계 — why backprop was not enough <span class="timestamp">40:22</span></h2>
+
+<p>여기서 강의의 역사적 전환점이 나온다. Backpropagation은 오늘날 deep learning의 기본 학습 알고리즘처럼 보이지만, 이미 1980년대에 제안된 오래된 알고리즘이다. 그런데 1990년대부터 2010년대 초반까지 neural network는 널리 쓰이지 않았다. 이유는 backpropagation을 그대로 적용했을 때 깊은 network의 학습 성능이 좋지 않았기 때문이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[40:47 ~ 41:29]</span>
+  <div class="english">"This backpropagation algorithm was introduced in the 1980s, already about 40 years ago. Neural network algorithms are popular nowadays, but between the 1990s and the 2010s, the reason was the performance of the backpropagation algorithm was very poor."</div>
+  <div class="korean">"이 backpropagation algorithm은 1980년대에 나온 알고리즘이에요. 이미 40년 정도 된 거죠. Neural network algorithm은 요즘에는 popular하지만, 1990년대부터 2010년대까지는 backpropagation algorithm의 성능이 매우 낮았습니다."</div>
+  <span class="interpret">💬 풀어쓰면: backpropagation이 있었다고 곧바로 deep learning 시대가 열린 것은 아니고, 깊은 network를 실제로 잘 학습시키는 데는 별도의 어려움이 있었다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[48:44 ~ 50:34]</span>
+  <div class="korean">"제가 지금 지난 시간부터 계속 강조하고 있는 거는, forward process까지 하고 나면 우리가 모델을 정의한 거예요. 그러면 이제 학습을 해야 하고, 학습이라는 건 parameter를 업데이트하는 거죠. Neural network에서는 analytic solution을 못 얻으니까 partial derivative들을 계산해서 W를 업데이트해야 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 교수님은 모델 정의와 학습 알고리즘을 분리해서 보라고 다시 강조한 뒤, 이 학습 알고리즘 자체의 한계로 넘어간다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: Backpropagation의 역사적 위치</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrS12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <line x1="75" y1="150" x2="725" y2="150" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS12)"/>
+
+    <line x1="150" y1="138" x2="150" y2="162" stroke="#2c3e50" stroke-width="2"/>
+    <text x="150" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">1980s</text>
+    <rect x="85" y="65" width="130" height="60" fill="#3498db" rx="6"/>
+    <text x="150" y="91" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Backprop</text>
+    <text x="150" y="111" text-anchor="middle" fill="#eaf2f8" font-size="11">algorithm known</text>
+
+    <line x1="330" y1="138" x2="330" y2="162" stroke="#2c3e50" stroke-width="2"/>
+    <text x="330" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">1990s-2000s</text>
+    <rect x="255" y="185" width="150" height="60" fill="#f8d7da" stroke="#dc3545" rx="6"/>
+    <text x="330" y="211" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">Low performance</text>
+    <text x="330" y="231" text-anchor="middle" fill="#7f8c8d" font-size="11">deep network hard</text>
+
+    <line x1="510" y1="138" x2="510" y2="162" stroke="#2c3e50" stroke-width="2"/>
+    <text x="510" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">2006</text>
+    <rect x="445" y="65" width="130" height="60" fill="#9b59b6" rx="6"/>
+    <text x="510" y="91" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Pre-training</text>
+    <text x="510" y="111" text-anchor="middle" fill="#f4ecf7" font-size="11">Hinton idea</text>
+
+    <line x1="655" y1="138" x2="655" y2="162" stroke="#2c3e50" stroke-width="2"/>
+    <text x="655" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">2010s+</text>
+    <rect x="590" y="65" width="130" height="60" fill="#16a085" rx="6"/>
+    <text x="655" y="91" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Deep learning</text>
+    <text x="655" y="111" text-anchor="middle" fill="#d1f2eb" font-size="11">many techniques</text>
+  </svg>
+  <div class="figure-caption">Backpropagation은 오래전부터 있었지만, 깊은 network를 안정적으로 학습시키는 방법들이 더해지며 deep learning이 본격화됐다.</div>
+</div>
+
+<div class="key">
+역사적으로 중요한 점은 "backpropagation 공식이 없어서 neural network가 안 된 것"이 아니라, "공식은 있었지만 깊은 network에서 gradient가 잘 전달되지 않았다"는 것이다.
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Sigmoid derivative와 vanishing gradient — 안쪽 layer가 멈추는 이유 <span class="timestamp">43:55</span></h2>
+
+<p>Backpropagation의 대표적 한계는 <strong>vanishing gradient</strong>이다. 깊은 layer로 갈수록 gradient 계산에는 여러 항의 곱이 들어간다. 특히 sigmoid function의 derivative는 대부분의 영역에서 0에 가깝다. 0에 가까운 값을 여러 번 곱하면 gradient가 거의 0이 되고, 그러면 안쪽 layer의 weight는 업데이트되지 않는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[43:55 ~ 45:45]</span>
+  <div class="english">"Let's talk about the shape of the sigmoid function. For this very small region, we have gradient information, but for most of the region, the gradient of the sigmoid function is near zero. That means W₁ will not be updated. For the inner layers, there is no information to update, so the parameters cannot be updated."</div>
+  <div class="korean">"sigmoid function의 shape을 생각해 봅시다. 아주 작은 region에서는 gradient information이 있지만, 대부분의 region에서는 sigmoid function의 gradient가 거의 0입니다. 그러면 W₁이 업데이트되지 않아요. inner layer에서는 update할 정보가 없으므로 parameter가 업데이트될 수 없습니다."</div>
+  <span class="interpret">💬 풀어쓰면: output error가 안쪽 layer까지 도착하기 전에 sigmoid derivative가 계속 곱해져 사라지는 것이 vanishing gradient다.</span>
+</div>
+
+<div class="formula-block">
+  σ(z) = 1 / (1 + exp(−z))<br>
+  σ′(z) = σ(z)(1 − σ(z))<br>
+  max σ′(z) = 0.25, and σ′(z) ≈ 0 when z is very negative or very positive
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: Sigmoid와 sigmoid derivative의 모양</div>
+  <svg viewBox="0 0 800 340">
+    <defs>
+      <marker id="arrS13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="55" y="55" width="320" height="220" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="75" y1="245" x2="355" y2="245" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrS13)"/>
+    <line x1="95" y1="255" x2="95" y2="75" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrS13)"/>
+    <text x="215" y="35" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">σ(z)</text>
+    <path d="M 80 235 C 125 235, 155 225, 180 190 C 205 155, 225 105, 355 85" fill="none" stroke="#3498db" stroke-width="3"/>
+    <line x1="75" y1="95" x2="355" y2="95" stroke="#bdc3c7" stroke-dasharray="5,4"/>
+    <text x="63" y="98" text-anchor="end" font-size="11" fill="#7f8c8d">1</text>
+    <text x="63" y="248" text-anchor="end" font-size="11" fill="#7f8c8d">0</text>
+    <rect x="167" y="145" width="75" height="80" fill="rgba(255, 213, 79, 0.3)" stroke="#f39c12" stroke-dasharray="5,3"/>
+    <text x="204" y="292" text-anchor="middle" font-size="11" fill="#b8860b">gradient visible</text>
+
+    <rect x="425" y="55" width="320" height="220" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="445" y1="245" x2="725" y2="245" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrS13)"/>
+    <line x1="465" y1="255" x2="465" y2="75" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrS13)"/>
+    <text x="585" y="35" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">σ′(z)</text>
+    <path d="M 455 242 C 500 242, 530 210, 585 115 C 640 210, 675 242, 725 242" fill="none" stroke="#e74c3c" stroke-width="3"/>
+    <line x1="445" y1="120" x2="725" y2="120" stroke="#bdc3c7" stroke-dasharray="5,4"/>
+    <text x="437" y="123" text-anchor="end" font-size="11" fill="#7f8c8d">0.25</text>
+    <text x="437" y="248" text-anchor="end" font-size="11" fill="#7f8c8d">0</text>
+    <text x="585" y="292" text-anchor="middle" font-size="11" fill="#e74c3c">far left/right: almost zero</text>
+  </svg>
+  <div class="figure-caption">Sigmoid derivative는 중앙 근처에서만 의미 있는 값을 갖고, 양쪽 saturation 영역에서는 거의 0이 된다.</div>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: Vanishing gradient — 작은 값들이 계속 곱해질 때</div>
+  <svg viewBox="0 0 800 290">
+    <defs>
+      <marker id="arrS14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#e74c3c"/>
+      </marker>
+    </defs>
+
+    <rect x="45" y="95" width="120" height="70" fill="#fdebd0" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <text x="105" y="124" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">top error</text>
+    <text x="105" y="146" text-anchor="middle" font-size="12" fill="#2c3e50">δ₃ ≈ 0.2</text>
+
+    <line x1="170" y1="130" x2="240" y2="130" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#arrS14)"/>
+    <text x="205" y="113" text-anchor="middle" font-size="11" fill="#7f8c8d">× 0.1</text>
+
+    <rect x="255" y="95" width="120" height="70" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="6"/>
+    <text x="315" y="124" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">layer 2</text>
+    <text x="315" y="146" text-anchor="middle" font-size="12" fill="#2c3e50">δ₂ ≈ 0.02</text>
+
+    <line x1="380" y1="130" x2="450" y2="130" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#arrS14)"/>
+    <text x="415" y="113" text-anchor="middle" font-size="11" fill="#7f8c8d">× 0.1</text>
+
+    <rect x="465" y="95" width="120" height="70" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="6"/>
+    <text x="525" y="124" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">layer 1</text>
+    <text x="525" y="146" text-anchor="middle" font-size="12" fill="#2c3e50">δ₁ ≈ 0.002</text>
+
+    <line x1="590" y1="130" x2="660" y2="130" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#arrS14)"/>
+    <text x="625" y="113" text-anchor="middle" font-size="11" fill="#7f8c8d">× 0.1</text>
+
+    <rect x="675" y="95" width="90" height="70" fill="#f8d7da" stroke="#dc3545" stroke-width="2" rx="6"/>
+    <text x="720" y="124" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">near input</text>
+    <text x="720" y="146" text-anchor="middle" font-size="12" fill="#2c3e50">≈ 0</text>
+
+    <text x="400" y="225" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">0.2 × 0.1 × 0.1 × 0.1 = 0.0002</text>
+    <text x="400" y="250" text-anchor="middle" font-size="12" fill="#7f8c8d">gradient가 거의 사라지면 초기 random W가 고쳐지지 않는다</text>
+  </svg>
+  <div class="figure-caption">안쪽 layer로 갈수록 작은 derivative가 계속 곱해지면 update signal이 사라진다.</div>
+</div>
+
+<table>
+  <tr><th>문제</th><th>곱해지는 값</th><th>결과</th><th>학습 영향</th></tr>
+  <tr><td><strong>Vanishing gradient</strong></td><td>대부분 1보다 작은 값</td><td>gradient → 0</td><td>안쪽 layer가 거의 업데이트되지 않음</td></tr>
+  <tr><td><strong>Exploding gradient</strong></td><td>1보다 큰 값이 반복</td><td>gradient가 폭발</td><td>update가 불안정해짐</td></tr>
+  <tr><td><strong>Random initialization 문제</strong></td><td>초기 W가 좋은 값이 아님</td><td>수정이 필요</td><td>gradient가 0이면 나쁜 초기값이 그대로 남음</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[51:36 ~ 52:44]</span>
+  <div class="korean">"Gradient를 계산하는 데 곱하기 term이 너무 많아요. 1보다 작은 값을 계속 곱하면 0이 되고, 1보다 큰 값을 계속 곱하면 엄청 커지겠죠. 특히 sigmoid를 썼기 때문에 sigmoid function의 derivative가 대부분의 영역에서 0에 가까워요."</div>
+  <span class="interpret">💬 풀어쓰면: 깊은 network의 gradient 문제는 단순히 '미분이 어렵다'가 아니라, 곱셈 구조 때문에 수치적으로 정보가 사라지거나 폭발한다는 문제다.</span>
+</div>
+
+<div class="warning">
+Vanishing gradient가 특히 위험한 이유는 초기 weight가 random이라는 점이다. random value는 대개 좋은 solution이 아니므로 반드시 업데이트되어야 하는데, gradient가 0이면 그 기회 자체가 사라진다.
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. 학생 질문과 pre-training intuition — 곱셈 항 줄이기 <span class="timestamp">53:49</span></h2>
+
+<p>강의 중 학생이 중요한 질문을 했다. gradient를 계산할 때 너무 많은 항이 곱해져 0에 가까워진다면, 아예 그렇게 멀리서부터 곱하지 않고 직접 구할 수 없느냐는 질문이다. 교수님은 이 질문이 바로 pre-training의 핵심 직관과 닿아 있다고 설명했다. error signal이 너무 먼 output layer에서만 정의되기 때문에 곱셈 항이 많아진다. 만약 안쪽 layer 근처에서 별도의 error를 정의할 수 있다면 곱해야 할 항의 수를 줄일 수 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">학생 질문</span>
+  <span class="timestamp-inline">[53:52 ~ 54:12]</span>
+  <div class="korean">"저렇게 chain rule을 여러 개 곱하다 보면 0에 가까워지거나 폭발한다고 말씀하셨잖아요. 그러면 그렇게 곱해서 하지 않고, 직접 구하면 안 되나요?"</div>
+  <span class="interpret">💬 풀어쓰면: 학생은 "왜 꼭 output error를 끝에서부터 멀리 전달해야 하느냐"는 핵심 병목을 정확히 짚었다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 답변</span>
+  <span class="timestamp-inline">[54:19 ~ 55:52]</span>
+  <div class="english">"To tackle this limitation, because our gradient term contains too many terms to be multiplied, we should reduce the terms to be multiplied. That is the main idea of Hinton's 2006 Science paper. Why do we have multiple bunches of terms? Because the error signal is defined very far from the layer. If we can define some error for the first layer, then we can reduce the number of terms."</div>
+  <div class="korean">"이 limitation을 해결하려면, gradient term에 곱해야 할 항이 너무 많기 때문에 그 항의 수를 줄여야 합니다. 이것이 Hinton의 2006년 Science paper의 main idea예요. 왜 항이 많냐면 error signal이 layer에서 너무 멀리 정의되어 있기 때문입니다. 첫 번째 layer 근처에서 error를 정의할 수 있다면 항의 수를 줄일 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: pre-training은 깊은 network 전체를 한 번에 학습하기보다, 가까운 곳에서 local objective를 주어 layer별로 먼저 좋은 출발점을 만드는 아이디어다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: Pre-training intuition — error path를 짧게 만들기</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrS15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <text x="400" y="35" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Full backprop: error가 멀다</text>
+    <rect x="70" y="80" width="90" height="60" fill="#3498db" rx="6"/>
+    <text x="115" y="116" text-anchor="middle" fill="white" font-weight="bold">Layer 1</text>
+    <rect x="230" y="80" width="90" height="60" fill="#9b59b6" rx="6"/>
+    <text x="275" y="116" text-anchor="middle" fill="white" font-weight="bold">Layer 2</text>
+    <rect x="390" y="80" width="90" height="60" fill="#16a085" rx="6"/>
+    <text x="435" y="116" text-anchor="middle" fill="white" font-weight="bold">Layer 3</text>
+    <rect x="550" y="80" width="90" height="60" fill="#e67e22" rx="6"/>
+    <text x="595" y="116" text-anchor="middle" fill="white" font-weight="bold">Output</text>
+    <rect x="690" y="80" width="70" height="60" fill="#f8d7da" stroke="#dc3545" stroke-width="2" rx="6"/>
+    <text x="725" y="116" text-anchor="middle" fill="#2c3e50" font-weight="bold">ℓ</text>
+
+    <path d="M 690 110 C 580 55, 420 55, 320 110 C 255 145, 180 145, 160 120" fill="none" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#arrS15)"/>
+    <text x="410" y="67" text-anchor="middle" fill="#e74c3c" font-size="12">many multiplied terms</text>
+
+    <text x="400" y="205" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Layer-wise idea: 가까운 objective로 먼저 훈련</text>
+    <rect x="95" y="245" width="120" height="65" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="6"/>
+    <text x="155" y="272" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">Layer 1-2</text>
+    <text x="155" y="293" text-anchor="middle" fill="#7f8c8d" font-size="11">local objective</text>
+
+    <rect x="340" y="245" width="120" height="65" fill="#f4ecf7" stroke="#9b59b6" stroke-width="2" rx="6"/>
+    <text x="400" y="272" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">Layer 2-3</text>
+    <text x="400" y="293" text-anchor="middle" fill="#7f8c8d" font-size="11">local objective</text>
+
+    <rect x="585" y="245" width="120" height="65" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="6"/>
+    <text x="645" y="272" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">Fine-tune</text>
+    <text x="645" y="293" text-anchor="middle" fill="#7f8c8d" font-size="11">global objective</text>
+
+    <line x1="220" y1="277" x2="335" y2="277" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS15)"/>
+    <line x1="465" y1="277" x2="580" y2="277" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrS15)"/>
+  </svg>
+  <div class="figure-caption">Pre-training의 직관은 전체 error를 아주 먼 layer까지 보내기 전에, 가까운 local objective로 layer를 먼저 안정화하는 것이다.</div>
+</div>
+
+<div class="key">
+학생 질문의 핵심은 "gradient 경로를 짧게 만들 수 있는가"였다. 이 관점은 Hinton의 pre-training, 그리고 이후 deep learning 안정화 기법들을 이해하는 좋은 출발점이다.
+</div>
+
+<details class="toggle-section">
+  <summary>Pre-training이 정확히 무엇을 해결하려 했나? <span class="toggle-hint">보충 설명</span></summary>
+  <div class="toggle-content">
+    <p>깊은 network를 처음부터 end-to-end로 학습하면 input 근처의 layer는 output error에서 너무 멀다. 이때 sigmoid derivative처럼 작은 값이 계속 곱해지면 inner layer가 거의 움직이지 않는다.</p>
+    <p>Pre-training은 layer를 일부씩 잘라 local objective로 먼저 학습시킨 뒤, 전체 network를 fine-tuning하는 흐름이다. 오늘 강의에서는 세부 알고리즘보다 "곱해야 하는 항의 수를 줄인다"는 직관이 중요하다.</p>
+  </div>
+</details>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. Task definition으로 이동 — output/objective를 문제에 맞추기 <span class="timestamp">58:38</span></h2>
+
+<p>강의 마지막 15분은 다음 주제로 넘어가는 다리 역할을 한다. 지금까지는 "MLP를 어떻게 forward 계산하고, 그 parameter를 어떻게 backpropagation으로 업데이트하는가"를 봤다. 이제는 problem type에 따라 output function과 objective function을 어떻게 설계해야 하는지 생각해야 한다. 교수님은 이것을 이번 학기에서 매우 중요한 사고 훈련으로 제시했다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[59:07 ~ 59:51]</span>
+  <div class="english">"From now on, I want to think about different types of output functions according to the problem. According to your problem, we should design different types of output functions, which means we should introduce different types of objective functions according to your task."</div>
+  <div class="korean">"이제부터는 problem에 따라 다른 type의 output function을 생각해 보려고 합니다. 문제에 따라 다른 output function을 설계해야 하고, 그 말은 task에 따라 다른 objective function을 도입해야 한다는 뜻이에요."</div>
+  <span class="interpret">💬 풀어쓰면: neural network 구조를 아는 것만으로는 부족하고, 내가 푸는 문제가 어떤 output과 loss를 요구하는지 설계할 수 있어야 한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 한국어 설명</span>
+  <span class="timestamp-inline">[1:11:22 ~ 1:13:17]</span>
+  <div class="korean">"결국 여러분들은 사회에 나가서 어떤 문제가 주어졌을 때 그 문제를 풀게 될 텐데, 이 문제가 어떤 문제랑 비슷한 거고, 비슷해 보이는 두 문제가 뭐가 다른지, 그래서 뭘 봐야 하는지 이런 사고 과정을 훈련하는 게 필요합니다."</div>
+  <span class="interpret">💬 풀어쓰면: 교수님이 강조한 것은 공식 암기보다 문제를 구조적으로 분류하고 그에 맞는 output/loss를 설계하는 능력이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: Problem type이 output과 objective를 결정한다</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="arrS16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="60" y="105" width="150" height="90" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="135" y="138" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Problem</text>
+    <text x="135" y="164" text-anchor="middle" fill="#2c3e50" font-size="12">What is being asked?</text>
+
+    <line x1="215" y1="150" x2="285" y2="150" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS16)"/>
+
+    <rect x="300" y="75" width="170" height="150" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+    <text x="385" y="110" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Output design</text>
+    <text x="385" y="140" text-anchor="middle" fill="#2c3e50" font-size="12">one sigmoid?</text>
+    <text x="385" y="162" text-anchor="middle" fill="#2c3e50" font-size="12">many sigmoid?</text>
+    <text x="385" y="184" text-anchor="middle" fill="#2c3e50" font-size="12">softmax?</text>
+
+    <line x1="475" y1="150" x2="545" y2="150" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS16)"/>
+
+    <rect x="560" y="75" width="180" height="150" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="650" y="110" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Objective design</text>
+    <text x="650" y="140" text-anchor="middle" fill="#2c3e50" font-size="12">binary CE</text>
+    <text x="650" y="162" text-anchor="middle" fill="#2c3e50" font-size="12">sum of BCEs</text>
+    <text x="650" y="184" text-anchor="middle" fill="#2c3e50" font-size="12">categorical CE</text>
+
+    <text x="400" y="275" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">비슷해 보이는 문제도 event dependency가 다르면 output/loss가 달라진다</text>
+  </svg>
+  <div class="figure-caption">Task definition은 network의 마지막 layer와 objective function을 결정하는 설계 문제다.</div>
+</div>
+
+<div class="key">
+이번 강의 후반의 메시지는 "문제의 성격을 먼저 읽고, 그 다음 output과 objective를 설계하라"이다. 이것이 단순 derivation보다 더 실전적인 머신러닝 사고다.
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. Fruit image 예제 — multi-label vs mutually exclusive multi-class <span class="timestamp">59:07</span></h2>
+
+<p>교수님은 fruit image 예제로 output 설계의 차이를 설명했다. 첫 번째는 "이미지에 orange가 있는가?"라는 binary classification이다. 두 번째와 세 번째는 더 흥미롭다. 한 이미지에 orange, apple, mango가 여러 개 동시에 있을 수 있는 경우와, 셋 중 반드시 하나만 나오는 경우는 겉보기에는 둘 다 fruit classification처럼 보이지만 output 설계가 달라야 한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:00:35 ~ 1:03:47]</span>
+  <div class="english">"Now I want to consider image data as my input. For a colored image, for each pixel there will be three values for RGB. You can put every pixel into one dimensional vector. Anyway, we design our input vector as a one-dimensional column vector."</div>
+  <div class="korean">"이제 image data를 input으로 생각해 봅시다. color image라면 각 pixel마다 RGB 세 값이 있어요. 모든 pixel 값을 하나의 1-dimensional vector로 펼칠 수 있습니다. 어쨌든 input vector를 하나의 column vector로 설계합니다."</div>
+  <span class="interpret">💬 풀어쓰면: image도 neural network에 넣으려면 우선 숫자 vector로 표현해야 하며, 가장 단순한 방법은 모든 pixel RGB 값을 길게 펴는 것이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: Color image를 긴 input vector로 펼치기</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrS17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <text x="160" y="40" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">RGB image</text>
+    <g transform="translate(80,70)">
+      <rect x="0" y="0" width="50" height="50" fill="#e74c3c" stroke="#2c3e50"/>
+      <rect x="50" y="0" width="50" height="50" fill="#f39c12" stroke="#2c3e50"/>
+      <rect x="100" y="0" width="50" height="50" fill="#27ae60" stroke="#2c3e50"/>
+      <rect x="0" y="50" width="50" height="50" fill="#3498db" stroke="#2c3e50"/>
+      <rect x="50" y="50" width="50" height="50" fill="#9b59b6" stroke="#2c3e50"/>
+      <rect x="100" y="50" width="50" height="50" fill="#f1c40f" stroke="#2c3e50"/>
+      <rect x="0" y="100" width="50" height="50" fill="#16a085" stroke="#2c3e50"/>
+      <rect x="50" y="100" width="50" height="50" fill="#e67e22" stroke="#2c3e50"/>
+      <rect x="100" y="100" width="50" height="50" fill="#95a5a6" stroke="#2c3e50"/>
+    </g>
+    <text x="160" y="245" text-anchor="middle" font-size="12" fill="#7f8c8d">H × W pixels, each has R,G,B</text>
+
+    <line x1="270" y1="145" x2="360" y2="145" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS17)"/>
+    <text x="315" y="128" text-anchor="middle" font-size="11" fill="#7f8c8d">flatten</text>
+
+    <rect x="380" y="65" width="90" height="185" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2" rx="6"/>
+    <g font-size="11" fill="#2c3e50" text-anchor="middle">
+      <text x="425" y="92">R₁</text>
+      <text x="425" y="112">G₁</text>
+      <text x="425" y="132">B₁</text>
+      <text x="425" y="152">R₂</text>
+      <text x="425" y="172">G₂</text>
+      <text x="425" y="192">B₂</text>
+      <text x="425" y="212">⋮</text>
+      <text x="425" y="235">Bₙ</text>
+    </g>
+
+    <line x1="480" y1="145" x2="560" y2="145" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrS17)"/>
+
+    <rect x="575" y="85" width="165" height="125" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="657" y="122" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">x ∈ ℝᴰ</text>
+    <text x="657" y="150" text-anchor="middle" fill="#2c3e50" font-size="12">D = H × W × 3</text>
+    <text x="657" y="176" text-anchor="middle" fill="#7f8c8d" font-size="12">input column vector</text>
+  </svg>
+  <div class="figure-caption">가장 단순한 image input 설계는 모든 pixel의 RGB 값을 하나의 긴 column vector로 펴는 것이다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:03:47 ~ 1:05:53]</span>
+  <div class="english">"If my input image contains one orange, the output should be one, and if there is no orange in my input image, then the output should be zero. This is a binary classification problem. As this is a probability-like value and a binary pattern problem, you can apply two different types of objective functions: MSE can be applied, or likelihood can be applied."</div>
+  <div class="korean">"input image에 orange가 있으면 output은 1이어야 하고, orange가 없으면 output은 0이어야 합니다. 이것은 binary classification problem이에요. output을 probability-like value로 볼 수 있고 binary pattern problem이므로, MSE를 적용할 수도 있고 likelihood를 적용할 수도 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: orange 탐지는 sigmoid output 하나와 binary cross-entropy 하나로 충분한 문제다.</span>
+</div>
+
+<div class="formula-block">
+  binary orange detector:<br>
+  z = wᵀx + b, &nbsp; ŷ = σ(z) = P(orange present | x)<br>
+  ℓ = −[ y log ŷ + (1 − y) log(1 − ŷ) ]
+</div>
+
+<div class="formula-block">
+  multi-label: &nbsp; ŷₖ = σ(sₖ), &nbsp; L = Σₖ BCE(yₖ, ŷₖ)<br><br>
+  multi-class: &nbsp; ŷₖ = exp(sₖ) / Σⱼ exp(sⱼ), &nbsp; L = −Σₖ yₖ log ŷₖ
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[1:09:56 ~ 1:10:45]</span>
+  <div class="english">"For the second problem, if one event occurs, then the probability of another event will be decreased. If the orange is over there, then there will be no apple or mango. There are dependencies between the three events. But for the first problem, the three events are independent, so we can introduce three independent perceptrons."</div>
+  <div class="korean">"두 번째 문제에서는 한 event가 발생하면 다른 event의 probability가 감소합니다. orange가 있으면 apple이나 mango는 없는 거예요. 세 event 사이에 dependency가 있습니다. 하지만 첫 번째 경우에는 세 event가 independent하므로 independent perceptron 세 개를 둘 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: fruit 종류가 동시에 여러 개 가능하면 독립 sigmoid, 셋 중 하나만 가능하면 서로 경쟁하는 softmax가 필요하다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 18: Multi-label sigmoid vs mutually exclusive softmax</div>
+  <svg viewBox="0 0 800 390">
+    <defs>
+      <marker id="arrS18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="40" y="70" width="330" height="240" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2" rx="8"/>
+    <text x="205" y="105" text-anchor="middle" font-size="15" fill="#2c3e50" font-weight="bold">Multi-label: independent events</text>
+    <text x="205" y="132" text-anchor="middle" font-size="12" fill="#7f8c8d">orange, apple, mango can co-occur</text>
+
+    <rect x="80" y="165" width="90" height="55" fill="#e67e22" rx="6"/>
+    <text x="125" y="197" text-anchor="middle" fill="white" font-weight="bold" font-size="12">sigmoid</text>
+    <rect x="190" y="165" width="90" height="55" fill="#e74c3c" rx="6"/>
+    <text x="235" y="197" text-anchor="middle" fill="white" font-weight="bold" font-size="12">sigmoid</text>
+    <rect x="300" y="165" width="50" height="55" fill="#27ae60" rx="6"/>
+    <text x="325" y="197" text-anchor="middle" fill="white" font-weight="bold" font-size="12">sig.</text>
+    <text x="125" y="246" text-anchor="middle" font-size="11" fill="#2c3e50">orange</text>
+    <text x="235" y="246" text-anchor="middle" font-size="11" fill="#2c3e50">apple</text>
+    <text x="325" y="246" text-anchor="middle" font-size="11" fill="#2c3e50">mango</text>
+    <text x="205" y="285" text-anchor="middle" font-size="12" fill="#16a085">probabilities do not need to sum to 1</text>
+
+    <rect x="430" y="70" width="330" height="240" fill="#fdfdfd" stroke="#bdc3c7" stroke-width="2" rx="8"/>
+    <text x="595" y="105" text-anchor="middle" font-size="15" fill="#2c3e50" font-weight="bold">Multi-class: dependent events</text>
+    <text x="595" y="132" text-anchor="middle" font-size="12" fill="#7f8c8d">only one of orange/apple/mango</text>
+
+    <rect x="520" y="165" width="150" height="55" fill="#9b59b6" rx="6"/>
+    <text x="595" y="197" text-anchor="middle" fill="white" font-weight="bold" font-size="13">softmax</text>
+    <line x1="595" y1="220" x2="520" y2="255" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrS18)"/>
+    <line x1="595" y1="220" x2="595" y2="255" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrS18)"/>
+    <line x1="595" y1="220" x2="670" y2="255" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrS18)"/>
+    <text x="500" y="278" text-anchor="middle" font-size="11" fill="#2c3e50">orange</text>
+    <text x="595" y="278" text-anchor="middle" font-size="11" fill="#2c3e50">apple</text>
+    <text x="690" y="278" text-anchor="middle" font-size="11" fill="#2c3e50">mango</text>
+    <text x="595" y="310" text-anchor="middle" font-size="12" fill="#e74c3c">probabilities sum to 1</text>
+
+    <text x="400" y="355" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">event dependency가 output layer의 coupling 여부를 결정한다</text>
+  </svg>
+  <div class="figure-caption">동시에 여러 label이 가능하면 독립 sigmoid 세 개, 셋 중 하나만 가능하면 softmax로 output들이 서로 연결되어야 한다.</div>
+</div>
+
+<table>
+  <tr><th>문제 유형</th><th>Event 관계</th><th>Output 설계</th><th>Objective</th></tr>
+  <tr><td><strong>Binary classification</strong></td><td>orange 있음/없음</td><td>sigmoid 1개</td><td>binary cross-entropy</td></tr>
+  <tr><td><strong>Multi-label classification</strong></td><td>orange/apple/mango가 동시에 가능</td><td>independent sigmoid 여러 개</td><td>label별 BCE의 합</td></tr>
+  <tr><td><strong>Multi-class classification</strong></td><td>셋 중 정확히 하나만 가능</td><td>softmax output</td><td>categorical cross-entropy</td></tr>
+</table>
+
+<div class="example">
+한 사진에 orange와 apple이 함께 있을 수 있는 과일 바구니 탐지는 multi-label 문제다. 반대로 한 장의 사진이 "orange 사진", "apple 사진", "mango 사진" 셋 중 하나로만 분류되어야 한다면 multi-class 문제다.
+</div>
+
+<details class="toggle-section">
+  <summary>왜 softmax가 "dependency"를 표현하는가? <span class="toggle-hint">심화 설명</span></summary>
+  <div class="toggle-content">
+    <p>Softmax는 각 class score <code>sₖ</code>를 <code>exp(sₖ) / Σⱼ exp(sⱼ)</code>로 바꾼다. 분모에 모든 class score가 함께 들어가므로 한 class의 확률이 커지면 다른 class의 확률은 상대적으로 작아진다.</p>
+    <p>이 구조가 "하나가 맞으면 나머지는 틀릴 가능성이 커진다"는 mutually exclusive class 관계를 수학적으로 반영한다. 반대로 independent sigmoid는 각 label을 따로 계산하므로 확률 합이 1일 필요가 없다.</p>
+  </div>
+</details>
+
+<div class="quote">
+다음 강의의 핵심 예고: 같은 neural network라도 task가 달라지면 마지막 activation function과 objective function이 달라진다. 그래서 "이 문제는 어떤 사건들이 독립인가, 서로 배타적인가"를 먼저 판단해야 한다.
+</div>
+
+<h2 id="summary">📝 최종 요약 <span class="timestamp">1:13:17</span></h2>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 19: 4/9 강의 한 장 요약 — forward, loss, backprop, task design</div>
+  <svg viewBox="0 0 900 520">
+    <defs>
+      <marker id="arrSummary49" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="40" y="40" width="190" height="125" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="135" y="72" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">1. Model</text>
+    <text x="135" y="102" text-anchor="middle" fill="#2c3e50" font-size="12">perceptron blocks</text>
+    <text x="135" y="124" text-anchor="middle" fill="#2c3e50" font-size="12">W₁,b₁,W₂,b₂,W₃,b₃</text>
+    <text x="135" y="146" text-anchor="middle" fill="#7f8c8d" font-size="11">define ŷ = f(x;θ)</text>
+
+    <line x1="235" y1="103" x2="310" y2="103" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSummary49)"/>
+
+    <rect x="325" y="40" width="190" height="125" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="420" y="72" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">2. Forward</text>
+    <text x="420" y="102" text-anchor="middle" fill="#2c3e50" font-size="12">zₗ = Wₗᵀaₗ₋₁+bₗ</text>
+    <text x="420" y="124" text-anchor="middle" fill="#2c3e50" font-size="12">aₗ = σ(zₗ)</text>
+    <text x="420" y="146" text-anchor="middle" fill="#7f8c8d" font-size="11">compute prediction</text>
+
+    <line x1="520" y1="103" x2="595" y2="103" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSummary49)"/>
+
+    <rect x="610" y="40" width="230" height="125" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+    <text x="725" y="72" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">3. Objective</text>
+    <text x="725" y="102" text-anchor="middle" fill="#2c3e50" font-size="12">BCE for binary output</text>
+    <text x="725" y="124" text-anchor="middle" fill="#2c3e50" font-size="12">negative log-likelihood</text>
+    <text x="725" y="146" text-anchor="middle" fill="#7f8c8d" font-size="11">scalar loss ℓ</text>
+
+    <line x1="725" y1="170" x2="725" y2="230" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSummary49)"/>
+
+    <rect x="610" y="245" width="230" height="125" fill="#fdebd0" stroke="#e67e22" stroke-width="2" rx="8"/>
+    <text x="725" y="277" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">4. Backprop</text>
+    <text x="725" y="307" text-anchor="middle" fill="#2c3e50" font-size="12">δ₃ = a₃ − y</text>
+    <text x="725" y="329" text-anchor="middle" fill="#2c3e50" font-size="12">δ₂, δ₁ recursively</text>
+    <text x="725" y="351" text-anchor="middle" fill="#7f8c8d" font-size="11">compute gradients</text>
+
+    <line x1="605" y1="307" x2="520" y2="307" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSummary49)"/>
+
+    <rect x="310" y="245" width="210" height="125" fill="#f8d7da" stroke="#dc3545" stroke-width="2" rx="8"/>
+    <text x="415" y="277" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">5. Limitation</text>
+    <text x="415" y="307" text-anchor="middle" fill="#2c3e50" font-size="12">many multiplied terms</text>
+    <text x="415" y="329" text-anchor="middle" fill="#2c3e50" font-size="12">sigmoid derivative ≈ 0</text>
+    <text x="415" y="351" text-anchor="middle" fill="#7f8c8d" font-size="11">vanishing gradient</text>
+
+    <line x1="305" y1="307" x2="235" y2="307" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSummary49)"/>
+
+    <rect x="40" y="245" width="195" height="125" fill="#f4ecf7" stroke="#9b59b6" stroke-width="2" rx="8"/>
+    <text x="137" y="277" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">6. Task design</text>
+    <text x="137" y="307" text-anchor="middle" fill="#2c3e50" font-size="12">binary sigmoid</text>
+    <text x="137" y="329" text-anchor="middle" fill="#2c3e50" font-size="12">multi-label sigmoid</text>
+    <text x="137" y="351" text-anchor="middle" fill="#2c3e50" font-size="12">multi-class softmax</text>
+
+    <path d="M 135 375 Q 135 450 420 450 Q 725 450 725 375" fill="none" stroke="#7f8c8d" stroke-width="2" stroke-dasharray="7,4" marker-end="url(#arrSummary49)"/>
+    <text x="430" y="485" text-anchor="middle" fill="#2c3e50" font-size="13" font-weight="bold">문제 정의가 output과 objective를 결정하고, objective가 다시 gradient를 만든다.</text>
+  </svg>
+  <div class="figure-caption">4/9 강의는 MLP 계산 그래프를 정의하고, 그 그래프를 역방향으로 미분해 학습하며, 마지막에는 task별 output 설계로 넘어간다.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 MLP와 Backpropagation 핵심 정리</h3>
+
+  <h4>1. MLP는 perceptron의 반복 구조</h4>
+  <ul>
+    <li>가장 작은 building block은 <strong>perceptron</strong>이다.</li>
+    <li>같은 layer에 여러 perceptron을 모으면 hidden layer가 된다.</li>
+    <li>hidden layer를 여러 개 쌓으면 multilayer perceptron, 즉 neural network가 된다.</li>
+  </ul>
+
+  <h4>2. Forward propagation은 예측값 계산</h4>
+  <ul>
+    <li>각 layer는 <code>z = Wᵀa + b</code>를 계산한 뒤 <code>a = σ(z)</code>를 만든다.</li>
+    <li>이번 예제 network의 parameter는 <code>W₁,b₁,W₂,b₂,W₃,b₃</code> 여섯 묶음이다.</li>
+    <li>Activation <code>a</code>는 다음 layer의 input이자 feature로 볼 수 있다.</li>
+  </ul>
+
+  <h4>3. Training은 scalar loss에서 시작한다</h4>
+  <ul>
+    <li>Binary classification에서는 sigmoid output을 probability처럼 해석한다.</li>
+    <li>Likelihood를 maximize하는 목표는 negative log-likelihood를 minimize하는 목표로 바꿀 수 있다.</li>
+    <li>대표 loss는 binary cross-entropy: <code>−[y log ŷ + (1−y)log(1−ŷ)]</code>.</li>
+  </ul>
+
+  <h4>4. Backpropagation은 chain rule의 조직화</h4>
+  <ul>
+    <li>Top layer에서는 <code>δ₃ = a₃ − y</code>라는 error term이 나온다.</li>
+    <li>안쪽 layer는 <code>δ₂ = (W₃δ₃)∘σ′(z₂)</code>, <code>δ₁ = (W₂δ₂)∘σ′(z₁)</code>처럼 재귀적으로 계산한다.</li>
+    <li>각 weight gradient는 "이전 activation × 현재 delta" 구조를 가진다.</li>
+  </ul>
+
+  <h4>5. Vanishing gradient가 historical bottleneck이었다</h4>
+  <ul>
+    <li>Sigmoid derivative는 대부분의 영역에서 거의 0이다.</li>
+    <li>깊은 network에서는 작은 값들이 계속 곱해져 input 근처 layer의 gradient가 사라진다.</li>
+    <li>그래서 1980년대에 backpropagation이 있었음에도 1990s-2000s neural network 성능은 좋지 않았다.</li>
+  </ul>
+
+  <h4>6. 문제에 따라 output과 objective를 설계해야 한다</h4>
+  <ul>
+    <li>Orange 있음/없음: sigmoid 1개 + binary cross-entropy.</li>
+    <li>여러 fruit가 동시에 가능: independent sigmoid 여러 개 + BCE 합.</li>
+    <li>셋 중 하나만 가능: softmax + categorical cross-entropy.</li>
+  </ul>
+</div>
+
+<div class="quote">
+오늘 강의의 큰 줄기: <strong>모델을 forward로 정의하고, scalar loss를 만들고, chain rule로 gradient를 뒤로 보내며, 마지막에는 문제의 event structure에 맞게 output과 objective를 설계한다.</strong>
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 4_9 인공지능 | 강의자: 김은솔 교수님 | 강의일: 2026.04.09</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (Clova Note)</p>
+  <p>💡 이 노트는 강의 녹음 기반 정리. 교수님 직접 발언 인용 박스 24개 + 인라인 SVG 도식 19개 포함.</p>
+</footer>
+
+</body>
+</html>

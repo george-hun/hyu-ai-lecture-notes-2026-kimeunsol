@@ -1,0 +1,480 @@
+5_26 인공지능
+2026.05.26 화 오후 2:36 ・ 70분 24초
+조지훈
+
+
+참석자 1 00:00
+From our text book so basically some chapters related to the option distribution So chapter two and a small chapures related to the LPM how you organize and I will announce the chapters you should read to prepare the final event but the basically the ent will be will cover the 더픽스 미터 미로산 더픽스에요.
+한마디로 전범이에요. So the final exam will be the cubula tip so we will include the mitton EM topics as well so Lino method and ural network and CVM and drumping method.
+So
+
+참석자 1 01:09
+so we previously discussed that the role of the body is the role of the germ models Okay so we discussed about the role of the German modeling and the goal was we want to accurately estimate the underlying distribution of the data right We believe we have some data points training data points and we believe that those training data points are generated based on some patterns or underlying functions based on the underlying distributions right and we want to find that underlying distribution.
+
+참석자 1 01:47
+So to achieve this we introduce a Model right we should construct a Model and in the previous lecture we discussed about the Gaussian distribution functions which is the popular functions used to Model as our Model.
+So the Model contains parameters right and our goal is to learn those parameters from data.
+What are the punches of the vision distribution mu and sigma right If we know the mu and sigma of production distribution we know all the information related to that distribution Right
+
+참석자 1 02:30
+So the learning process couple of the learning process of the pan distribution is we have to find the M vector
+
+참석자 1 02:49
+that is very similar to the linear method classifiers.
+There are both the prometters and the prometers was trained from our data as a method training method 파트 method was the gradient This 하고
+
+참석자 1 03:21
+Okay So let's think about the classifier mur letter algorithm How can we calculate the derivative or gradient?
+
+참석자 1 03:41
+We calculated the radiance between those two steps What should they do?
+베리버트보다 브레디언트가 뭐에 대한 브레디언트예요?
+퍼포먼스네죠 퍼포먼스 More specific yes objective function We should define the objective function right So we will take the derivative of that objective function to update the W.
+So here today's main topic of today's lecture will be the objective function of the P.
+
+참석자 1 04:29
+What was the popular objective function for the clash fire classification methods?
+What was the popular one or what was the loose function of the disconnect method?
+What is the MSC function means curer function Can you remember what's the definition of miscuror?
+We compare the output of our Model with the grand label right so if my
+
+참석자 1 05:11
+and as this is the discriminative method or the classifier we can assume that there is a corresponding grants label which is the right you compare those two debues
+
+참석자 1 05:27
+and collect those values summary and work those error and we define the value as the error and we summarize those error for the entering data points and that will be our objective function and we take the derivative of this L function with respect to our partners.
+
+참석자 1 05:54
+So we should define the objective function of our Model right so that will be our today's topics.
+What kind of function can be used to define the objective function of the Jering method because there's no there are might be no class labeled right because the fundamental goal of determinment though is we just want to know about the data distribution itself so there might be no plus labels
+
+참석자 1 06:38
+and I want to know about this on the line distribution itself.
+So what kind of the functions can be used as our objective function we should define that one.
+So today we will study something called likelihood function.
+Actually we discussed about this likelihood of funion in the previous lectures the lodest reversion method for the loadest reversion method we define two different objective functions.
+
+참석자 1 07:12
+From the disciplinary perspective we use the MSA function as our objective function and also we use the likelihood function.
+We define some probability and we try to maximize that probability in seular cri
+
+참석자 1 07:41
+so we will talk about the like function like clear disfunction can initially sound confusing so in statistics the likelihood refers to assigning a high probability to the observed data.
+Do you have any mistake the meaning of this function so this is the probability assigned to the data points.
+So the key idea is is the POLLM So we believe that so what was our basic assumption of emotional algorithm?
+
+참석자 1 08:18
+We have some training data points and we believe that our data points was generated from some underline distribution right so therefore the distribution Model we want to learn should assign the high probability to the data points we actually observe.
+So this is perhaps the most vagic and intreative multiple function can be used for determining method.
+I want to give you very intuitive examples to discuss about the meaning of the life production.
+So
+
+참석자 1 08:56
+from the dent care perspective the only information I have is just training data points.
+
+참석자 1 09:13
+I want to introduce the Gaussian distribution as my ADJ method and the goal is I will to find very good product meters of my van distribution functions
+
+참석자 1 09:34
+are very weird. If view vector averse vector is over here and if the covariance is something like this then my first parenting method jumpy Model can be represented with this red supples.
+Keep in mind training method is very good performance is very good.
+If the performance feel good then my methods can find very reasonable CS of the C and distribution okay so we can compare the performance between those two journal methods.
+From the likelihood function perspective
+
+참석자 1 10:18
+the rule is I want to assign high probability to the observed data points.
+So let's think about the red one.
+So with the red distribution 좀 maximum probability will be near the averse point right so for this reason very small probability can be assigned but I have some data points over here right so for the observed data points very small probability will be assigned using the red pets right so the performance will be very poor right but if I have
+
+참석자 1 11:03
+this blue distribution function with my blue distribution function very high probabilities will be assigned to my data point.
+So I think we can fully understand the meaning of the likelihood function.
+So the role of the likelihood function is I want to assign high probability to the object data points.
+So from the microid function perspective the the blue one is better one than the red one.
+
+참석자 1 11:59
+So in the previous lectures we talked about the role of the German methods and we discussed about the tocular distribution functions used in the dermal method which is the Gaussian distribution.
+And one remaining step related to the germing method is the loonic process and today we will talk about the loaning process of the journal methods.
+
+참석자 1 12:38
+I have any number of data points and according to its data it I have
+
+참석자 1 12:50
+label information it can be discrete value or continuous value.
+But in this slice I want to assume that the class label or the target variable is a continuous value and we can contatinate those two information x and y to make the z vector.
+
+참석자 1 13:33
+So from the generic method perspective I want to find a very good probability distribution function for the Z variable.
+So if we just think about the classification problem or regression problem we don't need to assume any probability distribution over the Z or x because to solve the PM miss we can just find the direct function F
+
+참석자 1 14:05
+from the z to i x2 I right so we don't need to think about the probability functions but for the drive method we should define some probability distribution function PDF over the Z variable and usually the Gaussian distribution is used and this is my Model similar to the linear methods so van distribution is not one of the Model so you can introduce another kind of the distribution
+
+참석자 1 14:36
+and but in this class we will look at the Gaussian distribution.
+And the Gaussian distribution is defined based on only two information it are the new and sigma I will call those two information party trips included in my Model.
+So this is my 마이스 하퍼. Now what is the training or the learning process of the AI system or the Merson learning?
+하게 되는 the parameter should be trained or estimated based on my training domes that is the definition of the training process or the learning process
+
+참석자 1 15:16
+finding finds dounter values based on my data points.
+And to define our training process or learning process we should define the objective function.
+And as I told you earlier in this lecture we will use the LP function as our objective function for the djourney method.
+So again this flow is very important to understand about the post of the emotion learning system.
+Define your A task disclinative Model a task or the daring methods related tasks.
+So first of all you should define your task
+
+참석자 1 16:00
+and collect your data and make your hypothesis or define your Model with departures and we will train you어 which means we will find very good pono values basic for using our training data points.
+And for that training set we should be find objective function that's the whole process can be applied to every marchinlarning.
+So I constructed my Model and I want to train my Model so I have to define the likelihood function objective function and very
+
+참석자 1 16:48
+easily intuitively for the gradual distribution The likelyhood function is 샴피디의 펑션이 있어 given my ponets given ponets I want to assign the high probability for its training data points Okay
+
+참석자 1 17:21
+as I have any number of data points we have considered any
+
+참석자 1 18:08
+so this is my training objective I want to maximize this spelling How can you maximize?
+Take the derivative and set to zero and find the closerfum solution or if you cannot find the closerfum solution just calculate the gradient and trop He will update new or signal
+
+참석자 1 18:41
+based on that objective function We can define the optimization problem all right So do you want to solve this argx optimization problem
+
+참석자 1 19:04
+in this probability cold likelihoods
+
+참석자 1 19:24
+result of this optimization problem right So according to the performance of this
+
+참석자 1 19:40
+then the the likelihood value will be very low but if your solution is very useful but performance is very good then you can find
+
+참석자 1 20:10
+denivation for this optimization problem right So we've discussed in the previous lecture So this application is quite complex because there is multiplication term right So we will just think about the logue probability because logue function is the monchemical increasing function all right So the solution will not be changed after applying the load function right 이거 어떻게 썼는지 다 기억나죠?
+곱하기가 많이 있으면은 너무 복잡하니까 로드 함수 씌워서 시만 찾았었잖아요 그쵸?
+왜냐하면 로그 함수는 어차피 미미 크닉하게 글 지난 함수라서
+
+참석자 1 21:04
+솔루션이 바뀌지 않잖아요. 그 로그 함수를 취하나 취하지 않나 그 지난번에 얘기했던 거랑 똑같은 데요.
+Let's solve this problem The process is the solution derivation is very easy
+
+참석자 1 21:29
+We will think about the love probability
+
+참석자 1 21:50
+so the multiplication will be changed to summation
+
+참석자 1 22:27
+Think about this camera as the end so this is just the objective function and to solve this equation optimization problem we should take the derivative of this objective function with respect to parameters and we have two kinds of parameters which are mu as so we should calculate the partial derivative of this end function and this life Not to remember this after the CLS
+
+참석자 1 23:24
+as there's no mu related term We don't think about the second term right So we can ignore this term
+
+참석자 1 24:16
+we can ignore the constant minus 1 over two right and then there are two terms so the first term is summation sigma z and sigma
+
+참석자 1 25:33
+So actually there's no index inside of here you can ignore those two terms you can cancel and if there's no i ins over there right Just this is the music so this time will be the end times music right and what are the peters?
+You want to calculate the muse right so the goal is to calculate the B.
+
+참석자 1 26:18
+So starting from the likelihood function as we have two parameters we should think about two partial nervatifications partial vacation partial vertifications.
+So first devertification is this one round and round the muse and the process is very easy You can understand very intritively right so we can calculate the cutest bom solution for our first PuR and what is the meaning of this solution?
+So this is the mu of the Gaussian
+
+참석자 1 27:12
+from the maximum likelihood estimation perspective it is just avers of the data points These are my data points this represent the average of my data points So the result is very intuitive very easy You can easily understand about the results.
+If your Model is Gausion distribution the optimal new position is just the imperical mean what is the meaning of the intricle means the take the averse of the training deas.
+
+참석자 1 27:58
+So if you calculate the average of my training data points that will be the optimal MW point position of my Gausha mark Model based on the likelihood function.
+So our objective function was the likelihood function right So based on that objective function the optimal optimal parameter will be very easy one.
+
+참석자 1 28:53
+There are other options other functions can be used to use as our training objective function.
+So in this example we just use the live tool to function as my objective function but there are going to be another concept if you like objective function which means maximum air post terroring method.
+So if you are interested in this field the graduate school course maybe lar about another objective function or dejective methods.
+So this happens we call this method maximum likelihood estimation.
+
+참석자 1 29:44
+We define the likelihood function as my objective function right and we want to maximize the likelihood function.
+But there is another method that can be used to train your objective learning method at least from the antic perspective the optimal parameters of van distribution can be very easily calculated.
+So the first parameter
+
+참석자 1 30:22
+and actually we have another parameter which is sigma right as you might expect the result is just empirical covariance
+
+참석자 1 31:28
+of any function with respect to the coverus metric set to zero end using some basic in your algebra step and you will get this results.
+But meaning is very simple the optimal parameter the optimal value for the second parameter which is the covariance of the Gaussian distribution
+
+참석자 1 32:02
+based on your data points calculate the mean which is the z and with this value calculate the covariance then there will be optimal value for that.
+
+참석자 1 32:22
+If you assume your Model as the distribution there are many advantages of using the van distribution.
+So the pics catation step is very easy just calculate the critical mean and covariance and after calculating these pics we can think about I know every information about my probability distribution because I know the joint distribution PBX cell because I know about the muan sigma that is the only characters related to that cal distribution
+
+참석자 1 33:00
+but how we have solve every problem related to this probably distribution so I will give you some examples inference problems can be solved with this approach.
+이게 너무 자명한 것 같아서 오히려 헷갈릴 수도 있는데 가오시안을 쓰면 가오시안의 파라미터가 뮤랑 시그널 두 개 이거는 제가 한 100번도 넘게 말했으니까 다 이해를 했을 것 같고 그다음에 제가 지난 시간부터 계속 강조하고 있는 거는 머신 러닝 하려고 하는 거는 내가 모델에 포함시킨 파라미터를 데이터로부터 찾는 그거 제가 지금 세사 내내 에모세처럼 얘기하고 있는 거잖아요.
+그게 이제 머신러닝이 계속 하려는 게 그게 전부예요.
+나는 모델을 세우는데 내가 이제 하이퍼세세스를 만들고 대신 그 하이퍼세세스를 파라미터로 포함시켜서 내가 모델을 세우고 그 파라미터를
+
+참석자 1 33:55
+데이터로부터 잘 찾는 게 그냥 머신러닝이 하는 정도예요.
+내가 얼마나 많은 지식을 가지고 있어서 내 데이터에 적합한 모델을 해오느냐 그게 능력의 차이가 될 수 있겠지만 렉터 그를 쓰느냐 m PD를 쓰느냐 뭘 쓰느냐 어떤 모델을 세워가지고 어떻게 w들 업데이트를 하느냐 파트 에스티메이션 하느냐 그게 지금 계속 얘기하는 것이라는 게 보잖아 제가 오늘 강조하고 싶었던 거는 저 티 메서드에서 그럼 파라미터를 어떻게 학습을 하느냐 트로 메소드도 정확하게 파라미터를 내 모델에 포함시키죠 내가 모델을 세우고 근데 그 모델은 약간 목표하는 바가 다른데 디스크미네팅 메서드는 그냥 바운더리를 찾고자 하는 거라서 고 경계를 잘 모델링하는 어떤 함수를 파라미터로 표현을 하는 반면 베팅 메서드는 내 데이터를 생성하는 데 사용됐을 어떤 디스트리뷰션 펑션 자체를 찾고 싶은 거고 그래서 보통 확률 분포를 얘기를 하는데 그 확률 분포 펑션을 파라미터를 포함을 시켜서 모델로 선정하
+
+참석자 1 35:00
+보통 우리가 가오션을 쓰고 지난번에 얘기했던 몇 가지 장점들 때문에 그러니까 가오안 디스트리뷰션을 나의 모델로 쓰고 가오시안도 당연히 파라미터로 포함시키고 있어요.
+그러면 우리가 여태까지 얘기했던 거에 따르면 바오션에 포함되어 있는 파라미터를 데이터로부터 찾는 게 트레이닝의 목표가 될 거예요.
+그럼 그냥 그걸 하면 되는데 우리가 그 파라미터를 어떻게 찾아내가 우리가 우리 수업에서 그동안 두 달 동안 해왔던 거를 복기를 해보면 오브젝티브 펑션을 세운 다음에 그 오브젝티브 펑션을 파라미터에 대해서 리빙을 해서 그 그레이드 형태 값을 사용을 해요.
+그래서 내가 미분을 한 식을 0으로 둬서 답을 찾을 수 있으면 우리가 클로즈드폼 솔루션이라고 얘기를 했고 만약에 0을 했는데 0을 만족시키는 어떤 리케이션을 깔끔하게 얻을 수가 없으면 우리가 그래디언트만 계산을 한 다음에 그 그래디언트를 가지고 w를 계속 반복적으로 업데이트를 했어요.
+
+참석자 1 35:59
+그게 트레이닝 프로세스였잖아요 똑같은 프로세스가 저런팀 메소드에도 적용이 돼요.
+내가 모델을 파라미터를 포함해서 선정을 하고 그 모델에 포함되어 있는 카라미터를 데이터를 통해서 학습을 하고자 하는데 학습을 할 때에는 2분을 할 거고 이분을 하려면 이분의 대상이지 되는 식을 우리가 정의를 해야 돼.
+그게 오브젝티브 펑션이었고 디스플레너티 미소드에서는 NC 로스 같은 거를 많이 썼어요.
+정답이랑 내 모델의 아웃풋을 비교하는 그런 ms의 역할을 하는 함수가 저널티 메소드에도 있어야겠죠 꼭 디트 펑션을 만들어야 그 함수를 파라미터에 대해서도 이용 할 수 있어요.
+그래서 이제 제너티브 메소드에서 사용되는 오브젝트 펑션은 라이크 리푸드라는 게 많이 사용이 되고 저는 공부할 때 라이프 할리우드의 정의가 너무 헷갈렸었는데 제가 쉽게 이해했던 거는 아까 들었던 고 이그 샘플이고 내가 주어진 데이터에 높은 프버빌리티를 어사인하는 것은 궁극적인 목표예요.
+
+참석자 1 36:58
+내가 내 데이터를 잘 설명하는 디스트리뷰션을 찾겠다는 거는 내 데이터 포인트마다 높은 확률을 부여하겠다는 내가 관측한 데이터는 높은 확률을 받으면 돼요.
+그게 내 데이터가 생성되는 데 사용됐을 함수를 찾는 거의 정의 내가 찾은 향수가 관측 데이터에 높은 확률을 부여하는 그걸 이제 직관적으로 이해를 할 수 있는 게 아까 고 두 개의 가우션을 비교하는 거고 내가 만약에 학습을 잘못해서 이상한 가오시안을 찾았다면 내 데이터의 프로bility를 적게 부여할 수밖에 없고 근데 내 모델이 좋았다면 내가 가지고 있는 데이터의 높은 프로바빌리티를 어세일을 할 거야.
+그게 라이트 로드 펑션이 의미하는 바고 보통 그냥 프로버빌리티 디스트리뷰션 펑션 그 자체가 라이트 리코드 펑션이에요.
+의미를 보자면 내가 내가 지금 찾은 파라미터가 유랑 지가 내 데이터 포인트에 높은 확률을 부여한다.
+그게 라이크 루우드의 정의인데 그냥 가우시안 펑션 그 자체가 라이크 우드 펑션이
+
+참석자 1 38:17
+그냥 PDF 펑션이 그냥 라이프 리 후드라고 생각하면 그게 좀 이해를 못하고 그냥 보면 좀 헷갈리는데 왜 PDF가 그냥 마이클 리드로 쓰이느냐 근데 의미가 그래요.
+그냥 지금 현재 나의 파라미터로 표현되는 함수가 내 데이터에 얼마나 높은 확률을 부여하는가 와이 클릭으로 PDF 펑션 그 자체가 마이크 룩으로 사용이 되고 가오시아는 고거에 대한 미분이 아주 편리하게 이게 나의 트레이닝 오브 구조면 그냥 이게 미분하면 되고 네 파라미터가 두 가지니까 걔 류에 대해서도 미분하고 시그마에 대해서도 미분해서 클로드 폼 솔루션이 있는지 없으면 그레이디언트 를 구해서 그냥 액트렉티블리 업데이트를 하면 되는데 가오시아는 클로드 드폼 솔루션이 있어요.
+심지어 아주 쉬워요. 그냥 내 데이터 평균 되는 내 데이터를 평균 내면 내 가우샤 모델의 옵티멀 뷰가 되고 내 데이터를 가지고 코빌리언스를 그냥 계산하면 네 모델을 오프마랑 써주는 거 이게 스토리에요.
+아주 쉽죠
+
+참석자 1 39:33
+so until we solve the fundamental problem related to the energy met it means we find a very good equation PDF equation for our training LPs based on this Mary method.
+If my assumption is my Model is the vion distribution.
+If I can calculate the optimal mu and sigma then you solve that problem right as there is
+
+참석자 1 40:11
+you can easily calculate the optimal solution by calculating the input covariance then you can find you can make the final results final location related to the vion distribution.
+So we calculated the optimal tool to distribution or marginal distribution for my training data set.
+So
+
+참석자 1 40:41
+so I have every information related to my gurnting methods which is gan distribution.
+After that what can I do with this casion distribution function then might be another topic of this.
+
+참석자 1 41:10
+So as we already discussed about this part we can generate some new samples according to my Model right So as I as we calculated the optimal pan distribution according to this distribution we can generate new samples maybe so that might be one applications can be solved with the germ to method sample generate new sample and maybe we can solve another practical problem.
+So first of all we can solve some regression problem.
+So in the previous lecture notes
+
+참석자 1 41:57
+our Z random variable is a concatinating vector right it consists of the ex s line right and I told you that the y might be the label information right So why might be the discretized random variable or y might be the continous random variable all right and we assume the y as the continuous random variable because our Model was just the Gaussian distribution over the zndom and gan is defined on the continuous
+
+참석자 1 42:36
+space so y should be the continuous random variable so we assume that the y is the continuous label information.
+So if I can calculate this probability we can solve some regression problem.
+So if the label is the discrete TAs random variable we can solve the classification 프라고 but the label is the continuous then we can solve the reversion problem similar to the house price prediction problem right based on some input
+
+참석자 1 43:12
+input features we want to estimate some real value as well as the real value.
+If we can calculate this probability we can solve some regression problems.
+So using the generative methods we can solve the discriminative related task.
+
+참석자 1 43:41
+How can you solve this regression problem?
+
+참석자 1 43:51
+In the previous supply notes what did we do?
+
+참석자 1 44:04
+Using the empirical mean and impirical covarance calculation we find some distribution function for the G random variable right and z is the actually the joint distribution right So z was just concatinative random variables consist of the x and y.
+So actually recalculated remodeled the joint distribution over the excellent L with decaion distributional assumption.
+And let's one of the a practical application of this renative methods.
+We can think about this regression problem
+
+참석자 1 45:00
+and the probability perspective this is the just conditional Pedia right and I know the joint distribution can we calculate the conditional PDF?
+You can naturally we already discussed about this point as our joint distribution is Gaussian then conditional PDF will be also the Gaussian.
+That was the most important advantage of using the Gaussian distribution.
+If joint is the Gaussian then the conditional will be also van and marginal is also vion right
+
+참석자 1 45:48
+so z we assume that the distribution over z as the gan distribution actually z is the just a dy distribution and we know about the joint distribution Now right We estimated the prunes related to this joint distribution with the ML approach right So we know about every important necessary information related to this distribution all right we define our joint distribution and as this is the just gion distribution then the conditional PDF will be also action
+
+참석자 1 46:25
+and actually we know the rule to calculate the parameters for this conditional pig right We write down the rule to calculate the conditional mu and conditional co errors right So we solve this conditional media for the regression problem
+
+참석자 1 46:57
+We need two information we can define the conditional PDF actually we know about the rule to calculate the view for the functional PF and covariance for the functional bed.
+The rule is
+
+참석자 1 47:41
+it is the covariance for the condition actually of those components can be easily calculated from the joint distribution right because as we know about the joint distribution the
+
+참석자 1 48:12
+and the first hop d elements will be the mu x right and the last components will be the mu y and the cobarance matrix for the random variable z is d plus 1 by d plus 1 matrix in this matrix will be divided into four components right so the first component will be the sigma x and SGM x y sigma y x 시그마 y so just this last components will
+
+참석자 1 49:00
+folding to this one and this one right So after estimating our joint distribution that means in other words we let me calculate the m zor and sigma z covariants we are noting know about those two informations right so just to divide this view vector into two parts and the first part will be flowed into this part This put point and this is from the coverse matrix just plugged the information into the equation just capulus right?
+
+참석자 1 49:39
+So after estimating the joint distribution we can easily calculate it about the PD 컨디션마 PD which means we can solve the regression problem.
+We are the editional assumption.
+So if you solve the degenerative problem then you can easily solve the discriminative related problems.
+But if your Model is designed to solve the din of TV related to task we cannot solve the determinative related problem.
+So somehow derive method is the set of the disclinuctive method.
+
+참석자 1 50:33
+Intuitively I can say after training the German method you can solve the discret classification problem.
+
+참석자 1 50:49
+이게 제가 지난 시간에 가우시안 얘기하면서 굳이 굳이 컨디셔널 프로버블티랑 마지널 프로버블티를 얘기했던 이유예요.
+제가 지난 시간에도 특히 강조했던 것 같은데 바오션을 쓰는 장점이나 이유가 여러 가지가 있다고 했는데 크래티컬한 이름은 바우시안은 조인트가 바오안이면 조건부도 바오안이고 마지널도 바우시안이에요.
+그게 트리비얼하지 않다고 얘기를 했고 그다음에 학자들이 이미 그 관계를 다 계산을 해놨기 때문에 조인트가 가오일 경우에 컨디셔널 PDF의 뷰랑 코베리언스가 어떻게 계산되는지 다 그냥 식을 만들어놨잖아요.
+다 계산을 해놨잖아요. 인식이 복잡해 보여도 그냥 대입해서 계산만 하면 되는 거잖아요.
+이게 얼마나 행복한 거지. 그러니까 이걸 다 계산을 해 놓은 거예요.
+네 우리가 지금 training 프로세스를 통해서 조인트를 학습을 한 거잖아요.
+
+참석자 1 51:50
+조인트를 표현하는 유랑 시그마을 우리가 아는 거잖아요.
+그걸 알면 사실 모든 문제를 다 풀었다고 얘기를 하는데 그 모든 문제에 뭐가 포함이 되냐면 이런 인퍼런스 문제를 풀 수 있는 거예요.
+P y 기분 x는 분류기들이 보통 하는 거에서 모델을 세우는 건데 우리가 조기 메소드로 조인트 디스트리뷰션을 모델링을 할 수 있으면 분류기가 하는 문제도 자연스럽게 풀 수 있어요.
+py 기분 x도 우리가 조인트를 알면 당연히 계산을 할 수가 있고 가우션일 경우에 왜냐하면 이게 가우션이 가우션이고 조인트로부터 가오션 요 코디셔널 PDF는 그냥 그냥 그냥 무튼하게 계산을 할 수가 있으니까 그러면 조인트를 계산을 한 다음에 그냥 클래스케이션 레덜리프라고 그냥 푼 거야.
+근데 반대는 안 되죠. P y 기븐 엑스를 안다고 해서 PX 토마와를 알 수가 없죠.
+그래서 제가 얘기한 게 조인트를 아는 게 그러니까 조인트 메소드가 디스필러트 메소드의 좀 슈퍼 셋이에요.
+
+참석자 1 52:57
+제틱 메서드로는 디스크리티브가 출수 있는 순대를 출 수 있지만 디스클럽틱 메소드의 같은 문제 디스클럽티 메소드만으로 제너레이션을 할 수가 있어요.
+제 메소드를 할 수가 있어요. Another very interesting application but using the journal method might be the imputation problem.
+What is the mean imputation problem?
+
+참석자 1 53:38
+S real problem the missing variable problem is a very popular problem.
+He said the missing variable or imputation problem means some situation where some values are missing from data or more often than you might expect.
+So for example when dealing with medical later to diagnos about the diabetic patients some values may be missing because different hospitals use different documents or some patients cannot measure some value or so for example you can
+
+참석자 1 54:22
+define bloods demand on a colon vector to define your patients but according to the hospital Samsung hospital uses only one equipment so maybe those one B might be cannot be collected from first hospital and maybe the second hospital does not use the first sness so maybe first part cannot be measured from the first hospital something like this.
+So in a real world problem the missing variable problem is very kind of very popular problem or in other cases some measurements may fail.
+
+참석자 1 55:17
+Okay so how do we feel in these missing values?
+That might be very fundamental question.
+In the marchanwony field
+
+참석자 1 55:39
+there might be some missing values according to the situation or the technical issue and if we have a very limited number of data points we should implement what we should fill in those missing values.
+We call this problem imputation problem really in these missing values and this is a very important problem than you might expect.
+So do you have any idea to fill in those listing values?
+Maybe the ever spender can be used
+
+참석자 1 56:25
+to make up these values okay So according to the column vector you can calculate some average value okay then get cutbacks on the adverse values but there's the early robust problem Can we deal with this situation?
+So using the Duron method you can solve this problem more carefully.
+So I want to give you the right solution to deal with the missing aarable or implication problem.
+So the assumption the situation the problem is
+
+참석자 1 57:18
+I want to Model over the z random variable and the z vector can consists of three parts actually the first two parts related to the input and the last one related to the ELLE information.
+So the first x one might be might have D1 elements
+
+참석자 1 57:55
+and if I want to calculate this conditional probability distribution
+
+참석자 1 58:14
+if I can Model this Dr distribution then we can deal with this missing values problem.
+So are you? Assume that there is no information related to the x2?
+For some patients
+
+참석자 1 58:44
+observed tested a point if there's no X2 parts I just have the X1 parts with this limited information what I want to do is calculate the probability of the wire RND the bur but there is no information related to the excl part.
+So this is the problem How can we?
+
+참석자 1 59:26
+First of all train your joints probability distribution Model the construct the joint PDF over X1 and X2 and Y So construct your joint PDF function
+
+참석자 1 59:53
+calculate the marginal distribution marginalize out the X2 variable So starting from this joint distribution think about the modular distribution After that calculate the 컨디션 피디야 then we can ignore the effect of the 2 I understand this is the most theoretically robust solution to deal with the missing variable.
+So starting from the joint distribution marginalize off some variable missing variable and calculate the condition of
+
+참석자 1 1:00:43
+in our course Our basic assumption is we will use the gala distribution as our drink pedia.
+This distribution follows the housing distribution So if the joint is the Gaussian we know that the marginal distribution will be also the Gaussian right and as this Gaussian
+
+참석자 1 1:01:15
+Do you go with this idea? Very cool idea but very very fully robust
+
+참석자 1 1:01:28
+companies If there's some missing variable then usually the average value is used to bring in these missing values but that is something like the turistic solution.
+Theoretically the right solution is just Model the joint distribution and maximize the out the effect of the missing variable and calculate some condition PDIA related to objerved variable.
+이게 진짜 중요한 건데 이것도 모르는 사람이 되게 많아요.
+이게 전달이 잘 됐으면 좋겠는데 이게 생각보다 여러분들이 회사를 가거나 실제 문제에서 겪게 되는 굉장히
+
+참석자 1 1:02:17
+자주 겪는 문제예요. 생각보다 우리는 항상 되게 정제된 모든 칸이 채워져 있는 데이터가 들어올 거라고 가정을 하지만 근데 사실 그렇지 않거든요.
+실제 문제에서는 특히 병원에서 이런 문제가 많이 생기는데 병원마다 프로트폴이 진짜 달라요.
+저희도 지금 캐나다 병원이랑 일을 하고 있는데 어떤 병원은 어떤 장비를 쓰기 때문에 세 번째 값이 안 들어오고 어떤 병원은 다른 장비를 써서 네 번째 값이 안 들어와요.
+이런 일이 되게 많거든요. 아니면 우리가 뭐 스마트폰에서 센서를 입력한다고 하면 생각보다 아주 자주 빈번하게 에저먼트에 에러가 많이 발생하거든요.
+30초에 한 일주일에 한 번씩 값이 기록이 된다고 하는데 값이 튀는 경우가 굉장히 많아요.
+이건 실제 진짜 많이 있는 얘기거든요. 근데 내가 테이블 이렇게 쭉 모았을 때 뻥뻥 뚫린 데이터가 되게 많다는
+
+참석자 1 1:03:13
+그럼 이제 빵꾸 뚫린 걸 어떻게 처리하느냐가 문제이고 이게 진짜 아주 펀더멘털한 문제예요.
+생각보다 제가 일부러 지어낸 문제가 아니고 진짜 많이 있는 문제 리슨 베리어블이 있는 데이터를 어떻게 잘 처리할 것인가 어떻게 하는 게 가장 맞을까요?
+아주 데이터가 많다면 미싱이 있는 애들 다 빼내는 게 사실 제일 좋기는 하겠죠 데이터가 한 100만 개 있는데 한 두 개가 미션이 그면 되게 빼는 게 사실 제일 속상한데 그렇지 않은 경우가 많고요.
+데이터가 되게 한정적인데 빡 뚫려 있어요. 그럼 어떻게 할 것인가 근데 그거가 문제예요.
+걔를 이제 휴리스틱하게는 이게 뭐 키고 몸무게고 나이면은 키를 그냥 평균치로 넣는 게 제일 안전할 수도 있고 그래서 보통 평균치 계산해가지고 채워 넣는 일을 많이 하기는 하는데 그게 사실 번쩍 맞는 방법은 아니죠.
+찝찝하죠 그거를 이론적으로 가장 맞는 방법은 내가 조인트 디스트리뷰션을 안다고 했을 때 만약에 내가 조인트를 아는데
+
+참석자 1 1:04:22
+새로 들어온 환자가 다른 병원에서 와서 x2에 대한 정보가 없어요.
+내가 새로운 환자에 대해서 x 1에 대한 정보밖에 없어요.
+그럼 가장 안전한 방법은 x2를 평균값을 채워넣어가지고 조인트랑 비교하는 게 아니고 그냥 x2를 무시할 수 있는 식을 찾는 거예요.
+그게 마지널라이즈 마지널라이제이션 우리가 조인트 이것도 그래서 우리가 환율 리뷰할 때 굳이 마지널라이즈를 얘기를 했던 건데 조인트 디스트리뷰션이 있을 때 한 변수에 대해서 다 더해버리는 거죠.
+x1 x2가 있을 때 x 1에 대한 확률 분포만 계산을 해보는 거예요.
+그럼 다르게 얘기하면 x2에 대한 영향력을 없애는 거거든요.
+x2랑 상관없는 x1에 대한 확률 분포를 계산을 하는 그걸 우리가 마즈라이즈라고 얘기를 했는데 만약에 새로 들어온 환자의 x2에 대한 정보가 없으면 x2에 대한 영향력을 없애는 식을 계산을 해주.
+그래서 x1에 대해서만 가지고 y를 계산할 수 있게 이게 사실 제일 맞는 방법이에요.
+
+참석자 1 1:05:29
+휴리스틱하게 평균 계산해서 값을 채워 넣는 거 이게 이제 전통 메서드를 썼을 때 얻을 수 있는 또 다른 장점이고 이런 이제 플로우가 있는데 이 플로우를 만약에 여기가 조인트를 가우시안으로 가정하면 이 모든 게 다 쉽죠.
+조인트가 가우이 아니면 마지널도 가우이 아니고 컨디셔널도 가우이 아니고 이 마지널에 대해서 뮤랑 시각을 어떻게 계산해야 되는지도 알 수 있고 요게 이제 개선되면 저 컨디셔널도 또 그 수십 그냥 대입해가지고 계산하면 되니 그래서 가오샤이면 모든 걸 실패할 수가 있어요.
+제가 오늘 하려고 했던 거는 저 태브 메서드 즉 조인트에 대한 확률 모델링을 했을 때 어떤 예시를 풀 수 있나요?
+아까 영어로도 얘기했듯이 그냥 새로운 데이터 자체를 만들어낼 수도 있고 마치 세제피티가 문장을 생성하듯이 생성할 수도 있고 그게 본질적으로 하고 싶은 말이긴 하지만 프렉티컬하게는
+
+참석자 1 1:06:32
+조인트를 알면 컨디셔널을 개선할 수 있기 때문에 뭔가 클래시피케이션 프로블럼을 풀 수가 있고 아니면 이런 식으로 미싱 배려블에 대한 문제를 해결할 수도 있어요.
+젤티브 메서드는 어렵긴 하지만 할 수 있으면 더 풀 수 있는 문제라.
+
+참석자 1 1:07:02
+The goal of determinative method okay I want to find the I want to know about the underlying distribution right and the underlying distribution.
+To estimate the underlying distribution we have to define some bottled
+
+참석자 1 1:07:23
+and the Model contains the parameters and parameters will be trained on the data training data set and to learn about the parameters we should define the objective function and the dermative for the dermative method.
+Usually the likelihood function is used as the objective function and so we discussed about the meaning of the objective function and after that the remaining process is the same as the discreint method.
+Take the derivative with respect to the parameters which are the Muan signal
+
+참석자 1 1:07:55
+and fortunately for the Gaussian distribution we can derive the closed form solution to estimate the parameters for the Gasan distribution.
+So this process gave us a very good results.
+So by estimating the parameters we can define the project distribution right so that is our Model for the joint distribution and after that you can solve many other problems right?
+
+참석자 1 1:08:23
+So fundamentally you can generate a new sample according to the vion distribution lumal distribution by calculating the cumulative distribution function or you can practically solve the discrenative related problems by calculating the conditional PD function or you can solve the missing variable problem.
+
+참석자 1 1:08:52
+Thursday lecture we will discuss about the number of parameters So how many parameters should should be estimate for the Gasan distribution that will be the next top.
+So let's think about the number of Pets.
+So there are two different ponets which are the new and signal for the M The mu is the D dimensional vector But how about the sigma?
+Sigma is the cover of Ticton right there there are these care number of values in the sigma all right So if we think about the high dimensional data space
+
+참석자 1 1:09:36
+then this occurs very huge number right?
+So we should estimate bunch of data bunch of parameters so we want to reduce the number of parameters that might be that will be the next topic next one remaining topic of our lecture So we will talk about the beta network.
+On the beta network we can reduce the number of Peters if you have some doing knowledge related to your problem
